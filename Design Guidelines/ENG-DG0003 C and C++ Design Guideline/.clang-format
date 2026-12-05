@@ -1,0 +1,43 @@
+---
+Language: Cpp
+BasedOnStyle: Microsoft
+
+AccessModifierOffset: -4
+ColumnLimit: 120
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+IncludeBlocks: Regroup
+IncludeCategories:
+    - Regex: "^<.*>"
+      Priority: -3
+    - Regex: '^".*"'
+      Priority: -1
+SortIncludes: Never
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+    AfterCaseLabel: false
+    AfterClass: true
+    AfterControlStatement: Never
+    AfterEnum: true
+    AfterExternBlock: true
+    AfterFunction: true
+    AfterNamespace: true
+    AfterStruct: true
+    AfterUnion: true
+    BeforeCatch: true
+    BeforeElse: true
+    BeforeLambdaBody: false
+    BeforeWhile: false
+    IndentBraces: false
+    SplitEmptyFunction: true
+    SplitEmptyNamespace: true
+    SplitEmptyRecord: true
+
+AlignTrailingComments:
+    Kind: Always
+    OverEmptyLines: 2
+SpacesBeforeTrailingComments: 2
+...

@@ -1,0 +1,2579 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 032 
+Electrical Islanding Control 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. i
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 2 =====
+Electrical Islanding Control Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii
+CTLDP 032                    Revision 0                    11 October 2007 
+Attributes 
+DP TITLE: Electrical Islanding Control 
+DP NUMBER: CTLDP 032 
+ORIGINAL ISSUED DATE: 10/11/2007 
+LATEST REVISION 10/11/2007           Revision 0 
+HIERARCHY LEVEL: 2 - System/Sub-system DP 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N): 
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES II N B) T ABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 S COPE II N 
+2.0 C ONCEPT II N 3.0 R EQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 P ROCEDURES II N 
+6.0 O UTPUTS II N 7.0 V ERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 E XPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 C ONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Joseph R. Law 10/11/2007 
+APPROVING FM:  Bryan E. Sweet 10/11/2007 
+ORGANIZATIONAL GM:  Robert S. Garry  
+DP AUTHOR:  Scott W. Szepek 10/11/2007 
+DP COORDINATOR:  Al Ritter  
+DP TEAM MEMBERS: Warren Mick 
+Bryan Sweet 
+ 
+RELATED DESIGN PRACTICES: 
+CTLDP002                             CTLDP003                  CTLDP014  
+CTLDP016                             CTLDP017                  CTLDP033
+CTLDP039                             CTLDP101                  CTLDP102
+SYSDP042                              
+  
+ 
+===== PAGE 3 =====
+Electrical Islanding Control Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii
+CTLDP 032                    Revision 0                    11 October 2007 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS U AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY U GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE) U 
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING U REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS U OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE  ENERGY SERVICES – REPAIR 
+AND PARTS  
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X X X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Electrical Islanding Control Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv
+CTLDP 032                    Revision 0                    11 October 2007 
+Table of Contents 
+Attributes ii 
+List of Figures iv 
+List of Tables v 
+1. Scope 1-1 
+2. Design Concept 2-1  
+2.1 Describe General Function of Application 2-1  
+2.2 Describe Philosophy of DP to Meet Function 2-14  
+3. Design Requirements and Criteria 3-1  
+3.1 Design Requirements 3-1  
+4. Design Input 4-1  
+4.1 Define Operational Input Requirements 4-1  
+5. Design and Optimization Procedures 5-1  
+6. Design Output 6-1  
+7. Design Verification, Validation and Risk Assessment 7-1  
+7.1 General design and verification methods 7-1  
+7.2 Electrical islanding control field validation methodology 7-1  
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+ 
+List of Figures 
+Figure 1: Simplified Electrical One Line Diagram 2-2  
+Figure 2: Actual Electrical One Line Diagram 2-3  
+Figure 3: 4% Droop Governor Response 2-4  
+Figure 4: Constant Settable Droop Governor 2-5  
+===== PAGE 5 =====
+Electrical Islanding Control Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v
+CTLDP 032                    Revision 0                    11 October 2007 
+Figure 5: Island Governor with Constant Settable Droop 2-6  
+Figure 6: Typical Load Rejection to FSNL 2-8  
+Figure 7: Load Rejection Fuel Control Strategies 2-10  
+Figure 8: Simplified F Class Gas Turbine Model – Isolated Droop (w/ Constant Settable 
+Droop) 2-11 
+Figure 9: Isochronous Control with Constant Settable Droop Governor 2-12  
+Figure 10: Electrical Islanding Operational Sequence 2-15  
+Figure 11: Electrical Islanding Control Requirement Deviation Design Tree 5-1  
+Figure 12: Electrical Islanding Control Hardwired I/O Definition; 2 GT Configuration 5-2  
+3. Figure 13: Easy5 – PSLF Integrated Simulation Platform 9-1  
+ 
+List of Tables 
+Table 1: Simplified Gas Turbine Model Nameplate Ratings and Calculated Rotor Time 
+Constants 2-11 
+Table 2: Electrical Islanding Control Design Requirements 3-1  
+Table 3: Electrical Islanding Control Design Inputs 4-1  
+Table 4: Electrical Islanding Control Hardwired Inputs 5-2  
+Table 5: Electrical Islanding Control Design Outputs 6-1  
+Table 6: Electrical Islanding Control Design Practice Checklist 8-1  
+ 
+ 
+===== PAGE 6 =====
+Electrical Islanding Control Scope 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1
+CTLDP 032                    Revision 0                    11 October 2007 
+1. Scope 
+This Design Practice provides the design basis for GE ’s Electrical Islanding turbine control function.  
+This turbine control function provides a pseudo-isochronous turbine speed governor that is applied to 
+gas turbines equipped with combustion systems whos e maneuverability is limited with regard to rapid 
+fuel changes.  This function is applied on heavy-duty gas turbines utilizing Dry Low NOx combustion 
+systems that require automated frequency regulation wh ile isolated from the electric grid.  This DP 
+outlines the turbine control design, unit operation, and communicates the control system functional 
+requirements that should be utilized in the overall controls design.  This design practice also outlines 
+considerations for future development and application to new combustion systems and documents 
+recent developments.  This design practice is used during the software development process, 
+CTLDP002, and sets the design basis for GE’s Electrical Islanding turbine control function. 
+ 
+Use this design practice when applying, modifying an existing design, and/or designing an electrical 
+islanding control function on a requisition or a new product development program.   Ensure that the 
+design checklist is completed and that all exceptions are presented at a design review to obtain 
+technical approval.  Modifying an existing design is defined as iterating a current design because a 
+system and/or requirement has changed in some fashion since original conception.  Hardware may 
+have been added or removed or the design intent of the system changed. 
+Programs focusing on new turbine frame design, grid code compliance, and load shedding should use 
+this document. 
+ 
+===== PAGE 7 =====
+Electrical Islanding Control Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1
+CTLDP 032                    Revision 0                    11 October 2007 
+2. Design Concept 
+2.1 Describe General Function of Application 
+Generator drive turbines normally operate in three modes of speed governor operation: droop, isolated-
+droop, and isochronous operation.  When a turbine-generator is operating in droop mode it is 
+interconnected with several paralleled generators on a la rge electric system (i.e. the grid) and delivers 
+power to the large electric system by way of additional torque on the generator shaft which is 
+commanded as a function of the turbine load reference.  Isolated-droop and isochronous modes are 
+similar in that the turbine-generator is operated isolated from the large electric system and, therefore, 
+must balance the load demand of the isolated electric system with the power generation, and shaft 
+torque delivered to the generator from the turbine perspective.  Excess shaft torque delivered will result 
+in higher than nominal electric frequency and vice ve rsa.   Isochronous mode differs from isolated-
+droop mode in that the speed control loop by design will cause the turbine-generator to respond to any 
+load change as fast as fuel can be controlled.  While this is ideal for frequency regulation, it is achieved 
+at the cost of higher than normal thermal cycling and reduced combustor stability.  Finally, the isolated- 
+droop mode governor is identical to the droop mode governor, therefore, frequency regulation on the 
+isolated electric system is governed by the ability to properly set the turbine load reference.  If the load 
+reference is not properly balanced the shaft torque deliv ered will result in off nominal operation.  With 
+these three modes of operation defined a more in depth discussion of electrical islanding will now be 
+introduced. 
+ 
+===== PAGE 8 =====
+Electrical Islanding Control Concepts 
+The term “islanding” is defined as power generation while isolated from the electric grid at a tie circuit 
+breaker to the grid.  Figure 1 represents a simplified electrical system one line that will be used to 
+illustrate the island configuration.  The circuit breakers shown in the simplified electric system one line 
+diagram (52L, 52TL_HOUSE, 52TL) may represent multiple breakers in the electric system.  For 
+example, 
+Figure 2 represents an actual configuration where there are 2 parallel circuit breakers tying 
+the plant to the grid (A701 and A702).  The simplified one line represents these circuit breakers as a 
+single circuit breaker, 52TL, and if either circuit breaker is closed the plant is connected to the grid, or if 
+both circuit breakers are open the plant is disc onnected.  Similarly the house tie line breaker, 
+52TL_HOUSE, and line circuit breaker, 52L, tie the plant to the turbine-generator and may be 
+composed of one or more circuit breakers.  The status of 52L, 52TL_HOUSE, and 52TL will determine 
+the connection status of the turbine-generator to the plant loads and the grid.  In many cases the 
+electrical system configuration is composed of only the 52G breaker and one or more 52L breakers.  In 
+this case 52TL and 52TL_HOUSE can be treated as always closed.  One example of an island 
+configuration is with the tie line circuit breaker, 52TL, open while the generator circuit breaker, 52G, 
+closed, thus, the gas turbine generator provides power flow to the unit auxiliaries and/or plant loads 
+based on the status of the intermediate circuit breakers, 52L & 52TL_HOUSE, within the unit level and 
+plant level switchyard. 
+G
+GRID
+Unit 
+Auxiliaries
+Gas Turbine 
+Generator
+52G
+Generator Stepup 
+Transformer
+52TL
+Unit Auxiliaries 
+Circuit Breaker
+Unit Auxiliaries 
+Transformer
+Plant 
+Loads
+Plant Auxiliaries 
+Circuit Breaker
+Plant Auxiliaries 
+Transformer
+52L
+52TL_HOUSE
+ 
+Figure 1: Simplified Electrical One Line Diagram 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-2
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 9 =====
+Electrical Islanding Control Concepts 
+ 
+A734
+Generator Step-Up 
+Transformer
+G
+Gas Turbine
+Generator
+A733
+A736
+A731 A732
+Start-Up 
+Transformer
+A703
+A704 A705
+A701 A702
+Plant Loads
+Grid B LineGrid A Line
+Unit Auxilliary 
+Loads
+A735
+ 
+Figure 2: Actual Electrical One Line Diagram 
+ 
+To understand islanded operation and how it relates to gas turbine operability, a basic understanding of 
+gas turbine speed/load control is essential.  Gas turbines normally operate in droop mode and utilize a 
+droop governor to help maintain frequency when operating on a large electric system. Generally, a drop 
+in turbine-generator frequency indicates that the power  generation on the electric system is less than 
+the load demand. Conversely, if the turbine-generator frequency is above nominal, the generation 
+supplied to the electric system is greater than the load demanded. The droop governor is used to 
+correct load imbalances by altering turbine output inversely proportional to the frequency deviation.  Put 
+simply, if the frequency drops the droop governor will command the turbine to increase its power 
+output, and vice versa. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-3
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 10 =====
+Electrical Islanding Control Concepts 
+ 
+The droop response is defined as the percent frequency variation that would cause a 100% change in 
+turbine output.  The standard droop response for GE heavy-duty gas turbine generator applications is 
+4%. This means that for a 4% frequency deviation from nominal the gas turbine speed/load governor 
+will command a 100% change in power output. Likewise, for a 1% frequency deviation the droop 
+governor will command a 25% change in turbine output. 
+ 
+The lines drawn in 
+Figure 3 represent a 4% droop governor response. The gas turbine speed/load 
+control command signal, TNR, is the gas turbine combined speed/load reference in percent.  Prior to 
+synchronization to a large electric system TNR strictly governs the speed of the turbine.  After 
+synchronization TNR is utilized as a load reference varying the turbine-generator power output as a 
+function of the control command while speed is held fixed at the grid frequency.  TNR will vary between 
+100% and 104% to command the turbine power output from 0% to 100% at nominal day conditions. 
+The lines drawn in Figure 2 disregard any other facet of the gas turbine controls, such as exhaust 
+temperature control, which could limit the maximum power  output of the turbine. The family of curves in 
+Figure 2 represent the relationship between TNR, percent turbine output, the electric system frequency, 
+and the percent turbine speed for a 4% droop configurat ion. For example, at nominal day conditions if 
+the load reference, TNR, is 102% the turbine output will equal 50% of rated base load output while 
+operating at rated frequency (Point "A"). If the electr ic system frequency were to drop thus causing the 
+turbine to operate at 99% speed, the droop governor will command power output to increase to 75% of 
+rated base load (Point "B") with no change in the load reference.   
+Figure 3: 4% Droop Governor Response 
+ 
+It is important to note that the droop governor provides a proportional only response.  In the example 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-4
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 11 =====
+Electrical Islanding Control Concepts 
+given if the frequency remains at 99%, the turbine power output will remain at 75% and will not 
+integrate higher to counter the frequency deviation from nominal.  This response is desirable when the 
+turbine is connected to a large electric system with a large amount of interconnected generation.  In this 
+situation the load imbalance can be shared equally  among many generators while also providing 
+stability in the system.  This characteristic will become important when we discuss isolated-droop 
+operation. 
+ 
+Figure 4 illustrates the droop governor, specifically th e Constant Settable Droop governor, which is 
+applied in most modern multi-shaft gas turbine applications.  The droop governor shown in the middle 
+left utilizes an inner frequency control loop with an outer loop megawatt correction.  The load control 
+command, TNR, generated in the load control algorithm is summed with the calculated turbine-
+generator droop, DWDROOP, thus generating a percentage speed command, TNRL.  This speed 
+command is then summed with the actual turbine-generator speed.  The error signal is then filtered and 
+used to generate the speed control command signal, FSRN.   FSRN is then min gated with the rest of 
+the fuel control command signals and the resultant fuel command is then passed and is utilized to 
+generate the fuel control valve command.  This droop governor is utilized in isolated-droop mode 
+exactly as shown as well as in electrical islanding  control with a small adaptation that will be discussed 
+later. 
+Load Control
+Droop Governor
++
++
+FSKNG
+ 
++
+Speed/Load 
+Reference
+Preset Load
+Governor
+Setpoint
+Speed
+I/O
+MWATT
+Control
+Raise
+Lower
+Load Setpoint
+-
+Clamp
+FSRN
+TNR
+TNH
+DWATT
+Speed 
+Sensor
+Minimum 
+Select
+Speed Control 
+Fuel Command
+Temp Control 
+Fuel Command
+Accel Control 
+Fuel Command
+Startup Control 
+Fuel Command
+Other Fuel 
+Commands
+DLN Flow 
+Split 
+Function
+Selected
+Fuel
+Command
+ 
+Fuel 
+System 
+Flow Gain
+GCV
+Command
+Fuel 
+System
+Turbine 
+Dynamics
+Fuel
+Flow
+Generator & 
+Electric System
+Shaft
+Torque
+Load
+Frequency
+MWATT 
+SensorI/O
+MWATT
++- TNRL
+KD
+ٛDs+1
+DWDROOP
+KDDWKDG
+ٛDDWKDTC
+1
+ٛFs+1
+ٛF
+FSKNTC
+DB Filter
+ 
+Figure 4: Constant Settable Droop Governor 
+ 
+This constant settable droop governor is used to control frequency when operating either connected to 
+a large electric system, droop mode, or on an isolated electric system, isolated-droop mode.   However, 
+when operating in isolated-droop mode where the turbine is the sole power generation on the electric 
+system, frequency is governed by the turbine-generator ’s ability to balance power generation, i.e. shaft 
+torque from the turbine’s perspective, with load demand.  Because of this load control is not possible on 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-5
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 12 =====
+Electrical Islanding Control Concepts 
+an isolated system since changing the mechanical power of the turbine will disturb the balance of 
+generation and load demand.  The only mechanism to raise load of the turbine is to add load on the 
+system.  The turbine will then respond to changes in  system frequency occurring as a result of changes 
+in the load demand on the system.  As discussed earlier, when utilizing a droop governor the control 
+response to frequency changes will be governed by the proportional action of the governor.  Because of 
+this the frequency of the isolated system may not be restored to nominal frequency since the 
+proportional response, which is dictated mainly by the turbine load reference, TNR, may not completely 
+correct the load imbalance.   Therefore, it is necessary to add additional functionality to integrate the 
+response of the droop governor to restore to nominal frequency.  It is also important to note that the 
+primary fuel system response is essentially th e same while operating in isolated-droop mode (both 
+speed of response and magnitude) where the electric load is provided by a single turbine-generator as 
+it is while operating in isochronous mode.  The secondary response, however, differs due to the integral 
+action of the isochronous governor, whereas there is no integral action with isolated-droop and the 
+integral action is very slow with island governor contro l.  Therefore, the same considerations that must 
+be made to determine whether to apply isochronous control must also be made to determine whether to 
+apply isolated-droop and/or electrical islanding control. 
+ 
+Figure 5 depicts the additional functionality applied the load control algorithm when electrical islanding 
+control is required.  When logic state L83ISLANDY becomes TRUE, island governor control is enabled 
+and the error in nominal speed reference and actual speed will trigger automatic governor raise and 
+lower commands.  This will adjust the speed/load reference, TNR, until frequency is restored to nominal 
+within the speed control deadband.  This small adaption provides a pseudo-isochronous response 
+through the slow integral action of the speed/load reference.  Other than this small adaptation the island 
+governor is identical to that of the droop and isolated-droop governor. 
+Load Control
+Droop Governor
++
++
+FSKNG
+ 
++
+Speed/Load Reference
+Preset Load
+Governor
+Setpoint
+Speed
+I/O
+Raise
+Lower
+-
+Clamp
+FSRN
+TNR
+TNH
+Speed 
+Sensor
+Minimum 
+Select
+Speed Control 
+Fuel Command
+Temp Control 
+Fuel Command
+Accel Control 
+Fuel Command
+Startup Control 
+Fuel Command
+Other Fuel 
+Commands
+DLN Flow 
+Split 
+Function
+Selected
+Fuel
+Command
+ 
+Fuel 
+System 
+Flow Gain
+GCV
+Command
+Fuel 
+System
+Turbine 
+Dynamics
+Fuel
+Flow
+Generator & 
+Electric System
+Shaft
+Torque
+Load
+Frequency
+MWATT 
+SensorI/O
+MWATT
++- TNRL
+KD
+Ds+1
+DWDROOP
+KDDWKDG
+DDWKDTC
+1
+Fs+1
+F
+FSKNTC
+DB Filter
+Isoc 
+Tracking
++
+-
+TNRI100%
+DWDROOP
+TNKLDBTracking Deadband
+TNR
+Island Control Enable L83ISLANDY
+ 
+Figure 5: Island Governor with Constant Settable Droop 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-6
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 13 =====
+Electrical Islanding Control Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-7
+CTLDP 032                    Revision 0                    11 October 2007 
+With the speed control fundamentals discussed a more in depth understanding of electrical islanding is 
+now possible.  Electrical islanding operability is defined in two stages; first the Grid Separation Stage, 
+and second Operation in Island Governor Control.  
+ 
+The grid separation stage is characterized by a rapid load rejection that introduces operability 
+restrictions related to the fuel response that occurs shortly after the separation.  The power being 
+exported or imported at the grid tie line circuit breaker, 52TL, just prior to separation defines the net 
+power imbalance that will be present during the grid  separation stage.  In an export condition the gas 
+turbine generator is producing more power than the unit auxiliaries and/or plant loads are consuming, 
+and once separated from the grid the excess turbine power will manifest itself as acceleration and 
+overspeed.  The speed and acceleration control algorithms are designed to respond to this change by 
+rapidly reducing the fuel command to limit the acceleration and overspeed of the gas turbine.  The rate 
+of change of the fuel command is set by the magnitude of the turbine acceleration during separation.  
+For example, a full load rejection on a 7FA+e turbine is characterized by approximately a 7-8%/sec 
+peak acceleration and will reach 5-6% overspeed within approximately 1 sec.  Therefore, the rate of 
+change of the fuel command is governed by the speed control response which will result in a 25-30% 
+change in the fuel command in 0.5 second.  Shortly after separation (typically 0.5 seconds for a DLN 
+unit) the speed/load reference, TNR, is stepped to a pre-positioned setting.  For units with Electrical 
+Islanding Control this setting corresponds to the expected island load demand.  This action has the 
+further effect of reducing fuel rapidly and the fuel command rapidly reduces to minimum within a few 
+scans of the controller.  
+Figure 6 provides a summary of a typical load rejection from Base load to 
+FSNL. 
+===== PAGE 14 =====
+Electrical Islanding Control Concepts 
+Figure 6: Typical Load Rejection to FSNL 
+ 
+Gas turbines equipped with Dry Low NOx combustion sy stems utilize fuel delivery systems that consist 
+of multi-nozzle premixed combustors.  This technology limits maneuverability relative to rapidly 
+changing fuel and presents a challenge for the grid separation stage.  Thus, once grid separation is 
+detected a special DLN mode, the load rejection recovery mode, is triggered.  This fuel control strategy, 
+depicted in 
+Figure 7 for various combustion systems, is predicated on transferring to a combustion 
+mode that provides the greatest combustion stability during large fuel transients while also minimizing 
+the time it takes to stage the combustion system to  that mode.  This robust strategy, however, imposes 
+limitations on the maximum island load that can be sustained in the grid separation stage.  The 
+maximum load that can be sustained is limited by the fuel delivery capability of the active fuel circuit/s in 
+the load rejection mode.  For example, the DLN2.6 load rejection strategy is to switch to combustion 
+mode 1 where all fuel is delivered to the PM1 circuit.  This circuit’s maximum flow capability limits 
+turbine power output to roughly 15-20% max rated output with the nozzle choked.  The DLN 2+ and 
+DLN 2.5H strategy from Premix mode is to transi ently divert all fuel to the PM1 during the grid 
+separation stage before transferring to the steady state FSNL combustion mode.  This also limits 
+turbine power output, but to a greater degree, roughly 10% max rated output. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-8
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 15 =====
+Electrical Islanding Control Concepts 
+ 
+ 
+DLN 2.6 Combustion System 
+Mode 6QPM1
+PM2 PM2
+PM3
+PM3
+PM3
+Quat
+Mode 6PM1
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 5
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 4PM1
+PM3
+PM3
+PM3
+Mode 3PM1
+PM2 PM2
+Mode 1PM1
+PM2 + PM1PM1
+PM2 PM2
+Mode 6QPM1
+PM2 PM2
+PM3
+PM3
+PM3
+Quat
+Mode 6QPM1
+PM2 PM2
+PM3
+PM3
+PM3
+Quat
+Mode 6PM1
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 6PM1
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 5
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 5
+PM2 PM2
+PM3
+PM3
+PM3
+Mode 4PM1
+PM3
+PM3
+PM3
+Mode 4PM1
+PM3
+PM3
+PM3
+Mode 3PM1
+PM2 PM2
+Mode 3PM1
+PM2 PM2
+Mode 1PM1 Mode 1PM1
+PM2 + PM1PM1
+PM2 PM2
+PM2 + PM1PM1
+PM2 PM2
+ 
+DLN 2+ Combustion System 
+Piloted Premix
+Premix
+Premix
+PM1
+PM4 PM4
+PM4 PM4
+Premix
+PM1
+PM4 PM4
+PM4 PM4
+Piloted PremixD5
+D5
+D5
+D5
+D5
+PM1
+PM4
+PM4PM4
+PM4
+Piloted PremixD5
+D5
+D5
+D5
+D5
+PM1
+PM4
+PM4PM4
+PM4
+Sub Piloted Premix
+Sub Piloted Premix
+D5
+D5
+D5
+D5
+D5
+PM1
+Sub Piloted Premix
+D5
+D5
+D5
+D5
+D5
+PM1
+Sub Piloted Premix
+Sub Piloted Premix
+D5
+D5
+D5
+D5
+D5
+PM1
+Sub Piloted Premix
+D5
+D5
+D5
+D5
+D5
+PM1
+Premix Load Rejection
+Load rejection from PM
+PM1
+Load rejection from PM
+PM1
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-9
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 16 =====
+Electrical Islanding Control Concepts 
+ 
+DLN 2.5H 
+Piloted Premix
+Premix
+Diffusion            D4
+Premix Load Rejection
+Diffusion
+D4D4
+D4D4 P4
+Diffusion
+D4D4D4D4
+D4D4D4D4 P4
+MODE IP1P1Premix
+P4P4
+P4P4
+P1 Premix
+P4P4P4
+P4P4P4
+P1
+Piloted Premix
+D4 P4D4 P4
+D4 P4D4 P4
+Piloted Premix
+D4 P4D4 P4D4 P4D4 P4
+D4 P4D4 P4D4 P4D4 P4
+ 
+Figure 7: Load Rejection Fuel Control Strategies 
+ 
+The load rejection recovery mode is held until fuel control is transferred back to speed control (i.e. the 
+speed of the unit has recovered to nominal) with a minimum transient time period typically set to 10 
+seconds.  The load rejection recovery time period is in the range of 20-30 seconds during which time 
+the machine is allowed to thermally settle and combustion reference temperature can recover.  At this 
+time DLN split control is reactivated and the DLN mode will transfer according to the normal schedule.  
+It is important to recognize that this settling period is critical since if the DLN schedule is activated prior 
+to combustion reference temperature settling, mode transfers may be triggered which could in turn lead 
+to lean blow-out conditions or poor combustion efficiency which could lead to underfrequency 
+operation. 
+ 
+As mentioned earlier, shortly after separation the speed/load reference, TNR, is stepped to a pre-
+positioned setting that corresponds to the expected island load demand.  For the control system to 
+properly pre-position TNR, the anticipated island load demand will need to be either communicated 
+prior to separation in the form of an analog input to the control system or in cases where the island load 
+is constant (such as a fixed unit auxiliary load) can be set to a known fixed amount.  This island load 
+demand as discussed earlier needs to be limited during separation to the maximum load attainable in 
+the load rejection recovery mode.  So for example, if a 7FA+e turbine is islanded from base load the 
+max island load demand during the grid separation stage must be below approximately 30 MWATT’s 
+(no greater than 15-20% max rated output).  If island load demand is greater than this maximum 
+allowed island load demand, the frequency on the islanded electric system will sag until either the 
+turbine transitions to a combustion mode with a larger flow capacity or drops below the underfrequency 
+generator breaker trip setting, thus causing the generator to trip offline.  Once the generator trips offline 
+the turbine will lose power to its auxiliaries and subsequently trip. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-10
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 17 =====
+Electrical Islanding Control Concepts 
+ 
+The second stage of island operation, operation in island governor control, is characterized by the 
+stability of the isolated electric system.  Once the grid separation stage is complete, the island governor 
+control is enabled and the outer loop frequency trim of the speed/load reference, TNR, is activated.  
+TNR will then adjust according to the error in speed demand and actual speed.  If the island load 
+demand on the isolated electric system is held constant the frequency should remain constant and little 
+correction of TNR will be required.  However, if load demand changes where loads are either switched 
+on/off while isolated, the turbine-generator will be required to adjust output to balance generation with 
+the demand.  The amount of load that may be switched on at any time must be limited to below the 
+primary response of the turbine-generator otherwise the island frequency will sag until the load demand 
+is either satisfied or speed drops below the underfrequency generator breaker trip setting.  During any 
+load demand change the island frequency will deviate from nominal.  Load steps greater than 2.5% 
+max rated load will result in island frequency deviations in excess of 0.25% from nominal. 
+ 
+The frequency regulation required while isolated will dictate the maximum load steps allowed while in 
+an islanded configuration.  If the turbine-generator must maintain frequency regulation while isolated 
+load steps and load ramps may need to be limited.  Figure 8 can be used to determine the load 
+requirements based on the frequency regulation requirements.  Table 1 provides model inputs that vary 
+based on frame size, the nameplate rating and rotor time constant. 
+ 
+Droop Governor
++
++
+FSKNG
+10%/%
+ 
++TNR
+Ξ
+p.u.
+-
+Clamp
+FSRNSpeed /Load 
+Reference TNH
+ 1.3(WF – 0.23) + 0.5(1 - Ξ) Ξtur
+Turbine Torque
+MWATT
++-
+KD
+ΞDs+1
+KD
+DWKDG
+ΞDDWKDTC
+5 sec
+1
+ΞFs+1
+ΞF
+FSKNTC
+10 sec
+DB Filter
+db
+KF
+TNKEDB
+0.025%
+MaxMin
+FSRMIN
+15%
+FSRMAX
+100%
+1
+ΞPs+1
+ΞP
+0.2 sec
+1
+ΞFSs+1
+ΞFS
+0.4 sec
+e-Ξcr s 1
+ΞCDs+1
+ΞCD
+0.2 sec
+GCV 
+Positioner
+Delay
+Fuel
+System
+Delay
+Combustion 
+Reaction 
+Delay
+Compressor 
+Discharge 
+Volume Delay
+Turbine 
+Dynamics
+WF
+ΞLoad
+Load Torque
+1
+ΞROTs
+Rotor Time Constant
+ΞROT
+ 
+100
+75
++
+-
+ΞCR
+0.01 sec
+Droop
+R, 4%
+Nameplate Rating
+Prate
+ 
+Figure 8: Simplified F Class Gas Turbine Model – Isolated Droop (w/ Constant Settable Droop)
+ 
+Table 1: Simplified Gas Turbine Model Nameplate Ratings and Calculated Rotor Time Constants 
+Item 7FA+e 7FB 9FA+e 9FB Units 
+Nameplate Rating, (Prate) 172,000 184400 256000 281000 KW 
+Rotor Inertia 382,049 402345 852,661 944330 lb-ft 2 
+Rated Speed 3,600 3,600 3000 3000 RPM 
+Rotor Tc, (τrot) 13.3 13.1 13.8 14.0 seconds 
+ 
+Typical speed governor stability will maintain peak oscillations in frequency within +/- 0.25%.  Using the 
+model in Figure 8, load steps in excess of 2.5% of rated output and/or load ramps in excess of 8%/min 
+are expected to cause frequency to exceed this typi cal speed governor stability requirement for an F 
+class gas turbine with a 4% droop characteristic.  If the droop characteristic is different than 4% or for 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-11
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 18 =====
+Electrical Islanding Control Concepts 
+new or modified gas turbine configurations the simplified model should be re-parameterized and the 
+frequency regulation capability should be re-evaluated. 
+ 
+With the two forms of droop operation defined, droop and isolated-droop, as well as the explanation of 
+island governor control isochronous operation mode can now be discussed in greater depth.  When a 
+turbine-generator operates in isochronous mode t he speed governor is switched to a proportional + 
+integral control regulating the fuel command to maintain turbine speed.  Figure 9 outlines the 
+Isochronous Speed Governor for units with Constant Settable Droop.  When isochronous control is 
+triggered the speed control reference will switch to the isochronous speed reference, TNRI, 
+representing the nominal speed reference, or 100%.  The outer MWATT loop correction used in 
+constant settable droop is no longer used to regulate the speed control fuel command.  Instead it is 
+used to adjust TNR to enabling it to track with the isochronous turbine-generator power output.  This 
+allows a bumpless transfer from isochronous operation to droop operation. 
+Load Control
+Droop Governor
++
++
+FSKNG
+ 
++
+Speed/Load Reference
+Governor
+Setpoint
+Speed
+I/O
+Isoc 
+Tracking
+Raise
+Lower
+-
+Clamp
+FSRN
+TNH
+DWDROOP
+Speed 
+Sensor
+Minimum 
+Select
+Speed Control 
+Fuel Command
+Temp Control 
+Fuel Command
+Accel Control 
+Fuel Command
+Startup Control 
+Fuel Command
+Other Fuel 
+Commands
+DLN Flow 
+Split 
+Function
+Selected
+Fuel
+Command
+ 
+Fuel 
+System 
+Flow Gain
+GCV
+Command
+Fuel 
+System
+Turbine 
+Dynamics
+Fuel
+Flow
+Generator & 
+Electric System
+Shaft
+Torque
+Load
+Frequency
+MWATT 
+SensorI/O
+MWATT
+TNRL
+KD
+ٛDs+1
+DWDROOP
+KDDWKDG
+ٛDDWKDTC
+1
+ٛFs+1
+ٛF
+FSKNTC
+DB Filter
+TNKLDB
+TNRI100%
+TNRI
+Tracking
+Deadband
+ 
+Figure 9: Isochronous Control with Constant Settable Droop Governor 
+ 
+Application of isochronous mode on heavy-duty gas turbines equipped with Dry Low NOx combustion 
+systems must be considered carefully.  DLN co mbustion systems use l ean premixed combustor 
+designs to achieve low NOx emissions without usi ng diluents such as water or steam. Lean premixed 
+combustion involves premixing the fuel and air ups tream of the combustor flame zone and operation 
+near the lean flammability limit of the fuel to keep peak flame temperatures and NOx production low.  
+To deal with the stability issues inherent in lean premixed combustion and the wide fuel-to-air ratio 
+range that occurs across the gas turbine operating r ange, DLN combustors typically have multiple fuel 
+nozzles in each combustion chamber that are fueled individually or in sub-groups. The gas turbine fuel 
+system has a separately controlled circuit to supply each nozzle sub-group in each chamber.  The 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-12
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 19 =====
+Electrical Islanding Control Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-13
+CTLDP 032                    Revision 0                    11 October 2007 
+control system will vary the fuel flow (fuel split) to each circuit over the turbine operating range to 
+maintain flame stability, low emissions, and acceptable combustor life.  The fuel circuits delivering flow 
+to the nozzle sub-groups may be turned on and off over different portions of the turbine operating 
+range. A combustion mode is used to designate when a particular set of fuel circuits is active, e.g., 
+supplied with fuel.  A combustion mode sequence is used to transitioning the DLN combustors from 
+ignition to full load as well as from full load to shutdown.  In each combustion mode, one of the active 
+fuel circuits is usually designated as the anchor circuit.  The anchor circuit is preferentially fueled to 
+maintain adequate flame blow out margin over the range of that particular mode. The robust flames at 
+the nozzles fed by the anchor circuit will assure overall combustor stability by piloting the remaining 
+fueled nozzles in the chamber, which can be run at much leaner levels. 
+ 
+Even with the combustion mode and anchor circuit strategies employed on many DLN combustor 
+designs, large fuel transients still present a challenge to the gas turbine fuel control system with respect 
+to maintaining flame stability (i.e. lean blow-out margin).  Generally, isochronous operation in any fully  
+premixed mode, where sudden load transients can be expected, risks flaming out or tripping the gas 
+turbine.  Because of this the traditional method is to transfer to a piloted combustion mode (e.g. piloted 
+premix mode) with the diffusion circuit active before releasing the isochronous governor.  This method 
+typically involves triggering the load rejection co mbustion mode strategy, which as discussed earlier 
+imposes operability limitations.  Alternatively, fuel split adjustments may be made to improve combustor 
+stability given that an anchor exchange is not required.  For load rejections that require an anchor 
+exchange the combustor stability (namely lean blow-out  margin) must be immediately improved, thus, 
+the traditional load recovery mode must be triggered.  However, if the anchor circuit will remain from 
+initiation throughout the grid separation stage an anchor split adjustment can be made to ensure proper 
+combustor performance throughout the transient.  A technique was used on the DLN 2.6 combustion 
+system to hold fuel flow to the anchor circuit constant during the initiating stages of the load rejection 
+(during the first two to five seconds) by injecting an independent split bias to the normal DLN split 
+schedule, then gradually ramping this split away as time progresses.  This technique has been applied 
+on the DLN 2.6 combustion system to allow large transient load shedding in mode 6 operation (see 
+lessons learned).  The technique allowed successful rejection of 50% load while remaining in mode 6 
+(full premix operation at optimal NOx).  The DLN 1 combustion system prov ides a unique advantage in 
+that firing the spark plugs will relight the primary zone.  This quickly exchanges the anchor to the 
+diffusion nozzles improving combustion stability. 
+ 
+The turbine mechanical power transients that occur when transferring combustion modes complicate 
+isochronous frequency regulation for DLN gas turbines.  The staging of fuel between the different fuel 
+circuits involves manifold pre-filling and purging at predetermined time intervals that will result in turbine 
+mechanical power transients which will affect the isolated system frequency.  Isochronous operation is 
+possible if either the operation is limited to load ranges where combustion mode transfers are limited or 
+if the isolated electric system can tolerate the expected frequency transients. 
+ 
+After close analysis of all the factors isochronous operation may be utilized, however, the standard 
+offering is to limit application of isochronous control on heavy-duty DLN gas turbines.  Gas turbines with 
+the DLN1 combustion system or applications where isolated operation is limited to a combustion modes 
+piloted by a diffusion flame may consider use of isochronous control.   Some 9FA+e DLN 2.0 machines 
+as well as 9H DLN2.5H machines have utilized isochronous control successfully.  Multi-spool aero-
+derivative machines with DLE or SAC systems have also applied isochronous control. 
+ 
+Finally, prior to applying isochronous control, isolated-droop control, or electrical island control an 
+impact evaluation should be performed to clearly define the affect to the turbine-generator while 
+operating in either speed governing mode.  The requi rements listed in section 3 should prompt this 
+discussion and will allow further study on the following items: 
+• Turbine Maintenance: Thermal cycling during gr id separation and isochronous/island governor 
+===== PAGE 20 =====
+Electrical Islanding Control Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-14
+CTLDP 032                    Revision 0                    11 October 2007 
+control will reduce maintenance interval and requires consideration. 
+• Regenerator (HRSG): Transient stability of the HRSG during grid separation (specifically drum 
+level control) and during island governor operation (maintenance/thermal cycling during 
+frequency regulation) should be studied either by the customer and/or architect engineer.  
+Additionally combined cycle operation will be limited since Steam Turbine operation is prohibited 
+while isolated from the electric grid.  Therefore, gas turbine output will limited if the boiler is not 
+designed to handle extended operation with the steam tu rbine in bypass.  IGV stability is also a 
+concern at part load operation especially if load swings are oscillatory and can further effect 
+maintenance/thermal cycling. 
+• Compressor Surge: Operation at or near the compressor operating limit will cause IGV’s and/or 
+fuel suppression thus impacting frequency regulation.  This can and has caused stability issues 
+in extreme ambient conditions. 
+• Load Sharing: If multiple generation is interconnected on the isolated electric system, a means 
+of distributing and controlling load division (apportionment) is required to prevent reverse 
+powering generators on the system during transients.   Isochronous load sharing or island load 
+sharing may be required.  If apportionment is not practical the electrical stability should be 
+reviewed in close detail by the customer and/or architect engineer. 
+• Electrical Interconnection Complexity: Complexity  in the isolated electrical system can and has 
+caused issues with determination of grid connection status.  This complexity can impact speed 
+at which the gas turbine controller receives the indication that it has been isolated from the 
+electric system.  This can result in combustion stability issues during the grid separation stage. 
+• Frequency Regulation Requirements: The isolated frequency regulation requirements can 
+dictate the choice in isolated speed governor as well as turbine/combustion system design.  +/-
+1% frequency regulation may allow use of isolated-droop or island governor control without 
+severely limiting the allowed load demand changes on the isolated system.  +/-0.25% will 
+severely limit load demand changes and may require the application of the isochronous 
+governor. 
+• Emissions Requirements:  Emissions cannot be guaranteed during island operation so this may 
+impact duration of islanded operation. 
+ 
+2.2  Describe Philosophy of DP to Meet Function 
+The objective of electrical islanding control is to provide stable power generation following inadvertent 
+separation from the electric grid.  The control strategy as alluded to in Section 2.1 is to initiate proper 
+DLN fuel staging, make necessary fuel control adjustments to survive the grid separation transient, and 
+then transition to island governor operation providing stable frequency regulation. 
+ 
+Electrical islanding control is an automated function in the turbine control system.  The turbine control 
+system will initiate the control sequence upon detection of grid separation and will automatically stage 
+the combustion system and make necessary fuel control adjustments.  The operational sequence is 
+shown in Figure 10.  
+ 
+===== PAGE 21 =====
+Electrical Islanding Control Concepts 
+Transmission 
+Event
+Remote 
+Breaker 
+Open
+Speed/
+Acceleration 
+Transient
+No
+Island Mode 
+SelectedYes
+Transfer to FSNL
+  Trip 52G
+  Load Reject to FSNL
+  Preset Governor to FSNL  
+  Transition to Load 
+Recovery DLN Mode
+No
+Yes
+Island 
+Load 
+Demand 
+from Plant 
+Control 
+System
+Island
+Load Command 
+Algorithm
+Combustion Mode 
+Selection
+Initiate Load 
+Rejection 
+Sequence
+Calculate and 
+Preset Required 
+Governor Cmd
+Load reject 
+release
+Yes
+No
+Normal Control 
+Action
+Transfer to Island 
+Governor Control
+Transfer to Island Load
+  Load Reject to 
+Calculated Island Load
+  Preset Governor to 
+calculated preset 
+  Transition to Calculated 
+Combusiton Mode
+Transfer to Normal 
+Droop Control
+Load reject 
+release
+No
+Yes
+Bumpless 
+Xfer Selected No
+Yes
+ 
+Figure 10: Electrical Islanding Operational Sequence 
+The main aspects of the sequence have been discussed earlier in Section 2 with the exception of the 
+bumpless transfer to island control sequence.  This sequence is intended to provide a mechanism to 
+transfer from droop operation directly to island gover nor operation with the anticipation that the grid 
+separation stage will not encounter any drastic load reduction resulting in fuel suppression.  The gas 
+turbine output must be matched to the island load demand prior to triggering the sequence by opening 
+the tie circuit breaker.  Because this sequence bypasses the load rejection combustion mode sequence 
+and does not initiate a preset of the speed/load reference, TNR, it is critical that loads are balanced 
+otherwise a flameout trip may occur. 
+Lastly, when the electrical island mode control functi on is applied, if island mode is not enabled and the 
+control detects that the turbine-generator is off the grid (by circuit breaker state change or the remote 
+breaker open detection algorithm) the control will automatically trip the generator circuit breaker, 52G.  
+This is done primarily because this is the mechanism the control system uses to ensure that the 
+generation on the isolated electric system is not paralleled.  See Section 9, Lessons Learned, for more 
+detail regarding this nuance of the sequence as well as Sections 3, 4, and 5 to determine the 
+applicability of this sequence.  If it is found that generation is never paralleled while the turbine-
+generator is osolated from the electric grid, this sequence may be disabled. 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-15
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 22 =====
+Electrical Islanding Control Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1
+CTLDP 032                    Revision 0                    11 October 2007 
+3. Design Requirements and Criteria 
+3.1 Design Requirements 
+Table 2: Electrical Islanding Control Design Requirements 
+CTQ 
+Item 
+Description of Requirement 
+(What is the requirement?) 
+Reason for Requirement 
+(Why is this requirement needed?) 
+Tolerance 
+(+/-) 
+1 Fast acting, direct wired grid 
+breaker status to the GE 
+turbine control that indicates 
+when the plant is detached 
+from the grid. 
+The turbine control must have a discrete logic 
+to take necessary action and respond 
+immediately when detached from grid.  Without 
+immediate notification the turbine may over 
+speed and trip.   
+LSL        T       USL 
+0                   +0.125 
+Seconds after event 
+where breaker status 
+feedback must change 
+state. 
+2 Essential balance of plant 
+equipment must have the 
+ability to maintain conditions 
+after detachment from the grid 
+(fuel gas heating, gas supply 
+pressure, cooling water…) 
+during isolated operation. 
+Essential turbine support systems must be able 
+to perform as specified to allow for proper 
+operation without restriction  
+LSL         T       USL 
+           Various 
+3 Isolated Electrical System 
+must be able to withstand brief 
+periods of over and under 
+frequency on trip to island 
+function  
+Turbine will inherently over speed when 
+rejecting from high load due to entrained gas 
+fuel volume.  Speed recovery times from load 
+rejection experienced are up to 60 seconds. 
+LSL         T       USL 
+95%                108% 
+Freqency 
+4 The unit operating in electrical 
+island control mode must 
+make up more than 75 % of 
+the total island electrical 
+demand. 
+Prevent control interaction and divergence with 
+other generation equipment.  If multiple 
+generation capability is available at the site, 
+strategy for managing multiple generators must 
+be developed. 
+LSL        T       USL 
+75%                100% 
+Of  Island Load Demand 
+5 Any other power generation 
+equipment participating in the 
+island grid must have an 
+equivalent droop governor 
+response as the islanded GE 
+gas turbine. 
+Prevent control interaction and divergence with 
+other generation equipment. If multiple 
+generation capability is available at the site, 
+strategy for managing multiple generators must 
+be developed. 
+LSL        T       USL 
+4%                    20% 
+Droop response of other 
+generation. 
+6 The maximum step change in 
+load, while isolated is 2.5 % of 
+rated output. 
+Limited by both the desired island frequency 
+excursions given the DLN system response 
+and the mechanical / thermal stress that occurs 
+to the unit.  Failure to do so may result in 
+decrease in parts life, under/over frequency, or 
+flame out. 
+LSL        T       USL 
+-2.5%             +2.5% 
+Unit rated load step 
+change. 
+7 The unit may be loaded / 
+unload at a maximum 
+continuous rate of 8 % rated 
+output per minute while 
+isolated.  
+Adhering to this limit ensures the overall 
+system performance and minimizes duty cycle 
+impacts.   Failure to do so may result in 
+decrease in parts life, under/over frequency, or 
+flame out. 
+LSL        T       USL 
+0                  8%/min 
+Loading rate-% of unit 
+rated load per min 
+8 Frequency control shall be 
+maintained by the gas turbine 
+during Island control. 
+To center frequency to the specified speed 
+requirement 
+LSL                  USL  
+-0.25%         +0.25%
+ 
+===== PAGE 23 =====
+Electrical Islanding Control Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-2
+CTLDP 032                    Revision 0                    11 October 2007 
+9 During the grid separation 
+stage the initial electrical 
+island load is limited to the 
+maximum load capability of 
+the load rejection recovery 
+DLN mode. 
+1.A premixed combustor cannot transition 
+though necessary DLN modes quickly enough 
+to support all possible loads due to the physical 
+transport lag in the fuel system. 
+2. System sizing and fuel supply pressure limit 
+the turbine output in the load rejection recovery 
+DLN mode. 
+LSL        T       USL 
+7FA+e/6FA+e  DLN 2.6 
+0                            20% 
+7FB/9FB DLN2+FB 
+0                            10% 
+9FA+e/9FB DLN2.6+ 
+0                           TBD% 
+9FA+e  DLN 2+ 
+0                            10% 
+7H/9H/6C  DLN 2.5H 
+0                            10% 
+% unit rated load
+ 
+10 Customer must provide an 
+island load target within the 
+specified load limit of the grid 
+separation stage maximum 
+limit.  This target may be 
+specified as constant setting 
+or variable, which should be 
+identified no later than the 
+Controls Finalization Meeting. 
+The combustor will flame out if specified mode 
+boundaries are violated.  
+island load demand used to anticipate the 
+combustion mode required to support that load 
+as well as determine the governor preset 
+setting during the grid separation stage. 
+LSL        T       USL 
+-5%                   +5% 
+Island load target 
+deviation from actual 
+island load 
+11 While in island governor 
+operation (approximately forty 
+seconds after isolated from 
+the electric system) the load 
+may be changed within the 
+loading rate and step 
+limitations to a maximum of 90 
+% unit base load capability at 
+the current ambient 
+conditions. 
+1.Unit cannot control grid frequency while on 
+temperature control and must be operated at 
+with enough margin to absorb load fluctuations. 
+2. The combustion system must be anchored 
+and machine must be thermally stable before 
+DLN split is released to normal operation 
+LSL        T       USL 
+30         45      60sec 
+Island governor release 
+timing after grid 
+separation 
+ 
+0                      90% 
+Unit capability at current 
+site conditions  
+12 For the bumpless transfer 
+option the customer must 
+match unit output to the 
+expected electrical island load 
+thus achieving a near zero net 
+power export with respect to 
+the intended unit.  The 
+operator must be sure to 
+match the online output to 
+within +/- 5 % of the current 
+plant load before 
+disconnecting from the grid by 
+means of the line breaker.  
+The bumpless transfer 
+function is mutually exclusive 
+to the trip to island function.  
+One or the other must be 
+chosen prior to disconnecting 
+from the grid. 
+Failure to meet this requirement may lead to a 
+unit flame out, under frequency trip, or unit 
+damage. 
+LSL        T       USL 
+-5            0        +5% 
+Island load target 
+deviation from actual 
+island load 
+===== PAGE 24 =====
+Electrical Islanding Control Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-3
+CTLDP 032                    Revision 0                    11 October 2007 
+13 Turbine emissions cannot be 
+guaranteed while operating in 
+island operation. 
+Island operation may require extended 
+operation in a diffusion piloted combustion 
+mode or a mode that is not optimal for NOx 
+control in order to ensure adequate combustor 
+stability 
+LSL        T       USL 
+Not applicable 
+ 
+===== PAGE 25 =====
+Electrical Islanding Control Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1
+CTLDP 032                    Revision 0                    11 October 2007 
+4. Design Input 
+4.1 Define Operational Input Requirements 
+The critical inputs required to properly apply electric al islanding control on a requisition or develop a 
+new design on an NPI program are listed in Table 3.  On a requisition these inputs are gathered by the 
+Applications Engineering team and communicated to the relevant design teams by way of a Supercode 
+or note in the Features and Accessories section of PEGASUS.  On an NPI program these requirements 
+should be defined in the Product Specification for the particular program which is loaded in eDRB 
+and/or eNPP.  These process inputs are captured later in the Controls Requirements Specification per 
+CTLDP016. 
+Table 3: Electrical Islanding Control Design Inputs 
+Item Input Description Input Owner Source Document 
+1 Define the expected causes 
+and mechanism of separation 
+from the electric grid. 
+Customer PEGASUS / NPI Product Spec 
+2 Define the frequency of 
+occurrence and duration of 
+island operation. 
+Customer PEGASUS / NPI Product Spec 
+3 Define whether the objective 
+is to trip to island operation or 
+startup islanded? 
+Customer PEGASUS / NPI Product Spec 
+4 Define the operational 
+objectives while islanded. 
+Customer PEGASUS / NPI Product Spec 
+5 Define the load 
+characteristics during island 
+operation (i.e. inductive, 
+resistive, etc). 
+Customer PEGASUS / NPI Product Spec 
+6 Define the expected load 
+requirements during grid 
+separation stage for a trip to 
+island operation. (including 
+possible requirements if some 
+equipment is out of service 
+for maintenance, ambient 
+temperature effects on load, 
+changes to the equipment 
+planned for the future) 
+Customer PEGASUS / NPI Product Spec 
+7 Define the expected load 
+range during island governor 
+operation. (including possible 
+requirements if some 
+equipment is out of service 
+for maintenance, ambient 
+temperature effects on load, 
+changes to the equipment 
+planned for the future) 
+Customer PEGASUS / NPI Product Spec 
+8 Define the expected load 
+variation while in island 
+governor operation. 
+Customer PEGASUS / NPI Product Spec 
+===== PAGE 26 =====
+Electrical Islanding Control Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-2
+CTLDP 032                    Revision 0                    11 October 2007 
+9 Define the largest load 
+change that would represent 
+a step change while in island 
+governor operation. 
+Customer PEGASUS / NPI Product Spec 
+10 Define the largest ramp while 
+in island governor operation. 
+Customer PEGASUS / NPI Product Spec 
+11 Define the expected 
+transients when switching to 
+islanded operation until 
+steady state load is 
+established. 
+Customer PEGASUS / NPI Product Spec 
+12 Define the load shedding 
+schemes within the plant. 
+Customer PEGASUS / NPI Product Spec 
+13 Define the island load 
+tolerance to frequency 
+variations. 
+Customer PEGASUS / NPI Product Spec 
+14 Provide details of the 
+interconnection. 
+Customer Plant One-Line 
+15 Is other generation on the 
+isolated electric system?  If 
+so provide modeling details of 
+the connected generation. 
+Customer PEGASUS / NPI Product Spec 
+16 Provide details of the tie 
+breaker resynchronization 
+scheme. 
+Customer PEGASUS / NPI Product Spec 
+ 
+===== PAGE 27 =====
+Electrical Islanding Control Procedures 
+5. Design and Optimization Procedures 
+Upon review of the inputs defined in Table 3 of Section 4, if the customer requirements/expectations 
+differ from the specifications identified in Table 2  of Section 3 a review with the NPI/Fulfillment 
+Technical Leader, NPI/Fulfillment Manager, and Controls CEO is required.  A thorough review of the 
+deviation/s is necessary to understand the impact to the design and whether the deviation/s can be 
+addressed.  If any deviation is found the decision tree in Figure 11 should be followed to determine an 
+appropriate course of action. 
+ 
+Islanding 
+Inputs 
+Defined
+Grid separation 
+stage load range 
+exceeds spec?
+Direct wired grid 
+connection status 
+indication not 
+available?
+Island load target 
+signal available?
+Expected load steps 
+and ramps while 
+islanded exceeds 
+spec?
+Frequency 
+regulation 
+requirements 
+tighter than spec
+Plant equipment 
+cannot tolerate 
+expected frequency 
+range during trip to 
+island grid separation 
+stage?
+NO
+YES
+NO
+YES
+NO
+0 Customer review to 
+understand the need
+0 Isolated electric system 
+study by PSEC
+YES
+NO
+Internal review with 
+TL, Manager, & CEO
+YES
+Internal review:
+0 Controls
+0 Combustion
+0 Operability
+0 PSEC
+Flag cost and cycle 
+Internal review with 
+TL, Manager, & CEOFlag cost and cycle 
+0 Customer review to understand 
+the need
+0 High fidelity simulation required 
+with electric system model
+0 NPI Program Launch
+Internal review:
+0 Controls
+0 Operability
+0 PSEC
+0 Customer review to 
+understand the need
+0 Isolated electric system 
+study by PSEC
+Internal review with 
+TL, Manager, & CEO
+Internal review:
+0 Controls
+0 Operability
+0 PSEC
+NO 0 Customer review to 
+understand the issue
+Internal review with 
+TL, Manager, & CEO
+YES 0 Customer review to 
+understand the issue
+Internal review with 
+TL, Manager, & CEO
+YES 0 Customer review to 
+understand the issue
+Internal review with 
+TL, Manager, & CEO
+When isolated turbine 
+will be connected to 
+other generation?
+YES Internal review with 
+TL, Manager, & CEO
+NO
+0 Customer review to 
+understand the need
+0 Isolated electric system 
+study by PSEC
+Internal review:
+0 Controls
+0 Operability
+0 PSEC
+ 
+Figure 11: Electrical Islanding Control Requirement Deviation Design Tree 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 28 =====
+Electrical Islanding Control Procedures 
+Figure 12 defines the hardwired I/O used throughout the standard electrical islanding control sequence.  
+Items marked with an asterisk are optional I/O that may be required depending on the site 
+configuration.  Review of the inputs in Section 4 and requirements in Section 3 will determine whether 
+the optional I/O is required. 
+Analog 
+Input
+Digital 
+Input
+GT #1 Control Panel
+Digital 
+Output
+Island Plant Load 
+Demand 
+(DWATT_ISLD)
+Island House 
+Load Demand
+(DWISL_HOUSE)
+*
+52TL Connection 
+Status
+(L52TL)
+52TL_HOUSE 
+Connection Status
+(L52TL_H)
+52L Connection 
+Status
+(L52LX1)
+*
+*
+Island Control 
+Status From GT2
+(L83SCX)
+Island Control 
+Status To GT2
+(L83SC1Z)
+Analog 
+Input
+Digital 
+Input
+GT #2 Control Panel
+Digital 
+Output
+Island Plant Load 
+Demand 
+(DWATT_ISLD)
+Island House 
+Load Demand
+(DWISL_HOUSE)
+*
+52TL Connection 
+Status
+(L52TL)
+52TL_HOUSE 
+Connection Status
+(L52TL_H)
+52L Connection 
+Status
+(L52LX1)
+*
+*
+Island Control 
+Status From GT1
+(L83SCX)
+Island Control 
+Status To GT1
+(L83SC1Z)
+*
+*
+*
+*
+ 
+Figure 12: Electrical Islanding Control Hardwired I/O Definition; 2 GT Configuration 
+ 
+Table 4 defines the criteria to use in determining whether the optional hardwired I/O is required. 
+ 
+Table 4: Electrical Islanding Control Hardwired Inputs 
+Optional I/O Description Requirement 
+Number 
+Requirement Criteria 
+Island House Load Demand 
+(DWISL_HOUSE) 
+Table 2 
+Item 10 
+If the electrical network is similar to what is 
+shown in Figure 1  where the plant load and 
+house load can be split by intermediate circuit 
+breakers (either 52L or 52TL_HOUSE) the 
+plant load demand will need to be 
+distinguished from the house load demand.  
+For example, if 52L opens the turbine is 
+disconnected from the plant loads, therefore, 
+load demand used to target the destination 
+TNR will need to only include the house load 
+demand.  If the unit auxiliary load demand is 
+fixed, a fixed constant may be used.  However, 
+if the unit auxiliary load demand changes 
+significantly a separate input is required. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 29 =====
+Electrical Islanding Control Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3
+CTLDP 032                    Revision 0                    11 October 2007 
+52TL Connection Status 
+(L52TL) 
+Table 2 
+Item 1 
+If the electrical network is similar to what is 
+shown in Figure 1  where the plant load and 
+house load can be split by intermediate circuit 
+breakers (either 52L or 52TL_HOUSE) the 
+52TL connection status is required to 
+distinguish when the plant and unit auxiliaries 
+are isolated from the electric grid.  This contact 
+must meet the criteria listed in item 1. 
+52TL Connection Status 
+(L52TL_HOUSE) 
+Table 2 
+Item 1 
+If the electrical network is similar to what is 
+shown in Figure 1  where the plant load and 
+house load can be split by intermediate circuit 
+breakers (either 52L or 52TL_HOUSE) the 
+52TL_HOUSE connection status is required to 
+distinguish when unit is are isolated from both 
+the plant loads and the electric grid.  This 
+contact must meet the criteria listed in item 1. 
+Island Control Status From 
+GTx 
+(L83SCX) 
+Table 2 
+Item 4 
+If when isolated the gas turbine is connected to 
+other turbine-generators a lead island turbine 
+must be designated and the other turbine-
+generators are required to trip offline.  This is 
+to minimize the interaction between the units 
+and reduce the risk of reverse powering one of 
+the generators and thus cause an upset on the 
+system that would trip the lead island turbine.  
+If the isolated turbine-generator/s are 
+separated from one another and are not 
+interconnected this hardwired I/O can be 
+removed and a FALSE logic state can drive 
+this signal. 
+Island Control Status To GTx 
+(L83SC1Z) 
+Table 2 
+Item 4 
+If when isolated the gas turbine is connected to 
+other turbine-generators a lead island turbine 
+must be designated and the other turbine-
+generators are required to trip offline.  This is 
+to minimize the interaction between the units 
+and reduce the risk of reverse powering one of 
+the generators and thus cause an upset on the 
+system that would trip the lead island turbine.  
+If the isolated turbine-generator/s are 
+separated from one another and are not 
+interconnected this hardwired I/O can be 
+removed. 
+ 
+After review if any required hardwired I/O is not available or is requested to be peer-to-peer a review 
+with the NPI/Fulfillment Technical Leader is required and CTLDP039 should be utilized. 
+ 
+===== PAGE 30 =====
+Electrical Islanding Control Outputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1
+CTLDP 032                    Revision 0                    11 October 2007 
+6. Design Output 
+Table 5 define the design outputs that must be generated when either applying the standard electrical 
+island control function or modifying and/or designing a new electrical island control function for a new or 
+existing product. 
+ 
+Table 5: Electrical Islanding Control Design Outputs 
+Application Output Documentation Method 
+Requisition Requisition application software 
+package that includes the electrical 
+island control software. 
+Software Ordering Specification – MLI A210 
+Control Specification – MLI A010 
+Instruction Book Article – MLI 0017 
+Requisition Electrical Island Control Hardwired I/O 
+interface definition. 
+Network Topology Diagram – MLI 4108 
+Interconnection Diagram – MLI 0445 
+NPI Program 
+and/or 
+Requisition 
+Electrical Island Controls 
+Requirements Specification 
+eDRB Article per CTLDP016 
+NPI Program 
+and/or 
+Requisition 
+Graphical illustrations describing the 
+design intent. 
+Controls Design Standard per CTLDP002 
+NPI Program 
+and/or 
+Requisition 
+Electrical Island Controls Module and 
+Systems Level Test Report 
+eDRB Article per CTLDP002 
+NPI Program 
+and/or 
+Requisition 
+Electrical Island Controls Design 
+Standard – New Release or Revision 
+Controls Design Standard per CTLDP002 
+NPI Program 
+and/or 
+Requisition 
+Electrical Island Control Validation 
+Test Plan 
+Field Test Plan per CTLDP002 
+NPI Program 
+and/or 
+Requisition 
+Validated control software in a form 
+suitable for implementation into EPIC 
+Turbine Control Software Change Request 
+per CTLDP002 
+ 
+===== PAGE 31 =====
+Electrical Islanding Control Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1
+CTLDP 032                    Revision 0                    11 October 2007 
+7. Design Verification, Validation and Risk Assessment 
+7.1 General design and verification methods 
+The design verification process as specified in CTLDP002 is primarily accomplished as follows:  
+ • CDR, PDR, DDR and VDR design reviews that cover the following topics:  
+ o Configuration definition for the fuel system and combustion system.  
+ o Clear definition of all control system requirements.  
+ o Design synergy methods (define any existing validated designs that were leveraged 
+for the new design).  
+ o Description of design intent, using text and/or illustrations.  
+ o Detailed description of application code.  
+ o Simulation test plans and results.  
+ o Field test plans and results.  
+ o Documentation methods.  
+ • Simulation/module testing shall consider the following items:  
+ o Simulation test runs must include normal operation, backup modes and system 
+failures to ensure the control code is operating per the design intent.  
+ o Simulation runs must include the entire design range for the turbine/combustion 
+system, including min/max speed/load, ambient temperature and varying fuel properties.  
+ o System failures that cannot be directly simulated must be module tested.  
+ o Normal and failed operation for systems direct ly related to the gas fuel system (e.g. 
+gas purge system) must be included in the simulation/module test plans.  
+ o Simulation/module testing must include all configuration options for the design (e.g. 
+gas-only, dual-fuel, heated/unheated fuel)  
+ 
+ 
+7.2 Electrical islanding control field validation methodology 
+The overall electrical island control island control function consists of four main elements; transient 
+detection, transient fuel control & combustion m ode selection, island load assignment, and island 
+governor control.  These functions may be verified individually through a series of commissioning tests 
+that demonstrate each function’s capability and contribution to the success of the overall transition to 
+electrical island control.  The recommended individual tests described briefly below provide the logical 
+sequence of testing that should be performed and ultimately culminate in a full island control test where 
+the turbine is isolated to the agreed to design conditions specified in Section 4.  An actual field test to 
+islanded operation is required to fully validate the interaction of each individual system including the gas 
+turbine, electrical system, and if applicable regeneration system (i.e. HRSG).  The criticality of 
+maintaining facility operation is of utmost importance and GE must work with the customer and/or 
+architect engineer to establish the necessary test protocol.  Detailed procedures are required to serve 
+as the basis for the test protocol. 
+ 
+1. Loop/Functional Checks & Transient Detection 
+The islanding detection algorithm uses directly wired circuit breaker status signals from the power plant 
+and/or neighboring facilities as well as the gas turbine speed and acceleration as a secondary detection 
+means.  This element of the island control function should be tested in order to demonstrate that the 
+controller detects and reacts to a grid separation properly and executes timely management of the fuel 
+system.   Standard practice is to loop check each input to the control system and the tie line breaker 
+status feedback will be tested in this manner.  Critical to testing is to determine signal travel time (i.e. 
+the transport delay from contact state change to I/O processing in the turbine controller).  The 
+secondary detection means can be verified during a full load rejection test (generator circuit breaker 
+===== PAGE 32 =====
+Electrical Islanding Control Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-2
+CTLDP 032                    Revision 0                    11 October 2007 
+trip) that is part of normal commissioning procedures. 
+ 
+2. Island Load Assignment 
+The control system receives one or more analog signal/s supplied from the plant controller representing 
+the facility and/or house load demand.  This signal is used to generate the gas turbine speed/load 
+reference in each turbine controller and can be tested by witnessing the individual island load 
+commands as well as the calculated governor preset during normal operation of the unit. 
+ 
+3. Base to Full Speed No Load Rejection – Generator Circuit Breaker Trip 
+Prior to any island mode testing Base Load rejection to FSNL must be proven.  This is a standard 
+commissioning procedure where the generator circuit breaker, 52G, is opened while the gas turbine is 
+operating at base load.  This test is to confirm the fuel system response is properly set and any 
+required load rejection tuning is complete. 
+ 
+3. Island Governor Control 
+Island governor control can only be tested during actual islanded operation.  A low risk means of 
+enabling islanded operation is to utilize the bumpless transfer to island function.  A bumpless transfer is 
+accomplished by manually matching gas turbine output to the facility load demand and then opening 
+the grid connection.  Bumpless transfer to island operation can be triggered at any gas turbine load as 
+long as gas turbine output is matched closely to the facility load demand.  This test will verify normal 
+governor operation while operating in island governor control. 
+ 
+4. Base to House Load Rejection – Line Circuit Breaker Trip  
+Similar to the base to FSNL load rejection this test will prove the ability to transfer to House Load 
+operation.  Island control will be enabled therefore all I/O must be confirmed prior to testing.  This test 
+should also occur after the island governor control test that proves the stability of the island governor.  
+The base to house load rejection test will prove the ability to support the unit auxiliaries while the rest of 
+the plant may operate tied to the electric system. 
+ 
+5. Base to Plant Load Rejection – Tie-Line Circuit Breaker Trip 
+Similar to the base to house load rejection this test will prove the ability to transfer to Plant Load 
+operation.  Island control will be enabled therefore all I/O must be confirmed prior to testing.  This test 
+should also occur after the base to house load rejection test that proves ability to support the unit 
+auxiliaries.  This test will prove the ability to support the entire plant while isolated from the electric grid.  
+It is recommended that this test be coordinated with plant operations to determine the most convenient 
+operating point to do so. 
+ 
+===== PAGE 33 =====
+Electrical Islanding Control Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1
+CTLDP 032                    Revision 0                    11 October 2007 
+8. Design Practice Checklist 
+Table 6: Electrical Islanding Control Design Practice Checklist 
+Section 4 
+Input  
+Item # 
+Section 3 
+Requirement  
+Item # 
+Checklist Question Yes/ 
+No N/A Follow-up Requirement 
+Table 3 
+Item 1 
+--- Is the nature of the islanding event 
+consistent with the description given in 
+Section 2? 
+  If no determine the deviation. 
+Table 3 
+Item 2 
+--- Is the frequency of occurrence of island 
+operation infrequent and duration of 
+island operation minimal? 
+  If no (frequent and/or extended) 
+analyze maintenance impact. 
+Table 3 
+Item 3 
+--- Is the objective is to trip to island 
+operation? 
+  If no and the plan is to start 
+islanded black start capability is 
+required and should be 
+investigated. 
+Table 3 
+Item 4 
+--- Is the operational objective while islanded 
+to maintain steady stable plant 
+operations? 
+  If no pay close attention to 
+expected load steps and ramps. 
+Table 3 
+Item 5 
+--- Are the load characteristics during island 
+operation inductive? 
+  If yes VAR support should be 
+investigated. 
+Table 3 
+Item 6 
+Table 2 
+Item 9 
+Is the expected load requirements during 
+grid separation stage for a trip to island 
+operation outside the ranges listed in 
+Section 3? 
+  If yes follow Figure 12. 
+Table 3 
+Item 7 
+Table 2 
+Item 11 
+Is the expected load requirements during 
+island governor operation outside the 
+range listed in Section 3? 
+  If yes communicate maximum 
+recommended limit to the 
+customer. 
+Table 3 
+Item 8 
+Table 2 
+Item 11 
+Is the expected load variation while in 
+island governor operation greater than 
+25% rated output? 
+  If yes communicate maximum 
+recommended limit to the 
+customer. 
+Table 3 
+Item 9 
+Table 2 
+Item 6 
+Is the largest load change that would 
+represent a step change outside the 
+range listed in Section 3? 
+  If yes determine frequency 
+regulation requirements.  If +/-
+0.25% or tighter regulation 
+required communicate maximum 
+limit to the customer. 
+Table 3 
+Item 10 
+Table 2 
+Item 7 
+Is the largest ramped load change outside 
+the range listed in Section 3? 
+  If yes determine frequency 
+regulation requirements.  If +/-
+0.25% or tighter regulation 
+required communicate maximum 
+limit to the customer. 
+Table 3 
+Item 11 & 
+13 
+Table 2 
+Item 3 
+Is the expected frequency transient when 
+switching to islanded operation until 
+steady state load tighter than the range 
+listed in Section 3? 
+  If yes communicate the expected 
+transient specification to the 
+customer. 
+Table 3 
+Item 12 
+--- Is the load shedding schemes required to 
+meet the expected load requirements 
+during grid separation stage for a trip to 
+island operation requirement? 
+  If yes determine the speed at 
+which the load shedding will take 
+place (must be within 0.125 sec). 
+Also determine whether the load 
+shed amount will be reflected in 
+the island load demand input 
+signal. 
+===== PAGE 34 =====
+Electrical Islanding Control Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-2
+CTLDP 032                    Revision 0                    11 October 2007 
+Table 6: Electrical Islanding Control Design Practice Checklist 
+Table 3 
+Item 14 
+Table 2 
+Item 1 
+Can the plant one-line be reduced to what 
+is identified in Figure 1? 
+  If no perform thorough review of 
+plant one-line and have review 
+with the customer/AE at ODM 
+and/or CFM.  If direct wired 
+contacts from breakers cannot 
+meet Section 3 requirement follow 
+Figure 11. 
+Table 3 
+Item 15 
+Table 2 
+Item 4 
+Is other generation on the isolated electric 
+system (including new generation in the 
+requisition)? 
+  If yes trip other generation offline if 
+cannot meet Section 3 
+requirement.  If no remove 
+L83SC1Z hardwired output and 
+L83SCX hardwired input. 
+Table 3 
+Item 16 
+--- Is the tie-breaker synchronization scheme 
+outside GE scope? 
+  If yes provide ability to raise/lower 
+island speed reference and 
+voltage reference. 
+Table 3 
+Item 16 
+--- Are any follow-up requirements open?    
+ 
+===== PAGE 35 =====
+Electrical Islanding Control Experience 
+9. Experiences and Lessons Learned 
+1. For new product development efforts relating to grid code, load shedding, and/or expanded 
+island control capability the Positive Sequence Load Flow tool, PSLF, a high fidelity electric 
+system simulation package should be utilized.  Experience has shown that the Easy5 electric 
+system model is not adequate for high fidelity isolated electric system studies where the turbine-
+generator undergoes rapid transients and circuit breaker tripping.  PSLF can be integrated with 
+the Easy5 simulation package, thus, providing sufficient detail of the plant electrical network as 
+well as provide the ability to perform grid maneuvers (i.e load swings, grid frequency excursions, 
+etc).  This setup has been used for the 7FA Aramco Island Control design as well as the 6FA 
+Load Shedding NPI program.  The general system architecture is shown in Figure 13. 
+2. 
+Engineering Workstation / HMI
+VME Controller Card Rack
+Proprietary GE Control LAN
+GT Simulation Compute Engine
+Grid Simulation Compute Engine
+Mark VI Controllers
+UCVx
+Mark VI Toolbox /
+Cimplicity HMI
+EGD Network Switch
+Gas Turbine
+Model(s)
+Electrical System
+Model
+QNX
+Operating System
+Windows
+Operating System
+Mark VI Runtime
+EGD
+Service
+EASY5
+Simulation
+Windows
+Operating System
+EGD
+EGD
+Service
+SDI
+Mark VI
+Toolbox
+Cimplicity
+HMI
+Windows
+Operating System
+EGD
+Service
+PSLF
+Simulation
+SYSSYSSYS
+ 
+3. Figure 13: Easy5 – PSLF Integrated Simulation Platform 
+ 
+4. In the development of the 7FA+e Aramco Island Control design that was then later leveraged to 
+the 6FA+e Load Shedding NPI program, the transient model fidelity was a key concern since 
+the software development was basing design decisions on the results of the simulation.  In 
+instances such as these where the design hinges on the simulation results, a fidelity 
+assessment is necessary to gauge the accuracy of the simulation model.  What was done for 
+these two programs was to take the most representative data from earlier field tests and 
+calibrate the simulation model.  Because the gas turbine maneuvers (i.e. load rejecting to high 
+island loads) were not routine and rarely tested, the data set was limited, however, some data 
+had been collected on recent transfers to house islanding operation on the 7FA+e.  Data 
+matching resulted in a fine match for FSNL load rejections on both platforms and house load 
+transfers were matched closely on the 7FA+e.  A fidelity assessment, both steady state and 
+transient, was made to gauge the model uncertainty .  This model uncertainty was stacked with 
+the remaining uncertainties (machine variation, lab to field, etc.) to determine the required 
+margin to meet a specific design requirement.  In the case of these two design efforts lean blow-
+out margin was assessed and the additional uncertainty was added to the blow-out margin 
+allowed during the island transient period.  This method should be leveraged in future 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1
+CTLDP 032                    Revision 0                    11 October 2007 
+===== PAGE 36 =====
+Electrical Islanding Control Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-2
+CTLDP 032                    Revision 0                    11 October 2007 
+development to ensure adequacy of the modified control design. 
+5. Power Factor and VAR Control modes should be disabled when operating isolated from the 
+electric grid.  With the electrical island sequence there is a chance if bumpless transfer is 
+selected that these two generator modes will stay enabled since in this mode logic L52ONLINE 
+will remain TRUE.  Leaving PF or VAR control enabled may over excite the generator and lead 
+to a generator protective trip. 
+6. When operating on an isolated electric system voltage/VAR support of the isolated loads needs 
+to be closely studied by the customer or architect engineer.  Reactive loads will require VAR 
+support during both grid separation stage and island governor operation.  If the turbine-
+generator cannot provide adequate VAR support the electric system may go unstable and 
+collapse.  In these situations the customer and/or architect engineer may need to analyze and 
+redesign the isolated electric system providing additional capacitance in the system to support 
+the reactive loads. 
+7. Bumpless transfer to island operation was or iginally developed and implemented in the standard 
+electrical island control sequence.  This sequence requires the operator to knowingly match 
+turbine output to load demand prior to opening the tie-line breaker.  This sequence caused 
+issues during commissioning at the Altamira site.  The operator selected the bumpless transfer 
+feature, however, the load was not properly matched.  The site was undergoing testing of base 
+to house load operation, and when the line circuit breaker was opened the bumpless transfer 
+selection bypassed the normal sequence and as a result the governor preset and combustion 
+mode sequence was not properly triggered leading to a trip on the gas turbine.  Software has 
+been developed and applied on the 6FA+e and 7FA+e that enables the bumpless transfer 
+option only when the island load demand and turbine output are matched.  This sequencing can 
+be leveraged to both automate the bumpless transfer sequence and prevent inadvertent trips in 
+the future. 
+8. Isolated electric networks with multiple interconnected turbine-generators may require pre-
+emptive action to prevent divergence during the grid separation stage.  Evidence of this was a 
+site, Kiamichi, with 4 interconnected 7FA+e turbine-generators which underwent a load rejection 
+to house power.  During the rejection one of the turbines reverse powered significantly causing 
+an imbalance on the remaining generators.  The reverse powered generator then tripped offline 
+shortly thereafter causing a secondary transient on the remaining turbine-generators which 
+resulted in a cascade of the isolated plant.  This site did not have the island control function 
+applied that would designate a lead island turbine and trip the lag island turbine offline when the 
+event occurred.  Therefore, careful analysis of the isolated plant electric network must be made 
+to ensure proper transfer to island operation.  If paralleled operation is possible measures must 
+be taken to ensure the stability of the isolated system during the grid separation stage and 
+beyond. 
+9. In the standard island control function the lead island turbine is selected based on when the 
+operator selects island mode on.  The first turbine to select island mode on is the lead.  This 
+selection logic can be problematic since the selection is held indefinitely until the operator 
+chooses to turn island mode off.  New sele ction logic has been developed on the 6FA+e and 
+7FA+e where the bumpless selection is automated.  First the island control selection is 
+defaulted on when it is connected to the grid and producing power.  This selection can be 
+deselected off by the operator at any point.  Next, the highest power producer is selected as the 
+lead island turbine.  This provides the best change that the lead turbine can support the island 
+load demand. 
+10. Similar to item 8 and 9 above recent experience during a blackout in the Yucatan at the 
+Valladolid site prompted a review of the island control sequence.  This 207FA site had the 
+electrical island control function implemented, however, the operator did not select island mode 
+on.  During a blackout event which separated the electric system in the Yucatan from the 
+remainder of the Mexican grid the control detected a remote breaker open (RBO) event via the 
+RBO detection logic. The RBO detection logic is triggered when speed and acceleration both 
+===== PAGE 37 =====
+Electrical Islanding Control Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-3
+CTLDP 032                    Revision 0                    11 October 2007 
+indicate high levels during operation and automatically triggers the load rejection sequence to 
+pre-emptively take action to prevent combustor flameout without a change in state of the circuit 
+breaker status.  This remote breaker open event resulted in the turbine tripping offline since 
+island mode was not selected on (for reasons explained in item 8).  Because of this the Mexican 
+grid authority prompted a review since the grid code requires that generation stay connected to 
+the grid at frequencies higher than what was experienced during the blackout.  As a result the 
+plant electrical network configuration was reviewed and determined that the two turbine-
+generators would not be paralleled with one another when the plant was isolated.  Therefore, 
+the 52G trip was not required and removed. 
+11. As was noted in Section 2 the load rejection recovery combustion mode should not be released 
+before the turbine has thermally stabilized.  The main reason for this is that if the load recovery 
+combustion mode is released, the nominal combustion mode and split schedule is also 
+released.  If the combustion reference temperature has not thermally stabilized unnecessary 
+mode transfers may occur during the grid separation stage.  Transferring while the unit is 
+overspeeding will likely lead to combustor blow-out since the fuel control command will be at 
+minimum to control the overspeed while airflow is higher than normal.  Issues occurred at a 
+7FA+e site, Altamira, where the combustion mode sequence was release shortly after grid 
+separation leading to lean blow-out.  The issue stemmed from an incompatibility in the DLN 
+sequence.  The software was designed to properly operate during a normal generator circuit 
+breaker trip to FSNL, however, during islanding operation the generator circuit breaker wil 
+remain closed.  Because of this the DLN split release occurred well before thermal stabilization.  
+DLN software development should consider islanded operation in the initial software design. 
+ 
+ 
+ 
+===== PAGE 38 =====
+Electrical Islanding Control References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1
+CTLDP 032                    Revision 0                    11 October 2007 
+10. References 
+CTLDP002 – Controls Software Development Process 
+CTLDP003 – Control Application Software Coding   
+CTLDP014 – Signal Naming Convention   
+CTLDP016 – Control System Requirements Process 
+CTLDP017 – Digital Sensor Fault Detection   
+CTLDP033 – Grid Code Compliance   
+CTLDP039 – Usage of Peer to Peer Data in Turbine Control Application Software 
+CTLDP101 – Controlled Transient Simulation Model  
+CTLDP102 – Control Simulator Platform Configuration 
+DLN 2.6 Electrical Island Control - Controls Design Standard 
+Constant Settable Droop Speed/Load Control - Controls Design Standard 
+ 
+===== PAGE 39 =====
+Electrical Islanding Control Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1
+CTLDP 032                    Revision 0                    11 October 2007 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Warren Mick ATO Operability Reviewer 
+Bryan Sweet NPI Systems Applications Reviewer 
+ 
+ 
+===== PAGE 40 =====
+Electrical Islanding Control Revisions 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1
+CTLDP 032                    Revision 0                    11 October 2007 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 10/11/2007 Scott Szepek Original Release               
+Description: Initial Release of this Design Practice 
+                  
+ 
+                  
+ 
+                  
+ 
+                  
+ 
+                  
+ 
+                  
+ 
+ 
+ 
+===== PAGE 41 =====
+Electrical Islanding Control Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1
+CTLDP 032                    Revision 0                    11 October 2007 
+13. Recommendations 
+• Issue new design standard documenting the 7FA+e and 6FA+e DLN 2.6 extended electrical 
+islanding capability in its current implementation. 
+• Update 6FA+e islanding quoting limits to reflect as tested electrical island capability. 
+• Test 7FA+e extended island capability at Aramco 
+• Update 7FA+e islanding quoting limits to reflect as tested electrical island capability. 
+• Update this design practice as necessary to reflect the improved configuration. 
+• Leverage improved 7FA+e and 6FA+e electrical islanding design to other frame sizes / 
+combustion systems. 
+ 
+===== PAGE 42 =====
+Electrical Islanding Control Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1
+CTLDP 032                    Revision 0                    11 October 2007 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+52G Section 2 --- Generator Circuit Breaker 
+52L Section 2 --- Line Circuit Breaker 
+52TL_HOUSE Section 2 --- House Tie-Line Circuit Breaker 
+52TL Section 2 --- Tie-Line Circuit Breaker 
+TNR Section 2 % Turbine Speed/Load Reference 
+DLN Section 2 --- Dry Low NOx 
+DWDROOP Section 2 % Calculated Turbine Droop 
+TNRL Section 2 % Turbine Speed Reference 
+FSRN Section 2 % Speed Control Fuel Stroke Reference 
+FSNL Section 2 --- Full Speed No Load 
+FSFL Section 2 --- Full Speed Full Load 
+PM1 Section 2 --- Premix 1 Fuel Circuit 
+eDRB Section 4 --- Electronic Design Record Book tool 
+eNPP Section 4 --- Electronic New Product & Processes tool 
+CDR Section 7 --- Conceptual Design Review 
+PDR Section 7 --- Preliminary Design Review 
+DDR Section 7 --- Detailed Design Review 
+VDR Section 7 --- Validation Design Review 
+HRSG Section 2 --- Heat Recovery Steam Generator 
+Easy5 Section 9 --- Simulation software package, used for turbine and systems 
+modeling 
+PSLF Section 9 --- Positive Sequence Load Flow, electric system modeling tool 
+ 

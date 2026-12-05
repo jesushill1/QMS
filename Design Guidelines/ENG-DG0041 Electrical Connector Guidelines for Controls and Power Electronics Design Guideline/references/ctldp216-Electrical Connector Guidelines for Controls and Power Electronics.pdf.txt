@@ -1,0 +1,813 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 216 
+Electrical Connector Guidelines for Controls and Power 
+Electronics 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. i
+CTLDP 216                   Revision #0                    14 December 2007 
+===== PAGE 2 =====
+Electrical Connector Guidelines for Controls and Power Electronics Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii
+CTLDP 216                   Revision #0                    14 December 2007 
+Attributes 
+DP TITLE: Electrical Connector Guidelines for Controls and Power Electronics 
+DP NUMBER: CTLDP216 
+ORIGINAL ISSUED DATE: 12/14/2007  
+LATEST REVISION 12/14/2007           Revision # 
+HIERARCHY LEVEL: 3 - Component DP 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES   B) TABLE OF CONTENTS   
+C) L IST OF FIGURES, TABLES   1.0 S COPE   
+2.0 C ONCEPT   3.0 REQUIREMENTS   
+4.0 I NPUTS   5.0 PROCEDURES   
+6.0 O UTPUTS   7.0 VERIFY, VALIDATE, ASSESS RISK   
+8.0 C HECKLISTS   9.0 EXPERIENCE, LESSONS LEARNED   
+10.0 R EFERENCES   11.0 CONTRIBUTORS   
+12.0 R EVISION HISTORY   13.0 R ECOMMENDATIONS   
+14.0 A PPENDICES      
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Joe Law 12/14/2007 
+APPROVING FM:  Steve Sullivan 12/14/2007 
+ORGANIZATIONAL GM:  Rob Garry  
+DP AUTHOR:  Paul Schweitzer 12/14/2007 
+DP COORDINATOR:  Al Ritter  
+DP TEAM MEMBERS: 
+Andy McArthur Sam Brown 
+Brian Lindholm Glen Bojarski 
+  
+ 
+RELATED DESIGN PRACTICES: 
+  
+  
+  
+ 
+===== PAGE 3 =====
+Electrical Connector Guidelines for Controls and Power Electronics Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii
+CTLDP 216                   Revision #0                    14 December 2007 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM DESIGN  R EPAIR TECHNOLOGY  
+SOLAR  WIND ENERGY  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Electrical Connector Guidelines for Controls and Power Electronics Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv
+CTLDP 216                   Revision #0                    14 December 2007 
+Table of Contents 
+Attributes ii 
+List of Figures iv 
+List of Tables iv 
+List of Equations iv 
+1. Scope 1-1 
+2. Design Concept 2-1  
+3. Design Requirements and Criteria 3-1  
+4. Design Input 4-1  
+5. Design and Optimization Procedures 5-1  
+6. Design Output 6-1  
+7. Design Verification, Validation and Risk Assessment 7-1  
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+ 
+List of Figures 
+Error! No table of figures entries found. 
+List of Tables 
+Error! No table of figures entries found. 
+List of Equations 
+Error! No table of figures entries found. 
+ 
+===== PAGE 5 =====
+Electrical Connector Guidelines for Controls and Power Electronics Scope 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1
+CTLDP 216                   Revision #0                    14 December 2007 
+1. Scope 
+This design practice addresses the considerations and criteria for the selection and use of circuit board 
+mounted connectors and their mating connectors.  Thes e connectors are typically used to interface  
+harnesses and cables to the printed wiring assemblies to allow transmission of signals and power to 
+other system components. 
+This DP does not address the use of: 
+• connector systems that are defined by industry standards such as USB or Ethernet RJ-45.   
+• Specialty connectors like coaxial or optical fiber 
+• Jumpers, test points, and spade style terminations 
+• Point to point wiring 
+• Terminal blocks / screw terminals
+===== PAGE 6 =====
+Electrical Connector Guidelines for Controls and Power Electronics Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1
+CTLDP 216                   Revision #0                    14 December 2007 
+2. Design Concept 
+In general, the use of connectors should be minimized. This DP assumes that the appropriate trades for 
+connector alternatives have been exhausted and that the existence of the connector is required for 
+separability, maintainability, modularity, assemble-ability, or other requirements.   
+Connectors should be selected from the available proven-in-use or standard connectors found in the 
+Controls COE  “Platinum” database (
+\\vasalf09misge\Electronics\GOLD_Reengineering\Platinum\Platinum.exe - user registration 
+required).  The use of non-standard connectors may be required due to special requirements.  Connector 
+selection must be based on the selection criteria found in section 3: Design Requirements and Criteria.  
+This DP starts from the circuit board design considerations and allows the cable-end connectors to be 
+defined as a consequence. 
+ 
+Any use of non-standard connectors requires Consulting Engineer’s approval
+===== PAGE 7 =====
+Electrical Connector Guidelines for Controls and Power Electronics Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1
+CTLDP 216                   Revision #0                    14 December 2007 
+3. Design Requirements and Criteria 
+The requirements for each desired connector should be assessed against the following criteria: 
+3.1 Current – the connector must be rated to carry the anticipated normal operating current.  
+Consideration should also be given to any available short circuit current that must be transmitted to a 
+protective device (fuse, breaker) in the event of a fault condition.  The contact system rating must be 
+considered independently of the gage of the wire.  Some contact systems may allow the termination of 
+wire of a gage that has a higher current carrying ra ting than the contact system.  Derating guidelines 
+may be found in CTLDP205.  NOTE:  Applications which apply very low current require special 
+consideration for contact systems which employ tin on tin connections either in the mating contact 
+areas or in the wire termination process, to avoid oxide file formaition issues in particular.  See lessons 
+learned section for more details. 
+3.2 Voltage – the connector must be rated to stand off the appropriate voltage levels from circuit to 
+circuit and from circuit to ground.  Derating guidelines may be found in CTLDP205. 
+3.3 Number of contacts or circuits – the number of positions in the connector must equal or exceed 
+the number of circuits to be used for the connector.  Extra pins may be desired or required to provide 
+separation between circuits, to allow for efficient printed wiring board trace routing, or to allow for 
+multiple pins to share current that may exceed the rating of an individual contact. 
+3.4 Special Application Constraints – some applications may require special packaging constraints 
+like right angle access.  This is a good area for trade-off studies and may drive cost.  For example, a 
+requirement for a cable to connect to the edge of a board may be achieved with a right angle board-
+mounted connector or by using a standard board-mounted connector and applying a right-angle cable-
+end connector. 
+3.5 Mechanical Considerations – Strain relief features that manage any applied stress during 
+various use conditions should be considered.  Surface mount connectors are generally not appropriate 
+for wire- or cable-to-board connections due to lack of control over external mechanical forces, limited 
+strength of the solder joints, and insufficient peel strength of the solder pad.  Through-hole and surface 
+mount connectors may require additional stress reduction features to prevent solder joint stress.  
+Socket contacts that impinge simultaneously on opposite sides of a pin allow for more reliable long-
+term performance, especially if the pin may become bent.  Designs which maximize contact force will 
+perform better over time.  Square pins are preferred to round pins due the increased surface area.  A 
+connector housing which defines the mating relationship in three dimensions will provide the best 
+results.  Mating contacts which require and provide a wiping mechanism help to insure a fresh metal-to-
+metal contact in dirty conditions and in the case of an oxide film. 
+3.6 Usability / Error Proof Features – Connecto r pairs which can be connected in only one 
+orientation are the preferred solution.  Some connector families have polarization features which may 
+be defeated with minimal effort.  The proper mating orientation should be visually evident.  Also, it is 
+preferred that each connector on a board be unique in  order to avoid the possibility of swapped 
+connections in the field.  This is particularly true for connectors that carry substantially different levels of 
+current. 
+3.7 Process Compatibility 
+3.7.1 Manual Insertion – Manually inserted connectors should be chosen with polarity features that 
+prevent insertion in the wrong orientation.  Some connectors may be ordered with a specified pin 
+missing, allowing the achievement of polarity where none is formally provided.  This requires the 
+===== PAGE 8 =====
+Electrical Connector Guidelines for Controls and Power Electronics Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-2
+CTLDP 216                   Revision #0                    14 December 2007 
+through-hole pattern on the printed wiring board to be appropriately modified.  Cost tradeoff of a custom 
+pin specification should include the consideration of the probability of error during the customization 
+process.  Note that some connectors with a connector-to-connector mating orientation feature lack a 
+connector to board orientation feature. 
+3.7.2 Automatic Insertion – Connectors that are intended to be inserted or placed with automated 
+equipment must be packaged in a way compatible with the intended insertion or placement equipment.  
+SMT connectors with interference-fit mechanical retention features are generally not compatible with 
+automatic pick and place equipment, 
+3.7.3 Wave solder – retention features that prevent the connector from floating up off the surface of 
+the board may take the form of split mushrooms or retention hardware.  The printed wiring board design 
+must anticipate these mechanical retention features.  If retention hardware is used on large connectors, 
+special consideration should be given to differential thermal expansion and the potential for warping of 
+the printed wiring board.  Connector materials must be appropriately rated for the expected preheat and 
+wave solder profile. 
+3.7.4 Surface Mount / Reflow Solder – If the manufacturing process includes reflow soldering of the 
+connector, it must be rated for the peak reflow temperature. 
+3.7.5 Wash Process Compatibility – connectors that are designed to be compatible with a wash 
+process have standoff features to allow efficient wash, rinse, and dry underneath the connector. 
+3.7.6 Conformal Coating Compatibility - The housings of connectors to be used on boards to be 
+conformal coated should be sealed in such a way as to prevent the flow of the coating material under 
+the connector and onto the mating surfaces of the pins.  The availability of plugs or masking should be 
+considered at the time of connector selection. 
+3.8 Plating Considerations – three separate and distinct plating systems are to be considered 
+when selecting a connector system.  Most connector systems use copper or a copper alloy as a base 
+metal.  Plating is used to  provide a solderable surface for mounting the part to the printed wiring board.  
+Plating is also used to provide a corrosion and abrasion resistant surface for the mating contacts (pin to 
+socket).  An appropriate plating system is also used to provide a reliable termination of the wire to the 
+mating connector. 
+3.8.1 Plating Considerations for the permanent connector to board interface – in general, lead free 
+plating of the board mounting pins is suitable for use in either lead based or lead free solder processes.  
+Lead based plating is not compatible with a lead free process.  Tin is a common plating to assure 
+solderability. 
+3.8.2 Plating considerations for the separable pin to socket contacts - Tin on tin contact surfaces have 
+been demonstrated in controls products to be susceptible to fretting corrosion.  This results in the 
+development of high resistance contacts due to the build up of tin oxide from micromotion between the 
+mating contacts.  This has required the use of contact grease (Nyogel) when replacing circuit boards in 
+the field.  Connectors on cables and harnesses that use tin mating contacts have been required to be 
+pre-greased by the suppliers.  For these reasons the use of tin on tin mating contacts are to be avoided 
+unless required by backwards compatibility requirements.  The preferred mating contact plating system 
+is a minimum of 30 micro-inches of gold over a barrier layer of nickel (minimum 50 micro-inches.  Under 
+no conditions are tin contact surfaces to be mated with gold contact surfaces.   
+3.8.3 Plating considerations for the permanent wire to terminal interface – Tin plated stranded wire 
+terminated to a tin-plated terminal is a common, economical, and largely reliable solution.  Two different 
+===== PAGE 9 =====
+Electrical Connector Guidelines for Controls and Power Electronics Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-3
+CTLDP 216                   Revision #0                    14 December 2007 
+termination processes are common, insulation displacement, and “strip, crimp, and poke”.  Insulation 
+displacement termination is the preferred solution.  It offers a reliable connection, relatively simple 
+manufacturing, and limited tool wear impact.  A connector that uses insulation displacement termination 
+must have individual conductor strain relief for reliable performance and the terminal must be sized 
+properly for the wire gage.  Strip, crimp, and poke terminations are widely used and generally reliable.  
+This process requires the use of relatively complex termination equipment and tool wear can have a 
+dramatic impact on the reliability of the termination.  This has been demonstrated in low voltage, low 
+current applications (like thermocouples).  Use of the strip, crimp, and poke termination technology for 
+low voltage (<5V) signals requires special attention to process design and control focused on the 
+achievement of gas-tight crimps.  These can be verified through sectioning (destructive).  The 
+sectioning of a sample of terminations is not an adequate supplier qualification method as tooling wear 
+will cause degradation of the integrity of the crimp over time.  This process has proven to require 
+significant surveillance.  In general, the insulation displacement termination process has proven more 
+reliable, more robust, and more economical than the strip, crimp, and poke termination process. 
+3.9 EMI considerations – If the cable is required to be shielded, the connector may be required to 
+provide a means to terminate this shielding.  This may be done through the use of a metallic housing or 
+through the application of metal foil. 
+3.10 Temperature Considerations – spring contacts generally lose contact force with increasing 
+temperature.  This can lead to a thermal runaway failure mode where self-heating or high ambient 
+temperatures cause an increase in contact resistance.  Thermal cycling can accelerate this failure 
+mode.  Select a connector system rated for the worst case operating current and temperature.  
+Consider using redundant pins for carrying current maximum continuous current.  Do not exceed 
+maximum rated current for any pin in the connector.  Refer to CTLDP205 for derating guidelines. 
+3.11 Agency Requirements  
+3.11.1 UL/CSA rating required as a minimum 
+3.11.2 Must comply with UL94 V-0 flammability requirements 
+NOTE: Workmanship Standard – IPC/WHMA-A-620A provides a clear and concise standard for 
+acceptability of finished cable and wire harness assemblies.
+===== PAGE 10 =====
+Electrical Connector Guidelines for Controls and Power Electronics Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1
+CTLDP 216                   Revision #0                    14 December 2007 
+4. Design Input 
+The following data is required to properly select a connector.  These criteria are typically fundamental 
+requirements and are not subject to optimization except as noted in Section 5. 
+4.1 Worst case continuous operating current 
+4.2 Voltage – circuit to circuit  
+4.3 Voltage – circuit to ground. 
+4.4 Number of contacts or circuits. 
+4.5 Special application constraints.   
+4.6 Environmental extremes, to include but not necessarily limited to temperature, vibration, 
+humidity, 
+NOTE:  Conductors and connectors are sized to handle continuous current and fuses are sized to 
+protect the conductors.   
+NOTE:  Functional requirements fir circuit boards are typically kept on the main fire server in the 
+following folder: <\\varoafc01psge\Electronics\Des ign_Folders>.  Connections between circuit boards 
+are usually descibed in the main system elementary (t he master circuit schematic) for the product.  The 
+elementary is also described in the main system.  The el ementary is also stored on the main file server 
+in a project-specific folder.
+===== PAGE 11 =====
+Electrical Connector Guidelines for Controls and Power Electronics Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1
+CTLDP 216                   Revision #0                    14 December 2007 
+5. Design and Optimization Procedures  
+From the requirements identified in section 4, a number of connectors may be found suitable.  
+Additional optimization factors may be available to find a cost-effective, reliable trade-off study: 
+5.1 Number of Connectors:  A designer may have t he flexibility of using a few large connectors or 
+a larger number of smaller connectors.  The following considerations may apply: 
+5.1.1 Total material cost 
+5.1.2 Total Labor Cost 
+5.1.3 Level separation and EMI considerations 
+5.1.4 Circuit layout and routing  
+5.1.5 Assembly time  
+5.1.6 Maintainability  
+5.1.7 Complexity of Harnessing  
+5.1.8 Connector Differentiation – in general, each connector on a PWA should be unique to avoid the 
+possibility of cross-connection.  Where this cannot be avoided, large, clear silkscreen indications should 
+be used to identify the connector ID. 
+5.2 Error-proofing and reliability trades - In general, these are poor trades for cost-savings.  Some 
+leverage may be gained in places where the connection is factory-made only, such as within a module / 
+line replaceable unit.  In this case, it might be acceptable to allow a reversible connection or swappable 
+connections (for example) if there is significant cost benefit and if connection errors are readily 
+detectable before failure. 
+5.3 Stress management and mitigation assessment – care should be taken to assess the various 
+sources of stress for adequacy of design. 
+5.3.1 Mechanical Stress 
+5.3.2 Galvanic Stress   
+5.3.3 Chemical Stress 
+5.3.4 Radiation Stress 
+5.3.5 Dirt, Dust, and Debris Stress 
+ 
+ 
+ 
+ 
+===== PAGE 12 =====
+Electrical Connector Guidelines for Controls and Power Electronics Outputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1
+CTLDP 216                   Revision #0                    14 December 2007 
+6. Design Output 
+The desired design output is a set of connector pairs which provides lowest possible cost while meeting 
+all constraints and achieving reliability, maintainability, and assembility objectives.   
+When connector selection is complete, the main requirements document for the board in question 
+(found in the board-specific folder under \\varoafc01psge\Electronics\Design Folders ) should be 
+updated to explicitly list all connectors that will be used.  These connectors will become part of the BOM 
+that is maintained in MRP ( azure.corporate.ge.com
+) and is published to the Signal Electronics 
+Engineering community ( http://supportcentral.ge.com/products/sup_products.asp?prod_id=37223) in 
+SupportCentral. 
+Cable specifications and wire harness definitions are normally assigned a unique part number and have 
+part definition information posted to MyWorkplace (http://myworkplace.consind.ge.com/).  Part drawings 
+323A3348, 323A3348, 323A3349, and 336A4940 are excellent examples of rigorous low-level cable 
+specifications.  Higher-level wirekit assemblies ar e usually defined using cut-charts.  See this link 
+\\varoadv01psge\proe_data\Mechanical\Wiring_Information\Cutchart_Template.xls for a blank template 
+for cut-charts. 
+Connectors may be specified by part number, but adequate descriptive information is helpful to avoid 
+unnecessary cross referencing.  This may include Style, ML#, number of pins, number of rows, 
+footprint, spacing requirements, etc.
+===== PAGE 13 =====
+Electrical Connector Guidelines for Controls and Power Electronics Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1
+CTLDP 216                   Revision #0                    14 December 2007 
+7. Design Verification, Validation and Risk Assessment 
+Validation of the solution is primarily by analysis.  Design for Manufacture and Assembly (DFMA) tools 
+are appropriate for estimating cost of failure and testing the optimization results.  Failure Modes and 
+Effects Analysis (FMEA) in conjuction with the checklist in section 8 is an appropriate risk management 
+strategy.  Validation of the actual current and voltage levels for connector systems with potential margin 
+issues is recommended. 
+Though beyond the immediate scope of this design practice, preliminary validation of proper signal 
+routing (for inter-board wired connections) is perform ed by comparing the system elementary to circuit 
+board schematic and wirekit definitions.  Final verification of proper signal routing, however, is 
+ultimately accomplished by testing all circuit boards and connections as part of system validation 
+testing in the laboratory. 
+Historically, thorough validation of individual component material properties, functional transfer 
+functions, manufacturing process stability and capability, and characteristics that define performance 
+over time (reliability) has not been compatible with project funding and time constraints, particularly in 
+the realm of commercially available off-the-shelf commodity electronic components.  Given this 
+challenge, two strategies provide the feel of reduced risk, although the validity of these approaches has 
+not been systematically tested.  These approaches include: 
+1. Selection of low risk suppliers, defined as follows.  Low risk supliers have significant intellectual 
+property in the specific field – they have devised new components and methods through 
+deliberate experimentation, investment, developm ent, and innovation.  Low risk suppliers have 
+a history of product generations that reflect the compounded organization knowledge of what is 
+important for consistent economic producibility without sacrificing the reliability upon which their 
+reputation has been built.  Low risk suppliers have well-understood process control and 
+assessment methods.  Low risk suppliers have an expert application and product support teams 
+and can produce failure analysis reports that address the physics of failure. 
+2. Utilization of “herd immunity”.  High volume parts that are used in a variety of applications, 
+markets, and by a variety of customers present significant income streams that warrant the 
+attention of the manufacturer in the areas of process control (including faster frequency of 
+learning cycles), capital investment, staffi ng, internal continuous improvement, and (most 
+importantly) a quick containment response in the event of detection of a quality or reliability 
+excursion.  The benefit from the selection of these high volume parts comes directly from the  
+reduced risk of a process excurision and indirectly from the potential that some other user will 
+discover any issues before it significantly im pacts our relatively slow moving products.  
+Economies of scale and automation may present a low-cost solution as well.    
+If a more rigorous sub-functional validation regime is warranted, the validation strategy must define the 
+risk areas (what can go wrong with this part?) and include a risk assessment plan that evaluates the 
+probability (or vulnerability), detectability, and severity.  For connectors, the following partial list is 
+presented for consideration as risk areas or potential vulnerabilities.  Potentially appropriate  
+assessment strategies are presented.   
+• Contact corrosion susceptibility [plating system, plating process controls,  integration / soldering 
+process design and stability, environment]. Assess vulnerability through visual inspection, flowing 
+gas test, salt spray, or audits of the underlying process design and controls. 
+• Contact mechanical stability and cracking resistance [metallurgy design and stability, temper / heat 
+treatment, design dimensions and variation about the nominal, post processing impact].  Assess 
+===== PAGE 14 =====
+Electrical Connector Guidelines for Controls and Power Electronics Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-2
+CTLDP 216                   Revision #0                    14 December 2007 
+vulnerability through destructive metallurgical analysis, audits of underlying process design and 
+controls. 
+• Wire termination reliability [termination process design and variation (like tool wear), tooling design 
+intent and implementation].  Assess vulnerabili ty through underlying process design and controls.  
+Small sample cross-sectioning can demonstrate vulnerability but cannot provide a conclusion of 
+“low risk” due to the process control dependency, particularly with “strip, crimp, and poke” 
+terminations. 
+• Mating contact-to-contact reliability [surface hardness, plating process design and control, spring 
+force specified and variation, mechanical tolerance stackup].  Assess vulnerability through small 
+sample destructive analysis or through audit of the underlying process designs and controls. 
+• Fit – to board and to mating connector [housing mold design and process and dimensional variation 
+(shrinkage), material stability over time, material selection].  Assess vulnerability through go-no go 
+gages, allow manufacturing process to detect, or audits of underlying process designs and controls. 
+• Solder joint reliabilty [solder joint fillet appearance, plating design and variation, strain management 
+strategy,  solder process design and variation].  Assess vulnerability by visual inspection using the 
+criteria in IPC acceptability standards for printed wire assemblies. 
+ 
+===== PAGE 15 =====
+Electrical Connector Guidelines for Controls and Power Electronics Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1
+CTLDP 216                   Revision #0                    14 December 2007 
+8. Design Practice Checklist 
+DP Number:CTLDP216      
+Electrical Connector Guidelines for Controls and Power Electronics 
+ Design Review Title:        
+ Design Review Number:R       
+ Completed by:       
+        
+        
+   Tollgate   
+No. Question 
+DP 
+Section 
+Ref. 
+CDR 
+TG3
+PDR 
+TG4
+DDR 
+TG5
+DVR 
+TG6
+Yes 
+/No Explain (if no) 
+1 Is the worst-case continuous operating 
+current known for each circuit? 
+3.1   X         
+2 Are the differences in voltages known for 
+each circuit pair? 
+3.2   X         
+3 Is the voltage difference to ground known for 
+each circuit? 
+3.2   X         
+4 Does the proposed connector provide 
+sufficient current carrying capability under 
+normal conditions? 
+3.1     X       
+5 Does the proposed connector provide 
+sufficient current carrying capability under 
+fault conditions? 
+3.1     X       
+6 Does the proposed connector provide 
+sufficient voltage clearance pin to pin / 
+contact-to-contact? 
+3.2     X       
+7 Does the proposed connector provide 
+sufficient voltage clearance pin to ground / 
+contact to ground? 
+3.2     X       
+8 Does the proposed connector provide 
+sufficient number of connections? 
+3.3     X       
+9 Does the mechanical mounting mechanism 
+of the connector to the PWB provide 
+sufficient margin for normal use and abuse 
+scenarios? 
+3.5     X       
+10 Does the contact mating mechanism provide 
+for long term reliable connection given the 
+anticipated variation? 
+3.5     X       
+11 Does the proposed connector have features 
+that solidly define the location of the pin 
+relative to the socket? 
+3.5     X       
+12 Does the proposed connector have features
+that prevent reversed insertion of the mating 
+connector, even under non-ideal lighting 
+conditions and with the exertion of 
+reasonable force? 
+3.6     X       
+===== PAGE 16 =====
+Electrical Connector Guidelines for Controls and Power Electronics Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-2
+CTLDP 216                   Revision #0                    14 December 2007 
+13 Does the proposed connector have features 
+that prevent reversed insertion into the 
+PWB? 
+3.7.1     X       
+14 Does the proposed connector have features 
+that provide retention during wave solder 
+process? 
+3.7.3     X       
+15 Is the differential thermal expansion of the 
+connector and the PWB (given the size of 
+the connector) acceptable such that any
+warping will be minimal? 
+3.7.3     X       
+16 Are connector housing materials stable 
+through the thermal cycle of any anticipated 
+wave solder process? 
+3.7.3     X       
+17 Are connector housing materials stable 
+through the thermal cycle of any anticipated 
+reflow process? 
+3.7.4     X       
+18 Does the proposed connector have features 
+that provide access and drainage during 
+wash process? 
+3.7.5     X       
+19 Is the proposed connector compatible with a 
+conformal coating process (conformal 
+coating cannot flow under the connector and 
+onto the mating surface of the pin and 
+standard masking methods will suffice)? 
+3.7.6     X       
+20 Is the proposed connector free from lead? 3.8.1     X       
+21 Does the connector plating system allow for 
+stable solderability over time? 
+3.8.1     X       
+22 Does the proposed connector utilize gold-
+on-gold mating surfaces? 
+3.8.2             
+23 Does the wire termination method used in 
+the proposed cable-end connector present a 
+high reliability profile? 
+3.8.3     X       
+24 Does the proposed connector provide 
+sufficient EMI features? 
+3.9     X       
+25 Does the proposed connector offer sufficient 
+temperature stress mitigation to prevent 
+thermal runaway conditions? 
+3.10   X    
+26 Do the connectors meet the required agency 
+approvals? 
+3.11   X     
+27 Has the margin been revalidated with actual 
+current and voltage measurements on the 
+prototypes? 
+7       X   
+ 
+ 
+===== PAGE 17 =====
+Electrical Connector Guidelines for Controls and Power Electronics Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1
+CTLDP 216                   Revision #0                    14 December 2007 
+9. Experiences and Lessons Learned 
+9.1  The Mark VI turbine control system and the EX2100 family of exciters both had poor experiences 
+with strip, crimp, and poke terminations for cable end connectors.  The Mark VI issues showed as 
+thermocouple signal problems and was well documented at the Greenville test stand for the H-machine.  
+The failure mechanism was identified as increasing resistance in the wire termination due to tin 
+oxidation within the crimp.  The crimps had not been sufficiently crimped to achieve “gas tight” condition 
+(as shown in cross-sections) allowing the build up of tin oxide over time.  Measurement with a standard 
+multimeter would not reveal this condition due the voltage level applied.  Careful measurements in the 
+lab of current and voltage showed high resistance at low levels of voltage.  This circuit dispalyed non-
+ohmic behavior in this range – a sudden decrease in resistance could be observed as the voltage 
+increased from 2 to 4 volts.  This phenomenon is understood as the destruction of the tin oxide layer 
+through the provision of sufficient energy/electromotive force.  Root causes included dependence on 
+crimp height as the process indicator.  This proved adequate with new tooling, but as the tooling would 
+wear, less of the terminal would participate in the transmission of force, allowing for degraded crimp 
+quality.  An initial compliance-dependent solution required regular crimp sectioning (done by this 
+supplier with an EDM machine) to assess crimp quality and to gage the need for tool maintenance.  
+This has proven over the years to be an effective solution.  Subsequent to this, driven by a need to get 
+away from the GE-supervised destructive testing, a move was made to insulation displacement 
+termination.  There was some resistance to this move due in part to some historical issues related to 
+the termination of Mark V ribbon cables.  In the Mark V case, additional strain relief was provided to 
+prevent the conductors from being pulled from the IDC connector when the cable was demated during 
+maintenance.  This was not considered to be an issue for Mark VI due to the molded housings on the 
+cable ends and the wire retention feature provided with the AMP/Tyco connectors.  Over the years, the 
+IDC terminations have proven as reliable as the st rip, crimp, and poke connections without the onerous 
+surveillance requirements.   Fleet corrective actions for the Mark VI and the EX2100 cable termination 
+issues included the replacement of all cables containing low level signals and resulted in warranty 
+charges in excess of one million dollars.  Reference IRD #10022 and MyWorkplace drawings 
+323A3348, 323A3349, and 323A3350. 
+9.2  Several trips of a gas turbines were traced back to fractured solder joints on the terminal block on a 
+Mark VI terminal board.  Cross sectioning of the solder joints showed insufficient solder fill of the 
+through hole connections with no top side solder fillets.  These could be observed non-destructively 
+because the connector standoff allows line of sight to the top side solder fillets.  Specific root cause was 
+never determined but likely candidate include problems with the application of flux or a non solderable 
+pin or barrel surface.  Possible warping or flexing of the board during wave solder was also considered.  
+Reference IRD #10212. 
+9.3  Connector contact failures within RJ45 connectors used in a Mark VIe Ethernet switch produced 
+intermittent loss of communcations.  These phosphor bronze contacts are designed to act like springs.  
+The failed contacts were found to have cracked.  Metallurgical analysis indicated that the tin content for 
+the base metal was below the required level for the specified material.  Tin is added to phosphor bronze 
+to reduce the tendancy for stress corrosion cracking.  The understood failure mechanism is that the 
+reduced tin  was insufficient to prevent the progression of stress corrosion cracking given the expected 
+/ normal stress applied by the insertion of the cable connector.  Further aggravating ths condition was 
+the use of an aggressive flux for soldering the connectors to the circuit board coupled with an 
+inadequate wash / dry process.  Reference IRD #10524 and MyWorkplace drawing 336A4940. 
+9.4  Intermittent connectivity problems, particularly on drives and exciters was traced to tin fretting 
+corrosion on tin-on-tin connections.  This failure mode involves the development and accumulation of 
+tin oxide due to micromotion over time.  Some des ign considerations limit the available motion and the 
+use of Nyogel contact lubricant has proved effective both in the field and as applied to cable end 
+===== PAGE 18 =====
+Electrical Connector Guidelines for Controls and Power Electronics Experience 
+connectors by the harness suppliers.  Gold-on-gold mating connectors do not fail in this manner and 
+are the preferred solution.  Reference IRD #10004 and MyWorkplace drawing 336A3600. 
+9.5  Early cabling harnesess between the AEBI and the AEBM on the Wind 1.5 MW power  converter 
+were found to present two failure modes.  The board-mounted connector allowed the cable-end 
+connector to be installed laterally one or more positions off.  This connector also had only a z-axis 
+retention feature to define the relationship between the socket and the pin.  This limited location 
+constraint, coupled with a cable-end contact that only impinged on one side of the pin, allowed for poor 
+contact in the event of a bent pin.  In this case, the unreliable transmission of gating signals could lead 
+to a shoot through and destruction of the IGBT, AEBM, and wire harness. 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-2
+CTLDP 216                   Revision #0                    14 December 2007 
+===== PAGE 19 =====
+Electrical Connector Guidelines for Controls and Power Electronics References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1
+CTLDP 216                   Revision #0                    14 December 2007 
+10. References 
+ 
+ 
+===== PAGE 20 =====
+Electrical Connector Guidelines for Controls and Power Electronics Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1
+CTLDP 216                   Revision #0                    14 December 2007 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Paul Schweitzer Product Life Technology Initial Draft 
+   
+   
+   
+ 
+ 
+===== PAGE 21 =====
+Electrical Connector Guidelines for Controls and Power Electronics Revisions 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1
+CTLDP 216                   Revision #0                    14 December 2007 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/14/2007 Schweitzer                
+Description: As Found Content Guide and Template 
+                  
+ 
+ 
+===== PAGE 22 =====
+Electrical Connector Guidelines for Controls and Power Electronics Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1
+CTLDP 216                   Revision #0                    14 December 2007 
+13. Recommendations 
+Future revisions of this document should include dev elopment in the areas / technologies excluded in 
+Section 1. Scope. 
+A separate DP addressing the techniques for assessi ng the hard-to-measure attributes of commodity 
+electronic components and modules and the manufacturers that manufacture and assemble them.
+===== PAGE 23 =====
+Electrical Connector Guidelines for Controls and Power Electronics Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1
+CTLDP 216                   Revision #0                    14 December 2007 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+    
+    
+    
+    
+ 

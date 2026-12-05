@@ -1,0 +1,1551 @@
+
+===== PAGE 1 =====
+g 
+GE ENERGY         DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 006 
+Factory NPI Test Process 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 2 =====
+Factory NPI Test Process TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+Attributes  
+DP TITLE: F ACTORY NPI TEST PROCESS 
+DP NUMBER: CTLDP  006 
+PLANNED/ISSUED DATE: 12/10/08                     REVISION 2  
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                              12/19/2008 
+APPROVING FM:  STEPHEN SULLIVAN                                                  12/19/2008 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY  
+DP AUTHOR:  JOHN COLE                                                                  12/19/2008 
+DP TEAM MEMBERS: ROBERT ARNOLD, DAVID TRAYHAN,DANIEL WAUGH,FRANK 
+BROOKS 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY U OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES-ES 
+SOFTWARE 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  PST COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  OIL & GAS INDUSTRIAL PLANT  ENERGY SERVICES-
+NETWORK RELIABILITY 
+PRODUCTS AND SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE U   
+GTI  OIL & GAS THERMODYN  HYDRO GENERATOR COE  
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  OIL & GAS CONMEC  AERO ENERGY PACKAGING U 
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING U JENBACHER  
+MATERIALS ENGINEERING  ES  W IND ENERGY U 
+PPSD(PPE)  ES - EER  HYBRID POWER GEN. 
+SYSTEMS 
+ 
+OIL & GAS  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+===== PAGE 3 =====
+Factory NPI Test Process TABLE OF CONTENTS 
+ 
+ 
+ 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+ 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+- TOLLGATE 
+ASSOCIATION: 
+    X X X X  
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+Factory NPI Test Process TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+TABLE OF CONTENTS
+1. Scope 1-1  
+2. Design Concept 2-1 
+2.1 Interfacing Components and Systems (Example Greenville Factory Test) 2-2  
+3. Identify Design Require ments and Criteria 3-1 
+3.1 Design Requirements 3-1 
+3.2 Testing Criteria 3-1 
+3.3 Top Level Controls CTQ’s for a successful factory test 3-2 
+4. Design Input 4-1 
+4.1 Test Planning 4-1 
+4.2 Test Point Fallback Positions 4-1 
+4.3 Communication Chain of Command 4-1 
+5. Design and Optimiza tion Procedures 5-1 
+5.1 Application Code Development 5-1 
+5.2 Trip Logic and Settings 5-1 
+5.3 Data Capture and Storage 5-1 
+5.4 Critical I/O Monitoring 5-2 
+5.5 Display Development 5-2 
+5.6 Identify Interface Requirements with other Components 5-2 
+5.7 Controls Team Roles & Responsibilities 5-4 
+6. Design Output 6-1 
+7. Design Verification, Validation, and Risk Assessment 7-1 
+7.1 Simulation 7-1 
+7.2 Checkout 7-1 
+8. Design Practice Checklist 8-1 
+9. Field Experiences/Lessons Learned 9-1 
+9.1 Field Experience/Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Recommendations for future study or work. 13-1 
+14. Appendices 14-1 
+14.1 Test Plan 14-1 
+14.2 Change Control Process 14-4 
+14.3 Chain of Command 14-5 
+14.4 Control and Protections Setti ngs (not all inclusive) 14-6 
+14.5 Shutdown and Trip Summary Diagram 14-7 
+14.6 Data Historian List (not all inclusive) 14-8 
+14.7 Critical IO Monitoring 14-10 
+14.8 Engineering Test Display 14-12 
+14.9 Engineering Test Instruction (MLI 0203) 14-13 
+===== PAGE 5 =====
+Factory NPI Test Process TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+List of Figures 
+Figure 1:  Interfacing Components and Systems (Example Greenville Factory Test) 
+Figure 2:  Mark VI Communications Network Example 
+List of Tables 
+Table 1:  Design Outputs and Documentation Methods  
+Table 2:  Summary of Checkout Tasks 
+List of Equations 
+None developed for this Design Practice 
+ 
+===== PAGE 6 =====
+Factory NPI Test Process SCOPE 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+1. Scope 
+The intent of this design practice is to provide a foundation of procedures and methods for 
+development of the controls data acquisition and software for NPI heavy-duty gas turbines 
+Prototype Factory Test.  The goal is to drive consistent methodologies to ensure process 
+standardization based on lessons learned from previous tests of the H and FB technology. The 
+scope of this design practice is limited to test stand facilities that are built and functional.  
+Included within the document is a checklist to identify task owners and assist in monitoring the 
+status of the controls development progress.   
+===== PAGE 7 =====
+Factory NPI Test Process CONCEPT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+2. Design Concept 
+The procedures and methods out lined in this design practi ce should be followed whenever 
+control system development is requi red for prototype factory testing. This will ensure that all 
+requirements impacting control system design are communicated between the program and 
+engineering teams in a timely manner as required to suppor t a robust control development 
+process.  
+Communication and documentation are key factors to a successful requirements definition 
+process. The controls and engin eering teams must agree on interp retation of requirements as 
+well as the control strategy utilized to meet t he requirements.  Docum entation of the agreed 
+upon requirements is needed in order to ensure requirements are not overlooked or violated. 
+The overall process should include the following: 
+• Identify resources from engineering and program managem ent who will define and 
+document the overall program scope, schedule, program CTQ’s 
+• Program leader needs to define the communication chain of command 
+• Controls leader needs to identify a validation plan, which will includ e development of a 
+simulation platform and checkout plan for IO, communication and functional validation 
+• Controls leader needs to develop operational display with the capability to perform 
+specific engineering test 
+• Controls leader needs to develop planning fo r data acquisition and  storage for engine 
+controls parameters 
+• Controls engineering should document critical control and protection setting for 
+engineering team signoff and as instruction for the operations team 
+• Control engineering should document lesson leant for subsequent NPI tests 
+• Controls engineering should archive all design work for subsequent NPI tests 
+ 
+===== PAGE 8 =====
+Factory NPI Test Process CONCEPT 
+2.1 Interfacing Components and Systems  
+Figure 1:  Interfacing Components and Systems (Example Greenville Factory Test) 
+Stairs
+Stairs
+Stairs
+Restrooms
+Conference
+Area
+*
+* 6
+*
+*1
+1
+*1*2*3
+*3
+4
+Closet
+Mark
+6
+MCC Lube Oil
+Skid
+Gas
+Module
+Skid
+Clearance Control (H
+machine)
+7FB
+fans for
+H
+Overhead
+compartment
+cooling fans
+Inlet Starting
+Means
+Exhaust
+Exhaust
+Frame
+Blowers
+Gas Fuel
+Conditioning
+Skid
+Liquid
+Forwarding Skid
+Facility Heat Facility Heat
+First Floor of Test Stand 8
+Stairs
+Stairs
+Stairs
+7FB Inlet Starting
+Means
+Gas Fuel
+Conditioning
+Skid
+Facility Heat Facility Heat
+Second Floor of Test Stand 8
+Oscilliscopes
+SCANI
+Valve I/O
+Rack
+Closet
+TableTableRack  *1
+     
+* Computer or DAS
+1 HMI
+2 Bentley-Nevada
+3 ADRE
+4 Test DAS
+5 HP System
+6 Simulator
+*5
+ LEGEND
+DC Batteries
+MezzanineMark VI I/O
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 9 =====
+Factory NPI Test Process REQUIREMENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+3. Identify Design Requirements and Criteria 
+3.1 Design Requirements 
+Typically, in the months preceding factory testing conceptual test plans are generated by the 
+engineering teams based on the product line mission and CTQs.  The test director (Program 
+Manager) assembles the test requirements and conducts reviews with the core engineering 
+teams.  Once all tests requirements have been reviewed and approved the test director 
+commences the test plan development process.   If the scope of the test plan incorporates off 
+nominal operation the development of custom controls software may be required.  The control 
+software/hardware requirements should be clearly defined utilizing CTLDP016 - Controls 
+Requirements Process Design Practice.  The test plan is inherently dynamic and therefore 
+requires monitoring in the event that modifications could impact the operation of the unit.  A 
+change control process should be developed to address this issue with concurrence of the test 
+director.  Any modifications made during testing should be logged by the controls lead and test 
+director.  Also, during the test planning the controls team should identify the control tuning 
+processes and procedures that will be occurring and it should be made clear that these tuning 
+changes should not affect the fundamental operability of the engine. 
+3.2 Testing Criteria 
+From previous test experience, the following criteria has been defined to permit No load testing: 
+1. Control system shall be fully func tional with all designed redundancy enabled 
+2. Primary sub-systems oper ational and in good order 
+3. No emergency or protective systems activated 
+The engineering team should define the detailed test criteria during the test design phase.  
+For Example: Complete Sequence: 
+1. Emergency Lube Oil pump not on 
+2. Speed is at 14HS - operating speed 
+3. One QA pump is on (L52QA) 
+4. One hydraulic pump is on (L52HQ) 
+5. Speed stability (withi n 0.2% of rating) 
+Once complete sequence is reached, the unit is on speed control, and manual speed control is 
+available.  The engine will typically continue to operate as such while thermal and vibration 
+stability are achieved within the defined limits: (rotor dynamic owns these criteria which may 
+different by frame size) 
+===== PAGE 10 =====
+Factory NPI Test Process REQUIREMENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP 006               Revision 2                19 December 2008 
+Example of 9FB Stability Criteria 
+1. Minimum of 235 records @ 35 sec/record = 137 minutes 
+2. Thermal stability if (Wheel space Delta T/Time) < 5 Deg/15 Min 
+3. Vibration stability if: 
+Seismics < 0.2 in/sec for 15 min 
+Bentlys < 0.2 mils for 15 min 
+3.3 Top Level Controls CTQ’s for a successful factory test 
+• Test Production Software Ready by Task 
+• Completion of FSNL Major Test Objectives with zero unplanned events 
+• Zero Unintentional Controls Trips  
+• Limited Operational Hours 
+ 
+===== PAGE 11 =====
+Factory NPI Test Process INPUTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+4. Design Input 
+4.1 Test Planning 
+As a primary input to the controls team the product line mission and test characterization 
+requirement need to be provided to controls.  Detailing the sequence of test points that will be 
+performed as part of the engine characterization is essential information for controls validation 
+as the software must be capable of successfully executing the test sequence.  Either the 
+program manager or test director should define the controls deliverables and schedule to 
+support the engine characterization.   
+4.2 Test Point Fallback Positions 
+When designing the controls it is critical to understand the fallback positions (or safe havens) for 
+each of the different test points.  The engineering groups (i.e. rotor dynamics, compressor aero, 
+turbine, etc.) should provide these along with decision trees as guidance to the test director and 
+controls team on how to operate the engine during a specific test if an issue arises.  The 
+controls may be modified to design a mechanism to return the engine to nominal operation. 
+For the 9FB FSNL the fallback positions are defined as: 
+• Rated speed, nominal vanes, and compressor bleeds closed. 
+• During off speed operation return to nominal speed can be performed at 1, 2 or 5 rpm/sec 
+• During off schedule IGV, return too nominal at 0.5 deg/sec  
+• Initiate normal fired shutdown, or trip to cutoff fuel at any time per the test directors’ 
+request 
+4.3 Communication Chain of Command 
+To ensure that critical decisions can be made without incident it is essential that the chain of 
+command be defined prior to test.  The test director should be primary contact to which all test 
+leaders communicate through.  Reference Appendix 14.3 for an example of the chain of 
+command for the 9FB FSNL test. 
+ 
+===== PAGE 12 =====
+Factory NPI Test Process OPTIMIZATOIN PROCEDURES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-1 
+CTLDP 006               Revision 2                19 December 2008 
+5. Design and Optimization Procedures 
+5.1 Application Code Development 
+As stated earlier it may become apparent that operation of the unit cannot be achieved with the 
+nominal control logic.   When this occurs modifications will need to be made, simulated and 
+reviewed with the core engineering teams.  This consists of special test sequencing to assist in 
+completion of the test program.   
+For example, to perform off nominal IGV testing, manual control of the IGV must be selected.  
+Once that is complete the operator can position the IGVs by entering a set point on the display.  
+As required during the review process of the test plan there is a need to ensure that the default 
+IGV limits are suitable for the test.  The CTQ placed on controls specifies that no alarms are 
+generated and no trips are  initiated during the test excursion and if required the appropriate 
+limits should be moved, if approved by controls, test director and chief engineer, such that the 
+test can be performed satisfactorily.  As such, two other modifications were specifically made for 
+the 9FB to the IGV control, the first allows the control engineer to select a different part speed 
+IGV schedule (to be used during different starts) and the second will hold IGVs constant at a 
+desired position during a speed excursion. (I.e. any IGV excursion beyond the IGV corrected 
+speed schedule – requires Chief Engineer approval) 
+Modifications may also be required to allow off design speed operation.  A push-button that 
+enables speed excursions is provided on the engineering test display.    The IGVs are required 
+to be in manual to initiate the speed sweep test sequence.  The controls should be monitored to 
+ensure that all testing criteria permissive are met and there are no potential trip or shutdown 
+scenarios.   The specific test sequence for speed excursions should maneuver the low speed 
+stop to a point less than the lowest test point speed. For high-speed excursions the high-speed 
+stop constant should be moved.  Furthermore, the allowable rates for the speed excursion are 
+selectable from the engineering test display, these rates are typically 1, 2 and 5 rpm/sec.  For 
+the 9FB test a pushbutton was added to allow a single button action initiating back to nominal 
+speed if any unforeseen circumstance arose. 
+5.2 Trip Logic and Settings 
+Definition of the control and protective settings to the core engineering teams should be 
+provided as part of the Tollgate 5/6 and Red Flag Review for the FSNL test. The appropriate 
+system owners should understand the settings and provide comment as to the accuracy of the 
+settings.  Reference Appendix 14.4 for an example. 
+5.3 Data Capture and Storage 
+Typically, the Data Historian is used to store the once per second data and Turbine control trend 
+capability is used to capture the frame rate data set.  This list of turbine control parameters 
+along with the data sample rates should be presented to the core engineering team to ensure 
+the data content and capture rate are sufficient for analysis trouble-shooting.  If the engineering 
+teams specify a requirement for continual high-speed data capture the controls team needs to 
+review the storage capability of the historian equipment.  Based on that evaluation, additional 
+===== PAGE 13 =====
+Factory NPI Test Process OPTIMIZATOIN PROCEDURES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP 006               Revision 2                19 December 2008 
+hardware may be required to meet the engineering team needs.  Furthermore, it is also 
+recommended that the storage capability be duplicated to provide a means of redundancy of the 
+data capture system.  An individual on the controls test team should be assigned the task of 
+archiving all test data including alarms in a central location and recording that information on 
+some type of digital media to be maintained by the test stand team. Reference Appendix 14.6 
+for an example list of data historian points. 
+5.4 Critical I/O Monitoring 
+The critical I/O is predefined list of IO that should be checked prior to a test run to ensure all 
+device critical to control and protection are still functioning. These items should also be 
+periodically monitored during the test to ensure that no faults have occurred.  Reference 
+Appendix 14.7 for an example.  
+5.5 Display Development 
+The typical HMI configuration for a prototype test should allow for additional monitoring to 
+enable the controls engineer to fully support the test.  Any additional HMIs’ should be fully 
+capable of issuing commands and acknowledging alarms as well as providing and interface into 
+the application code using the Control System Toolbox.  Furthermore, these PCs should be 
+capable of supporting 2 NIC card one residing on the UDH and the other on the PDH.  
+Reference Appendix 14.8 for an example. 
+5.6 Identify Interface Requirements with other Components 
+The primary communication is through the dedicated I/O cards, however during prototype 
+testing, communications between test operations, and gas turbine techology lab are required.  
+The graphic below provides an example of the communcations network. 
+===== PAGE 14 =====
+Factory NPI Test Process OPTIMIZATOIN PROCEDURES 
+Figure 2:  Mark VI Communications Network Example 
+Mark VI
+Stall Precursor PC (7FB)
+ٛAnalog Outs
+ٛ4 points sent
+ٛContinuous 
+Communication
+GTTL System
+ٛModbus Interface
+ٛMark VI is passive, 
+communication governed 
+by queryGreenville DAS
+ٛAnalog Signals
+ٛContinuous 
+Communication Backup Data Historian
+ٛRedundant HMI
+Time Synch
+ٛMaster Time Provided 
+from GTTL
+Mark VI Historian
+ٛ1 second resolution
+ٛ200+ points logged
+ٛData logged continuously
+Mark VI Toolbox Trenders
+ٛ1 sec resolution-typical
+ٛ~20 points per trender
+ٛData logged continuously
+ 
+ 
+Modbus typically is used to communicate slow data (1Hz and slower) from the Turbine control 
+HMI to the HP data acquisition system, which is the system used to record the prototype 
+instrumentation.  This way a single system can be used to capture all data during the test.  To 
+setup Modbus, create F:\IO_PORTS.DAT to define your Modbus port and Modbus slave. You 
+can find a template in G:\DATA. In your CIMPLICITY project workbench, select 
+Project/Properties and check the TCI MODBUS option. This will create a CimMod.dat file in your 
+project data directory.  Add the signals you want to the CimMod.dat file. Include High/Low limits 
+for your analog signals.   The signals to be sent over Modbus should be defined by the 
+engineering team of each system and coordinated from the test director as part of the pretest 
+planning process. 
+Modbus data transfers can occur over an RS-232 cable or Cat5/6 Ethernet cable depending on 
+which system is being utilized. 
+**NOTE Modbus high and low limits must encompass the full output range for all signals. For 
+example a failed thermocouple may output -273 deg F, therefore the range should be –300 to 
+1000 deg F.  Incorrectly scaling the limits could potentially halt the modbus communication if 
+any signal on the list exceeds its defined limits. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 15 =====
+Factory NPI Test Process OPTIMIZATOIN PROCEDURES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-4 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+5.7 Controls Team Roles & Responsibilities 
+Lead Control Engineer – interface with test director and other engineering leads 
+Simulation & Modeling Engineer – develop model and simulation platform, prepare HMIs, 
+responsible for data acquisition and storage 
+Control Software Engineer #1 & #2 – perform test runs on simulation, monitoring and tuning 
+during test program, software change modification implementation 
+Controls Hardware Engineer – monitor control system hardware diagnostics and overall 
+functionality 
+===== PAGE 16 =====
+Factory NPI Test Process VERIFY, VALIDATE, ASSESS RISK 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+6. Design Output 
+Table 1:  Design Outputs and Documentation Methods 
+Output Documentation 
+Method 
+DP Section 
+Reference 
+Application Software (modifications made 
+to enable test plan execution) 
+e-DRB Article 5.1 
+Critical Control and Protection Settings e-DRB Article 5.2, 14.4 
+Shutdown and Trip Summary Diagram e-DRB Article 5.2, 14.5 
+Data Acquisition System e-DRB Article 5.3, 14.6, 14.7 
+Displays e-DRB Article 5.5, 14.8 
+Controls Test Plan Input e-DRB Article 4.1, 14.1 
+Short form control specification MLI-203 Dart - MLI-203      
+(TIMES Activity) 
+14.9 
+Lessons Learned (Post Test) e-DRB Article 9.1, 13 
+ 
+ 
+===== PAGE 17 =====
+NPI Factory Test Design Practice VERIFY, VALIDATE, ASSESS RISK 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-1 
+CTLDP 006               Revision 2                19 December 2008 
+7. Design Verification, Validation, and Risk Assessment 
+7.1 Simulation 
+Design verification and validation is obtained by executing the test plan program in detail on the 
+simulation platform.   
+Performing this exercise will identify: 
+• Alarms that may be annunciated during the test plan 
+• Constants that may need adjusting to perform the test plan 
+• Test maneuvers that require multiple steps in a specific sequence 
+A detailed record for each of these items should be generated to assist in actual test execution.   
+If time permits developing process flow diagrams detailing these items can be of assistance. 
+Performing the simulation per test plan could expose gaps in the application code due to the test 
+sequence, which could result in undesirable operation.  If simulation runs result in undesirable 
+operation, a review with the core engineering team and program manager should be held to 
+modify the test planning. 
+An on-site simulation platform should be made available to familiarize the operators on the 
+engine characterization test sequences.  The simulation will also provide a means for the 
+controls team to test any modifications that may arise during the actual test runs prior to 
+implementation on the engine control. 
+7.2 Checkout 
+Prior to actual turbine testing the controls team requests a period of 5 days to perform some 
+final verification on critical system functionality. 
+3 Major Areas of concern: 
+•Turbine control Configuration and Setup 
+•Critical I/O and Protections Checked 
+•I/O and Hardware Checked 
+Table 2:  Summary of Checkout Tasks 
+===== PAGE 18 =====
+NPI Factory Test Design Practice VERIFY, VALIDATE, ASSESS RISK 
+Category
+No. of
+tests Nature of tests Key modifications performed
+Critical I/O Loop Checks 12 - verify key TC's with heat gun
+- verify gap settings and key device calibrations
+System Checkouts 7 - verify proper operation of key/modified systems
+Calibrations 6 - v erify/perform calibration of IGV, gas v alv es, torque conv erter 
+feedback
+- verify critical protection settings
+- emergency overspeed function tested with signal generator
+- calibrated IGV system
+- calibrate Servo Control Valves
+Communications Testing 5 - verify proper functionality of Historian, backup data historian
+- verify analog outputs to DAS
+- v erify Modbus signal interface with GTTL
+- verify mandatory instrumentation list
+Software Testing 5 - test operator screens
+- setup and verify simulator
+Mark VI Hardware Testing 5 - verify time synchronization
+- diagnostic and ground checks
+- noise tests
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-2 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 19 =====
+Factory NPI Test Process CHECKLIST 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 
+8. Design Practice Checklist 
+The primary objective of this design practice is to provide a foundation of what information is 
+required prior to performing an NPI Prototype Factory Test on heavy-duty gas turbines.  The 
+intent is to drive consistent methodologies to ensure process standardization based on lessons 
+learned from previous tests. Included within the document is a checklist to assist in monitoring 
+the status of the major information requirements and examples from the 9FB factory test. 
+DEFINE               Status  Owner  
+Product Line Mission and Test Requirements     
+ 
+Identify Controls Scope       
+ 
+Define Resources Needs 
+ Controls Personnel Identified     
+ Test Director Identified      
+ Operations Personnel Identified     
+ Facility Leader Identified      
+ 
+Define Schedule for Deliverables      
+Chain of Command Identified       
+MEASURE/ANALYSE/DESIGN 
+Simulation 
+ Model Created       
+ Controls Transition Points Identified    
+ Operator Training Plan      
+ Software Modification Validation Plan    
+ 
+Software  
+ Change Control Process Developed    
+ Test Procedure Identified     
+ Test Data Archival Plan Identified     
+Data Capture Plan       
+ Trends Generated      
+ Historian List Developed      
+Data processing plan       
+MLI 0203 published       
+Control Specification Published      
+ 
+Displays Developed 
+Operations (control, monitoring, test)     
+Engineering (limit adjustments, test)      
+OPTIMIZE 
+Test Plan Validation         
+ 
+Control & Protection Setting Identified by System Owners    
+VALIDATE 
+Controls Checkout Plan 
+ Critical IO functionality      
+ Calibrations       
+ System Checkouts      
+ Communication Checkout 
+  Time Synchronization     
+  Network functionality     
+  Modbus/Hardwire Interfaces to external systems  
+ TCP Hardware & Diagnostic Checks    
+ Post Checkout Documentation     
+POST TEST DELIVERABLES 
+Identify Lessons Learned & Mitigation Plans     
+Generate Post Test Controls Report      
+Archive all relevant documentation utilized to fulfill process    
+ 
+===== PAGE 20 =====
+Factory NPI Test Process FIELD EXPERIENCE & LESSONS LEARNED 
+9. Field Experiences/Lessons Learned 
+9.1 Field Experience/Lessons Learned 
+Below are lessons learned for the 7H FSNL II and 7FB Factory testing 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-1 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 21 =====
+Factory NPI Test Process REFERENCES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+10-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+10. References 
+CTLDP002 – Controls Software Development Process 
+CTLDP016 – Control System Requirements Process 
+DS_ml2031 – ML 203 – Controls Instruction to Factory Test Implementation Design Standard 
+===== PAGE 22 =====
+Factory NPI Test Process CONTRIBUTORS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP 006               Revision 2                19 December 2008 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+D. Trayhan ASE Initial Release Content, Draft Review 
+F. Brook Jr. C&PE COE Initial Release Content, Draft Review 
+D. Waugh C&PE COE Initial Release Content, Draft Review 
+B. Sweet C&PE COE Final Approval Review 
+E. Butterfield C&PE COE Final Approval Review 
+R. Doyle C&PE COE Final Approval Review 
+===== PAGE 23 =====
+Factory NPI Test Process REVISION HISTORY 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 10/4/2004 Vince Futia D P  R o a d m a p                
+Description:  Original issue 
+1 11/10/2005 Rob Arnold DP Quality Plan 
+Review 
+     X   X   X  X X  
+Description:  Revision to incorporate comments resulting from DP Quality Plan review of this document. 
+2 12/19/2008 John Cole ISO revision date            X   
+Description: Re-affirmed by John Cole and Joe Law 5nov08 phone call 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 24 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+13. Recommendations 
+13.1 Recommendations for future study or work 
+This design practice is not thought to require revision within the near term.  If there are lessons 
+learned or experience that would impact the process described in this document, they should be 
+captured in Post Test lessons learned and retained in eDRB per Section 6 of this document and 
+referenced in the DP revision request process of eDP. 
+ 
+===== PAGE 25 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP 006               Revision 2                19 December 2008 
+ 
+14. Appendices 
+14.1 Test Plan 
+TP Event 
+Nm 
+(rpm) 
+Nc (rpm) IGV TJR Fired Total
+  
+Configuration 
+- overspeed limit > 105% Nm (nominal = 107% Nm) --  -- -- -- -- 
+  Fuel Gas Valve Check 0  nom -- -- -- 
+  Lube Oil Startup 0  nom -- -- -- 
+2010 go to turning gear @ 3 rpm (2 hours prior to start) >  nom -- -- 120 
+2020 stabilize and perform system checks 3  nom -- -- 60 
+  * Probe Calibrations and Dry Fire Test *    -- -- -- 
+  disable spark plugs 3  nom -- -- 0 
+  
+accel to 500 rpm 
+perform Clearance Probe Calibration 500 -- nom -- -- 15 
+2030 
+accel to purge speed (750 rpm) and hold for 10 minutes  
+perform system and instrumentation checks 
+record SSDP @ 7 min stabilization 
+ensure rotor vibration < 0.7 mils and 0.10 in/sec > -- nom -- -- 15 
+2040 perform Light Probe calibration 700 -- nom -- -- 0 
+  enable spark plugs 700 -- nom -- -- 0 
+2080 
+decel to nominal firing speed at 14% Nm; set hold speed for 60 seconds;  
+perform nominal rate start  - 100% N with IGVs set to open at 80% Nc (not 
+nominal schedule); compressor bleeds close at 100% N > -- 55 A02 10 10 
+2090 
+stabilize at 100% N and perform system checks 
+record SSDP @ 7 min stabilization 
+hold until thermally stable per Rotor Dynamics 3000 -- 55 A02 240 240 
+  Ensure IGVs at FSNL ISO Day - 55 deg; compressor bleed closed 3000 -- 55 F02 5 5 
+2100 Stress Survey 100% - 94% - 106% - 100% > -- 55 F02 10 10 
+  Open IGVs to 86 deg 3000 -- > F02 5 5 
+2110 Stress Survey 100% - 94% - 106% - 100% > -- 86 F02 10 10 
+  Open IGVs to 87.5 deg 3000 -- > F02 5 5 
+2120 Stress Survey 100% - 94% - 106% - 100% > -- 87.5 F02 10 10 
+  * Performance Calibration * -- -- -- P02 -- -- 
+===== PAGE 26 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-2 
+CTLDP 006               Revision 2                19 December 2008 
+TP Event 
+Nm 
+(rpm) 
+Nc (rpm) IGV TJR Fired Total
+  
+Set Nc / IGV as requested and record steady state data.  Performance engineer 
+will monitor instrumentation and request data points.   -- -- -- -- -- -- 
+2200 SSDP - 100% Nc, 87.5 IGV  3000 87.5 P02 10 10 
+2205 SSDP - 105% Nc, 87.5 IGV  3000 87.5 P02 10 10 
+2210 SSDP - 95% Nc, 87.5 IGV  2850 87.5 P02 10 10 
+2215 SSDP - 95% Nc, 86 IGV  2850 86 P02 10 10 
+2220 SSDP - 97.5% Nc, 86 IGV  2925 86 P02 10 10 
+2225 SSDP - 100% Nc, 86 IGV  3000 86 P02 10 10 
+2230 SSDP - 102.5% Nc, 86 IGV  3075 86 P02 10 10 
+2235 SSDP - 105% Nc, 86 IGV  3150 86 P02 10 10 
+2240 SSDP - 105% Nc, 84 IGV  3150 84 P02 10 10 
+2245 SSDP - 102.5% Nc, 84 IGV  3075 84 P02 10 10 
+2250 SSDP - 100% Nc, 84 IGV  3000 84 P02 10 10 
+2255 SSDP - 97.5% Nc, 84 IGV  2925 84 P02 10 10 
+2260 SSDP - 95% Nc, 84 IGV  2850 84 P02 10 10 
+2265 SSDP - 100% Nc, 82 IGV  3000 82 P02 10 10 
+2270 SSDP - 100% Nc, 78 IGV  3000 78 P02 10 10 
+2275 SSDP - 105% Nc, 78 IGV  3150 78 P02 10 10 
+2280 SSDP - 95% Nc, 78 IGV  2850 78 P02 10 10 
+2285 SSDP - 100% Nc, 68 IGV  3000 68 P02 10 10 
+2290 SSDP - 100% Nc, 58 IGV  3000 58 P02 10 10 
+2295 SSDP - 105% Nc, 58 IGV  3150 58 P02 10 10 
+2300 SSDP - 95% Nc, 58 IGV  2850 58 P02 10 10 
+2305 SSDP - 100% Nc, 48 IGV  3000 48 P02 10 10 
+2310 SSDP - 105% Nc, 48 IGV  3150 48 P02 10 10 
+2315 SSDP - 95% Nc, 48 IGV  2850 48 P02 10 10 
+2320 SSDP - 100% Nc, 43.5 IGV  3000 43.5 P02 10 10 
+  * End Performance Calibration *  -- -- -- -- -- 
+  * Combustion Can Shutdown for Bucket Response * -- -- -- -- -- -- 
+===== PAGE 27 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-3 
+CTLDP 006               Revision 2                19 December 2008 
+TP Event 
+Nm 
+(rpm) 
+Nc (rpm) IGV TJR Fired Total
+2400 Perform control setup to allow operation with 1 combustion can shutdown 3000 TBD H04 15 15 -- 
+2410 Shutdown 1 combustion can using TS8 control valve 3000 TBD H04 1 1 -- 
+  Confirm can shutoff, perform shutdown in 2500 3000 TBD H04 0 0 -- 
+  * Shutdown * -- -- -- -- -- -- 
+2500 Perform normal shutdown; trip if bucket response is high < nom F01 5 5 -- 
+  decel to turning gear @ 3 rpm 3 --  F01 -- 5 
+2600 
+remain on turning gear 24 hours minimum; perform 500 rpm speed spike every 2 
+hrs while recording GTTL static system (cooldown data and clearance probes 
+required) 
+GTTL scan rate = 1 sample / 2 minutes during turning gear operation 0 --  F01 -- 1440
+2610 after 24 hours on TG, crank to cool at 750 rpm        
+           
+  Total      566 2200
+ 
+===== PAGE 28 =====
+Factory NPI Test Process APPENDICES 
+14.2 Change Control Process 
+Modifications Between Test Runs Process Map 
+Operability
+Issues Identified 
+during test
+Done
+Implement on TS8
+@T-2 hrs to test
+Test Team defines  
+operational 
+changes
+Keep test plan and 
+control as defined
+Done
+No
+Yes
+Controls 
+representative 
+identifies 
+modification 
+feasibility
+Test director/
+CEO signoff 
+@T-6 hrs to test
+Software 
+development and 
+verification
+Controls issues 
+identifiedYES
+NO
+ 
+Controls Limits Modification Process 
+Controls limit 
+changes identified 
+during test 
+Done
+Controls 
+implements on 
+TS8
+Test Team defines  
+limit change
+Keep test plan and 
+control as defined
+Done
+No
+Yes Test director & CE 
+signoff permit change
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-4 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 29 =====
+Factory NPI Test Process APPENDICES 
+14.3 Chain of Command 
+Rotor Dynamics
+Carlos Silva
+Mark VI Controls
+Vince Futia
+Accessories
+Jim den Outer
+Comp Aero
+Tim Dejoris
+HGP Aero
+Ray Wedlake
+GT Test Director
+Leslie Miller
+Test Operator
+1st David Sisk
+2nd Jimmy Childers
+3rd Richard Bruce
+Test Facility Lead
+Doug Moody
+Operations Leader
+Rick Hopf
+Data System Spec
+Ken Brown
+Controls Spec
+Kevin Gilstrap
+Planner
+Brad Masters
+Instrument Tech
+Mark Caldwell
+HGP Airfoils
+Jim Vehr
+Combustion
+Fred Setzer
+Comp Mech
+John Memmer
+HGP Mech
+Greg Crum
+Rotor
+Ray Lecuyer
+GTTL
+David Gontz
+On Base
+Ed Cummings
+Performance
+Chip Jordan
+Control Room
+Data Room
+Steve Wassynger
+Mark Husak
+Clearances
+Al McCallum
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-5 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 30 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-6 
+CTLDP 006               Revision 2                19 December 2008 
+14.4 Control and Protections Settings (not all inclusive) 
+PROTECTIVE 
+FUNCTION DETECTION METHOD PROTECTIVE 
+ACTION LOGIC DESCRIPTION ACTION SETPOINT CONTROL 
+CONSTANT
+Vibration Seismic Detectors - (2) per 
+bearing.  Alarm 
+Alarm when any detector 
+measures vibration above alarm 
+level 
+Alarm Level = 0.5 "/sec  LK39VA1,2,
+4,5 
+    Fired Shutdown
+Initiate shutdown when any 
+detector measures vibration above 
+shutdown level + any above alarm 
+level 
+Shutdown Level = 1.0 
+"/sec  
+LK39VSD1,
+2,4,5 
+    Trip 
+Initiate trip when any detector 
+measures vibration above trip level 
++ any above alarm level 
+Trip Level = 1.0 "/sec  LK39VT1,2,
+4,5 
+Loss of 
+Vibration 
+Protection 
+Seismic Detectors - (2) per 
+bearing.  Shutdown 
+Alarm and shutdown when both 
+detectors on a bearing are 
+disabled 
+Shutdown  Logic 
+Over 
+temperature 
+Exhaust Temperature - (27) 
+thermocouples.  
+Runback 
+Alarm 
+Alarm when exhaust temperature 
+above control set point by the 
+alarm offset 
+Alarm = 25 deg F TTKOT3 
+    Alarm 
+Trip when exhaust temperature 
+above control set point by trip 
+offset 
+Trip = 40 deg F TTKOT2 
+    Trip Trip when exhaust temperature 
+above trip level Trip Level = 1240 deg F TTKOT1 
+GT Exhaust 
+Open 
+Thermocouple 
+Trip 
+Exhaust Temperature - (27) 
+thermocouples. Trip 
+Trip if average temperature is 
+pulled down less than set point by 
+failed TCs 
+<250 deg F TTKXM4 
+Manual E-STOP Pushbuttons (7) Trip Manual Trip Trip Logic 
+Overspeed Primary speed detectors - (3). Primary OS Trip Trip when median selected speed 
+is above FSNL trip level 
+FSNL Trip Level = 107%, 
+Moved to 114.5 to 
+accommodate 114% 
+Speed Sweeps - ONLY 
+DURING SPEED 
+SWEEPS, THEN SET 
+BACK TO PROTECT 
+TNKHOS 
+   Emergency speed detectors 
+- (3) 
+Emergency OS 
+Trip 
+Trip when median selected speed 
+is above Emergency trip level 
+FSNL Trip Level = 107%, 
+Moved to 114.5 to 
+accommodate 114% 
+Speed Sweeps - ONLY 
+DURING SPEED 
+SWEEPS, THEN SET 
+BACK TO PROTECT 
+TNKHOS 
+ 
+===== PAGE 31 =====
+Factory NPI Test Process APPENDICES 
+14.5 Shutdown and Trip Summary Diagram 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-7 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 32 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-8 
+CTLDP 006               Revision 2                19 December 2008 
+14.6 Data Historian List (not all inclusive) 
+SIGNAL DESCRIPTION SIGNAL DESCRIPTION 
+FB9\88CRMW  Cranking Motor Output FB9\FSRACC  FSR:  Acceleration Control 
+FB9\AFPAP  Barometric Pressure Transducer 96AP FB9\FSRG1OUT PM1 Gas Control Valve Servo Command 
+FB9\AFPAP1A  Ambient Barometric Pressure Transducer [96AP-1A] FB9\FSRMAN  FSR:  Manual Control 
+FB9\AFPAP1B  Ambient Barometric Pressure Transducer [96AP-1B] FB9\FSRMAX  Max Fuel Reference 
+FB9\AFPAP1C  Ambient  Barometric Pressure Transducer [96AP-1C] FB9\FSRMIN  FSR:  Minimum 
+FB9\AFPBD  Compressor Bell Mouth Diff. Pressure [96BD-1] FB9\FSRMINN  FSRMIN @ Shutdown Speed 
+FB9\AFPCS  Inlet System Total Diff. Pressure Transd. 96CS-1 FB9\FSRN  Speed Control Fuel Stroke Reference 
+FB9\AFQ Compressore Inlet Air Mass Flow FB9\FSRSD  Shutdown FSR Signal 
+FB9\BB1  Vibration Sensor - Turbine #1 Brg [39V-1A] FB9\FSRSU  FSR:  Startup Control 
+FB9\BB10  Vibration Sensor - 88CR Aft Horz [39V-CRAFT-H] FB9\FSRT  Temperature Control Fuel Stroke Reference 
+FB9\BB11  Vibration Sensor - 88CR Fwd Vert [39V-CRFWD-V] FB9\FTG  Fuel gas temperature 
+FB9\BB12  Vibration Sensor - 88CR Fwd Horz [39V-CRFWD-H] FB9\L20VG1X  Gas Fuel Vent Valve Command 
+FB9\BB2  Vibration Sensor - Turbine #1 Brg [39V-1B] FB9\L30CSURG COMPRESSOR STALL DETECTED 
+FB9\BB4 Vibration Sensor - Turbine #2 Brg [39V-2A] FB9\L30SPA  COMBUSTION TROUBLE 
+FB9\BB5  Vibration Sensor - Turbine #2 Brg [39V-2A] FB9\L30SPT  
+HIGH EXHAUST TEMPERATURE SPREAD 
+TRIP 
+FB9\BB7  Max Starting Means Vibration FB9\L30TXA  Overtemperature Alarm 
+FB9\BB8  Max Starting Means Vibration FB9\L33CB1O  
+(20CB-1) COMPRESSOR BLEED VALVE 
+LIMIT SWITCH 
+FB9\BB9  Max Starting Means Vibration FB9\L33CB2O  
+(20CB-2) COMPRESSOR BLEED VALVE 
+LIMIT SWITCH 
+FB9\BT_TQR_1 Torque Converter Radial Bearing Temp #1 FB9\L33CB3O  
+(20CB-3) COMPRESSOR BLEED VALVE 
+LIMIT SWITCH 
+FB9\BT_TQR_2 Torque Converter Radial Bearing Temp #2 FB9\L33CB4O  
+(20CB-4) COMPRESSOR BLEED VALVE 
+LIMIT SWITCH 
+FB9\BT_TQT_1 Torque Converter Thrust Bearing Temp#1 FB9\L39VS11  BENTLY NEVADA MONITOR HIGH DANGER
+FB9\BT_TQT_2 Torque Converter Thrust Bearing Temp#2 FB9\L39VS12  BENTLY NEVADA MONITOR HIGH DANGER
+FB9\BTJ1_1  Bearing Metal Temp - Turbine Bearing #1 FB9\L39VS21  BENTLY NEVADA MONITOR HIGH DANGER
+FB9\BTJ1_1B  Bearing  Metal Temp - Thrust Active FB9\L39VS22  BENTLY NEVADA MONITOR HIGH DANGER
+===== PAGE 33 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-9 
+CTLDP 006               Revision 2                19 December 2008 
+SIGNAL DESCRIPTION SIGNAL DESCRIPTION 
+FB9\BTJ1_2  Bearing Metal Temp - Turbine Bearing #1 FB9\LPTBH  Lube Oil Bearing Header Pressure 
+FB9\BTJ1_2B  Bearing Metal Temp Journal #2 FB9\LTB1D  #1 Turb Journal Brg  Drain Temperature 
+FB9\BTJ2_1  Bearing Metal Temp - Turbine Bearing #2 FB9\LTB2D  #2 Turb Journal Brg  Drain Temperature 
+FB9\BTJ2_2  Bearing Metal Temp - Turbine Bearing #2 FB9\LTTCD Torque Converter Drain Temperature 
+FB9\BTJ2_2B  Bearing Metal Temp Journal #2 FB9\LTTH1  Median LO Header Temperature 
+FB9\BTTA1_14A  BRG METAL TC #14A - THRUST ACTIVE FB9\LTTH1A  Lube Oil Header Thermocouple Temp. 
+FB9\BTTA1_14B  BRG METAL TC #14B - THRUST ACTIVE FB9\LTTH1B  Lube Oil Header Thermocouple Temp. 
+FB9\BTTA1_7A  BRG METAL TC #7A - THRUST ACTIVE FB9\LTTH1C  Lube Oil Header Thermocouple Temp. 
+FB9\BTTA1_7B  BRG METAL TC#7B - THRUST ACTIVE FB9\TESTPOINT Test Point Tag 
+FB9\BTTI1_4A  BRG METAL TC #4A - THRUST INACTIVE FB9\TMGV Torque Converter Vane Position 
+FB9\BTTI1_4B  BRG METAL TC#4B - THRUST INACTIVE FB9\TNHALAG Turbine Acceleration Filtered 
+FB9\BTTI1_8A  BRG METAL TC #8A - THRUST INACTIVE FB9\TNHAR Turbine Acceleration Reference 
+FB9\BTTI1_8B  BRG METAL TC #8B - THRUST INACTIVE FB9\TNH  Turbine HP shaft speed in % 
+FB9\CAGV IGV  Voted Servo Current Fdbck FB9\TNH_RPM  Turbine Speed Signal in RPM 
+FB9\CAGV_NVR IGV Non Voted Servo Current Fdbck FB9\TNHCOR  Turbine HP Speed, ISO Corrected 
+FB9\CAGV_NVS IGV Non Voted Servo Current Fdbck FB9\TTIB  
+Turbine Temperature - Inner Barrel Median 
+Value 
+FB9\CAGV_NVT IGV Non Voted Servo Current Fdbck FB9\TTRF1  Firing Temperature Array 
+FB9\CCLR_AFTAVG Total Aft Compressor Clearances FB9\TTTC1 Turbine Shell Temperature 
+FB9\CCLR_AFTOS Clearance Overshoot FB9\TTTC2 Turbine Shell Temperature 
+FB9\CPAMB  AMBIENT PRESSURE ABSOLUTE FB9\TTTC3 Turbine Shell Temperature 
+ 
+===== PAGE 34 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-10 
+CTLDP 006               Revision 2                19 December 2008 
+14.7 Critical IO Monitoring 
+MarkVI 
+Signal 
+Name 
+Device 
+Name Description 
+Current 
+Value 
+Working   
+YES   NO 
+Safety 
+Mand. 
+Required 
+to Run 
+AFPAP1 96AP-1A Ambient Barometric Pressure Transducer        X Need at least two 
+AFPAP2 96AP-1B Ambient Barometric Pressure Transducer        X   
+AFPAP3 96AP-1C Ambient Barometric Pressure Transducer        X   
+CTIFE1 CT-IF-E1 Compressor Inlet Temp RTD        X Need at least two 
+CTIFE2 CT-IF-E2 Compressor Inlet Temp RTD        X   
+CTIFE3 CT-IF-E3 Compressor Inlet Temp RTD        X   
+CTIFE4 CT-IF-E4 Compressor Inlet Temp RTD        X   
+CTIFW1 CT-IF-W1 Compressor Inlet Temp RTD        X   
+CTIFW2 CT-IF-W2 Compressor Inlet Temp RTD        X   
+CTIFW3 CT-IF-W3 Compressor Inlet Temp RTD        X   
+CTIFW4 CT-IF-W4 Compressor Inlet Temp RTD        X   
+CPD1A 96CD-1A Compressor Discharge Pressure Xmitter        X Need at least two 
+CPD1B 96CD-1B Compressor Discharge Pressure Xmitter        X   
+CPD1C 96CD-1C Compressor Discharge Pressure Xmitter        X   
+L33CB1O 33CB-1 Compressor Bleed Valve Limit Switch       X X   
+L33CB2O 33CB-2 Compressor Bleed Valve Limit Switch       X X   
+L33CB3O 33CB-3 Compressor Bleed Valve Limit Switch       X X   
+L33CB4O 33CB-4 Compressor Bleed Valve Limit Switch       X X   
+CTDA1 CT-DA-1 Compressor Discharge Thermocouple #1       X X Need at least two 
+CTDA2 CT-DA-2 Compressor Discharge Thermocouple #2       X X   
+CTDA3 CT-DA-3 Compressor Discharge Thermocouple #3       X X   
+CSGV 96TV-1,2 Compressor Inlet Guide Vane Position       X X   
+TNH_RPM 77NH-1,2,3 Turbine Speed Signal in RPM        X X   
+TNH_OS_RPM 77HT-1,2,3 Protective Speed Signal in RPM       X X   
+FD_INTENS_1 28FD-1 Combustor Flame Detector       X X Need at least two 
+FD_INTENS_2 28FD-2 Combustor Flame Detector       X X   
+FD_INTENS_3 28FD-3 Combustor Flame Detector       X X   
+FD_INTENS_4 28FD-4 Combustor Flame Detector       X X   
+===== PAGE 35 =====
+Factory NPI Test Process APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-11 
+CTLDP 006               Revision 2                19 December 2008 
+MarkVI 
+Signal 
+Name 
+Device 
+Name Description 
+Current 
+Value 
+Working   
+YES   NO 
+Safety 
+Mand. 
+Required 
+to Run 
+FPG2A 96FG-2A Interstage fuel gas press xmitter       X X Need at least two 
+FPG2B 96FG-2B Interstage fuel gas press xmitter       X X   
+FPG2C 96FG-2C Interstage fuel gas press xmitter       X X   
+FSGR ZE4255A,B Gas Speed Ratio Valve Voted LVDT Fbck       X X   
+FSGPM1 ZE4256A,B Gas Control Valve Voted LVDT Feedback       X X   
+L45HCA 45HCA High Combustible Gas Detected       X     
+L45HCT 45HCT High Combustible Gas Detected       X     
+L45GFA 45GFA High Gas Flow Alarm       X     
+L45GFT 45GFT High Gas Flow Trip       X     
+L63HG1L 63HG-1  Gas Fuel System Hyd Press Switch 1- Trip       X X Need at least two 
+L63HG2L 63HG-2  Gas Fuel System Hyd Press Switch 2- Trip       X X   
+L63HG3L 63HG-3  Gas Fuel System Hyd Press Switch 3- Trip       X X   
+TTWS1FI1 TT-WS1-FI1 Turb Temp Wheelspace 1ST Stg Fwd Inner        X Need at least two 
+TTWS1FI2 TT-WS1-FI2 Turb Temp Wheelspace 1ST Stg Fwd Inner       X   
+TTWS1AO1 TT-WS1-AO1 Turb Temp Wheelspace 1ST Stg Aft Outer        X Need at least one 
+TTWS1AO2 TT-WS1-AO2 Turb Temp Wheelspace 1ST Stg Aft Outer        X   
+ 
+===== PAGE 36 =====
+Factory NPI Test Process APPENDICES 
+14.8 Engineering Test Display 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-12 
+CTLDP 006               Revision 2                19 December 2008 
+===== PAGE 37 =====
+Factory NPI Test Process APPENDICES 
+14.9 Engineering Test Instruction (MLI 0203) 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 14-13 
+CTLDP 006               Revision 2                19 December 2008 
+Uncontrolled when printed or transmitted electronically 

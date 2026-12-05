@@ -1,0 +1,3234 @@
+
+===== PAGE 1 =====
+ 
+GE Energy DESIGN PRACTICE 
+ 
+ 
+ 
+RELDP010 
+ 
+  Empirical Modeling Methods for Reliability and Risk Analysis
+ 
+ 
+ 
+ 
+©  2015 GENERAL 
+ELECTRIC COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+GE Proprietary Information – Class II 
+===== PAGE 2 =====
+Empirical Methods for Reliability and Risk Analysis  Attributes 
+Attributes 
+DP T : Empirical Modeling Methods for Reliability and Risk Analysis 
+  ITLE
+DP N : RELDP010 
+  UMBER
+O I D : 02/07/2007  
+L R  2/17/2016 Revision #6 
+RIGINAL  SSUED  ATE
+H L : 3 – Subsystem/Component 
+ATEST  EVISION
+T R : Reliability/Safety 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T  STL E  C T  STL E
+A) A  II N B) T C  II N 
+C) L F , T  II N 1.0 DPS  II N 
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+2.0 D C  II N 3.0 R  II N 
+4.0 I  II N 5.0 P TTRIBUTES  II N  ABLE OF  ONTENTS
+ 
+ii 
+©  2016 GENERAL 
+IST OF  IGURES   ABLES COPE
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+ESIGN  ONCEPT EQUIREMENTS
+RELDP010       Revision #6       17 February 2016
+NPUTS ROCEDURES
+===== PAGE 3 =====
+Empirical Methods for Reliability and Risk Analysis  Attributes 
+6.0 O  II N 7.0 V ,V ,A R II N 
+UTPUTS ERIFY ALIDATE SSESS  ISK
+8.0 C II N 9.0 E , L L  II N 
+HECKLISTS XPERIENCE   ESSONS  EARNED
+10.0 R  II N 11.0 C  II N 
+12.0 R EFERENCES H  II N 13.0 R  II N  ONTRIBUTORS
+14.0 A  II N    
+EVISION  ISTORY ECOMMENDATIONS
+DP Leadership Team: 
+Compliance to EEDI-220 Required 
+PPENDICES
+A CE: Tim Collins  
+A FM:  Ben Lagrange 
+O GM:  Dalero Berkeley  
+PPROVING 
+DP A :  Melissa Seely  
+PPROVING   
+DP : Bradford Foulkes  
+RGANIZATIONAL   
+DP T M : John Korsedal, Preston Kemp, Brad Foulkes, Melissa Seely 
+  UTHOR  
+ 
+iii 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+ COORDINATOR  
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+  EAM  EMBERS
+RELDP010       Revision #6       17 February 2016
+===== PAGE 4 =====
+Empirical Methods for Reliability and Risk Analysis  Attributes 
+Section 11.2 lists the DP leadership team members for previous revisions. 
+ 
+SYSDP106, SYSDP107, SYSDP108 
+R D P :  RELDP004, RELDP101, RELDP102, RELDP104  
+GTDP110  
+ 
+ELATED  ESIGN  RACTICES
+ 
+iv 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 5 =====
+Empirical Methods for Reliability and Risk Analysis  Attributes 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+ 
+X  X 
+X  
+  GE B     GE B  
+GEB U 
+U  U 
+OR
+OR   USINESS  Component & Development  OR   USINESS 
+USINESS  Aerodynamics Engineering
+Testing Operations 
+A E   U  U  U 
+C ERO  COE U EPE NERGY E U G T T  U 
+G &IGCCT U H P G . S  U J  U 
+ONTROLS    NGINEERING AS  URBINE  ECHNOLOGY
+M E  U O &G CC C  U O & G C U 
+ASIFICATION  ECHNOLOGY YBRID  OWER  EN   YSTEMS ENBACHER
+O & G G T U O &G I P  U O & G S T  U 
+ATERIALS  NGINEERING IL  AS    OMPRESSORS IL    AS  ASE
+O & G PII U O &G CONMEC U O & G RC C  U 
+P A S P G S
+U  U L C R E  X 
+IL    AS  AS  URBINE IL  AS  NDUSTRIAL  LANT IL    AS  TEAM  URBINE
+E   E  
+S T &G
+R IL    AS  E U R T IL  AS  U  IL    AS  U    OMPRESSORS
+E  
+ 
+T S  U W T CCOE U W S  U 
+LANT AND  CCESSORIES  YSTEM  OWER  ENERATION  ERVICE 
+IFE  YCLE  ELIABILITY  NGINEERING
+NGINEERING NGINEERING
+TEAM  URBINE  ENERATOR 
+ENEWABLES  NGINEERING EPAIR  ECHNOLOGY
+  NGINEERING
+v 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+HERMAL  YSTEMS Company Proprietary: This document contains GE proprietary information and may  IND  URBINE  IND  YSTEMS
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 6 =====
+Empirical Methods for Reliability and Risk Analysis Table of Contents 
+  Table of Contents 
+1.DP Scope 1-1
+1.1   DP Boundaries 1-1  
+1.2   DP Background 1-1  
+1.3   General Guidelines for DP Use 1-1  
+1.4   Related Design Practices and Procedures 1-1  
+2.Design Concept 2-1
+3.Design Requirements and Criteria 3-1
+4.Design Input 4-1
+4.1   Model Requirements and Definition of Failure / Damage 4-1
+4.2   Data 4-4  
+4.3   Failure Mode Progression Factors 4-5
+5.Design and Optimization Procedures 5-1
+4.4   Data and Model Selection 4-13  
+5.1   Exponential 5-1
+5.2   Weibull 5-2
+5.3   Lognormal 5-6
+5.4   Parametric Regression Models 5-9
+5.5   Determining Significant Parameters 5-15  
+5.6   Damage Accumulation Models 5-16  
+5.7   Model Iterations 5-24  
+5.8   Software Considerations 5-26  
+ 
+ 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 7 =====
+Empirical Methods for Reliability and Risk Analysis Table of Contents 
+6.Design Output 6-1
+6.1   Failure Rate Distribution Models Outputs 6-1  
+6.2   Damage Accumulation Model Output and Design Review Content 6-3  
+7.Design Verification, Validation and Risk Assessment7-1
+7.1   Verification, Validation for Failure Rate Distribution Models 7-1
+7.2   Verification, Validation for Damage Accumulation Models 7-3
+8.Design Practice Checklist 8-1
+9.Experiences and Lessons Learned 9-1
+9.1   Eickhoff Gearbox Weibull Analysis (REL-137.A) 9-1  
+9.2   Unplanned Outage Models for Generators with High Beta Value 9-1  
+9.3   Damage Accumulation Models for 9FA.03 and 7FA.03 S1N Chordal Cracking 9-1  
+9.4   Model Verification 9-1  
+9.5   Inspection Models Built with Failures That Don’t Represent the Entire Fleet 9-1  
+9.6   Premature Retirement of Failure Modes 9-2  
+9.7   Prognostic Health Models 9-2  
+9.8   Changing the time window for data – Fallout & the 5 year window 9-4  
+10. References 10-1
+9.9   Maturity of fleets – a discussion on how to handle verification of immature fleets and 
+when to say our experience is enough to consider a fleet mature 9-5  
+ 
+10.1   Literature References 10-1  
+10.2   Software References 10-1  
+11. Contributors 11-1
+10.3   GE Design Practices & Technical Reports 10-1  
+10.4   Industry Codes and Standards 10-2  
+ 
+ 
+i 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 8 =====
+Empirical Methods for Reliability and Risk Analysis Table of Contents 
+11.1   Contributors to Revision #5 11-1  
+11.2   Contributors to Previous Revisions 11-1  
+12. Revision History 12-1
+ 
+13. Recommendations 13-1
+ 
+14. Appendices14-1
+ List of Figures 
+ 
+14.1   A Statistical Method to Assess Relative Dominances Between Fired Hours and Fired 
+Starts for Weibull Distribution Analyses of Compressor Airfoil Fatigue Failures 14-1  
+Figure 4-1 Failure Rate Distribution models showing progression from Crack Detection to Forced 
+Outage dependent on Failure Definition. 4-2  
+Figure 4-2  Example Stage 1 Nozzle Chordal Crack and plot of How Damage Accumulation can be 
+modeled for such a Failure Mode. 4-3  
+Figure 4-3  Data Censoring 4-9  
+Figure 4-4  Comparison of material curves (left) to OIF calculations (right) 4-11  
+Figure 4-5   Regression equation of a material curve, with regressed line (dotted-black) 4-12  
+Figure 4-6  Empirical Model Selection Process Map 4-14  
+Figure 4-7  Pooling and Segregation Methods 4-19  
+Figure 5-1  Probability density function for lognormal distribution with different parameters 5-6  
+Figure 5-2  Failure Rate comparing Weibull and Lognormal distributions for Infancy FM 5-7  
+Figure 5-3  Failure Rate comparing Weibull (Exponential) and Lognormal distributions for 
+Random Failure Rate 5-8  
+Figure 5-4  Failure Rate comparing Weibull and Lognormal distributions for Wearout FM 5-9  
+Figure 5-5 Simplified process map of Parametric Regression Exponential model development. 5-14  
+Figure 5-6 Generalized DAM Process 5-17  
+Figure 5-7 Data Trending by Duty Cycle for 7FA+e S1N Chordal Crack 5-18  
+ 
+ii 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 9 =====
+Empirical Methods for Reliability and Risk Analysis Table of Contents 
+Figure 5-8 Example Vital X – Vane 1 trends to have longer cracks than Vane 2. 5-19  
+Figure 5-9 Physics Relationship Growth Rate and Crack Size 5-20  
+Figure 5-10  7AF+e S1N Crack Growth Rate per fired start and per fired hours plotted against 
+hours per start. 5-21  
+Figure 5-11 7FA+e S1N Crack Growth Rate Regression on Aging Parameters. 5-22  
+Figure 5-12 Actual Starts to Equivalent Starts for 7FA+e S1N 5-23  
+Figure 5-13 Regression on 7FA+1 S1N with a Weibull Distribution. 5-24  
+Figure 6-1  Sample Output 6-2  
+Figure 6-2 Sample Risk Contour Plot 6-3  
+ List of Tables 
+Figure 6-3 Application of Damage Accumulation Models 6-4  
+Figure 7-1 Verification / Validation Model Flowchart 7-1  
+Figure 7-2 Trigger Rules 7-2  
+Figure 7-3 Validation example of a Damage Accumulation Model 7-3  
+Figure 14-1 Process Chart for assessing relative dominances 14-5  
+Table 2-1 -  Common Empirical Models 2-1  
+Table 4-1 – Commonly Encountered Failure Modes and their Aging Parameters 4-7  
+Table 5-1 – Beta Sources 5-5  
+Table 5-2 – The Use of Indicator Variables 5-10  
+Table 14-1 - Interpretation of p-value of Ln(FH/FS) in Parametric Regression models (A) & (B) 14-3  
+Table 14-2 - Assessments of relative dominances using both  p  and  p 14-3  
+Table 14-3 - Assessments of relative dominances using both Parametric Regression & Weibull 
+models 14-4  
+Table 14-4 - Application Example: R0 Flared Tip Loss/Crack 14-6  
+ 
+iii 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+A B
+===== PAGE 10 =====
+Empirical Methods for Reliability and Risk Analysis Table of Contents 
+List of Equations 
+Equation 4-1 – Regression equation for material curve 4-12  
+Equation 4-2 – Reference Damage Rate 4-12  
+Equation 4-3 – Reduction of damage rate to an OIF Calculation 4-13  
+Equation 5-1 – Exponential CDF 5-1  
+Equation 5-2 – Weibull CDF 5-2  
+Equation 5-3 –Lognormal CDF 5-6  
+Equation 5-4 – Parametric Regression of Exponential Form 5-9  
+Equation 5-5 – Parametric Regression of Weibull Form 5-9  
+Equation 5-6 – Arrhenius Life Stress Relationship. 5-10  
+Equation 5-7 – Arrhenius Life Stress Relationship 5-11  
+Equation 5-8 – IPL model 5-11  
+Equation 5-9 – Coffin-Mason Model 5-12  
+Equation 5-10 – Example of Multiple Transformation Factors 5-12  
+Equation 5-11 – Resulting Transformation of Multiple Transformations in GLL 5-12  
+Equation 5-12  – Exponential IPL FLL CDF typically used for accessories and other subsystems 
+modelling 5-13  
+Equation 5-13  – Exponential IPL Parametric Regression MTBF typically used for accessories and 
+other subsystems modelling 5-13  
+Equation 5-14 - Paris Law and Stress Intensity Factor 5-19  
+Equation 5-15  - Apparent and Exclusive Aging Parameter Regression & Simplification 5-22  
+Equation 5-16 - Equivalent Aging Parameter 5-22  
+Equation 14-1 - Equations for determining Relative Dominance of Aging Parameters 14-2  
+ 
+ 
+iv 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 11 =====
+Empirical Methods for Reliability and Risk Analysis Scope 
+1.DP Scope 
+1.1DP Boundaries 
+This document provides a systematic process for developing empirical models for risk and reliability 
+analyses.  Models may describe systems, subsystems, components, or failure modes depending on the level 
+of the input data available and the modeling requirements.  Analyses may be used to predict product 
+reliability, fleet management, or risk assessment. 
+1.2DP Background 
+Extensive external literature covers empirical methods for reliability and risk analyses [1,2].  This document 
+clarifies the process for creating empirical models in support of PW-180 Design for Reliability Instructions, 
+RELDP101 Reliability System Modeling, and other business applications.  This DP provides more detailed 
+coverage of empirical failure rate distribution prediction methods discussed in RELDP102 (Failure Rate 
+Distribution Prediction).  It also incorporates lessons learned and process improvements since the initial 
+creation of this design practice. 
+1.3General Guidelines for DP Use 
+Analysts should have a working knowledge of Excel as well as of JMP, Weibull++ [3], Minitab [4], or other life 
+data analysis software. The latest version of ReliaSoft® software can be downloaded at 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=70197 .  This design practice describes the 
+general process for creating empirical models; the application of these principles will vary depending on the 
+specific circumstances and constraints of a particular project. 
+1.4Related Design Practices and Procedures 
+RELDP004: Product Reliability Growth Models 
+RELDP101: Reliability System Modeling 
+RELDP102: Failure Rate Distributions Prediction Methods 
+GTDP110: LCF Life Analysis for Rotor Components 
+SYSDP106: Methods for the Use of Reliability Data to Estimate and Manage Component Lives 
+SYSDP108: Failure Modes and Effects Analysis Guidelines 
+RELDP104: Reliability Testing 
+ 
+ 
+ 
+1-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 12 =====
+Empirical Methods for Reliability and Risk Analysis Design Concept 
+2.Design Concept 
+Empirical models use data to predict the probability of a failure or a level of damage accumulation.  
+Empirical models are appropriate for failure modes where component or system exposure (measured in 
+operating time, cycles of operation, etc.) influences the nature and extent of the damage or degradation, and 
+where the failure modes and applications are comparable to those represented in the available data.  
+RELDP-102 should be referenced for cases where this is not the case, such as significant changes in 
+operational conditions (increased mechanical stresses or temperatures).   
+There are two main types of models developed for business use.   
+1)Failure Rate Distribution Models predict the probability of failure events for a failure mode, 
+component, or system as a function of operational exposure.  These models do not predict the extent 
+of damage.  Examples include Fallout Models used to predict the probability of scrapped parts in the 
+service shops, and Unplanned Outage Models used to predict the occurrence of events which 
+prevent continued operation of a unit.  
+2)Damage Accumulation Models characterize damage growth as a function of operational exposure.  
+The models are used to predict the extent of damage at a given exposure (crack growth for example).  
+With a pre-specified life limit criteria for a specific failure mode, a damage accumulation model is 
+used to predict the probability of damage magnitude reaching the life limit over the exposure range 
+of interest.  With an understanding of the damage accumulation relationships and end of life criteria, 
+remaining life can be evaluated and part replacement or inspection intervals can be set to reduce 
+the chance of damage reaching a critical point between inspections. 
+Table 2-1 lists common Empirical Models that are contained in this design practice, with the exception of 
+Crow / Duane type models which are contained in RELDP-004.     
+Empirical Model Model Type   Key  Aging Parameter attributes Data Required  
+Operational Experience  
+Exponential  Constant failure rate 
+Number of Failures 
+Weibull /  Operational Experience  
+Single Aging Parameter 
+Lognormal  Failure/Non-Failure Data 
+Failure Rate 
+Parametric  Operational Experience on Multiple 
+Single Aging Parameter 
+Distribution 
+Regression  Aging Parameters 
+scaled by other factors 
+Models  
+Exponential   Failure/Non-Failure Data 
+Parametric 
+Single Aging Parameter  Operational Experience on Multiple 
+Regression 
+scaled by other factors with  Aging Parameters 
+Weibull / 
+transformations on factors  Failure/Non-Failure Data 
+Lognormal 
+Damage  Table 2-1 -  Common Empirical Models  Operational Experience on multiple 
+Damage 
+Accumulation  Multiple aging parameters  aging parameters 
+Regression Model 
+Model   Damage at each exposure 
+ 
+2-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 13 =====
+Empirical Methods for Reliability and Risk Analysis Requirements 
+3.Design Requirements and Criteria 
+The quality of failure data, analysis methodology, and engineering judgment directly impact the quality of 
+models.  Prior to creating models, it is important to understand the validity and limitations of data sources, 
+and whether the available data sources are suitable for the analysis.  Any gaps in the data need to be clearly 
+identified and accounted for in the analysis; assumptions used to impute any gaps in the data must be 
+communicated.  In general, models will be more accurate with tighter confidence bounds when more data is 
+available.   
+The accuracy of the model is also dependent upon proper definition of the failure or damage growth.  
+Specifically, the analyst should understand the following:   
+a) Characteristics of the failure mode and failure mechanism (deformation, oxidation, cracking etc.),  
+b) Stressors that cause the failure or damage growth (such as temperature, mechanical stress, transients or 
+steady state loads),  
+c) Aging parameters that correlate to the failure or damage (such as hours, starts, revolutions, environment 
+and operation conditions etc.),  
+d) Repair effectiveness.   
+Because the required accuracy for a model will often be dependent on the risk that the business is taking by 
+applying the model, the verification and validation should be documented and communicated with the 
+models. 
+ 
+3-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 14 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.Design Input 
+Active participation by stakeholders from a variety of perspectives is critical to the success of model 
+development.  Stakeholders may include design engineering, manufacturing, repair or other services 
+engineering, and the product or service business organizations.  The needs of the stakeholders directly 
+impacts decisions and assumptions made during the model development process.  The sections below 
+address model requirements and definitions (4.1), failure/damage and operational data (4.2), failure mode 
+progression factors (4.3), and data and model selection (4.4). 
+4.1Model Requirements and Definition of Failure / Damage 
+Empirical models use historical data to predict future events.  The accuracy of such models depends upon 
+assumptions that systems and components will continue to behave as they have in the past, and in a 
+predictable manner.  Depending on the goal of the analysis, either a failure rate distribution or a damage 
+accumulation model will be selected; this choice will determine the type of data required.  The end users or 
+customers of the model should be consulted to establish accuracy, verification/validation, and other 
+requirements.  
+An understanding of the eventual use of a model plus the limiting failure modes is the starting point for 
+selecting the appropriate failure definition for a failure rate distribution analysis.  Depending on the goal of 
+the model, the failure definition might be selected from anywhere along the failure mode progression.   For 
+example, a crack of a certain length or larger, a subsystem or system level symptom (e.g. function loss) or a 
+liberation event might be used as the failure definition for a failure rate distribution model.  Figure 4-1  is an 
+example of this.  The models are 1) presence of crack, 2) unplanned outage, and 3) forced outage, and are 
+listed in order of failure mode progression.  Each model has a distinctly separate failure definition which 
+changes how the data is handled in the subsequent analysis.  Thus the probability of a crack being present is 
+more likely than the probability of a crack exceeding an operational limit (unplanned outage), which is more 
+likely than the probability of the part causing a forced outage at a given exposure. 
+ 
+4-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 15 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+ 
+Figure 4-1 Failure Rate Distribution models showing progression from Crack Detection to Forced Outage 
+dependent on Failure Definition. 
+Any data to be used in generating a failure rate distribution must be consistent in failure definition to the 
+current analysis.  In some cases, sufficient information on failure mode propagation may be available to 
+adjust the data or distribution based on the different failure criteria. 
+The most common failure definitions are:  
+Loss of system production  (forced from service) 
+Loss of system production  (unplanned maintenance needed prior to continued operation) 
+Loss of component function (premature replacement of hardware) 
+Presence of a condition on a component (example: crack presence) 
+Presence of a condition on a component beyond a threshold value (example: crack > 6” in 
+length)Component requires repair (CBM-O, CBM-R failure) 
+Component cannot be repaired (fallout at repair shop) 
+Failure to start 
+Failure to meet emissions or other requirement 
+ 
+A list of anticipated failure modes developed in conjunction with the cross-functional team is essential to 
+developing a thorough failure rate distribution model.  A good way to characterize the failure modes is often 
+with the form Component – Location – Failure Mode (the component, where the failure occurred on the 
+component and the failure mode).  For the failure rate distribution models, the failure mode list will clearly 
+distinguish if the analysis will be at the failure mode, component, subsystem, or system level and should be 
+ 
+4-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 16 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+agreed upon with the end-user of the model prior to proceeding further with model development.  Mixing 
+different types of failure mode events (such as infant mortality, random, and wear-out failure events) will 
+likely result in an inaccurate model; in general, analyses should be conducted at the failure mode level.   
+There is a tradeoff, however, while the definition of failure defines a failure rate distribution model at a 
+specific point in the damage progression process as in Figure 4-1, a damage accumulation model measures 
+the progression of damage as a continuous function as in Figure 4-2.     
+ 
+ 
+Figure 4-2  Example Stage 1 Nozzle Chordal Crack and plot of How Damage Accumulation can be 
+modeled for such a Failure Mode. 
+In Figure 4-2, the crack growth variation from machine to machine as well as the crack growth variation 
+within the machine is modeled with the damage being provided in inches of crack length as a function of 
+operational exposure.    
+Damage accumulation models do not require a definition of failure but rather require that the damage being 
+modeled be well defined.  Damage accumulation models can be developed for a single limiting location, or 
+for several critical locations within the component, subsystem, or system.  A clear definition of damage will 
+help define data requirements.  Based on the goals of a model, damage could be the growth of a single 
+crack at a critical location of a component, or an aggregate of multiple cracks observed in a small zone of a 
+part. The following should be established for damage accumulation models with the cross functional team at 
+the beginning of the process:  
+What is the failure mode of concern (e.g. Thermo Mechanical Fatigue)? 
+How is the damage measured (e.g. Crack Length in Inches)? 
+What sources of error are present in the measurement process (e.g. Probability of Detection)? 
+How is the data collected (e.g. Borescope Inspection)? 
+Will the collection process provide maximum values at a location or average values across the part? 
+ 
+4-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 17 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.2Data 
+Multiple data sources may be utilized to create failure rate distribution or damage accumulation models.  
+Data will vary based on the failure mode and aging parameter/environmental factor(s) but can be broadly 
+categorized into three categories:  Failures/Damage, Operational, and Configuration.  The data should be 
+collected from a proper valid source and be verified by the owner of the resource for use.  This data may 
+require a screening process involving the cross functional team to ensure that the data meets the definition 
+of failure or damage and other criteria required in the models.   
+Failure / Damage data is data that is collected at a discrete point in time and establishes whether a failure 
+has occurred or a measurement of damage has been taken.  Specific to failure data, the analyst will classify 
+the failure data according to the failure modes available in the failure mode list.  In the case that the data 
+reveals modes that are not contained on the failure mode list which passed the screening process, the 
+failure mode list should be updated to include the observed failure modes.   
+Damage data needs to provide adequate resolution to represent the progression of the damage.  Damage 
+initiation and growth is affected considerably by part-to-part variations (e.g. manufacturing and local 
+operating environment) and exposure to various aging parameters (e.g. hours, starts, trips, and cycles).  The 
+nature of the damage data collected for a specific failure mode depends on the application of interest.  For 
+example, some applications contain multiple parts in a system, yielding multiple data points with part-to-part 
+variation (at the same exposure).  Other applications will have a single data point per inspection. 
+Operational data consists of the aging and environmental parameter(s) for a population of interest.  All aging 
+parameters or environmental conditions that are relevant to the failure mode progression are required to 
+create the model.  These operational parameters need to be known for each failure event or damage data 
+point.  Operational data may be treated differently in cases for which a maintenance or repair procedure 
+effectively resets the failure mode.  This should be done with caution and a clear understanding of the 
+impact and effectiveness of the procedure.  Environmental factors (e.g. operating temperature) may be 
+critical to the analysis and will factor into pooling decisions and may be applied as covariates or indicators in 
+more advanced models (see 4.3.5).  In short, operational data forms the basis for the model aging parameter, 
+may be used as covariates, and will be important in pooling decisions. 
+Configuration data may describe a particular piece of hardware at the system, subsystem, or component 
+level.  The field data used in empirical analyses will often be heterogeneous in configuration across the 
+dataset.  Pooling and segmentation decisions may be based on configuration data and should be related to 
+the failure mode list (e.g. FM X is only applicable to Configuration A).  In addition to pooling decisions, 
+configuration data may be applied in more advanced models as covariates (as indicator variables) in more 
+advanced models (see 4.3.5) 
+The collected data should reflect and support the intent of the model, and be sufficient to capture the 
+damage growth trends, critical exposure parameters, and repair history.  The data may come from a variety 
+of sources.  The data should: 
+Represent a range of operational exposures  
+Be of sufficient quantity to capture part-to-part variation and/or unit-to-unit variation.   
+ 
+4-4 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 18 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+Consist of data for all aging parameters, failure events and suspensions (where applicable), 
+damage magnitudes (where applicable), location, part and unit information. 
+Contain part repair history if applicable, 
+Identify the source(s) for aging parameters, environmental factors, damage magnitudes, and 
+etc. for all data used in the model. 
+Document how the damage or failure criteria were measured, with detection limits or other 
+related information. 
+Reflect the repair effectiveness  
+A basic statistical assessment (mean, median, standard deviation) and scatterplots should be performed on 
+the aging parameter and damage data to ensure that they follow the laws of physics and are reasonable.  
+Any outliers in the data should be identified and investigated; data can be excluded only when it can be 
+justified as an invalid data point. 
+4.3Failure Mode Progression Factors 
+Failure mode progression factors are any variables that will impact the probability of the failure or damage 
+occurring or propagating.  These can be broken down into two broad categories, aging parameters and 
+environmental factors.     
+4.3.1Aging Parameters 
+The aging parameter in any empirical model is used in the model as a predictor of a particular event.  Aging 
+parameters are either continuous (such as hours or years of operation) or discrete (such as cycles).  These 
+parameters are typically operational exposure for the hardware – for example, operating hours, start-up and 
+shutdown cycles, or unplanned shutdowns (trips).  Aging parameters can also be factored by environmental 
+factors if the transfer function between the aging parameter and the environmental factor is well 
+understood and data is available (i.e. hours operating on a specific fuel type).  Depending on the starting 
+point of interest, operational exposure may be further categorized as follows: 
+1)Exposure since the component or system was manufactured - employed when the repair 
+(either planned or unplanned) has no effect on the future reliability, for aging parameters that 
+are independent of unit operational duty or service factor.  An exposure of this type could be 
+measured in calendar years. 
+2)Exposure since the component was first placed into service – employed when the planned or 
+unplanned repair has no effect on future reliability, for aging parameters that are dependent
+on unit operational duty.  This exposure might be accumulated fired hours, start-up cycles, or 
+calendar years. 
+3)Exposure since the component or system was last repaired or refurbished – employed when 
+the planned or unplanned repair ‘renews’ the failure mode to as good as new for aging 
+ 
+4-5 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 19 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+parameters that are dependent on unit operational duty.  This might be fired hours or start 
+up cycles since repair. 
+4)Exposure since the component or system was last inspected – employed when the planned 
+or unplanned inspection ‘renews’ the failure mode to as good as new for aging parameters 
+that are dependent on unit operational duty.  This might be fired hours or start up cycles 
+since inspection. 
+In all cases, the definition of what constitutes an operational exposure for failures needs to be the same as 
+what constitutes operational exposures for suspensions. 
+Other relevant parameters for exposure may also be used in an empirical model.  Time accumulated in a 
+particular operating mode with unique stress conditions, or operating exposures adjusted for maintenance 
+factors are other examples of failure mode progression factors. 
+There may be evidence that the actual aging parameter is one for which no data is available. An aging 
+parameter may be the hours spent in one specific operating mode. Because this data is generally not 
+available, total operating hours may be used as the aging parameter.  Caution should be exercised in this 
+case with the acknowledgement that often only a weak correlation may exist between the modeled aging 
+parameter (data that was available) and the actual aging parameter (data that was not available). The 
+choice is often between having a predictive model with a relatively high level of uncertainty and having no 
+predictive model at all.  This model may reveal itself to be inadequate in the verification process (see Section 
+7).  
+In failure rate distribution models, only a single aging parameter can be used to relate the failure mode as a 
+predictor of failure.  In failure rate distribution models based on Parametric Regression, a single aging 
+parameter is used to describe the underlying model while environmental factors are used as factors within 
+the model.   
+While failure rate distribution models rely on a single aging parameter, damage accumulation models 
+require the identification of one or more aging parameters that cause and propagate the damage to the 
+component or system and then collapse to a single equivalent aging parameter.    
+4.3.2Identification of the Proper Aging Parameter from Physics of Failure 
+In order to create a valid empirical model, an appropriate aging parameter is selected based on the specific 
+failure mode and the lifing parameters available. The physics of each failure mode must be considered with 
+respect to the available lifing parameters in order to select the best overall predictor of damage or failure.  
+Input from the design teams is essential to supplement the empirical data.  During this step of the process 
+the following items should be considered: 
+ For some failure modes, selection of the aging parameter is straightforward. For example, failure 
+modes involving wear are often driven by operational time, and failure modes involving low cycle fatigue 
+(LCF) cracking are often driven by cycles. 
+ 
+4-6 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 20 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+ Some failure modes result from the complex interaction of operational exposures during the life of 
+the component. For example, cracking may be initiated through low-cycle fatigue (driven by starts, which are 
+cycles), but then vibrations (often related to operation time measured in hours) may drive the propagation of 
+the crack. In complex cases such as this, input from experts together with a critical examination of candidate 
+Weibull models is necessary in order to select the most appropriate aging parameter. 
+In no particular order, some common hardware failure modes and associated aging parameters are 
+included in Table 4-1. 
+Failure Mode   Description Aging Parameter
+Low Cycle  Cracking of a material when subjected to high amplitude, low  Thermal or Mechanical 
+Fatigue   frequency cyclic loads above the elastic limit.  Cycles 
+High Cycle  Cracking of a material when subjected to  lower amplitude,  Time at Vibration  
+Fatigue  high frequency cyclic loads below the elastic limit. 
+Creep  Plastic deformation in response to stresses below the quasi- Time at Temperature and 
+Deformation or  static yield stress of the material.  May lead to void formation  Stress 
+Rupture  and eventual rupture. 
+Plastic  The permanent response of a material to stress above the  Stress 
+Deformation  elastic limit. 
+Corrosion   Chemical reactivity in more acidic or alkaline environments  Time Exposed to Chemical 
+leading to material degradation and possible material loss.   Possibly at Elevated 
+Corrosive effects are often amplified at higher temperatures.  Temperature 
+Oxidation   Special case of corrosion in which oxygen combines with a  Time Exposed to Oxygen 
+material to cause degradation.  Oxidation effects are often  Usually at Elevated 
+amplified at higher temperatures.  Temperature 
+Wear   Degradation and/or removal of material induced by relative  Vibration or Mechanical 
+motion of two surfaces loaded in contact.  Load bearing parts  Cycles, often approximated 
+which rotate and slide often experience wear.  by Time Operating 
+Fretting Similar to wear, occurs when press fits, bolted, or riveted  Cycles of relative 
+connections experience slight relative movement through  movement; often 
+fluctuating loads.  approximated by Time 
+Operating. 
+Erosion Removal of material on a part surface by the action of a fluid  Typically Time Operating 
+or abrasives within the fluid.    (exposed to fluid or 
+abrasives within fluid). 
+Domestic Object  Damage to a component due to partial or complete liberation  Typically Time Operating
+Damage  of an up-stream component.
+Foreign Object  Damage to a component due to impact by an object arriving  Typically Time Operating 
+Damage  from a source outside the system.   
+Plugging /  Objects lodging in the flow path that affect system operation  Typically Time Operating
+Contamination  but do not physically or chemically damage the component 
+itself. 
+Installation Error Failure caused by improper hardwareinstallation. Typically Time Operating 
+Table 4-1 – Commonly Encountered Failure Modes and their Aging Parameters 
+ 
+4-7 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 21 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.3.3Identification of the Proper Aging Parameter from Empirical Data 
+To identify the aging parameter from empirical data, a list of candidates is identified from a fishbone or other 
+means.  These would typically include parameters such as operating hours, calendar hours, thermal cycles, 
+starts, or forced shutdowns, etc.  Based on this list of candidates and the data available for the particular 
+components or system, graphs can be used to determine the appropriate aging parameter.  By plotting the 
+failures or damage against the various parameters, the variable with the strongest correlation will be 
+selected as the aging parameter. Section 14.1 provides a method to determine statistical dominance of one 
+aging parameter over another, but this should be employed only after comparing the aging parameters 
+using plots of the data. 
+The identification of aging parameters from empirical data can fail to yield proper results because of data 
+quality and/or small sample sizes.  The results should be discussed and the final decision made by a cross-
+functional team (design team, product service, etc.) to align with the physical understanding of the failure 
+mode. 
+4.3.4Data Censoring and Observational Viewpoint  
+Lifetime data may be incomplete in the sense that the time of failure may not be precisely known for each 
+event.  A number of units may have been removed from service before failure, so all that is known about 
+such units is that they have a life exceeding the length of the service.  Such observations are known as right-
+censored or suspension data.  It is also possible that some failures occurred at an unknown age prior to 
+removal.  This is called left-censored data (a special case of interval censored data).  Failures that occur at 
+some unknown point between two known observations is said to be interval-censored.      
+Failure rate distribution models for unplanned outages are often mixed between complete and right 
+censored data.  Units which have run without failure are considered as suspensions or right censored data 
+points; units that have experienced a failure are considered complete data points as demonstrated in Figure 
+4-3.   
+Failure rate distribution models where the definition of a failure is damage presence or damage of a certain 
+magnitude are typically a mix of interval and right censored data.  For units exceeding the damage 
+threshold, it is not known precisely when the criterion was exceeded.  Units that do not exceed the damage 
+criteria are right censored.   
+ 
+4-8 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 22 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+Figure 4-3  Data Censoring 
+Examples of data censoring types are provided in Figure 4-3.  Models where the failure(s) are not random 
+relative to the aging parameter are significantly influenced by the censor type selected.   
+Treating the failure as fully left censored implies that the failure could be present when the component was 
+installed which may not be correct.  Using this to develop a Weibull model could produce an abnormally low 
+beta value.  For instances where an inspection has been conducted and the part was known to be good at a 
+specific point, one should consider using interval censoring.   
+ 
+4-9 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 23 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+In some instances the age of the unit at the time of failure is unknown.  The earliest age at which the failure 
+could have occurred is called T0 when using interval censoring. Although it is preferable to base the initiation 
+age assumption on knowledge of the physics whenever possible, there are multiple approaches available to 
+approximate the initiation age. Physics based models can provide a reasonable estimate for when the 
+earliest failure could occur based on when the effects are observed.  Expert opinion can also be utilized in 
+conjunction with physics of failure knowledge.  If one understands the rate at which a crack propagates one 
+can take the final crack length and approximate the time at which the crack initiated.  Similarly this 
+technique can be applied to oxidation or other failure mechanisms where the rate of deterioration is 
+understood. 
+It is necessary to use sound engineering judgment when determining the T0 value.  For example, it may not 
+be appropriate to assume oxidation is present nearly immediately after installation, since it takes some 
+amount of exposure to progress to a failure.  Without sound engineering judgment, a possible solution may 
+be to assume the failure occurred halfway between inspections.   
+4.3.5Additional Modeling Factors 
+Components may age differently depending upon the type of environment they are located within.  
+Temperature, altitude, duty cycle, salt environments and multiple other factors can influence the rate at 
+which parts age.  Digital meters located in a desert environment, wind turbines mounted in off shore 
+applications, gas turbines located near chemical plants, and so forth may exhibit different failure mechanism 
+initiation and propagation characteristics because of these unique environmental factors.  To properly 
+understand the life capability of a component, it is necessary to understand the environment where the 
+component is to be utilized.  Optimally, the environmental impact can be accounted for by using factors on 
+the aging parameter selected.  
+Environmental factors are represented by scalar quantities such as temperature, load, or voltage that can be 
+applied in the model, or non-scalar characteristics such as component design that can be expressed as 
+indicator type variables (0 or 1).  In some applications, the temperature, load, or voltage increases or 
+decreases as a function of age. In this case, these variables should be evaluated to determine their impact 
+on the failure rate distribution and progression of damage.    
+Environmental factors should be independent variables from the aging parameter.  That is to say that as a 
+unit ages, a specific environmental factor should not increment similar to an aging parameter.  An example 
+of this is the use of operational hours as the aging parameter and unit starts as an environmental factor.  A 
+better approach may be to use operational hours as the aging parameter and the hours per start as the 
+environmental factor because the hours per start represents how the environmental factor varies according 
+to the aging parameter.  There are exceptions to this, however, since some transformations are formulated 
+in such a manner to treat an aging parameter according to its physics of failure as in the Parametric 
+Regression Inverse Power Law Model (Section 5.4.3) 
+P-values are generated in the regression analysis for each predictor to verify if the specific predictor is 
+statistically significant. P-values greater than .05 are generally considered insignificant and can be evaluated 
+for exclusion from the analysis.  When eliminating insignificant predictors, it is recommended to rerun the 
+analysis while excluding the unimportant covariates one at a time.   
+ 
+4-10 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 24 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+When factors do show as significant, the factors themselves should correlate with the understanding of the 
+physics of failure.  If the model seems to break physics, or go against the conventional understanding of the 
+relationship of the factor, then the factor should not be used.   
+4.3.6OIF Modeling 
+Operational Impact Factors (OIF) are a specific form of environmental factor that combines operating 
+conditions along with the physics of failure for a given failure mode.  An OIF typically starts with the physics 
+of failure and calculates a level of severity for a certain operating condition.  OIF calculations are based on 
+the concept of Damage Equivalency, where each hour, start or cycle is compared against a reference value 
+to determine an equivalent value, as compared to the reference value. The reference value is set to an OIF 
+equal to 1, which means that units operating in more severe conditions have an OIF greater than 1 and units 
+operating in less severe conditions have an OIF less than 1. For example, if unit B has an OIF value of 2, and 
+unit A has an OIF value of 1, then one hour run in Unit B has the same damage that would be expected from 
+operating 2 hours in Unit A. This normalizing of conditions and values provides a simplified value for each 
+unit which can easily be used in a Parametric Regression model. 
+4.3.6.1OIF Calculation 
+OIF values are based on the physics of failure of a failure mode, which will result in different calculations for 
+an OIF value, depending on the failure mode. Material curves, theoretical equations, and finite element 
+models can all be sources for developing the transfer function for determining severity of a failure mode. The 
+sources of the model can then be converted into an OIF calculation to produce similar results as the material 
+curves as shown in Figure 4-4. 
+ 
+Figure 4-4  Comparison of material curves (left) to OIF calculations (right) 
+4.3.6.2Reference Values 
+Once the physics of failure is understood for a failure mode, a reference value needs to be chosen to 
+compare against. This should be agreed to with a cross functional team, including design engineering, 
+reliability engineering and others involved in the development of the OIF. Historically, this has been chosen as 
+the steady state design point to which the hardware was lifed, as this is the condition to which the hardware 
+was originally designed. 
+ 
+4-11 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 25 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.3.6.3Input Data 
+Operational data should come directly from the equipment. This may mean that measurements of a 
+particular part or in the area of interest are not directly available. In this case, design engineering or heat 
+transfer should be consulted to understand how best to convert the data which is collected for each unit into 
+a useable format. Past methods have included temperature ratios and cooling effectiveness equations 
+provided from design engineering.  
+Care should be taken that enough data is available to properly represent the interval being measured.  When 
+the interval average OIF value is based on too few data points, it can produce erroneous results. 
+4.3.6.4OIF Example 
+A simple example for creating an OIF equation is shown below. 
+Start by converting the material curves into a linear plot. In this example, this is done by converting 
+the model in a log-log plot. This conversion is done to take advantage of the power law function that 
+will fit nicely here. Other models may require other transformations. 
+Next, determine the equations for the curves. In this example, it is in log scale. Conversely, if the 
+equations for the lines are already known, then they can be used directly. 
+ 
+Figure 4-5   Regression equation of a material curve, with regressed line (dotted-black) 
+  =    
+Equation 4-1 – Regression equation for material curve 
+The above equation can be modified to include the reference values. This has been done by dividing the 
+calculated damage rate by the reference damage rate. 
+1000
+  =10  
+Equation 4-2 – Reference Damage Rate 
+ 
+4-12 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+0
+===== PAGE 26 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+10
+  = =10 =10
+1000
+1000 1000 1000 1000
+10
++ ( )
+1000 0
+Equation 4-3 – Reduction of damage rate to an OIF Calculation 
+0 0 0
+Once an OIF is calculated for each hour, start, or cycle, they can be combined by taking the average of all the 
+values to produce an interval OIF value. This will produce a simplified severity factor for each unit that can go  0
+into a model. 
+4.4Data and Model Selection 
+4.4.1Failure Rate Distribution Model Selection Decisions 
+Failure rate distribution models are described by Exponential, Weibull, or Lognormal distributions driven by 
+one aging parameter, or by parametric regression models driven by a single aging parameter and scaled by 
+environmental factors.   
+Model selection is driven by several decisions:   
+o Are data available to relate an aging parameter to the individual failures?  If failure events 
+cannot be correlated to the aging parameter, the analysis cannot be developed beyond an 
+exponential model.  
+o Are infant mortality or wear-out type failures a negligible portion of the total failures?  
+Typically a constant failure rate (exponential) is utilized in this case.   
+o Can the failure data and operational data be combined to create a more representative 
+failure distribution?  Weibull, Lognormal, and other distributions use the age of the failures 
+and suspensions to capture changes in failure rates as a function of the aging parameters.    
+o Is there more than one aging parameter or influencing factor impacting the failure rate?  
+Parametric Regression models provide additional information over a simple one parameter 
+model. 
+If the decision is made to progress beyond the exponential model and the data available supports this 
+decision, correlation of failures to specific event data is required.  Fleet risk models that are clearly a function 
+of one aging parameter with minimal environmental factors are good candidates for Lognormal or Weibull 
+distribution models.  The best fit distribution can be determined by observing how the points follow the 
+model or by using some statistical methods available in commercial software.   
+If there are significant environmental factors and sufficient data is available, then consideration should be 
+given to progressing to a Proportional Hazard or General Log Linear model.  In this case, as above, the basic 
+survivor model will need to be decided upon prior to preparing the analysis.  Figure 4-6 shows the overall 
+process map to the model selection. 
+ 
+4-13 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 27 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+Figure 4-6  Empirical Model Selection Process Map 
+ 
+4.4.2Limited Data 
+In many cases, empirical models will need to be created with limited data.  Data limitations may be due to 
+lack of data sources or incomplete reporting from a large fleet of machines, or that the size or experience of 
+the fleet itself is small.  The approach to modeling systems with limited data relies more heavily on a list of 
+relevant failure modes that either have or have not occurred within the field data available.  If failures have 
+not yet occurred within the field data for a particular failure mode, then 1P Weibull models can be created to 
+model the failure rate distribution.  In this case, RELDP-102 should be consulted.   
+For failure rate distribution models, although a Weibull model can be created with any number of failures, 
+the number and distribution of failure events in the data set influences the most appropriate type of Weibull 
+distribution (1P/2P/3P; see Section 5.2).  For data sets with no failures or one failure event, a one-parameter 
+Weibull with an assumed beta value is most appropriate.  For data sets with two or more failures of unique 
+ages, the analyst may select either a one-parameter Weibull with an assumed beta value or a two-
+parameter Weibull.  For data sets with three or more failure events which occur at unique ages over a 
+distributed exposure range, a two-parameter Weibull model is typically most appropriate.  Other factors 
+ 
+4-14 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 28 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+such as the agreement of beta values with the underlying physics of failure and the consistency of beta 
+values with those for similar components and/or failure modes have greater influence over model type 
+selection than the number of failures.  Generally, two-parameter Weibull models are preferred over one-
+parameter Weibull models, but an analyst may select a one-parameter Weibull model with appropriate 
+justification and the consensus of the design team.  If, for example, the beta value obtained from the two-
+parameter Weibull model is not considered representative for the expected failure mode, a one-parameter 
+Weibull model with an appropriate borrowed beta value may produce a more realistic risk assessment (see 
+Section 5.2.2). 
+For a damage accumulation model with N number of aging parameters applied within the model, the data 
+should contain at least 2N+2 unique exposure data points to create a valid model.  The data points can come 
+from different units, or the same unit at different exposures.   Although this is the minimum number of data 
+points that are required, more exposures may be required to create a higher confidence model.   
+4.4.2.1Shrinking the Data Window 
+It may make sense in some cases to use only a subset of more recent data for modeling, rather than the 
+entire dataset available to the analyst.   This may be implemented as a rolling time window, for example the 
+most recent five years of repair jobs.  Due to differences in the size of fleets of various configurations 
+(example: 6FA03 versus 7FA03), it may be preferable to base the subset on a fixed number of data points 
+rather than on calendar time (example: the most recent 2000 suspensions and failures). 
+There are some potential advantages of this approach: 
+Recent data are likely to be more representative of current operational, maintenance, and repair 
+processes than are older data.   
+A moving window of data will tend to highlight changes in the data compared to using all of the 
+available data.  For example, if a failure mode becomes more likely or less likely over time, using all of 
+the data will dilute that effect and make it less visible. 
+A moving window will automatically delete older failures from the models as time passes. 
+Recent data may be of higher quality/completeness than are older data if the collection processes 
+have improved. 
+There are also potential disadvantages of using a subset of the total data: 
+Model accuracy may be reduced (enlarged confidence bounds and more variation from one update 
+to the next) 
+A reduced number of failure points may prevent calculating a valid beta value and thus could require 
+using a borrowed beta value. 
+A reduced number of failure points could suggest that a failure mode should change from “critical” to 
+“general” according to our defined default criteria. For example, if the window is sufficiently narrow, 
+ 
+4-15 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 29 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+all failures could have a default disposition into the “general” model. One should be cautious if infant 
+mortality and wear out failure modes are eliminated to leave only random failure modes. 
+Failure modes with high severity often have low frequency.  It may be necessary to expand the data 
+window to avoid sample errors and accurately model low frequency but highly critical failure modes.   
+Carefully consider the positive and negative impacts of the change, preferably by studying its effect on a 
+representative dataset using various widths of the data window.   This will help to clarify how short the 
+interval can be before the disadvantages begin to be an issue.   For example, there may be sufficient failure 
+points so that applying a window of 5 years is not very different from using all data, but if the window is 
+reduced to 2 years, many of the failure modes may now need assumed beta values. 
+4.4.2.2Retirement of Failure Modes When They No Longer Appear as Events 
+The question often arises of whether a failure mode may be retired if a failure event has not reoccurred for 
+several years.   This is the case whether or not a known, intentional corrective action was put into place in 
+the fleet of interest.   We do not want to continue to carry failure modes that are no longer applicable, nor do 
+we want to prematurely retire risk.   
+One method for systematically determining if we should retire a failure mode is described here.  The 
+methodology is the same with or without a known corrective action; however, the criterion for making the 
+decision could be different for the two cases. 
+STEP 1) Create a FM Model using suspensions and failures as usual. 
+STEP 2) Create a Weibayes Model using only the suspensions since the last failure (outage date, repair data, 
+etc. as appropriate), and the beta used for the FM Model 
+STEP 3) Compare the eta from B) to the eta from A), and retire the failure mode if the  
+a) With a known corrective action in place:  Weibayes Model eta > FM Model eta at 50% 
+confidence  
+b) No known corrective action in place: Weibayes Model eta > FM Model eta at 90% confidence 
+An alternative criterion for use in case b), above, is to compare the risk predicted by the two models at the 
+interval (for interval basis models), at the approved end of life of the hardware (accumulated basis models), 
+or at 5 tours (accumulated basis failure modes on Replace by Cause approved parts).    
+Retire the failure mode if the Weibayes Model predicts lower risk than ½ of the static, interval based lurking 
+failure mode model (example 3% risk for combustion or 0.5% risk for HGP)   
+ 
+ 
+4-16 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 30 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.4.3Data Quality, Outliers, and Influential Observations 
+In general, when compared with other analysis methods, empirical models are relatively stable.  Best 
+practice, however, dictates that the analyst validate input data with due diligence.  Because empirical 
+models are more sensitive to failures than to suspensions, special attention should be given to failure events. 
+The quality of the model and its prediction are only as good as the data used to develop them – the choice of 
+which data to include in the model is critical.   Data must be reviewed for correctness and completeness in 
+order to determine whether the data can be used for the model.  For operational exposures or other 
+parameters included in a model, the analyst should perform basic checks on data quality.  Examples include 
+the following questions: 
+1)For any two data points, is the number of operational hours greater than the number of calendar 
+hours in the event interval? 
+2)Have aging parameters values such as operational hours or starts decreased as calendar time 
+increased? 
+3)Is an operational exposure greater than the approved inspection or life interval?  If so, can the outlier 
+be explained by a departure record or customer participation in a CBM-I or CBM-O program?  Is the 
+customer transactional rather than operating under a contractual service agreement (CSA)?  Is there 
+a missing event? 
+4)Is the operational data non-zero and positive?  
+5)Do any failures occur with very low exposure?  Such data points may indicate a special cause. 
+6)Is the data from multiple sources?  Has it been cross checked for accuracy and consistency? 
+7)Are gauges appropriate for the measurement being taken?  Is the measurement process consistent? 
+8)For systems with a set of parts, is a part level exposure different than the unit level exposure (e.g. due 
+to replacement)? 
+9)Are part serial or drawing numbers incorrectly captured, or not captured? 
+10)Does the data contain a significantly high number of failed parts from a single unit or customer?  
+Such a situation usually indicates a site- or unit-specific issue. 
+11)Does the damage data (e.g. crack lengths) contain values beyond expected limits for the model? (this 
+may indicate either an error or a poorly defined measurement method) 
+12)Is the position of the failure events relative to each other and to the suspensions reasonable? 
+ 
+4-17 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 31 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+13)Statistical characteristics of the damage data such as mean, median, standard deviation and the 
+25  and 75 percentiles should be assessed to ensure these are within the physical and operational 
+constraints of the systems represented by the model.   
+14)The damage data should be plotted against various aging parameters to check for expected trends 
+th th
+and outliers.  The outliers could be real due to specific part operation, or, could be false due to 
+erroneous data.  
+15)Data should be checked for excessive part to part variation within a unit.   
+The analyst should consider outliers relative to all aging parameters and should exclude outliers from the 
+analysis only with proper justification and with consideration for the purpose of the model.  A sensitivity 
+analysis showing the results of the Weibull analysis with and without the outliers is recommended.   
+4.4.4Pooling and Segregation Decisions 
+Because the data is frequently not homogeneous in configuration and application, decisions are made in 
+grouping the datasets to achieve a statistically relevant model, but limiting the group to variations that don’t 
+adversely impact the model quality for the target hardware and application.  In addition to the event data 
+itself, other inputs are needed to understand the differences in products and subgroups for pooling and 
+segregation decisions.  Relevant information could include model numbers, serial numbers, drawing 
+numbers, configuration information, key attributes, and operational profiles.  Early in the model design, 
+sensitivity studies such as hypothesis testing may assist in the decision-making process.  Results may 
+suggest reevaluating the pooling and segregation decisions later in the analysis, see Section 5.7.  
+Pooling : Pooling data has the advantage of increasing population size; more data points reside in a single 
+model instead of having those same data points spread among two or more models.  The increased size of 
+the data set may allow for tighter confidence bands if the combined data set is acceptably consistent for the 
+factors critical to the failure mode being analyzed.  For failure rate distribution models, pooling data may 
+allow a two parameter Weibull model to be created instead of a one parameter Weibull model with an 
+assumed beta value.  The disadvantage is that pooling provides the possibility of masking real differences in 
+failure probability between different design attributes, operating conditions, and applications.  Populations 
+with significant differences in beta or eta should not be combined, and similar betas or etas for populations 
+does not always imply that pooling the data sets is appropriate. 
+Segregation : The advantage of segregation is that a model is more specific to the hardware and failure 
+mode combination in question.  By limiting the data to a single failure mode, application and configuration, 
+infant mortality or wear out mechanisms are more likely to be accurately represented.  Early segregation by 
+different aging parameters, duty cycles, or modes of operation may more easily allow for identifying trends.  
+This may be particularly useful in damage accumulation modeling and establishing relative dominance 
+between the aging parameters.   
+After deciding how the data should be pooled or segregated, appropriate subsets of data may be defined.  
+Mixed failure mode distributions should be avoided where possible.  When the plot of the data does not fall 
+onto the parametric probability line, it is an indication that a dataset could contain multiple failure modes.  
+ 
+4-18 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 32 =====
+Empirical Methods for Reliability and Risk Analysis Inputs 
+4.4.4.1Pooling and Segregation Methods 
+There are several methods to consider when deciding to pool or segregate a data population.  In all 
+evaluations, a comparison between two or more individual populations and the resultant pooled model 
+should be conducted and the analysis results will guide the pooling decision.  If there are no statistical 
+differences seen in the comparisons using the following methods, then it could be used as evidence to 
+support pooling the multiple populations.  Statistical and engineering judgment is used to make this decision. 
+ 
+Contour plots of the confidence bounds can show similarities in multiple models by the amount of overlap in 
+the confidence bounds in the beta and eta space.  Contour plots should be viewed at 90% contour line level. 
+ 
+Model plotting in Weibull++ showing multiple models and their Confidence Bounds can also show how 
+similar two or more models are by the amount of the overlapping confidence bounds (Reliability (Type II)).  
+These plots are similar to the contour plots and show overlapping confidence bounds, but in the aging 
+parameter and unreliability space. 
+ 
+A Risk Comparison at a specified interval is another way to compare multiple models.  If the risks of the 
+individual models are statistically similar to the potential pooled model, then consideration for pooling should 
+be made. 
+ 
+Size of Population is a consideration to be made when choosing to pool or segregate data.  If one population 
+greatly outnumbers another population and other methods are indeterminate, then it may not be wise to 
+pool the populations together. 
+ 
+Figure 4-7 gives a pictorial representation of each of the methods listed in this section. 
+ 
+Figure 4-7  Pooling and Segregation Methods 
+ 
+4-19 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 33 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.Design and Optimization Procedures 
+Based on the data and physics inputs from Chapter 4, models are generated to represent failure rate 
+distributions and/or damage accumulation.  A variety of distributions as listed below may be used to 
+describe the failure events or damage. 
+Failure rate distribution Models: 
+1.Exponential  
+2.Weibull  
+3.Log Normal  
+4.Parametric Exponential Regression  
+5.Parametric Weibull Regression 
+6.Parametric Lognormal Regression  
+Damage Accumulation Models: 
+1.Damage magnitude model 
+2.Damage growth rate model 
+As the model development progresses, it is important to ensure that the decisions and assumptions continue 
+to be valid given new information and observations.  The development process is iterative; the results are to 
+be consistent with the physical understanding of the failure mode, and adjustments during development are 
+often needed (see Section 5.7).  The next sections address various types of distributions and models to 
+represent the failure rate distribution or damage accumulation models of interest.  
+5.1Exponential  
+Failures are said to occur as a Homogeneous Poisson process if the probability of a failure occurring at any 
+time is constant and failures are independent.  The constant failure rate gives rise to the exponential 
+distribution for which the Cumulative Distribution Function (CDF) is given in Equation 5-1.   
+( ) =1  
+Equation 5-1 – Exponential CDF 
+R ( t )
+Where is the probability of failure at time or exposure  t .  The Exponentia
+F ( t )
+failure rate and location parameters according.  The complement of   is the reliability (or probability of 
+F ( t )
+survival) of the part, denoted by  .  Thus,  . 
+R ( t ) 1 F ( t )
+Lambda ( ):  This parameter is the scale parameter of the component or system and corresponds to the 
+position of the plot on the horizontal axis of the failure probability plot.   
+Gamma ( ):  This parameter is the location parameter of the component or system.  It corresponds to a 
+“shelf-life” if negative or “incubation time” if positive.   
+( ( ) )
+ 
+5-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 34 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+The analyst may select from two general categories of Exponential models:  One-Parameter Exponential and 
+Two-Parameter Exponential.  These models will be discussed below. 
+One-parameter (1P) Exponential assumes that the location parameter is zero.  The number of failure 
+events is divided by the total operating experience for the population to derive lambda; individual 
+exposures are not required for the 1P exponential.  If no failure events exist, the analyst can assume 
+1 failure which will provide a conservative value of lambda at the level of 50% confidence. When 
+models are created where no failures exist, R(t) is at least as high a value as that which the model 
+predicts, and may indeed be much higher. 
+Two-parameter (2P) Exponential incorporates the location parameter into the exponential model.  
+The location parameter corresponds to the exposure before which failure events occur and its 
+estimation requires individual exposure data to determine the failure free period.  Use of the 2P 
+Exponential is not recommended; a 3P Weibull should be utilized for models where location 
+parameters are appropriate.  See section 5.2 on Weibull models. 
+5.2Weibull  
+Weibull models predict future events based on empirical data. Models can be created based on very few or 
+no failure events. The most general Weibull model characterizes a given failure rate distribution with three 
+parameters and the CDF is given in Equation 5-2. 
+( ) =1  
+ Equation 5-2 – Weibull CDF 
+Where is the probability of failure at time or exposure  t .  The Weibull parameters  and  receive 
+F ( t )
+further discussion below.   The Weibull model is the same as the Exponential model when    .  
+Beta ( :  This parameter is the shape parameter (slope of a Weibull plot) and characterizes the dispersion of 
+the failures, as a function of the aging parameter chosen.  
+    < 1:   Infant mortality risk of a failure event decreases as the aging parameter increases 
+( ( ) )
+    Examples: manufacturing defects often result in early failures 
+    = 1:   Risk of a failure event is constant with the aging parameter 
+    > 1:   Wear-out failure the risk of a failure increases as the aging parameter increases. 
+    Examples: wear, fatigue, and oxidation 
+Eta ( :   This parameter is the scale parameter, or characteristic life, of the component or system and 
+corresponds to the position of the Weibull plot on the horizontal axis.  The eta value is the exposure at which 
+63.2% of the population is expected to fail. 
+ 
+Gamma ( ) :  This parameter is the location parameter of the component or system.  This is used to account for 
+aging for a failure mode that starts before age exposure begins accumulating, or is delayed for a time after 
+accumulation begins.   
+ 
+5-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 35 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+The analyst may select from three general categories of Weibull models: One-Parameter (1P) Weibull, Two-
+Parameter (2P) Weibull, and Three-Parameter (3P) Weibull.  These models are discussed below. 
+One-parameter (1P) Weibulls, which an analyst may use with any number of failure events or even 
+with no failure events (meaning that that data consist only of suspensions).  A 1P Weibull created 
+with no failure events is often called a Weibayes model [1,2].  A beta value is assumed for a 1P 
+Weibull model based on previous experience – it therefore actually does have two parameters, but 
+only eta is calculated.   An analyst can use a Weibayes model to estimate a conservative value of the 
+characteristic life eta at the 100(1- Selecting a confidence level of 
+recommended.  Where models are created where no failures exist, R(t) is at least as high a value as 
+that which the model predicts, and may indeed be much higher. 
+Two-parameter (2P) Weibulls, which may be used with at least two failure events over a distributed 
+exposure range.  In a 2P-Weibull model, both eta and beta are calculated from the event data. 
+Three-parameter (3P) Weibulls may be used with at least three failure events over a distributed 
+exposure range.  In a 3P Weibull model, eta, beta, and gamma are calculated from the event data.  
+For many applications of Weibull models, a 2P Weibull is sufficient – the product could potentially fail 
+at any time after installation, so the location parameter   is zero.  A 3P Weibull might be used to 
+model the corrosion of a metal substrate coated with a sacrificial layer, where a base metal failure 
+would not be expected until the sacrificial layer has been depleted or compromised.  Another 
+alternative to a 3P Weibull is a 2P Weibull using either left or interval censoring of the failure points. 
+The creation of the Weibull model begins with the determination of the definitions of failure and suspension 
+events, the key aging parameter, the starting point for accumulating exposure, and which 
+attributes/components/frames are pooled or kept separate.   The process is often iterative and different 
+assumptions are evaluated.  Although the number of failures in the data set guides the Weibull model type 
+selection process, the results of the model must conform to the underlying physics of failure.  
+In some instances it may be difficult to obtain data on each individual component in a unit.  In this instance it 
+may be acceptable to develop a unit level model instead of a part level model.  Where a part level model 
+predicts the probability of failure of the individual component, the unit level model predicts the probability of 
+failure at a set level.  Note the number of failures and suspensions are dependent upon the type of model 
+generated.  For instance if 4 parts of a set of 90 fail at 1000 hours of operation, for a part level model there 
+would be four failures and 86 suspensions at 1000 hours; for the unit level model there would be one failure 
+at 1000 hours and no suspensions. 
+5.2.1Number of Failure Events and Distribution Selection  
+The number and age of events (failures or suspensions) that are available to create a Weibull model will 
+greatly affect the confidence in the eta and beta values.  More than three failure events distributed over an 
+exposure range is typically considered sufficient to create a valid 2P-Weibull model (or a 3P-Weibull model if 
+  .  Independent of the number of failures, a beta value produced by the model should be reviewed to 
+ensure that it is reasonable based on the failure mode.  If the beta value is not reasonable based on the 
+ 
+5-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 36 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+knowledge of the physics of failure and/or previous beta values for the failure mode, data quality and 
+understanding should be considered to determine whether a 1P-Weibull would be more appropriate.   
+Rank Regression on X vs. Maximum Likelihood Estimation
+5.2.2
+The estimation of the parameters of the Weibull distribution can be found by using rank regression on X (RRX) 
+or Y (RRY) or maximum likelihood estimation (MLE).  Rank regression on X is to regress using the uncertainty 
+of the failure exposure values.  
+Rank Regression generally works best for the data set with small sample sizes. MLE consists of finding the 
+value of distribution parameters which maximize the likelihood of obtaining the observed data. Therefore, 
+the MLE values are the most likely to be the true values when the sample size is large.  Most importantly, MLE 
+better incorporates the suspension points into the parameter estimates and can therefore handle 
+suspensions and interval data more effectively than rank regression, particularly when dealing with a heavily 
+censored data set with few failure events known precisely, or when the censoring intervals are unevenly 
+distributed. It can also provide estimates with one or no observed failures, which the rank regression method 
+cannot do. 
+5.2.3One-Parameter (1-P) Weibull 
+In the absence of field failures, an appropriate beta value is borrowed and suspension data is used to 
+calculate the eta value.  A 1P Weibull is then created using the Maximum Likelihood Estimation (MLE) method.  
+This analysis will calculate the eta parameter given the borrowed beta value using Equation 5-2 with gamma 
+equal to zero.  
+Source   Method   Considerations  
+Similar Hardware  2P-Weibull analysis for the same part– Differences in environmental conditions 
+location-failure mode- exposure type  (firing temperature, humidity, etc).  
+combination for similar hardware.  Differences in operational profiles (source 
+is continuously operated while 
+application is cyclically operated). 
+Damage Data  2P-Weibull analysis from damage  Same as above.  Damage accumulated 
+data by assuming an upper limit on  may not result in failure as defined.  
+damage amount equates to failure for 
+the same part-location-failure mode – 
+for same or similar hardware. 
+Physics Based Models  Physics Based Models by methods  Will likely not show the amount of 
+– Deterministic  discussed in RELDP-102  variation typically observed in fielded 
+systems (may result in an assumed beta 
+value that is greater than will be 
+eventually observed). 
+Physics Based Models - Physics Based Models by methods   
+Probabilistic  discussed in RELDP-102 
+Expert Opinion Expert Opinion for other than default  Expert opinions will vary. 
+values provided in this document is 
+ 
+5-4 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 37 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+discussed in RELDP-102. 
+Table 5-1 – Beta Sources 
+In creating a 1P-Weibull model, the beta value may be ‘borrowed’ from a model for similar hardware, or from 
+accepted values for specific failure modes from internal or industry sources.  The borrowed beta value must 
+be accepted by a cross-functional team as valid.  Table 5-1 provides a list of potential beta sources that 
+could be used in the creation of a 1P Weibull. 
+Investigation may reveal deficiencies of beta selection; a sensitivity analysis may be conducted if 
+appropriate.  DPs pertaining to the system, subsystem, or component may contain beta values for the failure 
+mode in question as well and should be consulted prior to using a default beta value.  Some common beta 
+values encountered in Heavy Duty Gas Turbine failure modes are provided in GTDP-201.  
+5.2.3.1Lurking Failure Mode Models 
+Lurking failure modes are used to (i) act as a “catch all” for low occurrence/low risk failure modes that are 
+excluded from the set of system failure modes, and (ii) to limit the extrapolation of empirical models beyond 
+our experience – in such a way that they present a low incremental risk at first interval and do not 
+overshadow other failure modes, while leading to a rapidly increasing risk beyond the established interval.  
+Lurking failure mode models are generically applicable to any situation in which there is a need to quantify 
+the future risk of an unknown failure mode occurring beyond the limits of known experience.  These models 
+are currently used for unplanned outages of heavy duty gas turbine combustion and hot gas path systems. 
+A method that has been employed for constructing lurking failure modes has been to create two 1P-Weibull 
+lurking models, (i) an empirical Weibayes model – a model based entirely on field suspensions, and (ii) a static 
+risk model with a risk threshold (established from F class average fleet experience and design risk tolerance – 
+6% for combustion and 1% for hot gas path at first inspection interval.  Both models are created with beta 
+values that are characteristic of the specific system failure modes (2.0 for combustion or 3.5 for hot gas path 
+systems.  The empirical and static risk models are compared, and the model with the lower risk (greater eta) 
+is selected.    It is helpful to consider lurking failure modes when determining whether a particular data set 
+constitutes a limited data situation.  If the empirical lurking failure mode has an eta value less than the static 
+risk model, the empirical models can be considered to be data limited.   This means that the system of 
+interest is in effect “immature”. 
+5.2.4Two-Parameter (2-P) Weibull 
+Two-parameter (2P) Weibulls may be generated for at least two failure events over an age exposure range.  
+In a 2P-Weibull model, eta and beta are calculated from the failure event or damage data; gamma is equal 
+to zero. The resulting beta value should be compared to similar failure rate distribution models.  A 
+discrepancy is likely either the result of insufficient data or an incorrect understanding of the failure mode.  If 
+a cross functional review concludes that the root cause to the unexpected beta value is insufficient data, a 
+1P-Weibull model using an appropriate beta value assumption should be created.  The final model must be 
+consistent with the known behavior of the failure mode (see Section 5.7.1).  The team may even discover a 
+new failure mechanism is present which led to an unexpected beta value.   
+ 
+5-5 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 38 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.2.5Three-Parameter (3-P) Weibull 
+Three-parameter (3P) Weibulls may be used with at least three failure events over a distributed exposure 
+range when an offset in the aging parameter is required to reflect the physics of failure..  In a 3P Weibull 
+model, eta, beta, and gamma are calculated from the event data using Equation 5-2.   
+5.3Lognormal 
+The lognormal distribution (as suggested by name) is very similar to a normal distribution and no closed form 
+solution is available. A random variable is lognormally distributed if the logarithm of the random variable 
+follows the normal distribution. Because of this, there are many mathematical similarities between the 
+lognormal and normal distributions.  The CDF of the Lognormal distribution is given in Equation 5-3.  
+1 ln ( )
+( ) = ( )  
+2 2
+Equation 5-3 –Lognormal CDF 
+The lognormal distribution is a two parameter distribution. It’s characterized by, µ and  , which are the mean 
+and the standard deviation of the distribution respectively  .   
+The µ and   parameters have a different meaning than in a normal distribution and are responsible for 
+different aspects of the distribution - µ is the scale parameter and   is the shape parameter. The influence of 
+the changes in the parameters is shown on Figure 5-1.  µ =5;    = 1.5  
+µ =5;    = 0.5  
+µ =5.5;    =0.5  
+ 
+Figure 5-1  Probability density function for lognormal distribution with different parameters 
+ 
+5-6 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Probability Density Function
+RELDP010       Revision #6       17 February 2016
+0.007
+0.006
+0.005
+0.004
+0.003
+Time, (t)
+0.002
+0.001
+0.000
+0 160 320 480 640 800
+===== PAGE 39 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+As shown in Figure 5-1, the lognormal distribution is always skewed to the right.  The Probability Density 
+Function (PDF) always starts at 0, rises to its mode and decreases thereafter. 
+5.3.1Contrasting Lognormal and Weibull distributions 
+Despite the fact that the Weibull and Lognormal distributions may describe similar phenomena, there are 
+key differences between these distributions.  The distribution selection will drive significant variations in the 
+model predictions.  It is best to go back to the physics of the failure mechanisms to determine the most likely 
+distribution for the application.  Figure 5-2, Figure 5-3, and Figure 5-4 demonstrate Weibull and Lognormal 
+distribution examples for infant mortality, constant, and wear-out failure modes.  The failure rate for the 
+Weibull function is monotonic (increasing throughout, or decreasing throughout) while the failure rate for the 
+Lognormal is non-monotonic.  The failure rate for a lognormal distribution initially increases, reaches a 
+maximum, and then decreases throughout the remaining life.  This results in a shift of the maximum value 
+and the time at which it occurs between the lognormal and Weibull models for the same dataset.  Note that 
+the failure rate vs. age exposure for the Weibull model of a random failure mode as given in Figure 5-3 
+(Weibull with Beta = 1.0) is equivalent to the Exponential model. 
+Infancy Failure Rate vs. Time
+Weibull 
+Lognormal 
+Lognormal v Weibull\Infanc...
+Lognormal-2P
+MLE SRM MED FM
+F=100/S=0
+Failure Rate Line
+Lognormal v Weibull\Infanc...  
+Weibull-2P
+Figure 5-2  Failure Rate comparing Weibull and Lognormal distributions for Infancy FM  MLE SRM MED FM
+F=0/S=0
+Failure Rate Line
+  Time, (t)
+5-7 
+©  2016 GENERAL 
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+0.002
+RELDP010       Revision #6       17 February 2016
+0.002
+0.001
+8.000E-4
+4.000E-4
+0.000
+0.000 200.000 400.000 600.000 800.000 1000.000
+Lognormal v Weibull\Infancy Lognormal: 
+Lognormal v Weibull\Infancy Weibull: 
+===== PAGE 40 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+Random Failure Rate vs. Time
+Lognormal v Weibull\Rando...
+Lognormal-2P Weibull 
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com MLE SRM MED FM
+F=100/S=0
+Lognormal 
+Failure Rate Line
+Lognormal v Weibull\Rando...
+2.000E-4
+Weibull-2P
+MLE SRM MED FM
+F=0/S=0
+Failure Rate Line
+ 
+1.600E-4
+Figure 5-3  Failure Rate comparing Weibull (Exponential) and Lognormal distributions for Random Failure 
+Rate 
+Wearout Failure Rate vs. Time
+Time, (t)
+1.200E-4
+Weibull 
+Lognormal 
+8.000E-5
+Lognormal v Weibull\Wearo...
+Weibull-2P
+MLE SRM MED FM
+ 
+F=0/S=0
+4.000E-5
+Failure Rate Line
+Lognormal v Weibull\Wearo...
+Lognormal-2P
+MLE SRM MED FM
+ 
+5-8 
+F=100/S=0
+©  2016 GENERAL  Failure Rate Line
+ELECTRIC COMPANY 
+0.000
+Company Proprietary: This document contains GE proprietary information and may 
+0.000 2000.000 4000.000 6000.000 8000.000 10000.000
+not be used or disclosed to others, except with the written permission of GE. 
+Lognormal v Weibull\Random Lognormal: 
+RELDP010       Revision #6       17 February 2016 Lognormal v Weibull\Random Weibull / Exponential:  Time, (t)
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+7.000E-4
+5.600E-4
+4.200E-4
+2.800E-4
+1.400E-4
+0.000
+0.000 8000.000 16000.000 24000.000 32000.000 40000.000
+Lognormal v Weibull\Wearout Weibull: 
+Lognormal v Weibull\Wearout Lognormal: 
+===== PAGE 41 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+Figure 5-4  Failure Rate comparing Weibull and Lognormal distributions for Wearout FM 
+When failures are expected to be caused by human errors (during manufacturing or assembly) the Weibull 
+may be better suited to describe those events as the chance of having an error at time close to zero may be 
+significant. The lognormal distribution on the other hand may better describe the failure modes connected to 
+mechanical parts, as it allows some incubation time for failure to occur. 
+5.4Parametric Regression Models 
+The probability of failure changes with exposure, but there are some additional factors that can also 
+influence the probability of failure; most systems have significant environmental and other factors 
+contributing to failure mode progression. Influencing factors may be temperature, humidity, and vibration, 
+but also subgroup variables such as part configuration, which manufacturing plant produced the part, or on 
+which site the part is operating. 
+Parametric regression models estimate the effect of different environmental factors influencing the aging 
+parameter of a system. According to the model, the failure rate is affected not only by the operation 
+exposure, but also by the covariates under which it operates.  These environmental, configuration, and other 
+factors modify the aging parameter relationship as described by the equations below. 
+Parametric regression models can be divided into two parts: 
+The basic empirical model describing how the failure rate changes over the aging parameter at 
+baseline levels of covariates (Exponential, Weibull, and Lognormal) 
+The environmental and other factors describing how the failure rate varies depending on the value of 
+the configuration or environmental data. 
+The equations for Parametric Regression Models are shown in Equation 5-4,  Equation 5-5, and 5-5A. 
+( , ) =   
+Equation 5-4 – Parametric Regression of Exponential Form 
+( , ) =1   
+( , ) = ( )
+Equation 5-5 – Parametric Regression of Weibull Form 
+  
+Equation 5-5A – Parametric Regression of the Lognormal Form 
+ 
+ 
+5-9 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+1 ln ( )
+Company Proprietary: This document contains GE proprietary information and may 
+2 2
+not be used or disclosed to others, except with the written permission of GE. 
++ =
+( + )
+RELDP010       Revision #6       17 February 2016
+0+
+=1
+=0
+===== PAGE 42 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+The number of terms that can be included in the model depends on the sample size. The model needs 
+enough data to estimate all the terms.   If data is insufficient or terms are statistically insignificant, some 
+higher order aging parameters and their associated interactions should be removed from the model.  As a 
+rule of thumb there should be 10 failures for each additional term. 
+In parametric regression, users can select the general way the covariates influence the results. Three 
+transformations are considered in this DP:  None, Reciprocal, and Logarithmic.   Selecting the proper 
+transformation rule is extremely important and should be made based on understanding of physics 
+governing the specific effect.  5.4.1 through 5.4.4 consider X as a factor to be transformed. 
+5.4.1No transformation – Exponential equation 
+Not transforming the covariate is the easiest approach, where = .  This is useful when considering 
+configuration data.  When considering configuration data, it is appropriate to use an indicator approach.  
+Using a continuous variable can result in apparent relationships when in fact there are none.  0, 1, 2 should 
+not be used to describe 3 configurations because it might lead to the belief that there’s a linear relationship 
+between 0, 1, and 2 where such a linear relationship has no physical meaning.  An example of how factors 
+can be translated to indicator variables and applied is given in the partial table below.    
+Failure or Suspension  Fired Hours  Part Type  X1  X2  X3 
+F   24128 A 1 00 
+F  30124 A 1 00 
+S   62901 B 0 10 
+F  45275 C 0 0 1 
+Table 5-2 – The Use of Indicator Variables 
+In this example Part Type A is assigned an indicator variable value of X1 equal to 1, Part Type B an indicator  
+variable of X2, and Part Type C an indicator variable of X3.  When the analysis is conducted, p values are 
+developed to indicate the statistical significance of each of the indicator variables.  Typically indicator 
+variables with p-values less than 0.05 are treated as statistically significant, while those with p-values 
+greater than 0.05 are usually considered insignificant and are deleted from the transfer function being 
+developed.  It should be noted that if a product of the insignificant variable with another variable is 
+statistically significant, than this variable is maintained in the transfer function. 
+5.4.2Reciprocal transformation – Arrhenius model 
+The reciprocal transformation  =  transforms the covariate into an Arrhenius relationship. The Arrhenius 
+life-stress relationship is given by the equation:  
+( ) =  
+Equation 5-6 – Arrhenius Life Stress Relationship. 
+ 
+5-10 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+1
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 43 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+where  C  and  B  are the unknown coefficients to be found in the analysis.  
+The standard exponential is transform with this approach to the same form (for one factor): 
+( ) = = =  
+Assuming: 
++
+= ; =
+1
+Equation 5-7 – Arrhenius Life Stress Relationship  
+0 1 0
+The Arrhenius life-stress model is probably the most common life-stress relationship utilized. It is widely used 
+when the covariant is thermal (e.g. temperature) as it is based on chemical properties of the material. It ties 
+1
+the speed of chemical reaction with temperature, activation energy and the Boltzmann’s constant. All 
+temperature values are to be provided in absolute units (Kelvin or Rankin). 
+5.4.3Logarithmic transformation – Inverse Power Law (IPL) model 
+0
+The logarithmic transformation  =ln  allows changing the covariate into an Inverse Power Law (IPL) 
+model: 
+1
+( ) = = =
+Assuming 
+= ; =  
+Equation 5-8 – IPL model  
+n n
+where  K  and  n  are unknown coefficients. 
+n + ln ( )
+The IPL model is commonly used for non-thermal covariates. The parameter  n  is a measure of the effect of 
+the covariant. As the absolute value of   increases, the greater the effect of the stress. Negative values of 
+indicate an increasing life with increasing stress. An absolute value of  n  approaching zero indicates small 
+effect of the stress on the life, with no effect (constant life with stress) when  = 0. 
+The Inverse Power Law can also be used for low-cycle fatigue caused by thermal cycling.  It’s done according 
+1
+to Coffin-Mason relationship for number of cycles to failure: 
+= ( ) =   0 1 0 1
+( )
+Where C and    are the characteristics of the material,   is the temperature 
+range of the thermal cycle, and N is the cycles to critical crack length.  
+0
+ 
+5-11 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 44 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+Equation 5-9 – Coffin-Mason Model 
+The Coffin-Mason model is basically the same as IPL, instead of providing the stress value the range of 
+changes is used. It is a common methodology for thermal cycling however there are some serious 
+assumptions and shortcomings: 
+Effects due to rate of change are ignored (model represents Coffin-Mason relationship and not Paris 
+Law Fatigue) 
+Effects due to stress relaxation and creep are ignored (but can be included in covariates) 
+5.4.4Multiple factors and transformations 
+The parametric survival model allows using many factors. The following example assumes three factors: 
+Temperature (T), Voltage (V), and Operator (0). For the temperature the Arrhenius model will be used, for 
+Voltage the IPL and the operator will be left without transformation. 
+1
+= ; =ln ; =  
+Equation 5-10 – Example of Multiple Transformation Factors 
+The Weibull distribution will be used (the   parameters will be replaced by the relationship): 
+= = =  
+Equation 5-11 – Resulting Transformation of Multiple Transformations in GLL 
+5.4.5Parametric Regression Exponential Modeling with Limited Data 
+For many components there is no information about time to failure or details about failure mode related to 
+particular outages. Instead data about total number of failures in given time period are available as well as 
+some additional information about operating condition (e.g. working temperature, humidity, mechanical 
+stresses etc.).  In such cases it can be not cost or time efficient to investigate missing information about time 
+1
+to failure or failure mode to build time dependent models. However, another approach one can use is to  + + + + + ln +
+predict frequency of failures using single exponential distribution model with additional available stress 
+factors.   
+The first step of the modeling process is determination of main aging parameter related to dominant failure 
+modes of modeled subsystem or component. Typically, the analyst has good information about such 
+potential aging parameters: fired hours, fired starts and period hours’ exposures for considered items. 
+Different aging parameters are relevant to different groups of failure modes. The exemplary ones are fired 
+hours for wear or erosion failure modes, fired starts for LCF and period hours for corrosion. Generally analyst 
+needs to select one aging parameter most appropriate and representing dominant failure modes for  1
+0 1 2 3
+0 1 2 3 0 2 3
+modeled item. Other aging parameters can be taken into account as stress factors by application of 
+ 
+5-12 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 45 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+parametric regression exponential model. The choice of main aging parameter should be based on 
+subsystem/component designers opinion and field data experience (reference dominance check 14.1).  
+Both stress factors representing additional aging parameters for non-dominant failure modes and operating 
+condition stress factors can be taken into account to model as stress factors. As it was describe in previous 
+chapters depending on stress factor type different stress transformation are possible. Typically for modeling 
+needs, Inverse Power Law transformation relates non-thermal stresses and takes into account additional  F ( t ) 1 e
+aging parameter using machine service factor (operating hours / period hours) and hours per start. 
+Unreliability and Mean Time Between Failure formulas for such model are shown on Equation 5-12 and 
+Equation 5-13   . 
+MTBF e
+t
+ 
+e
+Equation 5-12    – Exponential IPL FLL CDF typically used for accessories and other subsystems modelling 
+ 
+Equation 5-13  – Exponential IPL Parametric Regression MTBF typically used for accessories and other 
+subsystems modelling 
+a a ln ServiceFac tor a ln n ratio
+0 1 2
+After determination of the model’s main aging parameter and additional stress factors that need to be  a a ln ServiceFac tor a ln n ratio
+included in a model, the analyst should verify the data sample that will be used for the model development. It 
+should be checked if the data is representative for the final model application ranges of stress factors. Let 
+assume that data sample consists mostly of units operated to a particular operation and it was found during 
+modeling process that that operation is significant stress factor. In such case usage of the model for 
+prediction for units with different operational profiles may be biased with significant errors as we predict 
+unknown range for our determined model. In such a case, the analyst should carefully examine the model 
+outputs and, in questionable cases, decide to reject such stress factors from the final model.
+ 
+  
+0 1 2
+ 
+5-13 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 46 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+Figure 5-5 Simplified process map of Parametric Regression Exponential model development. 
+The process of model development is iterative in its nature (Figure 5-5). After taking decision about aging 
+parameter and stress factors analyst should calculate initial Parametric Regression Exponential model with 
+all stress factors initially proposed. Basing on obtained p-values some stress factors should be removed from 
+some models as insignificant and models should be recalculated. This should be repeated until model has 
+only significant stress factors left.  
+In next step it should be checked if all stress factors’ coefficients meet physical sense criteria. For example if 
+model is based on fired hours aging parameter and we observe negative n-ratio stress factor  coefficient 
+then this would mean that failure rate increase with increasing n-ratio (decreasing exposures to fired starts) 
+what in most cases does not make sense. Such situations can happen due to data quality and outliers that 
+heavily affect model parameters. If any of coefficients does not meet common physical sense criteria it 
+should be removed even if it is significant according to the model outputs unless special circumstances 
+(untypical failure mechanism).  
+Finally for same data quality reasons as above analyst should check values of obtained stress factors 
+coefficients. No strict rules apply here however analyst should check dependence of failure rate on all stress 
+factors in their ranges that will be used in prediction. If any questionable behavior of failure rate (e.g. failure 
+rate grows 100 times with change of n-ratio from 100 to 20) is observed it is suggested to remove such 
+stress factor and build simpler model instead.  
+Final set of models can consist of parametric regression exponential models with significant stress factors or 
+simple exponential distribution. Then models can be applied in simulation software used for prediction 
+needs. 
+ 
+5-14 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 47 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.5Determining Significant Parameters 
+Determining when a factor is significant can be a time consuming and tedious process. Often times, one 
+factor alone is not sufficient, or the true cause may be interactions between terms. Other methods and 
+models have been developed that can occasionally provide a guide as to which terms are most important, or 
+at least which terms are least important. 
+5.5.1Random (Bootstrap) Forest 
+The Random Forest, or Bootstrap Forest, method is available in JMP Pro and other statistical software 
+packages.  This section will not go into the details of the method, but focus on the application of the tool for 
+identifying vital X’s.  The method creates a number of decision trees from a randomly selected set of 
+predictor columns and selects a sample of rows, which makes each tree independent of others. This method 
+can determine which predictor column has the most or least influence, by looking at the model in many 
+smaller subsets.  
+In some cases, failures are not as frequent as suspensions, causing the data to be highly imbalanced. A 
+Random Forest method is able to find vital X parameters even with such imbalanced data, if a weighted 
+Random Forest method is used. A Random Forest is constructed to minimize the overall error rate of the 
+model, which can mean it will focus on the accuracy of the majority class (Suspensions), and can result in 
+poor accuracy of the more important minority class (Failures). Weighting the failures and suspensions 
+properly can help alleviate this issue by putting more focus on the more important failures. The weighted 
+Random Forest technique described in ‘Using Random Forest to Learn Imbalanced Data’ by Chao Chen et. 
+al., is more suitable for highly imbalanced data applications. 
+From a Random Forest model, a predictor contribution chart can be created to show which predictors have 
+the most or least influence in a simple table.  It is better to start with eliminating the predictors which are not 
+contributing to the model, instead of starting with the top contributors.  As predictors are eliminated, 
+changes in the model may impact the contributions of other predictors and change the ranking of the 
+predictors. Predictor elimination decisions should be made based on the physics of failure and the 
+contribution chart. One should also make sure that the selected predictors are independent of each other, as 
+confounded predictors could produce erroneous results.  
+5.5.2Factors from a Random Forest to a Parametric Regression Model 
+Once the insignificant predictors are eliminated, the remaining predictors can be used as factors inside a 
+parametric regression, where further transformations of the variables can be done.  Occasionally, a factor 
+that is significant in the Random Forest may be insignificant in the parametric regression model.  The 
+Random Forest model is meant to provide a starting point for the parametric regression, and as they are 
+different modeling techniques, different results can arise.  When a factor is significant in the Random Forest 
+and insignificant in the parametric regression, then it should not be included in the parametric regression.  
+Additionally, not all significant predictors from the Random Forest should be included in the parametric 
+regression if the relationship is shown to go against the accepted physics of failure, or if there are too many 
+factors, resulting in an over fit model. Even when a factor is significant, if it is shown to ‘break physics’, then it 
+should not be included. 
+ 
+5-15 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 48 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.6Damage Accumulation Models  
+Damage accumulation models (DAM)) are analytical models that predict the growth of damage to a given 
+structural component as a function of one or more aging parameters.  The behavior of damage growth 
+depends on failure modes/mechanism and the extent of growth in general is proportional to the part 
+operation history (hours, starts, and trips).  There are many types of damage observed in hardware which 
+may eventually result in loss of output, loss of efficiency, inability to operate the unit, or failure of the 
+component.  Common damages include cracking, creep, oxidation, corrosion, deformation (bulging), wear, 
+etc.  Figure 5-6 gives a general overview of the DAM model construction process.  Once the model is 
+constructed and validated, analysts can use DAMs to determine the remaining life of a component or 
+subsystem and set an inspection interval to minimize forced/unplanned outages. For example, a given 
+component or subsystem may have a requirement that a certain type of damage should not exceed a 
+probability threshold value. Analysts can use that damage threshold requirement with the appropriate DAM 
+to define optimal inspection or re-inspection intervals that ensures reliable operation of the equipment. 
+ 
+5-16 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 49 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+ 
+Figure 5-6 Generalized DAM Process 
+This design practice was developed based on the DAM development of Heavy Duty Gas Turbine (7FA.03) 
+stage 1 nozzle (S1N) chordal cracks.  The general process is similar but the detailed procedures and physics 
+of failure may or may not be applicable to other components.  The failure modes and mechanisms for each 
+component needs to be understood before a valid DAM model can be derived.   
+ 
+5-17 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 50 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.6.1Determining the Underlying Distribution for Damage Variation  
+The statistical distribution of damage sizes needs to be identified for damage accumulation modeling.  While 
+distributions for failure rate models are based on the relationship of failures to exposure, the statistical 
+representation for damage accumulation describes the distribution of the damage magnitude data points at 
+a particular exposure level or range.  A clear definition of damage and associated damage measurement is 
+needed (see also Section 4.1) - for example, the magnitude of damage might be measured as the maximum 
+crack length, the sum of crack lengths, average crack length, etc.  Crack propagation life often follows a 
+lognormal distribution.  The best fit distribution for the crack sizes, however, varies from case to case.  From 
+7FA+e S1N data, the Weibull distribution for the crack sizes appeared to be slightly better fit than lognormal.  
+For other failure modes, such as wear, deformation, craze, etc., the “best” statistical distribution has not yet 
+been fully explored.  For every DAM development, at a minimum, the Weibull and lognormal distributions 
+should be tested to select the best fit.     
+5.6.2Data Trending and Vital X Establishment 
+The data should be examined, evaluating multiple factors and/or subgroups to identify trends.  For example, 
+in the S1N chordal crack modeling, when plotting the crack sizes versus operational hours or starts, the data 
+trending was easily visible.  After sorting the data by N ratio (hour/start) and segregating the data by duty 
+cycle (peaking/cyclic/baseload), the trend of damage growth and the procedures for DAM development 
+became apparent (see Figure 5-7).  For different components and different failure modes, the trending 
+process may vary.   
+ 
+Figure 5-7 Data Trending by Duty Cycle for 7FA+e S1N Chordal Crack 
+ 
+5-18 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 51 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+In general, operational hours/starts/trips are considered the main contributors for damage accumulation.  
+These variables should be used as the aging parameters in the initial DAM development.  Other possible Xs, 
+such as firing temperatures, combustion dynamics, etc., can be examined later on.  Figure 5-8 is an example 
+of a vital X in the 7FA+e S1N.  The Stage 1 Nozzle (S1N) for the example contains two vanes within a single 
+part.  Clear separation of the data is visible between vane 1 and vane 2 (as seen in Figure 5-8), an indication 
+that segmentation may be appropriate.  The DAM constructed around vane 1 is of primary interest to the 
+business because vane 1 cracks propagate faster than those on vane 2.  
+ 
+Figure 5-8 Example Vital X – Vane 1 trends to have longer cracks than Vane 2. 
+5.6.3Identification of Physics of Failure  
+One fundamental step in the modeling process is to compare damage growth rate relative to the aging 
+parameters and relate them to the physics of failure.  In the example of cracking damage; based on fracture 
+mechanics theories, the crack growth rate is varying with the size of the crack, changes of loads, and 
+geometry of the part (Figure 5-9).   
+For Paris Law Fatigue (Equation 5-14), “A” and “m” are material properties, “a” is crack length, “n” is number 
+of cycles (not to be confused with duty cycle), and “ ” is stress (not to be confused with standard deviation).  
+“C” is a geometry factor which increases as the crack grows toward the finite body boundaries of geometry.   
+ 
+Equation 5-14 - Paris Law and Stress Intensity Factor 
+ 
+5-19 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 52 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+ 
+Figure 5-9 Physics Relationship Growth Rate and Crack Size 
+ 
+The physical relationship utilized for cracking is the Paris Law Fatigue equation defines crack growth rate as 
+da/dn (change in crack length divided by change in aging parameter).  In most cases, the instantaneous 
+crack growth rates cannot be estimated.   The average crack growth rate, however, can be calculated as the 
+crack length (a) divided by the aging parameters (n).  This is an estimate, since a crack is assumed to be 
+present at time zero (ignoring the time to crack initiation).  If there is a known or estimated offset for the 
+initiation event, this could be used to adjust the exposure in order to average the growth rate over a more 
+reasonable exposure range.  
+In general, there are two types of damage (or crack) growth – load (or stress) controlled and displacement (or 
+strain) controlled crack growth (Figure 5-9).  Load controlled cracks are the cracks driven by constant 
+mechanical loads, in which the applied stresses are unchanged or increased with extension of the crack.   It 
+is generally not appropriate to apply DAM methods to load controlled cracks since load controlled cracks 
+exhibit unstable crack growth.    
+Strain controlled cracks, generally driven by thermal related stresses, are characterized constant 
+displacement or strain with constant or decreasing stress or load.  Strain controlled cracks are generally 
+stable in crack growth compared to load control cracks.  In reality, the cracks are often in a mix of load and 
+strain controlled modes.  Most of the DAM modeling and applications will be on strain control dominated 
+cracks and the analyst should confirm with design and through data analysis the nature of the crack growth.  
+The chordal crack in stage 1 nozzles is a typical strain control example.   
+This anchoring of the model in the physical relationship is a critical step in the construction of a DAM.  
+Deviating from the physics of failure might optimize the model for a particular dataset but the model will not 
+be robust.  When applied to a new set of data, the predicted results may violate the physics and the 
+accuracy of the prediction may become worse.  The example given here is for crack growth.  Prior to 
+applying DAM to other failure modes, a similar understanding of the physical relationships between damage 
+growth rates and the aging parameters is required. 
+ 
+5-20 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 53 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+5.6.4Constructing Equivalent Aging Parameters 
+Using the maximum crack size of each unit as the basis for the calculation, multiple aging parameters can 
+be used to calculate equivalent aging parameters.  In the case of crack growth in 7FA+e S1N, a plot of 
+apparent crack growth rate against the N-ratio shows a very smooth trend (Figure 5-10).  This indicates that 
+the crack growth rate is influenced by both hours and starts, and the application of the Paris Law Fatigue 
+equation is appropriate.  A regression analysis can be performed to estimate the exclusive time and cycle 
+related growth rates for the maximum cracks lengths observed at any given inspection.   
+ 
+Figure 5-10  7AF+e S1N Crack Growth Rate per fired start and per fired hours plotted against hours per 
+start. 
+The  apparent  crack growth rate for an aging parameter includes confounded effects from other aging 
+parameters.  In order to understand the growth rate exclusively due to each aging parameter and thus 
+create a useful model, the apparent growth rate is to be decomposed into contributions for each  exclusive  
+aging parameter.  Exclusive crack growth rates are due specifically to the unique aging parameter.  This is 
+accomplished through regression analysis.  Once the exclusive crack growth rates are generated, multiple 
+aging parameters can be collapsed into a single aging parameter called the equivalent aging parameter. 
+The relationship of the regression analysis should utilize the physical relationships established in 5.6.3.  In the 
+case of 7FA+e S1N, crack length over aging parameter is utilized for each aging parameter with regression 
+on N-Ratio and Trip Ratio (defined as #trips/#starts) to determine whether or not the aging parameter is a 
+vital predictor of crack growth.  Although in this case the aging parameters were not factored by 
+environmental factors using established relationships (i.e. Factored Fired Starts), such factoring should be 
+considered if sufficient data is available.   
+ 
+5-21 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 54 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+The p-value for each aging parameter should be checked in the regression.  A p-value greater than 0.05 
+indicates that the corresponding aging parameter may not be a significant one and can be excluded from 
+the model.  Insignificant aging parameters should be excluded one at a time and the regression repeated 
+until only vital aging parameters remain.  In the example in Figure 5-11, the (da/dtrip) term has a p-value of 
+.466, suggesting that it is insignificant and should be removed from the regression.  The Equation 5-15(a) will 
+then simplify to Equation 5-15(b) when the da/dtrip term is eliminated.  Caution should be used prior to 
+eliminating factors having interactions which may be significant.  
+ 
+Equation 5-15  - Apparent and Exclusive Aging Parameter Regression & Simplification 
+  
+Figure 5-11 7FA+e S1N Crack Growth Rate Regression on Aging Parameters. 
+With the exclusive aging parameters established, the equivalent aging parameters can be calculated using 
+Equation 5-16.  The equivalent aging parameters should be re-plotted from actual comparing accumulated 
+damage to the equivalent aging parameter.  The data should clearly show that the trending is as would be 
+expected according to the physics of the failure mode as in Figure 5-12 when compared to Figure 5-9. 
+ 
+Equation 5-16 - Equivalent Aging Parameter 
+ 
+5-22 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 55 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+ 
+ 
+ 
+Figure 5-12 Actual Starts to Equivalent Starts for 7FA+e S1N 
+ 
+This, in effect, anchors the DAM along the line shown in Figure 5-12.   With the equivalent aging parameter 
+established, the maximum damage magnitude for each unit at a given exposure can be predicted 
+deterministically. 
+5.6.5Modeling the Variation within the Turbine 
+After the best fit statistical distribution is determined (5.6.1) and exclusive aging parameters are defined 
+(5.6.4), the model is anchored and crack growth at the unit level is defined.  The following steps are executed 
+to capture the variation within the turbine: 
+Perform statistical analysis to obtain the statistical parameters (for example, Weibull parameters 
+-   and  ) for crack lengths in each turbine unit.  Exclude components without cracks present. 
+Plot these parameters against the equivalent aging parameter.  Because of large scatters in the 
+field collected data, trending of these parameters (especially, the shape factor 
+for Lognormal) might not be easily recognizable. Sub-grouping the data for units with similar 
+operation ranges may be possible to smooth out the trending. 
+Perform a regression analysis to define a mathematical algorithm that defines these parameters 
+as a function of the equivalent aging parameter.  In general, a power law equation fits well for 
+the characteristic length ( values.  Since the shape factor needs 
+to be greater than zero, it is suggested to have the regression equation anchored at some 
+ 
+5-23 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 56 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+positive value (for example, one) at zero equivalent aging parameter.  These mathematical 
+algorithms are the DAM models for damage accumulation prediction.  Figure 5-13 is an example 
+of such a regression. 
+ 
+Figure 5-13 Regression on 7FA+1 S1N with a Weibull Distribution. 
+Once the regression is complete, the predicted crack distribution can be determined from the model by 
+calculating the equivalent aging parameter value (5.6.4) and calculating the distribution parameters for the 
+predicted cracks at that equivalent aging value using the regression equations. 
+5.7Model Iterations 
+Creation of a failure rate or damage accumulation model is seldom an entirely linear process.  Often, lessons 
+are learned through the development that indicates some modifications in the approach would be beneficial.  
+The following sections discuss some areas where iterations are common. 
+5.7.1Weibull Shape Parameter (Beta) Validity for Failure Rate Distribution 
+The beta value used for an analysis must reflect the understanding of the failure mode.  It is important to 
+ensure that the beta value to be used, either from empirical or other sources, is reasonable considering what 
+is known about the failure mode.  The following are special cases to consider: 
+ 
+5-24 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 57 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+The 2P-Weibull analysis of a known infancy failure mode results  .  This may result from 
+inappropriate censoring.  Interval censoring may be more appropriate than fully right censored data 
+if it is uncertain whether the product has failed at the time that the data point is determined.   
+A 2P-
+causes for this include: 
+Too few failures in the data set – A data set with few failure events may simply not accurately 
+represent the failure distribution.   
+The data may also represent multiple failure modes, for example one wearout and one random 
+or infant mortality, producing a combined beta which is not appropriate.  
+Assumption of an invalid aging parameter.  Results of models created using two or more different 
+lifing parameters should be compared to find a good fit.  A model with multiple aging parameters 
+(PARAMETRIC REGRESSION MODEL/GLL) may be needed if a single aging parameter with 
+acceptable correlation cannot be identified. 
+Including erroneous suspension data.  If regular inspections repair, or replacement of parts 
+renew the failure mode, then the possibility exists of not accurately documenting these events.  If 
+this occurs, erroneously long suspension or failure data can be included within the model, 
+reducing the accuracy.  The resulting beta value will be lower due to inclusion of inaccurate 
+continuous operational experience.   
+If a low beta value for a wearout failure mode cannot be resolved, a 1P-Weibull model utilizing an 
+appropriate beta value should be considered. 
+The 2P-Weibull analysis of a known wearout failure mode results in   > 5.  This indicates a wearout 
+failure mode for a component or system which always fails in a narrow range of exposure.  Due to 
+the variation normally expected in empirical data (operating conditions, ambient conditions, etc.), a 
+high beta value generated by a data set with limited failures is suspect.  Such a value is often an 
+artifact due to the limited data sample or another factor driving failure discovery at a single point in 
+time (RCA, Planned Inspection, etc.), although notable exceptions have been observed.  Unless there 
+is sufficient justification to accept the very high beta value, a 1P-Weibull model with an appropriate 
+beta assumption should be considered.    
+The 2P-Weibull analysis resulting in a substantially different beta value than those obtained in 
+previously approved analyses for a similar component or system should be reviewed by the design 
+group responsible for the component or system in order to decide which beta is appropriate for use. 
+5.7.2Highly Correlated Xs for Damage Accumulation Model 
+In addition to ensuring that the data satisfies the operational constraints of the system, the damage data 
+should also be checked for any potential correlation among the initial X’s.  Correlation decisions can be made 
+based on evaluation of the correlation coefficients and from scatter matrix plots.  Absolute correlation 
+coefficient values less than 0.75 are desired. If the absolute value of the correlation coefficient is greater than 
+ 
+5-25 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 58 =====
+Empirical Methods for Reliability and Risk Analysis Design Optimization 
+0.75 for any two Xs, that pair of Xs should probably not be included in the same model. Furthermore, if the 
+absolute value of the correlation coefficient is greater than 0.90 for any two Xs, then that pair of Xs should 
+definitely not be used in the same model. 
+Based on scatter plots of damage vs. each X identified (in section 4.3.1), a negative or no correlation with any 
+X’s will require identification and be considered for exclusion in the final regression model.  An ANOVA 
+examination should be performed to find the appropriate X’s and to ensure that the final set of X’s are not 
+highly correlated with one another in the model. 
+5.8 Software Considerations 
+Exponential, Lognormal, and Weibull distribution analysis can be performed with a variety of software 
+platforms.  The primary tool for LCR would be JMP or JMP Pro, which is capable of performing many different 
+types of analyses.  For most reliability analyses, the Analyze>Reliability and Survival>Life Distribution platform 
+should be used. From this platform, different distributions can be applied to see which fits best, or a mixture 
+of distributions can be applied. JMP solutions provide slightly different terminology than some other tools 
+when reporting the results.  The table below shows how parameter nomenclature varies for a Weibull 
+distribution between several software packages. 
+Minitab   Excel  JMP  Weibull++ 
+1
+Shape Alpha  =      
+Scale Beta  =      
+ 
+JMP also provides a tool under the Analyze>Fit Model platform with gives flexibility for completing many 
+kinds of analyses.  By choosing different “personality” values PARAMETRIC REGRESSION MODEL, Parametric 
+Survival (aka GLL), Logistic Regression or Least Squares regression can be completed. 
+Damage accumulation models can be completed, either following the process outlined, or utilizing the 
+Analyze>Reliability and Survival>Degradation platform. 
+Several other programs can provide similar analyses, but normally with a more limited capability or for a 
+more specific analysis.  The Reliasoft tools (Weibull++, Alta, etc) can perform many of the same functions 
+across the different tools and Minitab can also perform similar regression analysis.  JMP’s flexibility, data 
+manipulation, graphing abilities and having all tools on one program make it the preferred tool for 
+completing reliability analyses.  The statistical program R can also be used, and when implementing a model 
+on a database, this may be a more helpful tool, but as the use of this tool is currently limited, it would make 
+recreating the analysis in the future more difficult. 
+ 
+5-26 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 59 =====
+Empirical Methods for Reliability and Risk Analysis Outputs 
+6.Design Output 
+6.1Failure Rate Distribution Models Outputs 
+6.1.1Primary Analysis Output and Design Review Content 
+At a minimum, for each model created, the following outputs are to be provided: 
+1)A definition of what events are considered failures and censored values. 
+2)Unit vs part-level definition 
+3)Pooling and segregation definition and justification, including applicable drawing numbers , 
+configurations, time periods, etc. 
+4)A definition of the aging parameter/environmental factor used for creating the model, including the 
+starting point for accumulation of exposure (since new make, since repaired, etc.); 
+5)What type of model was used (Exponential, Lognormal, Weibull, GLL, or PARAMETRIC REGRESSION 
+MODEL).  
+6)Model parameters (e.g. beta) used or developed, and source 
+7)A graphical representation of the model, showing the risk prediction, the failure and suspension 
+points, and the confidence bounds on the risk prediction (normally two sided 90% confidence bounds 
+on reliability, but these could also be based on exposure). 
+8)If the model is an update to an existing model incorporating new empirical data, a summary 
+comparison of the previous and updated models; 
+9)If needed, a prediction of the reliability at one or more given exposures (such as inspection or repair 
+intervals or replacement life) possibly at the subsystem level rather than component level; 
+10)If needed, a sensitivity study comparing the results obtained with and without the use of outliers; and 
+11) A summary of any reported data excluded from the analysis and rationale. 
+Figure 6-1 is a sample of output created from templates that can be created in Weibull++ [3].   
+ 
+6-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 60 =====
+Empirical Methods for Reliability and Risk Analysis Outputs 
+7F R1 Flared Tip Loss/Crack - Starts Based R1 Flared Tip Loss/Crack
+Lifing Parameter Accumulated Fired Starts
+Unit or Part Level Model Unit Level
+Distribution Weibull 2P
+Probability-Weibull
+Method Used MLE
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com CB@90% 2-Sided [R]
+99.00 CL (2 sided) 90%
+Method for CL Fisher Matrix 2-Sided
+FM4
+Beta Sourc (Specify source if 1p)
+Weibull-2P
+90.00
+Applicable Systems 7F-Class Compressors
+MLE SRM MED FM
+F=66/S=529 Included in Risk Contours Yes
+ 
+Data Points Intervals 900 1800
+Susp Points
+Figure 6-1  Sample Output  Comparison to Previous Update Using Median Values
+Probability Line
+50.00 Parameter Current Prevoius
+Top CB-II
+6.1.2Secondary Analysis Outputs 
+Bottom CB-II Failures 66 58
+Suspensions 529 534
+A number of secondary outputs may be useful in understanding the models created.  These secondary 
+Beta 1.2021 1.1984
+outputs fall into three categories: i) outputs applicable to a single Weibull model, ii) eta scaling from sub-
+Eta 3755 3796
+system or unit level to component level, and iii) risk contours.  These secondary outputs include:  
+B1 82 82
+ 
+R(t) at 900 Fired Starts 83.56% 83.68%
+A prediction of the risk of a failure event at a particular exposure (for instance, the risk of a failure at  R(t) at 1800 Fired Starts 66.16% 66.43%
+10.00
+the repair or replacement interval) and a prediction of the exposure at which the risk will equal a  Confidence Bound Values
+specified value.   
+5% 95%
+5.00
+Eta Scaling from Sub-System to Component or Component to Subsystem – This is commonly used to  Beta 1.02 1.41
+represent the risk to the system when a component level model is developed and vice versa.  This  Eta 2812 5016
+Accumulated Fired Starts
+process is contained in RELDP-102.  B1 54 124
+Jianxiong Chen R(t) at 900 Fired Starts 80.26% 86.36%
+Risk Contours – plot the risk to a system through multiple aging parameters. Figure 6-2 is a sample 
+R(t) at 1800 Fired Starts 58.94% 72.41%
+risk contour plot. 
+6/14/2011
+11:29:19 AM
+1.00
+0.50
+0.10 0.10
+1.0 10.0 100.0 1000.0 10000.0 1.0E+5
+ 
+6-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 61 =====
+Empirical Methods for Reliability and Risk Analysis Outputs 
+ 
+Figure 6-2 Sample Risk Contour Plot 
+6.1.3Conditional Reliability Applications 
+Reliability outputs can be generated for specified age intervals using conditional reliability.  This can be 
+applied for both historical analysis (verification and validation) and forecast applications. 
+( _ )
+( ) =  
+( _ )
+For situations where an inspection interval and change in failure mode ages are experienced, the equation 
+can be expanded to: 
+( )
+( ) =  
+ 
+6.2Damage Accumulation Model Output and Design Review Content 
+Using the parameters established in 5.5, for each turbine unit with known aging parameter values, the whole 
+set of distributed damage magnitude can be predicted using the process map outlined in Figure 6-3. 
+_
+ 
+6-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 62 =====
+Empirical Methods for Reliability and Risk Analysis Outputs 
+Aging Parameter 
+Values
+Calculate Equivalent Aging 
+Parameter(5.6.4)
+Calculate Crack Size Distribution 
+Parameters(5.6.5)
+Rank Percentiles from Crack Size 
+Distribution
+ 
+Figure 6-3 Application of Damage Accumulation Models 
+Predict Crack Size of Parts in 
+Another valuable output from the DAM is to estimate the largest magnitude of damage present with a given 
+Machine based on number of parts 
+set of aging parameters and relate that value to an estimated life limit.  Careful consideration should be 
+and ranked percentiles.
+given to what percentile from the crack size distribution to apply. 
+For each damage accumulation model created, the following content should be provided for a design 
+review: 
+1)A definition of the aging parameter(s) used for creating the model, including the starting point for 
+accumulation of exposure (since new make, since repaired, etc.) 
+2)What type of approach was used (damage magnitude or damage growth rate), and what type of 
+model was used (Exponential, Lognormal, Weibull, GLL, or PARAMETRIC REGRESSION MODEL) 
+3)Summary of damage data examination results, data trends due to various aging parameters, a 
+summary of any data excluded from the analysis and rationale. 
+4)A sensitivity study comparing the results obtained with and without the use of outliers if applicable; 
+5)For damage growth rate models, summary of damage growth rate due to aging parameter, model 
+for equivalent aging parameter 
+6)The damage model regression equation and intermediate equations 
+7)A plot of predicted damage versus actual damage along with the R  values used to assess goodness 
+of fit;  
+8)A damage growth plot similar to that exhibited in  Figure 5-12 ;  
+9)If needed, a description of the decisions made in the initial variable screening process (List all 
+considered – included and excluded);  
+ 
+6-4 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+2
+===== PAGE 63 =====
+Empirical Methods for Reliability and Risk Analysis Outputs 
+10)If the model is an update to an existing model incorporating new empirical data, a summary 
+comparison of the previous and updated models. 
+ 
+6-5 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 64 =====
+Empirical Methods for Reliability and Risk Analysis Validation 
+7.Design Verification, Validation and Risk Assessment 
+As it pertains to this design practice, verification is testing an empirical model against a complete set or 
+subset of the population used to create the model.  Validation, on the other hand, is testing an empirical 
+model using data other than that which was used to create the model.  Multiple methods exist to perform 
+verification and validation on empirical models; a robust modeling process should incorporate some form of 
+validation and verification.  The methods contained within this document are approved for use.  While other 
+methods are available, Chief Engineer approval of such methods is required prior to use. 
+7.1Verification, Validation for Failure Rate Distribution Models  
+An approach to verification and validation is to develop a model using a representative subset (aging 
+parameters, covariates, and indicators) to compare to the primary model.  The subdivision of data used 
+should not be an identifiable subgroup (specific hardware configuration or mission profile, for example).  The 
+failure and variance predictions between the original and verification models should be consistent within 
+reasonable bounds.  An example flowchart describing the architecture of such a model is given in Figure 7-1.    
+ 
+Figure 7-1 Verification / Validation Model Flowchart 
+Many methods are available to construct a Monte Carlo simulation.  One method is to calculate the reliability 
+over an interval ( conditional reliability ) for each unit (component or subsystem) within the subset and to 
+compare that conditional reliability to a randomly selected reliability number based on a uniform distribution 
+ 
+7-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 65 =====
+Empirical Methods for Reliability and Risk Analysis Validation 
+between 0 and 1 to predict failure.  This is completed for all exposures in the subset and summed.  An 
+example of this is the Transition Piece in a Heavy Duty Gas Turbine.  In this example, the subdivisions or 
+subsets are years of operation (tours of operation could also have been used).  Transition pieces are routinely 
+replaced at the Combustion Inspection (CI) and this renewal is to be incorporated into the conditional 
+reliability calculations.  Note that the mean number of failures can be analytically calculated from this as well 
+and serves as a good check for the simulation. 
+The expected value, E(x), and variance  from the model can then be compared to the actuals in a similar 
+manner as a control chart.  Standard rules such as the four “Western Electric Rules” for process control can 
+be applied to trigger model revisions.  In-depth analysis can also be performed when the model variation 
+from actuals or trends are deemed unacceptable as demonstrated in Figure 7-2.   
+2
+  
+Figure 7-2 Trigger Rules 
+ 
+7-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 66 =====
+Empirical Methods for Reliability and Risk Analysis Validation 
+7.2Verification, Validation for Damage Accumulation Models 
+To conduct a verification and validation of the DAM model, it is a good practice to create the model using the 
+data from the earliest 90% of the unique exposures (training data) and have the remaining 10% of the 
+unique exposures as a test set (test data).  The test group should represent the total range of interest.  
+Verification is based on comparison of model predictions against the training data, and validation is based 
+on the model predictions against the test data. 
+Goodness of correlation can be assessed from a one-sigma scatter band of the actual measured crack data.  
+The allowable scatter should be within +/- 1 , 1.5 , or 2  lines as determined by a cross-functional team.  A 
+comparison of damage distribution plots based on actual and predicted damage data would provide insights 
+on the quality of the prediction.   
+The verification and validation of the damage accumulation model is done based on an X-Y plot of predicted 
+and measured damage sizes on a 1:1 scale.  A perfect correlation will put all data points along the 45 line of 
+the plot. A  value can be computed to check for goodness-of-correlation.  The acceptable value of  
+can vary depending on the application and should be discussed with a cross functional team.   Given the 
+nature of the underlying data, the analysts can expect to achieve  of approximately 50%.  Due to the 
+variation in the data, however, there is currently no minimum value for R2 required and the decision to apply 
+the model for commercial use should be based on the determination from the cross functional team.   
+Figure 7-3 shows an example of the validation of a damage accumulation model by comparing the 
+predicted and actual damage data distributions. 
+2 2
+2 0
+• data within bounds: 86.2%
+• Larger cracks agree well
+• Adj R =58.2%
+• Over predict smaller 
+cracks
+ 
+Figure 7-3 Validation example of a Damage Accumulation Model 
+42 sets, 694 data points
+measured 
+ 
+7-3 
+cracks
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+predicted cracks
+2
+RELDP010       Revision #6       17 February 2016
+Crack, in
+Probability - Weibull
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+99.990
+Probability-Weibull
+Folio1\pred1
+Weibull-2P
+RRX SRM MED FM
+90.000
+F=694/S=0
+Data Points
+Probability Line
+Folio1\actual1
+50.000
+Weibull-2P
+RRX SRM MED FM
+F=694/S=0
+Data Points
+Probability Line
+10.000
+5.000
+crack, in
+1.000
+0.500
+0.100
+0.050
+Jenfu Yau
+General Electric
+2/9/2012
+1:33:48 PM
+0.010 0.010
+0.100 1.000 10.000
+Folio1\pred1: 
+Folio1\actual1: 
+===== PAGE 67 =====
+Empirical Methods for Reliability and Risk Analysis Checklists 
+8.Design Practice Checklist 
+The analyst should reference this checklist when following this design practice.  If the answer to all of the 
+checklist questions is affirmative, then the output of the empirical models can be accepted with confidence.  
+Otherwise, analysts need to take actions such as data collection or additional analysis. 
+ 
+ 
+Applicability 
+C = CDR 
+Yes No NA 
+P = PDR 
+Comply? 
+Were assumptions used to impute  D = DDR 
+1  3 C, P, D, V     
+Put an X in the 
+missing data communicated?  Question  DP  V = DVR  Explain 
+appropriate box  
+All questions must be written so that the  Paragraph  If other, list  (if no or 
+Is data quality sufficient that the 
+No  correct answer is Yes.   Reference  review type   NA) 
+fundamental applicability and 
+confidence in the model is 
+2  4 C, P, D, V     
+acceptable for the planned 
+application? 
+*DP deviation required if NO 
+Was input regarding the failure 
+3  events solicited from a cross-
+4 C, P, D, V     
+  functional team including the design 
+entity received? 
+Has the definition of what constitutes 
+4  a failure or damage been clearly  4.1 C, P, D, V 
+    
+defined? 
+Are all of the failure events clearly 
+defined in terms of Part – Location – 
+5  4.1 C, P, D, V    
+and Mode according to the detail   
+specified in model requirements? 
+Was the Failure Mode List reviewed 
+6  with a cross-functional team that  4.2 C, P, D, V     
+included the design entity? 
+Have the aging parameters for each 
+model been reviewed by a cross-
+7  4.2 C, P, D, V     
+functional team including the design 
+entity? 
+ 
+8-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 68 =====
+Empirical Methods for Reliability and Risk Analysis Checklists 
+Is the starting point for accumulating 
+the exposure for each predictor 
+8  4.3.1 C, P, D, V     
+clearly defined (new, since 
+inspection/repair interval, etc)? 
+Has the physics of each failure mode 
+been considered with respect to the 
+9  available lifing parameters to select  4.3.2 C, P, D, V     
+the best overall predictor of damage 
+or failure? 
+Has a cross functional team 
+including the design entity reviewed 
+10  4.4.1 C, P, D, V    
+the explanation provided for using   
+the specific type of model? 
+Is the data set used to create the 
+11  4.4.3 C, P, D, V     
+model clearly defined? 
+Have basic checks for outliers been 
+12  4.4.3 C, P, D, V     
+performed? 
+Has a cross-functional team 
+13  including the design entity reviewed  4.4.4 C, P, D, V     
+the dataset pooling decisions? 
+Do the results of the model conform 
+14  5.2 C, P, D, V     
+to the underlying physics of failure? 
+For Probability of failure models, was 
+the MLE method used or was an 
+15  5.2.2 C, P, D, V    
+explanation provided where it was   
+not? 
+Has a cross-functional team 
+ 
+16  including the design entity reviewed  5.2.3 C, P, D, V    
+ 
+assumed parameters? 
+Do the model parameters and results 
+5.2.4 &  
+17  align with the physics of failure?  C, P, D, V     
+5.7.1 
+*DEVIATION REQUIRED IF NO 
+Have checks for highly correlated Xs 
+been conducted for models which 
+18  5.7.3 C, P, D, V     
+did not agree with the physics of 
+failure? 
+Have the primary analysis outputs 
+19  6 C, P, D, V     
+been provided with each model? 
+Was verification performed, 
+20  documented, and communicated  3 & 7 C, P, D, V     
+with the models? 
+Was validation performed, 
+21  documented, and communicated  3 & 7 C, P, D, V     
+with the models? 
+ 
+8-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 69 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+ 
+9.Experiences and Lessons Learned 
+9.1Eickhoff Gearbox Weibull Analysis (REL-137.A) 
+Lesson Learned:  This analysis exemplifies an instance in which a subset of the total population has a 
+different failure rate than the rest of the fleet.  Analysts conducted substantial ANOVAs to identify the critical 
+variables affecting the failure rate, which were the vendor, Eickhoff, and geography.  The geography (Europe) 
+is likely a proxy for operating conditions including wind loading characteristics and perhaps other ambient 
+environmental conditions.   
+9.2Unplanned Outage Models for Generators with High Beta Value 
+Lesson Learned:  This example exemplifies the need to segregate failure modes correctly.  An abnormally 
+high beta value was observed when constructing a 2P-Weibull when modeling generator failures.  The 
+dataset used to generate the 2-P Weibull included multiple failure modes, and the high beta value for this 
+model resulted from all units failing after passing a certain threshold (i.e. only failures and no suspensions 
+existed in the dataset beyond a certain threshold).   
+9.3Damage Accumulation Models for 9FA.03 and 7FA.03 S1N Chordal Cracking 
+Lessons learned:  This work demonstrated that knowledge of physics of the failure mode and mechanism is 
+important to ensure the correct assumption of the governing equation of the damage accumulation model.  
+Knowledge of the structure design helps to differentiate the damage behavior of the first and second vanes 
+of the nozzle sector.  Knowledge of the crack growth mechanism (thermal or mechanical load driven) helps 
+characterize the multiple crack data.  Knowledge of the dimensions of the component and expected crack 
+sizes helped identify data scatter and data outliers. 
+9.4Model Verification 
+Lesson Learned:  The Foreign Object Damage (FOD) model for a GT compressor was under predicting by -4 
+sigma using standard modeling process of selecting a beta of 1 due to expectation of random events.  When 
+verification was performed the team came to a better understanding of the failure mechanisms driving the 
+FOD and the limitation of using a small sample size.  The data set was enlarged by increasing the time over 
+which the data was captured, and the beta was modified to better reflect the physics of the failure. 
+9.5Inspection Models Built with Failures That Don’t Represent the Entire Fleet 
+Lesson Learned: 7FA Compressor Wheel 0 RCA, during this RCA there were a series of failures in quick 
+succession, where the initial failure mode was determined to be driven by turn-down hours.  After an initial 
+failure in the field, an affected units list (AUL) was established and parts were inspected.  Due to availability of 
+CW0 hardware, hardware from the customer who had the first failure was inspected first, and inspections at 
+other customers followed. The initial inspections showed a very high failure rate, and the fleet prepared for 
+high losses of hardware.  After those initial findings, many more CW0 parts were inspected with few cracks 
+ 
+9-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 70 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+identified.  The initial estimates were heavily driven by failures at the initial customer and skewed the 
+predictions for the rest of the fleet. 
+9.6Premature Retirement of Failure Modes 
+Lesson Learned: The R0 leading edge cracking failure mode was one of the first failure modes for CPTR 
+modeling, with the last events occurring in 2008 and the primary cause being erosion.  Several TIL’s were put 
+in place to inspect R0’s and identify and repair the erosion before cracks developed and liberation occurred. 
+Several erosion blending events appeared in the Miscellaneous failure mode, but since they were occurring 
+at an earlier point in the life of a unit, they were not combined with the older failures. Because of this, in 2013, 
+it was discussed to retire the R0 leading edge crack failure mode at the next update, in 2014. During the 
+2014 update, a new failure had been processed from 2012 for this failure mode and it was decided not to 
+retire this as there may be more events lurking in the data stream, and 2012 was still fairly recent. 
+9.7Prognostic Health Models 
+Prognostic is the ultimate goal for machine health monitoring. The ability to detect an impending machine 
+problem and provide an estimate of remaining time to critical failure is very important for safety and reliable 
+operation of machinery.  
+A machines lifecycle can be split into two areas – a design phase and a operation phase. In the design phase, 
+the engineers apply principles of reliability engineering to estimate expected failure rate. Engineers also 
+develop lifing technologies to estimate how long the machine components are likely to operate before 
+reaching end of life.  
+The operation phase comprises of three distinct phases. The machine has a time period of useful life where 
+no failure occurs. During this period prognostic technologies or real-time residual life prediction technologies 
+are applied that provide metrics on life consumed during the normal operation. At the end of the useful life 
+period, a failure may initiate. This failure is small enough not to impact the overall performance of the 
+machine. During this period, incipient failure detection and anomaly detection technologies are applied. 
+Incipient failure detection technologies identify failure in its incipient stage before it has significant impact on 
+operations. Anomaly detection technologies identify an anomalous operation of the machine. Information 
+from these technologies can be used to shut the machine down and perform maintenance operations. 
+Prognostics technologies in addition to having capability to detect incipient failure also provide an estimate 
+of remaining time before critical failure. Operators can use this critical information to continue operation 
+until alternate arrangements can be made and maintenance can be scheduled. 
+In addition to life prediction, incipient failure, prognostics and diagnostics technologies, reliability-based 
+methods can also be used for prognosis. In these methods, the understanding of the failure rates at a fleet 
+level can be use to provide probability of failure at given time in the future for different machines. These 
+probabilities are typically not for individual machines, but a group of machines. Research has been 
+conducted in segmentation of the group of machines using machine health conditions to provide more 
+accurate and relevant time to failure information. 
+ 
+9-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 71 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+There are several approaches to prognostics. The approaches to prognostics can be broadly classified into 
+three categories: 
+1)Physics-based prognostics 
+2)Data-based prognostics 
+a)Reliability-based prognostics 
+b)Artificial Intelligence-based prognostics 
+c)Model-based prognostics 
+3)Hybrid methods 
+In Physics-based prognostics, the physics of failure such as crack propagation is used for prognostics. 
+Fundamental physics modeling using finite element methods, or Paris law for crack propagation, are used 
+for modeling the physics of failure. These physics models are used to make prediction of how long it will take 
+for the failure to progress to a predefined state such as a crack to grow to a certain size. The advantage of 
+these methods is that it does not require data sets associated with failure data to make prediction models 
+feasible. However this method does require understanding of the operating profile of the machine so as to 
+relate operational conditions to failure conditions. The disadvantage of this method is that physics models 
+need to be developed for individual failure modes, making it is time consuming. 
+Data-based methods can be categorized into three different areas. In Reliability-based prognostics, reliability 
+data is used to make a remaining useful life prediction. Weibull probability distributions relating operating 
+parameters such as cycles of operation to reliability are developed using the failure data of the machine or 
+part. These weibull distributions provide failure probability given a specific operating profile. Time-to-failure is 
+then estimated using the weibull distribution to calculate number of cycles before critical failure. The 
+advantage of this method is its strong roots in probability science. However this method requires availability 
+of failure data from a fleet of machines and can be applied to fleets or sub-groups of machines rather than 
+individual machines. 
+Artificial Intelligent (AI) methods such as neural networks, fuzzy systems and clustering methods have been 
+applied for prognostics. In these methods prognostics knowledge is developed using failure data to learn the 
+time-to-failure characteristics of a specific failure. These methods do not require in-depth knowledge and 
+understanding of physics of failure, hence are simpler to develop, but can provide results contrary to the 
+physics of failure. Validation of these methods does require failure data, which sometimes can be limited. 
+Model-based prognostic approaches depend on the availability of accurate mathematical models such as 
+dynamic models, or Kalman filters representing the physical system being monitored. Models can be derived 
+from physics/first principals or can be estimated using operational data. These models are then used to 
+estimate key prognostic parameters such as degradation rates of the dynamic system. The degradation 
+rates to be used to estimate time-to-failure information. These methods are useful when machine or process 
+dynamics are critical to understanding failure progression and the key prognostics parameters need to be 
+estimated from the model. Developing and maintaining these complex dynamics models for extremely large 
+systems such as manufacturing, power system can become cumbersome. 
+ 
+9-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 72 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+9.8Changing the time window for data – Fallout & the 5 year window 
+Until early 2012, fallout data in the Parts Life Database from all time periods was used for creating fallout 
+(scrap prediction) models.   A Technical Enterprise Risk Management case was raised which covered 
+HGP/combustion data quality issues in several areas, including a particular issue for S1B parts data: 
+a) Models were segregated by drawing and group number (atypical case) 
+b The parts could be modified in the service center to a different design, either before or after service. 
+c) Most of the parts were modified in Houston Service center. 
+Despite the fact that data quality was clearly worse for this specific case than for other datasets, the 
+potential for errors in drawing/group number also existed for other part types and at other service centers in 
+the worldwide repair network.   Also, at the time, there was no comparison performed by the DCS (Data 
+Compilation Specialist) team of the shop-reported drawing/group back to the last installed/as built drawing 
+number for a given serial number (for auto-loaded data).    
+In order to restart fallout model creation, a plan was developed to limit the use of data of “questionable” 
+quality (i.e. unknown and unknowable) in parallel with ongoing efforts to continuously improve and automate 
+data streams and processes. 
+The plan consisted of two actions which were implemented into the fallout data query: 
+1) Instead of using data from all time periods, apply a rolling window of the most recent 5 years data 
+(based of date of the repair job).   For example, data extracted at the beginning of Q2-2012 would be 
+all repair jobs completed since the end of Q1-2007.   One year later, the data would consist of jobs 
+completed since Q1-2008, etc.  This approach biased the population of data to maximize the impact 
+of recent improvements in quality, as well as future improvements.   
+2) A validation check was added to compare the drawing/group number associated with the repair 
+job to that associated with the installation event for the interval preceding the repair.   Three 
+categories were established: 
+a) drawing and group match (use for any model) 
+b) drawing matches, group number does not (use only for models not segregated by group 
+number) 
+c) mismatch in both drawing and group number (use only for models not segregated by 
+drawing) 
+Reference: TERM-10038 27-Feb-2012 to 3-June-2012  “HD GT Capital Parts Data Corruption” 
+ 
+9-4 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 73 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+9.9 Maturity of fleets – a discussion on how to handle verification of immature fleets and when to say 
+our experience is enough to consider a fleet mature   
+After introducing an NPI machine, subsystem, or component, we gradually accumulate experience.   At what 
+point should we transition from the initial collection of NPI reliability models (example – unplanned outage 
+and fallout) to fully empirical models of the real failure modes observed in the fleet of interest? 
+9.9.1 Maturity of a fleet – engine level  
+At the level of the Gas Turbine + Gas Turbine accessories, NPI machines are assumed to have an 
+initial period of reliability growth during which the fleet evolves to a mature level.   The magnitude 
+and duration of the growth depends on the similarity of the new design to existing fielded designs, 
+the introduction rate, and the amount of test-and-learn activity, and the design process itself.  The 
+maturity curve is an estimate of the reliability growth curve and it is applied within RAM Deck to 
+evaluate the reliability of new units during the initial launch of a fleet. 
+9.9.2 Maturity of a fleet – subsystem level  
+Current practice is to create lurking failure mode (LFM) models for hours and for starts for the HGP 
+and combustion subsystems (see 5.2.3.1).   For an NPI, these are initially static LFM models based on 
+a fixed level of risk at the intended repair interval.   
+ 
+After empirical data becomes available for the immature fleet, we begin creating empirical Weibayes 
+LFM models using the same beta assumed for the static LFM model.  Once the eta of the empirical 
+Weibayes exceeds the static  LFM, we consider the subsystem mature for interval-basis failure 
+modes that reset with each repair.   Note that this check is independently performed for hours and 
+for starts, and the subsystem may be mature for one lifing parameter and immature for another 
+(example - a baseloaded fleet may be mature in hours but not starts).    
+ 
+Once the subsystem becomes mature by this criterion for one lifing parameter, we no longer need to 
+apply physics-based Weibayes models, borrowed empirical models, etc. for interval-basis failure 
+modes using that lifing parameter.  Instead, we use only the empirical models for interval-basis 
+failure modes that have actually been observed, the empirical LFM model, and any accumulated-
+basis failure modes with or without observed failures.   
+ 
+9.9.3 Maturity of a fleet – failure mode level  
+At a failure mode level, maturity may be defined using an approach consistent with that outlined in 
+9.9.2 for the subsystem level.  
+ 
+9-5 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 74 =====
+Empirical Methods for Reliability and Risk Analysis Experience 
+For an NPI, a given failure mode may initially be modeled as a physics-based model, a borrowed 
+empirical model from a “similar-to” system, or a borrowed model which has been eta-shifted based 
+on the physics of failure.   These models may evolve in two main ways: 
+1)After the NPI is introduced into service and empirical data becomes available for the immature 
+fleet, we can create an empirical Weibayes FM model from the suspensions using the same beta 
+used for the initial NPI model.  Once the eta of the empirical Weibayes FM model exceeds the eta 
+of the initial NPI FM model, we can begin using the empirical model. 
+2)After the NPI is introduced into service, failures may occur for failure modes which have an NPI 
+model.    Once one or more field failures occurs for a given failure mode, an empirical model 
+should be created and compared to the NPI model.  The cross-functional team will need to 
+decide if the empirical model should be adopted, or the NPI model should be retained.    
+Confidence bounds on the empirical model should be taken into account.   The default decision is 
+that the empirical model should generally be adopted once there is a failure: 
+a.If the eta of the empirical model is less than that of the NPI model, the data are indicating 
+that the failure mode has a higher than anticipated risk. The system is “showing” less 
+reliability than predicted during the design process. 
+b.If the eta of the empirical model is greater than that of the NPI model, the data are 
+indicating that the failure mode has a lower than anticipated risk.   The system is “proven” 
+to be more reliable than was predicted during the design process. 
+ 
+ 
+ 
+ 
+9-6 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 75 =====
+Empirical Methods for Reliability and Risk Analysis References 
+10.References 
+10.1Literature References 
+A variety of literature on Weibull analysis and the building of transfer functions exist. Two references appear 
+below. 
+Smith DJ (1997), Reliability, Maintainability and Risk – Practical Methods for Engineers, Elsevier. 
+[1].
+Meeker WQ and Escobar LA (1998),  Statistical Methods for Reliability Data , John Wiley & Sons.  
+[2].
+Additionally, literature on weighted random forest techniques can be found in the following reference. 
+Using Random Forest to Learn Imbalanced Data’ by Chao Chen et. al 
+10.2Software References 
+While many software choices exist for the methods described in this DP, the following are recommended in 
+their current versions and are sufficient for the methods described.  
+Weibull++   (http://weibull.reliasoft.com/ ). 
+Minitab  (http://www.minitab.com ). 
+[3].
+ALTA PRO  ( http://alta.reliasoft.com/ ). 
+[4].
+JMP ( http://www.jmp.com ) 
+[5].
+10.3GE Design Practices & Technical Reports 
+[6].
+Additional documents produced within General Electric have contributed to this DP. 
+RELDP011 (2007), Sampling Errors and Confidence Intervals for Empirical Life Data Analysis, GE 
+Energy. 
+RELDP102 (2011), Failure Rate Distribution Prediction Methods, GE Energy. 
+[7].
+RELDP101 (2010), Reliability System Modeling, GE Energy. 
+[8]. GTDP110 (2006),  Life Analysis Method , GE Energy. 
+[9]. GTDP152 (2006),  Turbine Buckets , GE Energy. 
+GTSE-19810 (2006), "Empirical Damage Accumulation Models and Methods for Gas Turbine 
+[10].
+Condition Based Maintenance", GE Energy. 
+[11].
+Collins JA (1993), Failure of Materials in Mechanical Design: Analysis, Prediction, Prevention, 
+[12]. John Wiley. 
+Stephens RI, Fatemi A, Stephens RR, and Fuchs HO (2001),  Metal Fatigue in Engineering , Wiley 
+[13]. Interscience. 
+Reed-Hill RE and Abbaschian R (1994),  Physical Metallurgy Principles , PWS. 
+[14]. Shigley JE and Mischke CR (2001),  Mechanical Engineering Design , McGraw Hill. 
+[15].
+[16].
+ 
+10-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 76 =====
+Empirical Methods for Reliability and Risk Analysis References 
+Becker WT and Shipley RJ (eds.) (2002),  ASM Handbook Volume 11: Failure Analysis and 
+[17].
+Prevention , ASM International. 
+10.4Industry Codes and Standards 
+The list of relevant codes and standards below appears for the convenience of the reader. 
+ANSI/IEC/ASQ D61078-1997 - Analysis techniques for dependability, Reliability Block Diagram Method   
+ANSI/IEC/ASQ D61123-1997 - Reliability testing, compliance plans for success ratio  
+ANSI/IEC/ASQ D61164-1997 - Reliability growth - statistical test and estimation methods  
+ANSI/IEC/ASQ D61165-1997 - Application of Markov Techniques  
+ASCE (American Society for Civil Engineers) - Specifications for Probabilistic Design (LRFD)  
+JCSS (Joint Committee on Structural Safety) - Probabilistic Design and Reliability-Based Design  
+MIL-STD-105E - Sampling Procedures and Tables for Inspection by Attributes  
+MIL-HDBK-108 - Sampling Procedures and Tables for Life and Reliability Testing  
+MIL-HDBK-109 - Statistical Procedures for Determining Validity of Suppliers’ Attributes Inspection  
+MIL-STD-2074 - Failure Classification for Reliability Testing  
+MIL-STD-2155 - Failure Reporting, Analysis and Corrective Action Systems  
+MIL-STD-1629A - Procedures for Performing a Failure Mode Effects and Criticality Analysis - Revision 
+A  
+MIL-STD-882D - System Safety  
+MIL-STD-785B - Reliability Program for Systems and Equipment Development and Production - 
+Revision B  
+MIL-STD-781D - Reliability Testing for Engineering Development, Qualification and Production - 
+Revision D  
+MIL-HDBK-781A - Handbook for Reliability Test Methods, Plans, and Environments for Engineering, 
+Development, Qualification, and Production - Revision A  
+MIL-STD-721C - Definition of Terms for Reliability and Maintainability - Revision C  
+MIL-STD-690C - Failure Rate Sampling Plans and Procedures - Revision C  
+MIL-HDBK-472 - Maintainability Prediction  
+MIL-STD-414 - Sampling Procedures and Tables for Inspection by Variables for Percent Defective  
+MIL-HDBK-189 - Reliability Growth Management  
+MIL-HDBK-338B - Electronic Reliability Design Handbook - Revision B  
+MIL-HDBK-344A - Environmental Stress Screening (ESS) of Electronic Equipment - Revision A  
+MIL-HDBK-470A - Designing and Developing Maintainable Products and Systems - Revision A 
+ 
+10-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 77 =====
+Empirical Methods for Reliability and Risk Analysis References 
+NERC (North American Electric Reliability Council) - High-Level RAM Metrics and Standards 
+ 
+ 
+10-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 78 =====
+Empirical Methods for Reliability and Risk Analysis Contributors 
+11.Contributors 
+11.1Contributors to Revision #6 
+Contributor  Organization  Contribution 
+Preston Kemp   Life Cycle Reliability   Engineering   Author  
+Bradley J Bryan GT Technical Risk & Reliability (Life Cycle Reliability Eng.) Reviewer 
+Tim Collins Chief Engineers Office  Approver 
+ 
+11.2Contributors to Previous Revisions 
+Revision  Contributors 
+Melissa Seely, Preston Kemp, Tim Collins, John Korsedal, Brad Foulkes, Anshuman Singh, Opie 
+5 
+Velagandula, Tomasz Tanski, Chaz Misiewicz
+4 Opie Velagandula, Valerie Booden, Tim Collins, John Korsedal 
+3 John Korsedal, Valerie Booden, BJ Bryan, Tim Collins, Yan Zhao, Jian Chen, Piotr Czerederecki 
+2 Michael Arnett, Tim Collins, Lance R Curtis, Tim Yang  
+Kumar Anup, Yogesh   Agarwal, Lance R Curtis, Jeevan Jyoti, Preston Kemp, Pankaj Shrivastava, Jagmeet 
+1  Singh, Muralimohan Reddy, Tim Yang, Tong Zou 
+ 
+BJ Bryan, Abhinanda Sarkar, Pankaj Shrivastava, Sanjeev Pratap Singh, Sameer Vittal, Tim Yang, Tong 
+0 
+Zou 
+ 
+11-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 79 =====
+Empirical Methods for Reliability and Risk Analysis Revisions 
+12.Revision History 
+Sections Changed 
+Author / Owner / 
+Revision  Date  Trigger 
+Leader 
+1  2  3  4  5  6  7  8  9  10   11 12 13 14  
+0 2/09/2007 Abhinanda Sarkar New DP X X X X X X X X X X X X X X 
+Description: Original issue 
+1 11/11/2008 Lance R Curtis ISO Review X X X X X X X X X X X X X X 
+Description:   Incorporated improvements in modeling processes; re-organized previous material and combined with 
+new material to improve reader comprehension 
+2 12/6/2010 Lance R Curtis ISO Review X X X X X X X X X X X X X  
+Description: Improved general readability; refined scope to exclude DAMs; removed references to DAMs throughout 
+document; provided additional clarity to definition of Weibayes models; added specific language to 
+address the use of multiple Weibayes models to represent l urking failure modes; changed forced outage 
+references to unplanned outage references; updated references to inspection data and borrowing beta 
+values from inspection data to reflect recent study on the topic; updated recommendations section to 
+reflect current revision 
+3 8/16/2011 John Korsedal Content Update X X X X X X X X X X X X X  
+Description: Improved general readability; refined scope to include Lognormal and  Parametric Regression models  as 
+well as improved censoring methodologies.  Incorporated RELDP-020 and RELDP-021 which are being 
+retired and made compatible to RELDP-102.  
+4 5/24/2011 Opie Velagandula Content Update X X X X X X X X X X X X X  
+Description: Addition of Damage Accumulation Models; general usability improvements and editorial corrections.  
+ 
+12-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 80 =====
+Empirical Methods for Reliability and Risk Analysis Revisions 
+Revision  Date  Author / Owner /  Trigger  Sections Changed 
+Leader
+5 9/6/2015 Melissa Seely Content Update X X X X X X X X X X X X X  
+Description: Improved general readability throughout entire document, updated checklists and team names to 
+current standards, added new sections relating to Vital-Xs, model retirement, pooling/segregation, OIF 
+modeling.  
+6 2/17/2016 Preston Kemp Content Update 8              
+Description:   Added checklist items 20 and 21 for verification and validation of models.   These were added as part of 
+the resolution of CAS audit findings (4Q 2015 - 1Q 2015). 
+ 
+ 
+ 
+12-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 81 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+13.Recommendations 
+Future revisions of this document should include the following: 
+-Updating Verification/Validation theory. 
+-Update section 14.1 (A Statistical Method to Assess Relative Dominances Between Fired Hours and 
+Fired Starts for Weibull Distribution Analyses of Compressor Airfoil Fatigue Failures) to encompass 
+more than just Compressor. 
+-Applying approved models to provide unit specific risk.  Using tools like: Bayesian Hybrid Models and  
+Kalman Filtering 
+ 
+ 
+13-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 82 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+14.Appendices 
+14.1A Statistical Method to Assess Relative Dominances Between Fired Hours and Fired Starts for 
+Weibull Distribution Analyses of Compressor Airfoil Fatigue Failures 
+14.1.1Overview of Method 
+There are two aging parameters for gas turbine compressor operations:  fired hours and fired starts.  Within 
+GE Gas Turbines, a single aging parameter Weibull distribution is historically used to model compressor 
+fatigue failure modes.  In reality, both aging parameters generally have contributions to the fatigue damage, 
+but one could cause more damage than the other one.  The one causing more damage is the relatively 
+dominant aging parameter. It is obvious that the Weibull distribution should be modeled with the relatively 
+dominant aging parameter to more properly represent the failure mechanism and to improve the accuracy 
+of failure risk predictions.  The identification of dominant aging parameter is also important for the proper 
+determination of inspection intervals.   
+The relative dominance between fired hours and fired starts are investigated by combining both hours-
+based and starts-based Weibull distributions and Parametric Regression models.  Two specially formatted 
+Parametric Regression models are derived from the fatigue damage equivalence theory.  The relative 
+dominance is evaluated based on the significant levels of Parametric Regression model regression results 
+and the comparison of the Weibull distributions and Parametric Regression models.  This document details 
+the application procedure of this physics-based statistical method.   
+The application of this statistical method is currently limited to compressor airfoil fatigue failures because the 
+compressor material properties and boundary conditions are relatively simpler.  Similar to other statistical 
+modeling, the validity of model outputs also depends on the quality of data used to build the models.  This 
+statistical method can fail to yield proper results because of data contaminations and/or small sample sizes.  
+As a result, the statistical results should be verified and confirmed with a cross-functional team (design team, 
+product service, etc.) per the physical failure mechanism of failure mode. 
+Only aging parameters of fired hours and fired starts are considered, and the considerations of other 
+possible compressor operational parameters that could affect compressor component fatigue life are out of 
+scope of this method.  Therefore, the Weibull models created in this method represent fleet-wise failure risks, 
+and may not be applicable to predict unit specific risks in the fleet. 
+In summary, the application scope and limitations of this method are: 
+This method is currently applicable to compressor airfoil fatigue failure modes only; 
+A minimum of 8 failure event data is generally required; 
+The verification of statistical results from this method with the physical failure mechanism of failure 
+mode is required.  
+  
+ 
+14-1 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 83 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+ 
+14.1.2Model Generation 
+This statistical method requires the generations of four models: Parametric Regression models (A) and (B), 
+starts-based, and hours-based Weibull distributions.  The Parametric Regression models (A) and (B) are 
+generated using Minitab (Stat > Reliability/Survival > Regression with Life Data).  The 2-P Weibull distributions 
+are created using the MLE method.  All four models are defined in Equation 14-1.     
+FH
+F 1 exp GLL Model (A)
+exp( Ln ( FH / FS ))
+FS
+F 1 exp GLL Model (B)
+exp( ( 1 ) Ln ( FH / FS ))
+0 1
+ 
+FH FS
+F 1 exp & F 1 exp Weibull (C)
+exp( ) exp( )
+0 1
+Equation 14-1 - Equations for determining Relative Dominance of Aging Parameters 
+where,  
+exp( ) & Ln
+exp( ) & Ln  
+( ,  )  and  ( ,  )  are characteristic lives and shape parameters of hours-based and starts-based Weibull 
+distributions, respectively.   
+14.1.3Interpretation 
+This step is to examine the following key factors for assessing relative dominances: 
+(p , p ) & ( ,  )  from Parametric Regression model regressions; 
+( ,  )  &  ( ,  )  from starts-based and hours-based Weibull distributions.  H S
+The two Parametric Regression are mathematically equivalent, however, the regression results ( H p-values ) of  S
+the two Parametric Regression models give different significance levels for the terms of  Ln(FH/FS)  depending 
+0 0
+on the relative dominances of aging parameters.  Assigning  p as the  p-value  for the term of  Ln(FH/FS)  in 
+ 
+14-2 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+H H S S
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+H H
+H 0 0 H
+S H
+S S
+A    B 0 0 0
+S 0 0 S
+S H
+A
+===== PAGE 84 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+Parametric Regression model (A), and  p  as the  p-value  for the term of  Ln(FH/FS)  in Parametric Regression 
+model (B), the interpretations of  p  and  p are given in Table 14-1.  The combinations of  p  and  p  can be 
+used to assess different cases of relative dominances between fired hours and fired starts, as shown in Table 
+14-2.    
+B
+A B A B
+Besides using  p-values  of Parametric Regression models, this method also compares Parametric Regression 
+models with starts-based and hours-based Weibull distributions to strengthen the assessments.  If the fired 
+start is the dominant aging parameter,  ( ,  )  of Parametric Regression models should be close to  ( ,  )  of 
+starts-based Weibull distribution.  Similarly, if the fired hour is the dominant aging parameter,  ( ,  )  of 
+Parametric Regression models should be close to  ( ,  )  of hours-based Weibull distribution.   
+The complete methodology of the statistical method is shown in Table 14-3, followed by a process flow chart 
+S
+in Figure 14-1.   
+0
+0 s
+Parametric Regression Model  p Statistical Interpretation Conclusion
+(A)
+0
+H
+>0.05 Ln(FH/FS) is insignificant FS can be neglected
+0
+<0.05 Ln(FH/FS) is significant FS must be included H
+Parametric Regression Model  p Statistical Interpretation Conclusion
+(B)
+>0.05 Ln(FH/FS) is insignificant FH can be neglected
+FH
+F 1 exp <0.05 Ln(FH/FS) is significant FH must be included
+exp( Ln ( FH / FS ))
+Table 14-1 - Interpretation of p-value of Ln(FH/FS) in Parametric Regression models (A) & (B) 
+A
+Case # p p Conclusion
+1<0.05 FS must be included>0.05 FH can be neglectedFired starts dominated
+2>0.05 FS can be neglected<0.05 FH must be includedFired hours dominated
+<0.05 FS must be included<0.05 FH must be included
+No relative dominance 
+3
+positively identified.  
+>0.05 FS can be neglected>0.05 FS FH can be neglected
+F 1 exp
+Note:  p & p exp( are  p -values of  ( 1 ) Ln(FH/FS) Ln ( FH / FS in  )) Parametric Regression models (A) & (B) 
+respectively B
+Table 14-2 - Assessments of relative dominances using both  p  and  p  
+14.1.4Verification 
+Again, It should be emphasized the final determination of dominant aging parameter for Weibull distribution 
+analysis should be based on the physical failure mechanism of the failure mode.  This statistical method 
+should be used as a statistical means to provide useful information to assist in the assessment of dominant 
+aging parameter per physical failure mechanism.  Therefore, the last step of identifying the relative 
+A B
+ 
+14-3 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+0 1
+A B
+RELDP010       Revision #6       17 February 2016
+A B
+0 1
+===== PAGE 85 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+dominance is to review and verify statistical results with a cross-functional team (design team, product team, 
+etc) based on the physical failure mechanism of the failure mode.   
+Finally, one application example is given in Table 14-4 to demonstrate the application of this method.  The 
+compressor event data of this example is from CEO-R0007424 & REL-36215: “2009-Q2: 7F-Class Compressor 
+Airfoil Reliability Model Updates.”   
+ 
+Table 14-3 - Assessments of relative dominances using both Parametric Regression & Weibull models 
+ 
+14-4 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 86 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+ 
+Figure 14-1 Process Chart for assessing relative dominances 
+ 
+14-5 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016
+===== PAGE 87 =====
+Empirical Methods for Reliability and Risk Analysis Appendices 
+Table 14-4 - Application Example: R0 Flared Tip Loss/Crack 
+ 
+ 
+ 
+14-6 
+©  2016 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+RELDP010       Revision #6       17 February 2016

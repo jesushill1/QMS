@@ -1,0 +1,1957 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+i 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP306 
+Mark*VIe DCS Hardware Design 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Mark*VIe DCS Hardware Design Attributes 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+ii 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+Attributes 
+DP TITLE: Mark*VIe DCS Hardware Design 
+DP NUMBER: CTLDP306 
+ORIGINAL ISSUED DATE: 10/01/2010 
+LATEST REVISION 10/01/2012                    Revision 1 
+HIERARCHY LEVEL: 2 – System/Sub-System 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) LIST OF FIGURES, TABLES II N 1.0 DP SCOPE II N 
+2.0 DESIGN CONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 INPUTS II N 5.0 PROCEDURES II N 
+6.0 OUTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 CHECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 REFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 REVISION HISTORY II N 13.0 RECOMMENDATIONS II N 
+14.0 APPENDICES II N    
+Compliance to EEDI-220 Required 
+DP Leadership Team: 
+APPROVING CE: Joseph Law 10/01/2012 
+APPROVING FM:  Rick Landsman 10/01/2010 
+ORGANIZATIONAL GM:  Rob Garry  
+DP AUTHOR:  Andrew Groth 10/01/2012  
+DP COORDINATOR:  Matthew Mosley 10/01/2012  
+DP TEAM MEMBERS: Steve Cotter, Joe Magruder, Lester Childs 
+ 
+RELATED DESIGN PRACTICES: CTLDP202 – Mark*VIe Mechanical Design   
+ 
+===== PAGE 3 =====
+Mark*VIe DCS Hardware Design Attributes 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+iii 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  ENERGY CONTROLS 
+TECHNOLOGY X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE    
+ 
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+      X 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Mark*VIe DCS Hardware Design Contents 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+iv 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables vi 
+List of Equations vi 
+1. DP Scope 1-1 
+2. Design Concept 2-1 
+2.1 Basic DCS Plant Configuration 2-1 
+2.2 Standard Case Design Overview 2-2 
+2.3 Purpose of the Design Practice 2-2 
+3. Design Requirements and Criteria 3-1 
+3.1 Specific, Quantitative Requirements and Limits 3-1 
+3.1.1 Environmental Requirements 3-1 
+3.1.2 Network Requirements 3-1 
+3.1.3 Power Requirements 3-1 
+3.2 Design Constraints 3-1 
+3.3 Applicable Codes & Standards for Components for Mark*VIe Control Systems 3-2 
+3.4 Technical Regulations & Standards 3-2 
+4. Design Input 4-1 
+4.1 Operational Input Requirements 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 Recommended Design Tools 5-1 
+5.2 Material Selection Guidelines 5-1 
+5.3 Design Review Expectations / Requirements 5-8 
+5.4 Interface Requirements with other Components 5-8 
+5.5 Lessons Learned & Best Practices 5-9 
+5.5.1 General Best Practices 5-9 
+5.5.2 Best Practices for Cabinet Selection 5-9 
+5.5.3 Best Practices for Foundation Fieldbus Configuration 5-16 
+5.5.4 Best Practices for Wetting Power Distribution 5-16 
+5.5.5 Best Practices for IO Signal and Device Partitioning and Redundancy 5-17 
+5.5.6 Best Practices for Marshalling 5-19 
+5.6 Responsibilities of Hardware Design Engineer 5-21 
+6. Design Output 6-1 
+===== PAGE 5 =====
+Mark*VIe DCS Hardware Design Contents 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+v 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+6.1 Specific Design Outputs 6-1 
+6.2 Outputs to Product Technicians 6-1 
+6.3 Outputs to Manufacturing 6-1 
+6.4 Outputs to DCS Requisition 6-1 
+6.5 Outputs to Compliance Engineering 6-1 
+6.6 Quality Records 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+7.1 Technical Risk Assessment Guidelines 7-1 
+7.2 Possible Failure Modes 7-1 
+7.3 Validation Process 7-1 
+7.3.1 Design Review 7-1 
+7.3.2 Project Specifications 7-2 
+7.3.3 Subsequent Design Process Steps 7-2 
+7.3.4 Functional Testing 7-2 
+8. Design Practice Checklist 8-1 
+9. Field Experiences and Lessons Learned 9-1 
+9.1 Lessons Learned 9-1 
+9.1.1 Manufacturing Feedback 9-1 
+9.1.2 Customer Feedback 9-1 
+9.1.3 Flexible Design Standards 9-1 
+9.2 Field Experiences 9-2 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+ 
+List of Figures 
+Figure 1 – Mark*VIe DCS Hierarchy 2-1 
+Figure 2 – Typical IONet Connections 5-5 
+Figure 3 – Standard Cabinet Controller Options 5-10 
+Figure 4 – SED1 Cabinet General Configuration 5-11 
+Figure 5 – SED3 Standard Configuration 5-12 
+Figure 6 – SED4/SED5 Standard Configuration 5-13 
+===== PAGE 6 =====
+Mark*VIe DCS Hardware Design Contents 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+vi 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+Figure 7. FlexEfficiency50 SEF4 with Fieldbus Configured 5-14 
+Figure 8 – Front-Only (SEF) Design Derivative 5-15 
+Figure 9 – Example Remote IO Cabinet Layout 5-15 
+Figure 10 – Wetting Terminal Block for Wetting Power Distribution 5-17 
+Figure 11 – SED3 Partitions 5-18 
+Figure 12 – Foundation Fieldbus Partitioning Considerations 5-19 
+Figure 12 – Interposing Terminal Marshalling 5-20 
+Figure 13 – Enhanced Marshalling 5-20 
+ 
+List of Tables 
+Table 1 – SED Cabinet Options 2-2 
+Table 2 – Example Equivalent IO Pack for IONet Calculation 5-4 
+Table 3 – Receptacle Type and Voltage Level 5-10 
+ 
+List of Equations 
+Equation 1 – Equipped Spare IO Calculation 5-2 
+Equation 2 – Spare Location Calculation 5-3 
+ 
+ 
+===== PAGE 7 =====
+Mark*VIe DCS Hardware Design Scope 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+1-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+1. DP Scope 
+This design practice is intended to address the design and configuration of the hardware for a Dual -
+Redundant Mark*VIe system for use as a Distributed Control System (DCS). The process focuses 
+mainly on the DCS requisition engineer functions. The objective of this design practice is to document 
+key input requirements and process steps for use by DCS requisition engineers in developing the 
+hardware for a Distributed Control System using Mark*VIe control and IO technology. 
+This design practice is not a formal NPI process and does not directly align with the NPI Tollgate 
+Process. This process aligns with the Requisition Work Instruction “Hardware Ordering” (CPE 7.3-1001 
+REQ). While parts of this document align with CTLDP202 “Mark*VIe Mechanical Design,” this DP does 
+not attempt to address the design of new equipment; rather it seeks to configure current standard 
+designs and modules in such a way as to meet a specific application.  The design of SIL or safety 
+systems is beyond the scope of this DP and requires additional investigation. 
+The information in this d esign practice provides guidance for configuring standard hardware templates 
+to meet the application and criteria defined by customer specifications. The design inputs, supplied by 
+others, are also defined in this design practice and should be complete pr ior to beginning hardware 
+configuration.
+===== PAGE 8 =====
+Mark*VIe DCS Hardware Design Concepts 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+2-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+2. Design Concept 
+2.1 Basic DCS Plant Configuration 
+The Mark*VIe system platform provides a great degree of flexibility for applying the hardware in many 
+configurations to meet many different applications. It lends itself well to a distributed application such as 
+a DCS. By nature, the Distributed Control System serves systems throughout even the largest of 
+plants. The DCS architecture typically consists of one or more central control cabinet(s) connected to 
+remote IO cabinets distributed throughout the pl ant via Ethernet. Each remote I O cabinet is connected 
+to the controller through a hierarchy of switches connected with dual redundant fiber optic or copper 
+cabling known as the IONet. Below is a n example of the plant hierarc hy. The requisition engineer 
+places IO cards in the distributed cabinets based on process control  needs for a particular location in 
+the plant. 
+GPS Time Synchronization Server
+Control Room Server
+Mark VIe
+Controller 
+Cabinet
+Mark VIe IO 
+Cabinet
+Redundant Unit Data Highway
+Mark VIe 
+Controller 
+Cabinet
+MarkVIe IO 
+Cabinet
+MarkVIe IO 
+Cabinet
+MarkVIe IO 
+Cabinet
+Plant Historian
+Redundant Plant Data 
+Highway
+Dual-Redundant IO Net Dual-Redundant IO Net
+Mark VIe IO 
+Cabinet
+Mark VIe IO 
+Cabinet
+Laser Printer
+Mark*VIe IO Hardware  
+Figure 1 – Mark*VIe DCS Hierarchy 
+This DP seeks to offer guidance in the design of the Mark*VIe IO hardware (as denoted in Figure 1 as 
+the hardware within the red box). Based on customer driven design inputs and guidance set forth in this 
+document, the requisition engineer will be able to configure the Mark*VIe hardware for the Distributed 
+Control System. 
+===== PAGE 9 =====
+Mark*VIe DCS Hardware Design Concepts 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+2-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+2.2 Standard Case Design Overview 
+The Mark*VIe DCS cabinets adhere to a set of manufacturing codes known as the SED equipment 
+codes. They are denoted as SED#. Each number represents a different standard configuration. Table 
+1, below contains the current available cabinet designations.  Each designation can be configured with 
+or without controllers. Table 1 shows the number of available IO card locations if they are configured 
+with controllers. If controllers are absent, an additional two card locations are available in the respective 
+cabinet. 
+Table 1 – SED Cabinet Options 
+Designation  IO cards Size (mm) Access 
+SED1 6 800x800x2100 Front 
+SED3 6+16 800x800x2100 Front and Rear 
+SED4 6+16+16 1600x800x2100 Front and Rear 
+SED5 6+16+16+16 1600x800x2100 Front and Rear 
+SED7 6 front/ 6 
+rear 
+800x800x2100 Front and Rear 
+ 
+The standard enclosures used are Rittal TS8 enclosure systems. SED1 is a single-wide case with front 
+and rear door access, but only the front is populated with hardware. SED3 is a  single-wide case with 
+both front and rear door access with a three-point latching door handle. SED4 and SED5 consist of two 
+single-wide cases attached using a Rittal baying kit. Rittal sidewalls are added to the sides of the SED1 
+and SED3 cabinets and to the outsides of the SED4 and SED5 lineups.  
+Several variations on the DCS standard design exist depending on the application. Examples are front -
+only access cabinets and a remote IO cabinet. For more information, review section 5.6.2 – Best 
+Practices for Cabinet Selection. 
+The standard cabinet design is predominantly made up of a hier archy of standard fixed parts, each of 
+which is assembled as a module, then mounted to the backplane. The backplane is then inserted into a 
+cabinet and attached to cross-members to complete the case. 
+2.3 Purpose of the Design Practice 
+Recent changes in the design and configurations of the Mark*VIe hardware for DCS applications have 
+warranted the writing of this design practice. While procedures and guidelines have existed in the past, 
+this DP strives to consolidate and make official such guidelines in one document.
+===== PAGE 10 =====
+Mark*VIe DCS Hardware Design Requirements 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+3-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+3. Design Requirements and Criteria 
+3.1 Specific, Quantitative Requirements and Limits 
+3.1.1 Environmental Requirements 
+o CTLDP202 provides guidelines for environmental considerations regarding cabinet 
+venting, heat dissipation, and active cooling devices (i.e. fans).  These design guidelines 
+are 15⁰C temperature rise in the cabinet and an internal device rating of at least 65⁰C. 
+o Bussed IO devices (Pro fibus and Foundation Fieldbus ) are rated to 55⁰C . This is 10 ⁰C 
+lower than the internal device rating above. Given the same expected 15 ⁰C, the design 
+guidelines must be derated by 10⁰C . Thermal tests have shown that there is a clear 
+temperature gradient from bottom to top in the cabinet. Therefore, if necessary, these 
+devices may be placed in a non-derated cabinet in the bottom IO locations in the cabinet 
+(##4A, and ##4B IO locations). 
+3.1.2 Network Requirements 
+o The IONet switches place limits on the number of packets that may be transmitted on 
+the IONet. The buffer limit on the current IONet switch used in the DCS system is 55296 
+bytes divided into 216 minimum allocations of 256 bytes. The control system may use 18 
+allocations for overhead transmission during the input section of the controller frame, 
+leaving 198 for IO functions.  Therefore, the number of PAIC equivalent IO packs on a 
+single IONet must not exceed 198. Note that this requirement is switch dependent based 
+on the current standard IONet switches used. 
+o The number of switches from end to end of  an IONet (i.e. between the most remote I O 
+Pack and the controller) shall not exceed 5 to prevent latent message timing. 
+3.1.3 Power Requirements 
+o Control Power components shall be chosen such that the failure of any single 
+component will not result in a system f ailure. In other words, power supplies must be 
+sized such that a single supply in a redundant pair can carry the entire load of a given 
+cabinet. 
+o Wetting Power components shall be chosen to supply appropriate reas onable power to 
+the connected IO devices. 
+3.2 Design Constraints 
+• Bottom cable entry is standard for all designs and recommended for units requiring protection 
+more stringent than NEMA 1/ IP20 
+• IO for a specific device should be grouped in close proximity to one another, preferably in the 
+same or adjacent cabinet bays. Typically, IO for a particular device is routed as a single group 
+and it is easier for wire terminations if they are close to one another. 
+• Separating IO for a specific device into different IONets (i.e. on separate controllers) is strongly 
+discouraged. Completing a device loop through more than one controller requires fast EGD 
+===== PAGE 11 =====
+Mark*VIe DCS Hardware Design Requirements 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+3-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+exchanges on the UDH. This increases the number of failure points in the system, thus reducing 
+the reliability 
+• It is recommended that all of the IO for one power partition be located on the same IO stick. 
+• Low power analog signals (Analog Input, Output, RTD, etc.) should be separated from switching 
+circuitry such as Contact Inputs and Relay Outputs to avoid electronic noise interference. 
+• Lower voltage DC signals (24 or 48VDC) should be kept separated from higher voltage AC and 
+DC signals (120 or 230 VAC). 
+3.3 Applicable Codes & Standards for Components for Mark*VIe Control Systems 
+Codes and Standards to which the Mark*VIe conforms can be found in GEH -6721 “Mark*VIe Control 
+System Guide Vol. 1”. 
+3.4 Technical Regulations & Standards 
+The Technical Regulations and Standards for the DCS hardware design must adhere to the Product 
+Baseline Compliance Specification (PBCS) for the Mark* line of controls solutions. The standard design 
+conforms to this specification. 
+Any additional Technical Requirements or Standards must be reviewed with the Principal Engineer and 
+Compliance Engineering prior to beginning the requisition.
+===== PAGE 12 =====
+Mark*VIe DCS Hardware Design Inputs 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+4-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+4. Design Input 
+4.1 Operational Input Requirements 
+There is a number of design inputs required to complete the design of the DCS. The design inputs 
+originate from the following key contributors: 
+• External Customer Specifications 
+• Internal Customer supplied IO Database including: 
+o Signal Name 
+o Description 
+o Signal Type 
+o Signal Level 
+o Power Source 
+o Partitioning 
+o Plant Location 
+o Controller 
+o IO Group / Cable Group (optional) 
+• Project Proposal 
+• Standard Design & Best Practices 
+• Project Technical Compliance Plan (TCP) 
+The Customer specifications will supply the following system requirements: 
+• Plant IO termination locations (i.e. locations where remotely terminated IO cabinets need to 
+exist) 
+• Special Code Requirements – Ingress Protection (IP/NEMA rating), Seismic Ratings, etc. 
+• Ambient Environmental definition including the ambient tempera ture range as well as any 
+extreme conditions to be considered (i.e. humidity, etc.) 
+• Spare space and IO requirements 
+• Any special hardware requirement that may affect hardware design (cabinet color requirements, 
+door modifications, etc.) 
+• Voltage and frequency requirements
+===== PAGE 13 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+5. Design and Optimization Procedures 
+5.1 Recommended Design Tools 
+• HAT (Hardware Estimation and Automation Tool) can be used to estimate IO requirements for a 
+specific location and controller using the customer IO list. 
+• ACME should be used to generate the standard Bill of Materials for each cabinet for the project 
+• Design Automation tools can be downloaded and installed from the Automation Tools Download 
+website 
+• The Mark*VIe power supply calculator must be used to calculat e power requirements and heat 
+dissipation for each cabinet designed for the project. 
+5.2 Material Selection Guidelines 
+• Any non-standard part to be used in the design must be in the PLM system to allow valid orders 
+to be generated. If the part does not currently exist in the system, the request to add the part to 
+the system must be sent to the Product Structuring team. 
+• Mark*VIe IO card types should be chosen based on application specific  objectives. Available 
+options are documented in the Mark*VIe Control System Guides . Define Specific Design and 
+Evaluation Process 
+The following steps are closely aligned with the ISO Documented Procedure EED Controls & Power 
+Electronics, Requisition CPE 7 .3-1001 REQ (“Hardware Ordering”) and apply to this DP. Note that 
+milestones defined in the ISO Work Instruction are not discussed in this DP and the Work Instruction 
+must be used in parallel with this document for proper execution of this process. 
+• Review Project Specification for special items regarding hardware including 
+o Required IP / NEMA Rating 
+o Seismic Zone 4 
+o Cabinet Color 
+• Review the project Technical Compliance Plan (TCP) along with the Mark* PBCS to determine 
+any additional compliance requirements. The compliance OTR procedure ( CPE 7.0.1-3 TQ – 
+OTR TCP Procedure)  must be followed to ensure proper compliance to the Technical 
+Regulations & Standards for the project and the country of destination. 
+• Determine IO card layout for individual cabinets 
+o Using the design inputs, determine the quantity, signal type, signal level, partitioning and 
+power source of cards and cabinets per location and controller. 
+o Group cards into appropriately sized cabinets based on device, voltage level, partitioning 
+and type. 
+===== PAGE 14 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ Group cards with the same power level and partition into the same IO stick or 
+backplane. See Best Practices for Partitioning for more detail. 
+ If, because of space constraints, a particular IO stick must be separated into two 
+wetting power partitions, review the B est Practices section of this document for 
+more information regarding wetting power distribution. 
+ Ensure proper power and voltage separation 
+• Lower Level power IO (Level 1), such as Analog IO, Thermocouple, and 
+RTD, should be separated from High Power IO (Level 3), such as Digital 
+Inputs and Relay Outputs, to reduce the potential for noise in more 
+sensitive circuits.  
+• Low Voltage IO (24VDC or 48VDC) should be separated from high 
+voltage IO (120VAC, 125VDC, 230VAC).  Certain low voltage directives 
+and general safety practices require a degree of separation between high 
+voltage wires and low voltage wires (See ISS501- 09 for more 
+information).  
+• Typically, separating IO to different IO sticks maintains an adequate 
+degree of power and voltage separation. 
+• Refer to ISS501- 09 General Wiring Practices for guidance in wire 
+separation and wire routing for more information. 
+ For more information on cabinet choice, review the Best Practices for Cabinet 
+Selection section. 
+• Ensure any required non- standard hardware is appropriately sized and grounded per 
+CTLDP204. 
+• Ensure proper spare requirements for cabinet space and unused IO have been distributed 
+across the DCS hardware. 
+o Spare space and equipped spare IO should be calculated for each controller for each 
+plant location unless otherwise specified 
+o Equipped spare IO should be calculated for each type of IO used in the project and 
+should be calculated as follows 
+100*)Available Points IO Total
+Points IO Assigned(1 % Spare Equipped −=  
+Equation 1 – Equipped Spare IO Calculation 
+o Spare space percentage is calculated as follows 
+100*)Locations Card IO Available ofNumber  Total
+Cards IO ofNumber (1 % Spare −=  
+===== PAGE 15 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-3 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+Equation 2 – Spare Location Calculation 
+• Compare hardware design with project proposal cost sheet to determine if there is a change in 
+the scope or in the financial cost of the hardware design. Any changes to the scope or cost must 
+be approved by the customer and documented. An estimate of additional cost should be 
+obtained and approved by the customer prior to proceeding with the design. 
+• Calculate power and heat dissipation for the completed cabinets using the latest Mark*VIe 
+power supply calculator. 
+o If power and thermal calculations are being conducted for a lineup (two or more single-
+wide cabinets that have been bayed together), the best -practice is to perform the 
+calculation for each individual cabinet as well as the lineup as a whole and results 
+should be compared. 
+o The power supplies in the cabinet are designed to be in an N+1 redundant configuration. 
+This means that, in the event of a power supply failure, the system will cont inue to run 
+on a single power supply. In order to maintain this redundancy , the load requirement of 
+the IO modules, network switches and controllers must not exceed the power rating of 
+one of the redundant supplies. 
+o The maximum electrical load for the cabi net (or lineup) could be slightly higher than the 
+sum of the maximum powers of one control power supply and one wetting power supply. 
+The power supplies consume some power as well because they are not 100% efficient. 
+Some power is lost as heat during the power conversion in the power supplies. 
+• Determine if forced convection cooling is required 
+o Louvers with filters are provided as a standard as prescribed by CTLDP202. The 
+standard configuration proven to be effective for the standard DCS cabinet design is to  
+provide 9” louvers installed in cutouts near the top and bottom of both front and rear 
+doors. 
+o If required by ambient conditions as prescribed by CTLDP202, a single 230 m
+3/h 
+throughput fan is mounted with a filter in the bottom cutout of each door (front and rear) 
+blowing inward to provide positive pressure convection cooling of the cabinet. A filtered 
+louver is provided in the top cutout. 
+o The standard cabinets have been sized and powered to remain within the thermal 
+loading margin as prescribed by CTLDP230  “Thermal Design for Cabinets and 
+Enclosures” and per field and factory test data given several assumptions: 
+ Cabinets have been designed with the proper cooling mechanism for the 
+maximum expected ambient temperature as dictated by section 3.1 of this 
+document and in accordance with CTLDP202. 
+ Cabinet does not have to be rated greater than IP54 or equivalent 
+ Active cooling (i.e. fans or other moving equipment) are acceptable per the 
+customer specification 
+===== PAGE 16 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-4 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+o If the cabinet specifications are contrary to these assumptions, thermal analysis must be 
+conducted to determine proper cooling that will satisfy customer requirements. Thermal 
+Design Engineering should be involved and the Chief Engineering Office must approve 
+the design before implementation 
+• Determine IONet Requirements given the cabinet locations and their proximity to the controller 
+cabinets. 
+o Given the cabinet locations and proximity to the controller and to each other, determine 
+the cabinet -to-cabinet interconnect ion. Verify that there are enough switch port 
+connections available in each IONet switch to be used in the panel-to-panel connections 
+o Verify that no more than 5 network switches exist from end- to-end of each IONet 
+network (i.e. that each IO pack is no more than 5 switches away from the controller). 
+o Calculate the number of equivalent IO packs on each IONet 
+ The IONet packet calculator  should be used to determine the number of IO 
+packets (or equivalent IO Packs) there will be on a given IONet . To calculate the 
+number of equivalent IO Packs, simply assign each IO pack on the IONet an 
+equivalent number based on the table below, and then add up the total number 
+of equivalent packs. 
+Table 2 – Example Equivalent IO Pack for IONet Calculation 
+Pack Type 
+Packet 
+Size 
+(Bytes) 
+Class 2 Packet 
+Size (Bytes) 
+Equivalent 
+IOPack 
+HRSG41 
+Number of 
+IO Packs 
+Total 
+Equivalent 
+Packs 
+PDOA 134 0 1 19 19 
+PHRA 176 464 3 22 66 
+PDIA 130 0 1 25 25 
+PRTD 166 0 1 11 11 
+PTCC 186 0 1 5 5 
+PPDA 270 0 2 2 4 
+   
+Total 84 130 
+ The above table for Equivalent IO Packs assumes a frame rate faster than 
+160ms. At frame rates faster than 160ms, Class 2 exchanges are skewed across 
+the frames and the IO pack producing them displays a smaller load on the 
+network. 
+ Bussed IO devices (Profibus - PPRF, Modbus – PSCA, and Fieldbus) require 
+special consideration in calculating IONet loading because they send Class 2 
+exchanges and other variably -sized data packets based on the configuration of 
+the IO device and the controller frame rate. 
+ The total number of equivalent IO packs on an IONet  should not exceed 198. A 
+circumstance requiring more than 198 equivalent packs must undergo a switch-
+===== PAGE 17 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-5 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+by-switch analysis to determine if any packets will be dropped in data 
+transmission. 
+o Typically, the first switch in the first IO cabinet in a location is connected to the controller 
+switch and all other switches in that cabinet as well as other cabinets are connected to 
+this cabinet. Figure 2 shows several typical IONet connections. The first diagram (top-
+left) shows the IONet connected using manufactured patch cables. The second diagram 
+(bottom-left) shows the IONet  connected using solid-core UTP cable and patch panels. 
+The final diagram (right) shows the IONet connected using Fiber Optic cable. 
+o In the below diagram, the controllers are connected directly to a standard 16- port 
+Industrial IONet switch. The standard IONet switch has one or two fiber -optic uplink 
+connectors. Since variations exist in the type of IONet switch used, it is necessary to 
+ensure that the fiber-optic connections are correctly specified in the network topology for 
+the plant-specific configuration. 
+o For situations where more than two fiber optic connections are required, an 8-port switch 
+can be installed directly below the controllers in the controller cabinet, taking the place of 
+the 1A2A and 1A2B card locations. 
+Controller Cabinet
+IO Cabinet
+Cat6e UTP 
+100 ft or less
+Controller CabinetCat6e UTP 
+20 ft or less
+IO Cabinet
+Cat6e UTP 
+20 ft or less
+Patch Panel
+Patch Panel
+Cat6e UTP 
+Solid 
+Conductor
+Controller Cabinet
+IO Cabinet
+IO Cabinet
+IO Cabinet
+62.5/125 
+Fiber Optic 
+Breakout 
+Cable
+62.5/125 
+Fiber Optic 
+Breakout 
+Cable
+Cat6e UTP 
+100 ft or less
+ 
+Figure 2 – Typical IONet Connections 
+o Copper Ethernet cable 
+ Patch cables 
+===== PAGE 18 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-6 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+• Patch Cables should only be used to connect cabinets to each other if 
+they can be laid into a computer floor or into an overhead wireway and 
+must not exceed 100 feet or 30 meters .  Patch Cables shall not be pulled 
+through conduit, between buildings, or between two areas that have a 
+different ground potential. 
+• The use of an extended length patch cable is only possible when the 
+patch cable makes a direct connec tion between two ports of two IONet  
+switches 
+• If additional solid core UTP cable is used with patc h cables, then patch 
+cables are limited to 20 feet or 5 meters. 
+ Solid-core UTP 
+• In most cases where UTP cable is to be used, manufactured patch cables 
+are sufficient and can be used.  
+• However if building code or special circumstances (see above notes 
+about patch cables) dictate the use of solid code UTP, the solid core 
+cable must be terminated in a patch panel and connected to the IONet 
+switches using shorter length patch cables. 
+• UTP cabling using solid core cable must not exceed 100 meters 
+o Fiber Optic cable 
+ must be used between IO Panels if they are: 
+• Mounted more than 100 meters from each other 
+• At different ground potential 
+• In a different building or floor of the building 
+ Multimode Fiber Optic devices are standard and should be used for cable 
+distances up to 2000 m.  
+ Single Mode Fiber Optic devices may be used in special cases where wire runs 
+between IONet switches are greater than 2000 m but less than 15000 m. 
+• Place hardware into ACME to generate a standard Bill of Materials 
+o Add Terminal & Partitioning infor mation into ACME. This will be used in the IO point 
+Termination and software creation later in the DCS requisition 
+o Add Mark*VIe Cabinet Information for all cabinets in the BOM including: 
+ Cabinet Location 
+ Assigned Controller & Controller’s Name 
+===== PAGE 19 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-7 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ Cabinet Nameplate Information 
+• Create a list of BOM modifications for job specific requirements 
+o BOM modifications must explicitly state all items to be added or deleted from the BOM 
+o If an item is to be replaced with another, the first item should be deleted from the BOM 
+and the new item should be added to the BOM 
+• Create a wire table containing any non-standard wiring required for the project. 
+o Wire tables should contain the following 
+ Wire part number 
+ To/from information for labels (at both ends of the cable) 
+ Number of wires in cable bundle,  
+ Any special connectors required at either end of the cable 
+o If wires are standalone parts with fixed lengths and ends, the proper length part must 
+also be added to the Bill of Materials 
+o All standard cables used in the DCS M ark*VIe cabinets have been converted into wire 
+harnesses with standard lengths, wire types, and labels. 
+ All harness cutsheets are available in PLM and are designated under the part 
+series 152B1911 (searchable in PLM as 152B1911*).  
+• The harness numbers are assigned based on the base in which they are 
+located. The following are the series denotations 
+o 100/500 series – denotes Half-FE Controller Base 
+o 200/500 series – denotes Half-FE IO Base 
+o 300/600 series – denotes Power Base 
+o 400 series – denotes Full-FE IO Base 
+• Newer harnesses are also assigned based on function. Cables with HP 
+after the series designator are power cables (e.g. 152B1911HP500) and 
+cables with HE after the series designator are Ethernet cables (e.g. 
+152B1911HE500).  
+ These harnesses can be used for special wiring if they suit the custom 
+application 
+• Complete Mark*VIe Cabinet Information for all cabinets in the BOM including: 
+o Cabinet Location 
+===== PAGE 20 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-8 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+o Assigned Controller & Controller’s Name 
+o Cabinet Nameplate Information 
+• Send ACME file, BOM modifications, and associated wire tables to the assigned product 
+technician to upload into the PLM system and to generate standard drawings. Instructions to the 
+product technician must be clear, concise, and complete. 
+• The technician wi ll also send notification that all drawings have been created and uploaded in 
+PLM. Review and mark -up any changes required to the drawings (either due to special 
+requirements or manual changes that must be made outside the automation tools).  
+o Mark-ups must  be complete and provide clear direction to the technician as to what 
+changes need to be made. 
+o Ensure that any changes made to the standard design (removing/adding wires, IO cards, 
+etc.) are reflected in ALL drawings (Layout, Elementary, and Outline) as applicable. 
+• Once the technician promotes the BOM and drawings for review, verify that all manual changes 
+have been correctly input into the system and that the BOM and drawings are complete and 
+correct. Notify the product technician if any further changes are required. 
+• Upon approval, the technician will promote the BOM and drawings to approved and after final 
+Change Control Board approval, they will be released and pushed to the ERP system. 
+ 
+5.3 Design Review Expectations / Requirements 
+While this design practice does not align specifically with the NPI Tollgate Process, it must undergo a 
+requisition specific hardware design review. This review must be scheduled to occur at least one week 
+prior to releasing the final BOM to manufacturing and must include the following people: 
+• Hardware Design Engineer (Lead Engineer) 
+• Project Engineer or other appropriate lead engineer capable of approving a hardware design  
+• DCS Team Technical Lead 
+• Principal Engineer (Optional) 
+• Engineering Manager (Optional) 
+5.4 Interface Requirements with other Components 
+The Hardware Design Engineer has several other components with which he will interface to complete 
+the project.  
+He will work with the internal customer to: 
+• Finalize the IO list to be used for the hardware design  
+===== PAGE 21 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-9 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+• Submit drawings and Bill of Material for final approval.  
+He will also work with the product technician to: 
+• Complete, upload, and release the final BOM to manufacturing 
+• Generate, finalize, and release final drawings to manufacturing 
+• Complete and submit wire tables to manufacturing (if necessary) 
+5.5 Lessons Learned & Best Practices 
+5.5.1 General Best Practices 
+• Using the design inputs, determine the quantity, signal type, signal level, partitioning and power 
+source of cards and cabinets per location and controller. 
+o Hardware estimates can be done using the Hardware Estimation & Assignment Tool 
+(HAT) or manual query of the IO Database. 
+o Other Excel-based estimation and layout tools should be used to lay IO cards out in a 
+structured manner. An example of this can be found in the DP Folder. 
+• Review existing standard designs to determine if the current standard meets the requirements 
+for the project. See best practices for cabinet selection for more information 
+o If requirements are non- standard, notify product standards and continue design of non -
+standard portions using CTLDP202 “Mark*VIe Mechanical Design Practice ” with this DP 
+as a reference. 
+o Any changes to the design must be explicitly stated in all documentation and portions of 
+the design (i.e. Bill of Materials, Layout Drawing, Elementary, etc.) 
+o Any special hardware to be added to the Mark*VIe must meet the projects Technical 
+Regulations & Standards requirements. The current design conforms to the Mark* 
+PBCS. Any requisition specific hardware must be approved by Compliance Engineering 
+(Energy Controls Technology Compliance Engineering) to ensure proper compliance to 
+the Technical Regulations & Standards for the specific project 
+5.5.2 Best Practices for Cabinet Selection 
+Depending on the application, different standard cabinets should be used. Below is a list of the current 
+standard designs. Any of these cabinets can be used in combination in a plant location in order to meet 
+the IO needs of the location and spare requirements for the project. 
+The standard DCS design uses one or more Rittal TS8 800Dx800Wx2000Hmm cabinets mounted on a 
+100mm plinth. The standard color is RAL7035 for exterior and interior. An option for a white (RAL9010) 
+interior exists, but is more expensive and adds several weeks of additional lead time. The 100mm plinth 
+is Umbra Gray (RAL7022). The ingress protection rating of the standard cabinet is IP54. Each case has 
+lights mounted at the top of the front and rear door frame. Each light is activated by a motion sensor 
+preset to turn the light off after 5 minutes. The light may be equipped with a convenience receptacle 
+===== PAGE 22 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-10 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+available in a wide range of types. Care must be taken to ensure that the receptacle be matched with 
+the appropriate voltage level. Table 3 below shows the available options as well as their respective 
+voltage levels 
+Table 3 – Receptacle Type and Voltage Level 
+Receptacle Type Voltage Level 
+American – Type B 120 VAC 
+German – Type F 230 VAC 
+British/Irish – Type G 230 VAC 
+French/Polish – Type E 230 VAC 
+Swiss – Type J 230 VAC 
+Each cabinet style is configurable to meet a wide range of applications. Through the ACME options 
+model, the requisition engineer can elect to have a single set of controllers in each of the cabinet types. 
+In addition, IO locations are highly configurable to allow for most IO configurations in an efficient 
+manner.  Figure 3 below show the three configuration options for controllers in the cabinet. 
+ 
+  
+  
+Figure 3 – Standard Cabinet Controller Options 
+ 
+• Single Case Configurations –  The single case configuration uses Rittal TS8 800x800mm 
+cabinets and is mounted on a 100mm plinth.  
+===== PAGE 23 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-11 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+o SED 1– The SED 1 is an 800x800x2100 mm cabinet that has front and rear access  with 
+only the front door populated with Mark*VIe hardware.  The rear door contains no active 
+hardware. The current SED 1 design can be configured to have a single set of 
+controllers. The case may have 8, 6, or 4 IO locations depending on the controller 
+configuration chosen. This case should be used in a location where a small amount of IO 
+is expected to be co-located with the controllers. 
+ 
+Figure 4 – SED1 Cabinet General Configuration 
+SED3 –The SED 3 is an 800x800x2100 mm cabinet that has front and rear access. Both the front and 
+the rear of the cabinet are equipped with IO card locations. The front has 4, 6, or 8 IO card locations 
+depending on the controller option chosen and the rear contains 16 IO card locations. This cabinet 
+should be used as a complex controller cabinet where there is a moderate amount of IO to be co-
+located with the controller or as a complex IO cabinet where there is a moderate amount of IO or a 
+supplement is needed for a larger cabinet. 
+===== PAGE 24 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-12 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ 
+Figure 5 – SED3 Standard Configuration 
+o SED7 – The SED7 is an 800x800x2100 mm cabinet that has front and rear access. The 
+front and the rear of the cabinet are equipped with control  and/or IO units that are 
+functionally separated to allow two independent controller systems to exist in the same 
+cabinet. It is essentially the functionality of two SED1’s in a single cabinet. All three 
+functional control options shown in Fig. 3 are supported on both the front and rear 
+panels. Additionally, the front and rear panels have separate power panels, grounding 
+schemes, and auxiliary systems in order to maintain functional separation between the 
+front and rear bases. The SED7 configuration should be applied when multiple 
+controllers exist in a single location with minimal IO. The SED7 could additionally be 
+applied to a remote location serving multiple controllers each with a minimal amount of 
+IO in that location. 
+• Double Case Configurations –  The bayed construction of the double case configurations allow 
+for a lower -cost, scalable solution for IO locations that contain a large amount of IO. They are 
+complete with 28V 960W control power supplies and intra panel wiring and should be used in 
+lieu of ordering two single case configurations if possible.  
+o SED 4– The SED 4 is an 800x1600x2100 mm cabinet that consists of two 800x800 mm 
+cabinets that have been bayed together. The SED 4 is front and rear access and 
+contains the same configuration as the SED 3 a nd an additional 16 IO card locations in 
+the front of a second cabinet that is bayed to the first cabinet. 
+===== PAGE 25 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-13 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+o SED 5– The SED 5 is an 800x1600x2100 mm cabinet that consists of two 800x800 mm 
+cabinets that have been bayed together. The SED 5 is front and rear access and 
+contains the same configuration as the SED 4 with an additional 16 IO card locations in 
+the rear of a second cabinet that is bayed to the first cabinet.  
+ 
+Figure 6 – SED4/SED5 Standard Configuration 
+• Special Configurations 
+o FlexEfficiency50 Configuration – The DCS standard offering is configurable to meet the 
+requirements of the FE50 plant. As such, they are 2200mm high and front -access only. 
+In addition, the FE50 cabinets are equipped with foundation fieldbus technology . Any 
+single IO “stick” can be configured to be Foundation Fieldbus. An example of a mixed 
+configuration of Foundation Fieldbus and standard IO is shown in the figure below. 
+
+===== PAGE 26 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-14 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ 
+Figure 7. FlexEfficiency50 SEF4 with Fieldbus Configured 
+o Seismic Zone 4 – The Standard DCS cabinets are not rated for UBC Seismic Zone 4. 
+However, as an option, they can be fitted with special hardware braces and Rittal Zone 4 
+plinth to meet the Zone 4 requirements . Zone 4 is currently available for SED1, SED3, 
+SED4, SED5, and SED7. Certification of both 2000mm and 2200mm high SEF cabinets 
+is underway. Often, country-specific seismic requirements are necessary for regulatory 
+compliance. In such cases, a third- party study may be conducted to ensure that the 
+UBC/IBC seismic ratings appropriately translate to local rating requirements. 
+o Front-Only design configurations –  The Front -Only design derivative for the SED 
+cabinets can be used for front-access applications. The Front-Only derivative is available 
+for the SED1, 3, and 4 and is denoted as SEF1, 3, and 4, respectively. The SEF cabinet 
+is a modified to be 600mm deep. The rear IO plane is, in essence, “unwrapped” from the 
+rear of the cabinet and placed in a bayed cabin et to the immediate left side of the front 
+IO plane (see figure below) 
+
+===== PAGE 27 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-15 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+Front IO Base
+Rear IO Base
+ 
+Figure 8 – Front-Only (SEF) Design Derivative 
+o Remote Wall-Mount IO cabinet – The Remote Wall -Mount IO cabinet is a smaller form 
+factor, wall-mounted cabinet equipped with 9 IO card locations and 2 additional Profibus 
+Pack locations. The Remote Wall-Mount IO cabinet enclosure can be ordered in powder-
+coat or stainless steel for NEMA 4 and NEMA 4x ratings, respectively. It is equipped with 
+a heat exchanger, heaters, and optional solar shield for outdoor and inclement 
+installation. Below is an example of the standard remote IO cabinet. 
+ 
+Figure 9 – Example Remote IO Cabinet Layout 
+o Marshalling Cabinet – See Best Practices for Marshalling section. 
+
+===== PAGE 28 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-16 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+5.5.3 Best Practices for Foundation Fieldbus Configuration 
+Currently, Foundation Fieldbus is available in the FlexEfficiency50 DCS cabinet variation with the 
+anticipation of employing it in the standard design in the near future.  Since Foundation Fieldbus 
+hardware is fundamentally different from traditional IO, it must be treated differently in the hardware 
+configuration. Foundation Fieldbus is considered a digital bus IO mechanism in which multiple devices 
+can interact with the c ontrol system on a higher functional level than traditional IO. The fundamental 
+unit of Foundation Fieldbus is the segment. Each segment is comprised of a single bus connecting one 
+or more devices to the control system. 
+ 
+Hardware Configuration 
+There are tw o key elements to fieldbus IO as it is configured in the Mark*VIe hardware; the linking 
+device and the power conditioner.  
+ 
+Each linking device is capable of managing up to four segments. Linking devices can be configured in 
+simplex or hot-backup modes and are powered from the internal cabinet control power in the same way 
+as the traditional IO pack is powered. In simplex, a single linking device manages its segments and 
+relays the device information to the controller through a single IONet connection (R or S). In hot-backup 
+mode, two linking devices are wired to each segment and communicate throug h a COM port. Each 
+linking device is connected to a separate IONet (R and S). In hot -backup mode, the active device 
+communicates with the controller. Upon a failur e of the active device or the IONet over which it 
+communicates to the controller, the backup device takes over command and operation of the devices.  
+ 
+The power conditioner approved for use in Mark*VIe hardware is dual -redundant and accepts up to 8 
+segments. Linking device terminations are provided to allow for both simplex and hot -backup 
+configuration. The power conditioner is powered through the 24VDC internal cabinet wetting power in a 
+similar fashion as wetting power is supplied to digital input. 
+ 
+ 
+5.5.4 Best Practices for Wetting Power Distribution 
+o The DCS supplies wetting power to individual cards via the Wetting Terminal Block 
+(WTB). The WTB is a fixed set of terminal blocks (each block represents the positive or 
+negative portion of each IO location in the IO stick) mounted at the bottom of an IO stick 
+requiring wetting power. All positive blocks and negative blocks are bussed together and 
+fed through a 10A fuse. Power is fed to the WTB from the JPDG, JPDE, or an external 
+power source.  
+o The standard design a utomation (ACME) allows the user to determine whether wetting 
+power is to be supplied internally or externally. Depending on the option chosen, cables 
+will be provided to supply power internally to the WTB  through the 1+ and 1-  terminals, 
+as shown in Fig. 10. 
+===== PAGE 29 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-17 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+10 amps
+4B-4A-3B-3A-2B-2A-1B-1B+1A-1A+ 2A+ 2B+ 3A+ 3B+ 4A+ 4B+
+4B-4A-3B-3A-2B-2A-1B-1B+1A-1A+ 2A+ 2B+ 3A+ 3B+ 4A+ 4B+
+10 amps
+10 amps
+10 amps
+1+ 1-
+1+ 1-2+ 2-
+2+ 2-
+ 
+Figure 10 – Wetting Terminal Block for Wetting Power Distribution 
+o Internal Wetting Power Distribution 
+ 24VDC and 48VDC power can be supplied internally through Mark*VIe power 
+distribution. The DC bus is centered on ground potential, allowing for detection of 
+ground faults by the power distribution module. 
+ When an IO card is chosen that requires wetting power, the WTB and associated 
+supply wiring is added to the BOM.  
+o Internal Wetting Power from an external source 
+ If wetting power is to be supplied to the WTB externally, the power feed can be 
+applied to the terminals of the WTB through the 10A fuse. Field wiring can be 
+directly connected to the 1+ and 1- terminals from the bottom. 
+o It is strongly recommended that all IO on a particular IO Stick be from the same wetting 
+power partition. 
+5.5.5 Best Practices for IO Signal and Device Partitioning and Redundancy 
+IO signal partitioning must be executed in accordance with CTLDP217 – “Redundancy and IO 
+Landing.” In addition to the signal partitioning and redundancy of individual IO signals, IO signals of 
+redundant devices must not be terminated on the same IO card or power partition.  
+Standard IO Partitioning 
+Redundant signals shall not be placed on the same partition. In standard DCS cabinets, partitions are 
+defined by both control power and wetting power and are therefore segregated by IO Stick. Figure 11 
+below shows partitions available in a standard SED3 cabinet. The SED4 and SED5 have two and four 
+additional partitioning options, respectively. Additionally, the 1A IO Stick  and only this stick  (front IO 
+Stick next to power panel) can be separated into multiple partitions if analog cards (AI, AO, TC, RTD, 
+etc.) are used. Partitioning decisions should be reviewed as part of the “Ready to CO0” design review.  
+ 
+===== PAGE 30 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-18 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ 
+Figure 11 – SED3 Partitions 
+Foundation Fieldbus Partitioning Considerations 
+The introduction of Foundation Fieldbus required a change to the partitioning philosophy  described 
+above. If a fieldbus element is configured as hot-backup, the redundant linking devices are fed from two 
+separate power feeds. Additionally, the power conditioner has redundant power modules fed fr om 
+separately fused channels. Therefore, each foundation fieldbus element can be considered a separate 
+partition even though it exists on the same IO Stick. Additionally, fieldbus can be applied to one or both 
+IO sticks on a backplane. If fieldbus exists on one IO Stick and traditional IO exists on the other, the 
+traditional IO is necessarily partitioned into two sections because of the control power source. These 
+scenarios are illustrated in Fig. 12, below. 
+ 
+1A 
+===== PAGE 31 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-19 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+   
+Traditional IO Only Mixed Fieldbus and 
+Traditional Fieldbus IO Only 
+ 
+Figure 12 – Foundation Fieldbus Partitioning Considerations 
+ 
+ 
+5.5.6 Best Practices for Marshalling 
+• Marshalling is typically not a recommended part of the hardware requisition process. However, if 
+it is required for the requisition, several options are available depending on project 
+requirements. 
+o Interposing Terminal Solution – A Marshalling cabinet will be supplied with a single row 
+of interposing terminal blocks. 
+ The field wiring is terminated on the terminal block corresponding to the 
+card/terminal location in the IO cabinet. 
+A 
+ B 
+D 
+E 
+A 
+B 
+C 
+A 
+B 
+C 
+D 
+E 
+F 
+===== PAGE 32 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-20 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ There is a 1 to 1 relationship from interposing terminals to terminals on the IO 
+card.  
+ Interposing cable can be field supplied or factory supplied and can be 
+prefabricated with the IO card pluggable terminal block. 
+ 
+Figure 13 – Interposing Terminal Marshalling 
+o Enhanced Marshalling Solution – A marshalling cabinet will be supplied with two rows of 
+parallel interposing terminal blocks. 
+ Field wires are terminated sequentially on the first set of terminal blocks. 
+ Cabinet IO wires are terminated sequentially on the second set of terminal 
+blocks. 
+ “Spaghetti” wiring is then terminated between the two sets of terminal blocks to 
+complete the wiring. This wiring can be done in the factory or the field and 
+accommodates late design finalization of field wiring. 
+ There is a 1 to 1 relationship from interposing terminals to terminals on the IO 
+card.  
+ Interposing cable can be field supplied or factory supplied and can be 
+prefabricated with the IO card pluggable terminal block. 
+ 
+Figure 14 – Enhanced Marshalling 
+ 
+ 
+ 
+ 
+IO Panel 
+Marshalling 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Interposing 
+Cable  
+Field Cable  
+ 
+ 
+ 
+ 
+IO Panel 
+Marshalling 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Interposing 
+Cable  
+ 
+ 
+ 
+ 
+ 
+ 
+Marshalling Cable 
+Can be wired in the factory or the field 
+Field Cable  
+===== PAGE 33 =====
+Mark*VIe DCS Hardware Design Optimization 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+5-21 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+• Different circuit protections should be considered when employing marshalling  or point -
+disconnect terminal blocks depending on each specific IO type. Review  the Marshalling & 
+Disconnect Recommendation in the DP folder for more information. 
+5.6 Responsibilities of Hardware Design Engineer 
+The DCS Hardware Design Engineer will design all Mark*VIe Hardware necessary to meet the 
+requirements for the DCS Requisition including: 
+• Analyzing the design inputs to determine if they fit into the standard designs 
+• Determining the IO Card Layout based on IO location, partitioning, and type requirements 
+• Verifying that hardware design aligns with project proposal. Document any changes to the 
+customer. An estimate of additional cost should be obtained and approved by the customer 
+before proceeding with the design. 
+• Developing modifications to the standard design and automatically created BOM and drawings 
+• Validate that the final design meets the project specific requirements 
+• Coordinating the issue of design outputs with product technicians to manufacturing and internal 
+customers 
+===== PAGE 34 =====
+Mark*VIe DCS Hardware Design Output 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+6-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+6. Design Output 
+6.1 Specific Design Outputs 
+The specific design outputs for this process are: 
+• Final Bill of Materials 
+• Final Design Drawings (Layout, Elementary, Outline) 
+• Additional wiring documentation 
+• ACME hardware file to be used later in the process 
+• Cabinet Heat and Power Calculations 
+6.2 Outputs to Product Technicians 
+• ACME File containing complete standard Mark*VIe hardware design and all necessa ry 
+information per the Hardware Ordering Work Instruction 
+• BOM Changes required to meet requisition specific requirements 
+• Wire Tables of requisition specific customized wiring 
+• Drawing Markups 
+6.3 Outputs to Manufacturing 
+• Bill Of Materials will be released to Manufacturing upon Change Order Zero (CO0) milestone 
+• Layout, Elementary, and Outline Drawings will be released to Manufacturing upon Final 
+Engineering (FE) milestone. Released drawings are stored in the AutoCad Drawing Vault and in 
+PLM 
+• Additional wiring documentation (wire tables, etc.) 
+6.4 Outputs to DCS Requisition 
+• The completed ACME file will be used to define the IO terminations later in the requisition 
+process. It will also be used to develop the hardware definitions in the software generation 
+phase of the requisition. 
+6.5 Outputs to Compliance Engineering 
+Cabinet compliance report from ACME generated Bill of Materials 
+6.6 Quality Records 
+The following documents and files shall be kept in archives as a record of consistent quality provided to 
+customers and must be stored in accordance with GE Energy QMS 4.2.4. The repository for these 
+===== PAGE 35 =====
+Mark*VIe DCS Hardware Design Output 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+6-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+documents is project specific. For more information, review the Plant Controls QMS Work Instruction 
+CPE 7.3-1003 “Hardware Ordering.” 
+• Project ICS_Checklist.xls 
+• ACME File 
+• Bill of Materials and any associated BOM changes and Code 2’s 
+• Spares Reports 
+• Final Cabinet Layout, Elementary, and Outline drawings are stored in the Drawing Archive 
+(listed above) 
+• Cabinet Heat and Power Calculations 
+ 
+===== PAGE 36 =====
+Mark*VIe DCS Hardware Design Verification / Validation / Risk Assessment 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+7-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+7. Design Verification, Validation and Risk Assessment 
+7.1 Technical Risk Assessment Guidelines 
+• Determine whether design requirements can be fulfilled using the standard DCS cabinet design. 
+Review the DCS Application Guide for more i nformation regarding standard design and DCS 
+implementation.  
+• If changes exist, identify scope of changes, notify DCS standards, and determine if Product 
+Structuring needs to be involved to build the changes into the requisition. 
+• If customer changes are received or if the design engineer must make changes to the design 
+after the hardware design has been complete, the design engineer must issue a Code 2 to track 
+changes and receive input and buy-in from manufacturing. 
+• Use the Mark*VIe System Guides (GEH -6721 Volume 1 and 2) when selecting application 
+specific hardware for the requisition. 
+7.2 Possible Failure Modes 
+• Not enough IO allocated for a location or partition 
+• Spare Requirement is not met 
+• Power load exceeds power supplied 
+• Component failures due to excessive heat in cabinets 
+• Customer changes received after hardware design has been complete 
+7.3 Validation Process 
+There are several key indicators in verifying the design/implementation of the Mark*VIe DCS hardware. 
+Included in these validations are: 
+• Design Review 
+• Compliance to project specifications 
+• Adequate inputs to subsequent steps in the requisition process 
+• Final system functional testing 
+7.3.1 Design Review 
+The hardware design must undergo a project specific hardware design review as noted in Section 5.4 – 
+Design Review Expectations / Requirements . The hardware “Ready to CO0” design review must be 
+completed prior to releasing the final Bill of Materials to manufacturing. 
+Typically, it is a best practice to conduct a peer review of design changes prior to the “Ready to CO0” 
+design review to ensure that all manual changes to the standard design are clear and complete. 
+===== PAGE 37 =====
+Mark*VIe DCS Hardware Design Verification / Validation / Risk Assessment 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+7-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+7.3.2 Project Specifications 
+The final system design should be compared to the specification to verify that the end product meets 
+customer expectations. This assessment should include the original specification as well as any 
+changes that occurred throughout the project. Also, all drawings should be submitted for customer 
+approval prior to their release to manufacturing. 
+7.3.3 Subsequent Design Process Steps 
+The hardware layout and design is a part of the DCS requisition that feeds outputs t o later tasks in the 
+DCS requisition. Therefore, these later requisition steps serve in part as the validation of the hardware 
+design. The ACME file used for defining the layout and partitioning information should be used to define 
+the IO terminations as w ell as develop the hardware definitions in the software during the software 
+generation task in the requisition. If the hardware has not been configured correctly, the IO terminations 
+will not generate correctly. 
+7.3.4 Functional Testing 
+Functional testing of the final DCS hardware occurs in several ways.  
+• Automatic and electrical testing of the as -built hardware is conducted by manufacturing. The 
+layout and elementary are reviewed by a tester from manufacturing to verify the as -built design 
+matches the drawings. Automatic testing is also done to assure electrical functionality of all 
+cabinet-level IO points and network connections. 
+• Layout verification is conducted by an engineer appointed by the Project Engineer. The test 
+engineer must check all components in each cabinet to ensure that the as -built hardware 
+matches the layout drawing configuration. 
+• IO Download or FAT  hardware checkout is conducted by an engineer appointed by the Project 
+Engineer. The test engineer must perform all test activities according to Work Instruction CPE 
+7.3-1009 REQ “Plant Controls IO Express Lane and Hardware Addressing.” Test activities must 
+include: 
+o Testing a single IO point using the project software configuration on each card to verify 
+that the hardware and software configuration match 
+o Power Redundancy testing to verify that the redundant power supply system is 
+functioning correctly 
+o IONet Redundancy testing to determine the proper function of the Dual -Redundant 
+IONet. 
+===== PAGE 38 =====
+Mark*VIe DCS Hardware Design Checklists 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+8-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+8. Design Practice Checklist 
+This design practice is not a formal NPI process and does not directly align with the NPI Tollgate 
+Process. This process aligns with the Requisition Work Instruction “Hardware Ordering” (CPE 7.3- 1001 
+REQ). Items from this checklist align with the Work instruction and the Plant Controls Requisition ICS 
+Checklist.
+No. 
+Question                                                                   
+All questions must be written so that the correct 
+answer is Yes. 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews          
+R = Ready to 
+CO0 
+Comply?   
+Put an X in the 
+appropriate box 
+Explain (if no or NA) Yes No NA 
+1 Have project-specific requirements been 
+reviewed and gaps identified?       
+2 Has special hardware been identified?       
+3 
+Have all special Technical Regulations and 
+Standards been reviewed with the Principal 
+Engineer? 
+      
+4 
+Have IO Cards been laid out with 
+consideration to quantity, type, signal level, 
+and partitioning? 
+      
+5 Has proper voltage and power level 
+separation been verified?       
+6 Are spare space and equipped spare IO 
+requirements met?       
+7 
+Have differences between hardware 
+design and proposed design been 
+reviewed and communicated to customer? 
+      
+8 Have power and heat calculations been 
+completed for each system?       
+9 Do cabinets meet thermal requirements for 
+cooling defined in CTLDP202?       
+10 Has custom hardware been sized properly 
+and grounded per CTLDP204?       
+11 
+Do the type and quantity of IONet switches 
+meet connectivity needs for all remote 
+locations? 
+      
+12 Has a peer review/ Ready-to-CO0 review 
+been conducted?       
+13 
+Has the ACME file been completely 
+configured and submitted to product 
+technician? 
+      
+14 Have all project-specific BOM modifications 
+been submitted to the product technician?       
+15 Have all project-specific drawing markups 
+been submitted to product technician?       
+16 Have all wire tables been submitted to 
+product technician?       
+17 
+Have final BOMs and drawings been 
+reviewed and approved in PLM by 
+hardware engineer prior to release? 
+      
+18 
+Have as-built cabinets been tested as 
+prescribed in this document and CPE 7.3-
+1009 REQ? 
+      
+===== PAGE 39 =====
+Mark*VIe DCS Hardware Design Experience 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+9-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+9. Field Experiences and Lessons Learned 
+9.1 Lessons Learned 
+9.1.1 Manufacturing Feedback 
+It is very important to take care to provide all information to manufacturing prior to the build time. 
+Several things can and should be considered when completing the DCS Hardware Design 
+• It is very important that there is a thorough review of all changes to the standard design for both 
+the drawings and the BOM. Clear and complete direction must be provided to the Product 
+Technician as to additi ons, deletions, and modifications to design. As a best practice, a peer 
+review of manual design changes should be done before changes are finalized 
+• Any directions to the manufacturing personnel regarding special items in the design (i.e. WTB 
+splitting, additional non-standard wiring, mounting of special hardware, etc.) must be reflected in 
+appropriate design documents.  
+o Special mounting instructions for components internal to the cabinet must be included on 
+the layout drawing. 
+o Special mounting instructions for components external to the cabinet (i.e. fan mounting, 
+special door or hinge requirements, etc.) must be included on the outline drawings. 
+o Special wiring instructions must in included in the elementary drawing and wire tables. 
+• The engineering change pr ocess to make changes after the final BOM and/or drawings have 
+been released is to issue a Code 2. Depending on where the hardware is in the build cycle and 
+the magnitude of the change, a late change to the BOM or drawings could cause significant 
+delays. 
+9.1.2 Customer Feedback 
+The DCS requisition process involves a handoff between the Inquiry to Order (ITO) team and the Order 
+to Remittance (OTR) team. This handoff typically occurs within the team and as part of the requisition 
+process of the internal customer. Often, during thes e handoffs, personnel, design, and scope change. 
+Past experience has shown that, as the design progresses through the requisition processes, changes 
+from the original proposed design without official review and approval from the customer. The end 
+result was that the final cost and design were different from the original estimate with no official 
+documentation to justify the change in scope.  
+As a lesson learned, it is very important to include the internal customer on any changes to the scope of 
+the original estimate. Any changes and costs associated with the changes must be reviewed and 
+approved by the customer. An estimate of additional costs should be obtained and approved by the 
+customer before proceeding with the design. Changes and approvals must be documented and 
+justifications made for the changes. 
+9.1.3 Flexible Design Standards 
+An assessment of manufacturing processes and part structuring has indicated that introducing flexibility 
+in the standard product offering through automation has improved the manage ment and incorporation 
+===== PAGE 40 =====
+Mark*VIe DCS Hardware Design Experience 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+9-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+of frequent custom modifications to the standard design. While there is an up-front cost associated with 
+testing and troubleshooting a highly configurable product, the final product benefits through gains in 
+space efficiency and engi neering time associated with customization. Additionally, the increased level 
+of flexibility has improved Bill of Material clarity. 
+ 
+9.2 Field Experiences 
+IO Stick standard design change – The original standard design configuration for the rear-base IO stick 
+was to have the IO packs right -side-up so that both columns had IO terminals facing to the left side of 
+the cabinet. Feedback from the field commissioning engineers expressed that the field cabling for the 
+right IO stick was difficult to route and was too c lose to the factory wiring of the left IO stick. Based on 
+this information, the right IO stick was flipped upside-down so that all field wiring could be routed up the 
+sides of the cabinet and all factory wiring was relegated to the center of the cabinet. This proved to be a 
+much cleaner design that better met the needs of the customer. 
+ 
+ 
+===== PAGE 41 =====
+MarkVIe DCS Hardware Design Reference 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+10-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+10. References 
+• CTLDP 202 – Mark*VIe Mechanical Design 
+• CTLDP 230 – Thermal Design for Cabinets and Enclosures 
+• CTLDP 217 – Redundancy and IO Landing 
+• CPE 7.3-1001 REQ – Hardware Ordering QMS Work Instruction 
+• CPE 7.3-1009 REQ – IO Express Lane and Hardware Checkout QMS Work Instruction 
+• CPE 7.0.1-3 TQ – OTR TCP Procedure 
+• Mark*VIe power supply calculator <\\salmnf01\npi\ICS\WORKING\Fhb\Mk_VI_LAN_IO> 
+• Product Lifecycle Management (PLM) <https://plm.energy.ge.com/energyplm/> 
+• ISS501-09 General Wiring Practices 
+<http://pdweb.salem.ge.com/mechanical/design_tools/SI_index.htm> 
+• Mark*VIe Control System Guides 
+o Volume 1 <http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_I.pdf> 
+o Volume 2 <http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_II.pdf> 
+• Useful Support Central Sites 
+o GE Energy Engineering Plant Controls Configuration Management 
+o GE Energy Plant Controls Quality 
+o Energy Controls Technology Compliance Engineering 
+===== PAGE 42 =====
+MarkVIe DCS Hardware Design Contributors 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+11-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Terry Srader Energy Controls 
+Technology Network Best Practices 
+Lester Childs Energy Controls 
+Technology Network and Partitioning Best Practices / Reviewer 
+Joe Magruder Energy Controls 
+Technology Best Practices / Reviewer 
+Steve Cotter Energy Controls 
+Technology Best Practices / Reviewer 
+ 
+ 
+===== PAGE 43 =====
+MarkVIe DCS Hardware Design Revisions 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+12-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+12. Revision History 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 10/01/2010 Andrew Groth Initial Issue X X X X X X X X X X X X X X 
+Description: Initial Release 
+1 10/01/2012 Andrew Groth 
+ New hardware 
+configurations 
+ New hardware 
+technology (FFB) 
+ Change to partitioning 
+rules 
+ X   X X X X X X X X   
+ 
+2                  
+ 
+3                  
+ 
+4                  
+ 
+5                  
+ 
+6                  
+ 
+ 
+ 
+===== PAGE 44 =====
+MarkVIe DCS Hardware Design Recommendations 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+13-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+13. Recommendations 
+• Thermal Loading 
+o A model for heat dissipation calculations should be developed for the DCS cabinets to 
+enable more accurate thermal analysis of cabinet configurations for each project (much 
+like the power calculation). 
+o An understanding of the thermal dissipation capabilities of the enclosure with and 
+without active cooling with respect to temperature rise and power consumption would be 
+very beneficial during the cabinet design process.  This would enable the requisition 
+engineer to predict the temperature rise in the cabinet given internal power (watts) 
+consumption. 
+• Digital Bus Technology 
+o It is recommended that segment design guidelines be established and contained in this 
+or a separate document. Limitations , design constraints, and trade- offs should be 
+included in this assessment to ensure an optimal segment/cabinet design. 
+ 
+ 
+===== PAGE 45 =====
+MarkVIe DCS Hardware Design Appendices 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+14-1 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+14. Appendices 
+14.1 Nomenclature / Keywords 
+ 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+IO  NA IO is shorthand for input/output. It refers to the physical interface of 
+all Inputs and Outputs in the control system.  
+IO Stick  
+NA Vertical column of IO cards installed in a cabinet. In Mark*VIe DCS 
+cabinets, these columns are placed on riser and arranged such that 
+the terminal blocks for field wiring face the sides of the backplane. 
+BOM  NA Bill of Materials 
+External 
+Customer  NA Refers to the End User or EPC providing the power plant 
+Internal 
+Customer  NA Refers to the Profit and Loss Center (P&L) and partners through 
+which the requisition came 
+MRP  
+NA Manufacturing Resource Planner (MRP) is computerized tool for 
+controlling all aspects of work in a plant. It contains the Bills of 
+Material for any project to be built in the plant as well as drives 
+Global Supply Chain in material allocation based on inventories and 
+requirements. 
+CO0  
+NA Change Order Zero (CO0) refers to the manufacturing milestone at 
+which the Bill of Materials in MRP is considered final and released to 
+manufacturing 
+FE  
+NA Final Engineering (FE) refers to the manufacturing milestone at 
+which all drawings, wire tables, labels, and final details regarding the 
+construction of the cabinet are final and released to manufacturing 
+for assembly. 
+IONet  
+NA A single IONet refers to the EGD network between a controller or set 
+of controllers and the IO Packs. The IONet includes the controller(s), 
+IO Packs, and all associated wiring and switches. 
+TCP  
+NA The project Technical Compliance Plan (TCP) contains the 
+regulatory compliance requirements for the project destination 
+country. 
+Equivalent IO 
+Pack  
+NA An equivalent IO pack is an IO pack that generates a “standard size” 
+IO packet during the input section of the controller frame. It is used 
+to describe the number of IO packets that can be stored in the 
+memory buffer of an IONet switch to determine if packets will be 
+dropped from the IONet in a given configuration. 
+PLM  
+NA Product Lifecycle Management – PLM is a tool that enforces 
+configuration management and revision control on all parts and 
+drawings generated in GE Energy. It is the sole manager of all parts 
+and BOMs ordered by the Energy Controls Technology Organizatin 
+and manages interactions with its manufacturing and ERP systems. 
+ 
+===== PAGE 46 =====
+MarkVIe DCS Hardware Design Appendices 
+ 
+©  2012 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+14-2 
+CTLDP306          Revision 1          01 October 2012 
+This image cannot currently be displayed.
+ 

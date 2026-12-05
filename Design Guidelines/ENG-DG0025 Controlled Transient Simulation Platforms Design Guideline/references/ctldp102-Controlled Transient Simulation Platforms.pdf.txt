@@ -1,0 +1,2555 @@
+
+===== PAGE 1 =====
+g 
+GE ENERGY         DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 102  
+Controlled Transient Simulation Platforms 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 2 =====
+CTLDP102 – Controlled Transient Simulation Platforms ATTRIBUTES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+Attributes  
+DP TITLE: C ONTROL SIMULATOR PLATFORM CONFIGURATION 
+DP NUMBER: CTLDP 102 
+PLANNED/ISSUED DATE: 3/20/2009                               REVISION 1 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                         04/20/2009 
+APPROVING FM:  PREMAL DESAI                                                     04/20/2009 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  WILLIAM BELOW                                                  04/20/2009 
+DP TEAM MEMBERS: WILLIAM BELOW,KENNETH BOGGS,MARK KEATING,CLAYTON 
+SYNARD,KARL MINTO 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+===== PAGE 3 =====
+CTLDP102 – Controlled Transient Simulation Platforms ATTRIBUTES 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+      X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+   X X X X X  
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 – 
+Low Level, 10-High Level, based on total 
+requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 4 =====
+CTLDP102 – Controlled Transient Simulation Platforms TABLE OF CONTENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+TABLE OF CONTENTS 
+1. Scope  1-1 
+1.1 Controlled Transient Simulation Platforms 1-1 
+1.2 Historical Background 1-1 
+2. Design Concept 2-1 
+2.1 Function of Simulation Platforms DP 2-1 
+2.2 Application of DP 2-1 
+3. Controlled Transient Simulati on Platform Requirements 3-1 
+3.1 Design Constraints 3-1 
+3.2 NPI Platform Requirements 3-2 
+3.3 Fulfillment Engineering and RTS Platform Requirements 3-3 
+3.4 Simulation Platform Process Capability 3-3 
+3.4.1 Generic Hardware Components 3-4 
+3.4.2 Generic Software Components 3-5 
+3.5 Simulation Platform Design Specifications 3-7 
+3.5.1 Tabletop Simulator 3-7 
+3.5.2 ADR Simulator 3-9 
+3.5.3 ARTEMIS Simulator 3-11 
+3.5.4 IONet Packet Simulator 3-11 
+3.6 Software Licensing 3-11 
+4. Design Input 4-1 
+4.1 New Platform Procurement Procedure 4-1 
+4.2 Existing Platform Maintenance Procedure 4-2 
+5. Design and Optimization Procedures 5-1 
+5.1 Alignment with Controls Design Process 5-1 
+5.2 Platform Capability Matrix 5-2 
+5.3 Summary of Platform Limitations and Unique Features 5-3 
+5.3.1 Tabletop Simulator 5-3 
+5.3.2 ADR Simulator 5-3 
+5.3.3 ARTEMIS 5-3 
+5.3.4 IONet Packet Simulator 5-5 
+5.4 Platform Application Guidelines 5-6 
+5.5 Optimizing Platform Configuration 5-7 
+5.5.1 Software Installation 5-7 
+5.5.2 Organization of Contro ls Application Software 5-10 
+5.5.3 Organization of Easy5 Macro Library Software 5-11 
+5.5.4 Organization of Easy5 Simulation Models 5-13 
+5.5.5 Simulation Environment Variables 5-14 
+5.5.6 IP Addresses 5-15 
+5.5.7 LAN Connectivity Issues 5-17 
+6. Design Outputs 6-1 
+6.1 Configured Simulation Platform 6-1 
+6.2 Documentation Requirements 6-1  
+6.3 Review Requirements 6-1 
+===== PAGE 5 =====
+CTLDP102 – Controlled Transient Simulation Platforms TABLE OF CONTENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP 102              Revision 1               20 April 2009 
+7. Controlled Transient Simulation Pla tform Verification and Validation 7-1 
+7.1 Verification Process 7-1 
+7.1.1 Simulator PC 7-2 
+7.1.2 HMI PC 7-3 
+7.1.3 Communications 7-3 
+7.2 Validation Process 7-7 
+8. Controlled Transient Simula tion Platform Checklists 8-1 
+9. Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Recommendations fo r future work 13-1 
+13.2 Platform Improvement Strategy 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature 14-1 
+ 
+List of Figures 
+Figure 1 - Typical Tabletop Simulator Hardware Configuration......................................... 1-1 
+Figure 2 Typical Dry-Rig Simulator Hardware Configuration ............................................. 1-2 
+Figure 3 Typical ARTEMIS Simulator.................................................................................... 1-2  
+Figure 4 Typical Mark* V Simulator Hardware ..................................................................... 1-3  
+Figure 5 Controls Design Process ........................................................................................ 5-1  
+Figure 6 Controls Application Software File System – HMI PC.........................................5-10 
+Figure 7 Easy5 Macro Library Files  – Analysis-Only Simulation PC ...............................5-11 
+Figure 8 Easy5 Macro Library Files  - Developer Simulation PC.......................................5-11 
+Figure 9 File System for ARTEMIS  - Analysis Only Simulation PC..................................5-12 
+Figure 10 File System for ARTEMIS - Developer Simulation PC .......................................5-12 
+Figure 11 Simulation Model File System  - Analysis Only Simulation PC ........................5-13 
+Figure 12 Simulation Model File System  - Developer Simulation PC ..............................5-13 
+ 
+===== PAGE 6 =====
+CTLDP102 – Controlled Transient Simulation Platforms TABLE OF CONTENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+vi 
+CTLDP 102              Revision 1               20 April 2009 
+List of Tables 
+Table 1 Simulation Platform Features 5-2  
+Table 2 Platform Recommendations by Application 5-6  
+Table 3 Developer Simulation PC Software Package - Installation Checklist 5-7  
+Table 4 Analysis-Only Simulation PC Software Package - Installation Checklist 5-8  
+Table 5 Mark* VI HMI PC Software Package - Installation Checklist 5-8  
+Table 6 Mark* VIe HMI PC Software Package - Installation Checklist 5-9  
+Table 7 Recommended Simulator UDH IP Addresses 5-15 
+Table 8 Simulator PC Operational Checklist 7-2  
+Table 9 HMI PC Operational Checklist 7-3  
+Table 10 TableTop Turbine Simulator Communications Checklist 7-4  
+Table 11 TableTop Combined-Cycle Simulator Communications Checklist 7-5  
+Table 12 ARTEMIS Simulator Communications Checklist 7-6  
+ 
+List of Equations 
+None 
+ 
+===== PAGE 7 =====
+CTLDP102 – Controlled Transient Simulation Platforms SCOPE 
+ 
+ 
+1. Scope 
+1.1 Controlled Transient Simulation Platforms 
+This design practice (DP) documents the procedures to be followed in order to specify, setup 
+and maintain controlled transient simulation platforms.  It will summarize the capabilities of the 
+various platforms, and provide guidance on the selection of an appropriate platform for a given 
+simulation task. 
+Controlled transient simulations are used mainly within the Controls and Power Electronics 
+(C&PE) COE for NPI application software development, requisition software verification, and for 
+investigation and resolution of field operability issues.  Usage of simulation as a design aid in 
+the development and verification of control system software is also discussed in the following 
+DPs: 
+o CTLDP002 – Control Software Development Process 
+o CTLDP004 – Control Software Validation 
+o CTLDP006 – Factory NPI Test Process 
+o CTLDP016 – Control Software Requirements Process 
+ 
+1.2 Historical Background 
+ 
+As the name implies, a controlled transient simulation is comprised of two primary components: 
+a physics-based model of the equipment, coupled with a suitable embodiment of the control 
+system.  The three most popular platforms for such simulations within the C&PE COE are the 
+Tabletop hardware-in-the-loop simulator (HITL) (Figure 1), the dry-rig based HITL simulator 
+(Figure 2), and the ARTEMIS simulator (Figure 3). 
+ 
+Mark*VI/VIe Trainer
+* Trademark of General Electric Company
+EGD Network Switch
+Simulation PC HMI PC
+ 
+Figure 1 - Typical Tabletop Simulator Hardware Configuration 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 8 =====
+CTLDP102 – Controlled Transient Simulation Platforms SCOPE 
+ 
+Mark*VI/VIe Panel
+* Trademark General Electric Company
+UDH
+RFM Link
+Simulation PC Dry Rig HMI PC
+Figure 2 Typical Dry-Rig Simulator Hardware Configuration 
+ 
+ 
+Simulation PC
+ Integrated Simulation Environment
+  Mark*VI Controller Emulator
+Control 
+System
+Logic
+Easy5
+Simulation
+Model
+Shared-Memory
+Communications
+Execution
+Control & 
+Timing
+Mark*VI   
+Toolbox  
+Cimplicity 
+HMI
+Saved
+IC Files
+Saved
+IC Files
+ 
+Figure 3 Typical ARTEMIS Simulator 
+ 
+Simulation has been used in the development and verification of control systems within the 
+Controls community at GE Energy for at least the past 40 years.  Over the years, the simulation 
+models have evolved from simple analog simulations of discrete components to digital computer 
+based numerical simulations of entire combined-cycle power plants.  The corresponding 
+platforms to support these simulations have likewise evolved from custom assemblies of 
+discrete analog circuits to large, networked clusters of high-end computer workstations.  In the 
+digital era, simulation software has similarly progressed from custom Fortran code to special 
+purpose simulation software packages such as Easy5, Simulink, Aspen, HYSYS, and others. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-2 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 9 =====
+CTLDP102 – Controlled Transient Simulation Platforms SCOPE 
+Within the C&PE COE, the earliest simulators were full hardware-in-the-loop simulators, based 
+on linking actual control system hardware through custom I/O signal processing boards to a 
+simulation model.  One of the early pioneers of this work, John Warren, appears in Figure 4 
+below with some hardware representative of Mark* V simulators. 
+ 
+ 
+Figure 4 Typical Mark* V Simulator Hardware 
+ 
+The first Tabletop PC simulator was developed for the Mark* V control system in the early ‘90’s.  
+The key to the Tabletop PC simulator’s success was the adaptation of the Mark* V ARCNET 
+communications protocol into the simulation software, allowing direct communication between 
+the simulation model and the Mark* V application software, thus bypassing the hardwired I/O.  
+This concept has been extended to the Mark* VI and Mark* VIe controllers as well by 
+incorporating an EGD (Ethernet Global Data) API into the Easy5 simulation software.  
+As both the Mark* V and Mark* VI Tabletop simulators still required a dedicated controller 
+processor board, they were limited to strict real-time operation.  In the mid ‘90’s a fully 
+integrated, non-real-time simulation platform was created to support the development of the H 
+machine and the Mark* VI Integrated Control System.  This platform was hosted on a Unix 
+workstation, and used two software packages: Beacon was used to express the control system 
+logic and auto-generate Fortran code, and Easy5 for the equipment model and integration with 
+the Beacon generated Fortran controls logic.  Although the Beacon – Easy5 system suffered 
+from a number of inherent limitations, the benefits of an integrated, non-real-time simulation 
+system have long been recognized and sought after.  
+Following the successful startup of the 9H power plant at Baglan, the need for a modern non-
+real-time controlled transient simulation platform was again apparent, this time in support of a 
+PGT program to develop transient cycle deck models for F-class gas turbine operability 
+analysis.  On or about the year 2000, efforts to provide this capability for the Mark* VI control 
+                                                 
+* Trademark of General Electric Company 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-3 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 10 =====
+CTLDP102 – Controlled Transient Simulation Platforms SCOPE 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-4 
+CTLDP 102              Revision 1               20 April 2009 
+system lead to the development of the MACCS system, a Mark* VI Tabletop simulator with a 
+minimal set of non-real-time features.  Inherent limitations with the Mark* VI based MACCS 
+hardware shifted subsequent non-real-time simulator development to hardware emulation, by 
+porting the Mark* VI runtime software to a Windows PC.  This activity is now at the core of a 
+new simulation platform referred to as ARTEMIS. 
+The hardware based Tabletop and dry rig simulators continue to evolve as well, adapting as 
+needed to meet the simulation needs of the Mark* VIe, a network based controller architecture. 
+ 
+ 
+===== PAGE 11 =====
+CTLDP102 – Controlled Transient Simulation Platforms CONCEPT 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+2. Design Concept 
+2.1 Function of Simulation Platforms DP 
+The procedures and methods outlined in this DP should be followed whenever there is a need to 
+procure and configure new controlled transient simulation platforms.  The procedures will also 
+be relevant to the maintenance of existing platforms. 
+More importantly, this document will highlight the unique features of each platform, and point out 
+the strengths and weaknesses of each in order to provide guidance on the applicability of each 
+type of platform to the myriad of simulation tasks we face. 
+This DP should therefore serve two classes of users: those preparing new simulation platforms 
+or maintaining existing ones, and those using an existing simulation platform to perform a 
+transient analysis. 
+The first group of users should benefit the most from the sections dealing with setup and 
+configuration of simulation platforms, whereas all should benefit from the descriptions of 
+simulation platform types, capabilities, and recommended applications. 
+ 
+2.2 Application of DP 
+ 
+This design practice is intended to cover all simulation platforms developed and used by the 
+C&PE COE, as well as those supplied by the C&PE COE in support of other EED groups 
+including PASE, and ATO Operability.  Internal to the C&PE COE, this will include simulation 
+platforms used to support NPI, RTS and fulfillment activities for both new units and CM&U, 
+including Salem FAT and Stage testing. 
+There is however, a huge potential for variation in simulator configurations.  This is particularly 
+evident when looking at it from the modeling perspective, considering the range of options 
+available with computer hardware, operating system software, and modeling software packages 
+for instance.  The problem is further compounded when we consider variation in communication 
+protocols and the control system platform. 
+To help contain this problem with variability, the initial release of this DP will focus on simulation 
+platforms with the following distinguishing features: 
+o Pentium PC hardware 
+o Window’s XP operating system software 
+o Easy5 modeling software 
+o Mark* VI or Mark* VIe controls application software 
+ 
+Future revisions will document efforts currently underway to extend controlled transient 
+simulation capabilities to other modeling packages including Aspen, 3KeyMaster, and Simulink. 
+Discussion of a new simulation platform currently in development, the IONet Packet Simulator, 
+will also be deferred to a future revision.  
+===== PAGE 12 =====
+CTLDP102 – Controlled Transient Simulation Platforms CONCEPT 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP 102              Revision 1               20 April 2009 
+It is not intended that this document will include any description of Mark* V simulators. 
+There is no attempt to give transient simulation training in this DP and it is assumed that 
+persons using this DP are sufficiently trained in the use of simulation as a design aid.  
+This DP is not intended to be a User’s Guide for operation of any simulation platform.  Additional 
+documentation has been referenced in Section 10 that may be of assistance in setup and 
+operation of simulation platforms. 
+ 
+===== PAGE 13 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+3. Controlled Transient Simulation Platform Requirements 
+This section details various usage requirements on simulation platforms, driven primarily by the 
+specific application needs of the C&PE COE NPI, RTS, and requisition activities. 
+There are two primary areas of design opportunity with transient simulation platforms, relating 
+directly to hardware and software components.  
+The hardware components refer to PC’s, Mark* VI controller cards or panels, and miscellaneous 
+equipment such as network switches to support communications between the simulation model 
+and the control system application software or control panels. 
+The software components include those tools required to support the necessary interactions 
+with the control system application software, and the execution of the simulation model. 
+Following a discussion of design constraints (Section 3.1) and various design requirements 
+(Sections 3.2 and 3.3) the current simulation platform process capability is presented in Section 
+3.4.  Detailed specifications of the recommended simulation platforms that meet these 
+constraints and address these requirements are presented in Section 3.5.  A final note on the 
+need for appropriate software licensing concludes this part of the DP in Section 3.6. 
+ 
+3.1 Design Constraints 
+Cost – Simulation platforms are typically hardware intensive, and components should be chosen 
+in order to minimize cost.  However, they are also a bit analogous to power tools, in that they 
+can be a tremendous productivity enhancement for controls engineers.  In the design of a 
+simulation platform therefore, we occasionally specify additional hardware items if the increased 
+hardware cost is offset by increased productivity.  An example is the addition of a second 
+monitor on HMI PC’s, in order to allow simultaneous viewing of Cimplicity HMI screens and the 
+Mark* VI Toolbox. 
+Complexity - As the end users of these platforms are typically not skilled with either exotic 
+computer hardware architectures or operating systems, we are pretty much constrained to work 
+with off-the-shelf PC hardware and the Window’s family of operating systems. 
+Cycle Time - Need to respond quickly to requests for new simulation platforms, typically within a 
+matter of weeks. 
+Mark* VI Controls Platform - The need to incorporate Mark* VI or Mark* VIe control systems 
+imposes certain specific constraints, including 
+o Strict real-time operation 
+o Mark* VI / VIe hardware panel interfacing requirements 
+o EGD and IONet communications protocols 
+o Support the GE Control Systems Software product line, including 
+o Cimplicity HMI 
+o Mark* VI Toolbox 
+o SDB 
+o TCI, and others. 
+===== PAGE 14 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+3.2 NPI Platform Requirements 
+The Controls NPI community needs a simulation platform for early development of new controls 
+concepts and algorithms, both for existing applications (controls upgrades) as well as new 
+applications.  These needs typically require one or more of the following tasks:  
+o Development of new application software, including HMI screens, 
+o Functional test of new control platform hardware and firmware,  
+o Customer witness testing of requisition specific control panels. 
+ 
+In additional to indirect support for these development activities, simulation platforms are also 
+directly applied by the Controls NPI team in a phased validation testing process, as outlined in 
+CTLDP002: 
+o Module tests – to validate the operation of specific code modules 
+o Integrated module tests – to validate the operation of code modules within the complete 
+application software 
+o System integrated tests – to validate the simultaneous operation of software products 
+that comprise the complete control system package 
+o Factory test stand – to validate the application and product level software with actual 
+control system I/O and hardware panels, prior to field installation 
+o Field Testing –actual hardware installation with complete system 
+ 
+Each of these validation phases may require a different level of simulation platform support.  For 
+instance, it is now commonplace to provide a portable on-site simulator in support of startup 
+field-testing for NPI programs. 
+ 
+Occasionally, NPI groups outside of the C&PE COE will use a controlled transient simulation 
+platform.  This is typically in support of either mission or operability analysis, or as a means of 
+generating transient operational data as boundary conditions for detailed design studies. 
+===== PAGE 15 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-3 
+CTLDP 102              Revision 1               20 April 2009 
+3.3 Fulfillment Engineering and RTS Platform Requirements 
+The fulfillment engineering team will occasionally have tasks that resemble those of the NPI 
+team, but in addition they have several unique tasks. 
+First and foremost, the fulfillment team is responsible for development and maintenance of the 
+production grade controls application software, for all machine applications.  This software is 
+carefully managed, and distributed on a quarterly basis as a block upgrade.  As a quality-
+assurance step, this block upgrade process requires simulation verification. 
+For new units and CM&U applications, it is frequently required that the control panel pass a FAT 
+(Factory Acceptance Test) at the Salem factory, an event that normally includes a customer 
+witness demonstration using a simulation platform. 
+RTS events typically require a rapid response to resolve a site-specific problem.  Simulation 
+studies are often used to either demonstrate a system’s capability that might be in question or 
+unknown, or test a new control system response as a means of solving an operability issue.  
+The platform requirements for successful RTS support might then include: 
+o Rapid response, easy platform setup and configuration, 
+o Flexibility, ability to support site-specific situation, with a minimum of changes, 
+o Debug capability to allow rapid identification and resolution of issue, 
+o Short-term duration, quick problem resolution. 
+ 
+3.4 Simulation Platform Process Capability 
+Several options for simulation platforms have evolved over the past decade, addressing the 
+needs as described above in Section 3.  These platforms constitute the process capability for 
+supporting controlled transient simulations.  Detailed design specifications for each will be 
+provided in this section. 
+===== PAGE 16 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-4 
+CTLDP 102              Revision 1               20 April 2009 
+3.4.1 Generic Hardware Components 
+One hardware component common to all simulation platforms is a high-end PC to support 
+execution of the simulation model.  The recommended hardware specification for this PC is 
+based on the current next-generation-workstation, the HP XW8200 ATW.  This specification will 
+be referred to as a Simulation PC. 
+ 
+Simulation PC Hardware Specification: 
+o 2 – Intel Xeon, 3.2 GHz Processors 
+o 4 GB DDR2, 400MHz, ECC RAM 
+o 2 – 74 GB 10,000 RPM SATA Hard Drive 
+o 1 – 160 GB 7,200 RPM SATA Hard Drive 
+o 1 – NVIDIA Quadro FX1400 – PCI-E x16-128 MB Video Card 
+o 1 – 19” Flat Panel Monitor 
+o 1 – DVD+RW Drive 
+o 1 – Optical USB Mouse 
+o 1 – Standard USB Keyboard 
+o 2 – Standard PCI 10/100 MB Ethernet adapters, i.e. Black Box # LE1600C-R2 
+o Miscellaneous CAT-5 Ethernet cables 
+ 
+As PC performance and simulation requirements are continually evolving, we anticipate the 
+need to use the best possible PC for the simulation model.  The link below should provide 
+access to a SupportCentral site where the latest NGW performance specifications are available. 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=32727
+ 
+ 
+Occasionally it will also be necessary to provide a separate PC to serve as an HMI for the 
+simulation platform.  The recommended hardware specification for this PC is also based on the 
+current next-generation-workstation, albeit a simpler, single-processor version, the HP XW8200 
+TPC.  This specification will be referred to as an HMI PC. 
+ 
+HMI PC Hardware Specification: 
+o 1 – Intel Xeon, 3.2 GHz Processors 
+o 2 GB DDR2, 400MHz, ECC RAM 
+o 2 – 160 GB 7,200 RPM SATA Hard Drive 
+o 1 – NVIDIA Quadro FX1400 – PCI-E x16-128 MB Video Card 
+o 2 – 19” Flat Panel Monitors 
+o 1 – CD-RW / DVD-ROM Combo Drive 
+o 1 – Optical USB Mouse 
+o 1 – Standard USB Keyboard 
+o 1 – Standard PCI 10/100 MB Ethernet adapter, i.e. Black Box # LE1600C-R2 
+o Miscellaneous CAT-5 Ethernet cables 
+ 
+===== PAGE 17 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-5 
+CTLDP 102              Revision 1               20 April 2009 
+3.4.2 Generic Software Components 
+ 
+The software components required on simulation platforms vary depending on whether the 
+platform is intended for simulator development, or analysis-only applications.  It is worth 
+mentioning again that the software components recommended in this section are based on the 
+assumption of Easy5 as the simulation software package. 
+The recommended base software configuration for both Simulation and HMI PC’s is as follows: 
+Base PC Software Package 
+o Windows XP SP2+ operating system 
+o Microsoft Office 2000 or later 
+o Microsoft Internet Explorer, version 6 
+o WinZip 8.0+ 
+o UltraVNC, version 101 or later 
+o Adobe Acrobat Reader, version 5 or later 
+o Symantec Antivirus Client 
+ 
+The recommended additional generic software components for developer and analysis-only 
+Simulation PC’s follow. 
+ 
+Developer Simulation PC Software Package 
+o Hummingbird Exceed, version 7. 
+o Compaq Visual Fortran, standard version 6.6 
+o Microsoft Visual C++, standard version, 6.0 
+o MSC Easy5, version 6.1.0a and/or version 7.1.1 
+o EGD service, comprising 
+o Integrated Control Network Service, v02.03.03C or later 
+o EGD Diagnostic Tool 
+o SDB Exchange, v03.00.04C or later 
+o ActiveState Perl, version 5.8.6 or later 
+o VisCmp Visual Compare Tool, or equivalent 
+o WinCVS source code control software, access via 
+openge.ge.com 
+ 
+===== PAGE 18 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-6 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+Analysis-Only Simulation PC Software Package 
+o Hummingbird Exceed, version 7. 
+o MSC Easy5, version 6.1.0a and/or version 7.1.1 
+o EGD Service, comprising 
+o Integrated Control Network Service, v02.03.03C or later 
+o EGD Diagnostic Tool 
+ 
+The recommended base software configuration for a HMI PC will also vary, depending on 
+whether it’s a Mark* VI or Mark* VIe HMI. 
+ 
+Mark* VI HMI PC Software Package 
+o Mark* VI eTCSS, including appropriately coordinated
+ versions of 
+o TCI 
+o TCIMB 
+o Control System Toolbox 
+o Mark* VI Controller 
+o Network Time Protocol Server 
+o EGD Service 
+o SDB Exchange 
+o SDB Server 
+o SDB Utilities 
+o Cimplicity HMI, version 5.5 or later 
+ 
+Mark* VIe HMI PC Software Package 
+o GE Control ST Software, including appropriately coordinated
+ versions of 
+o WorkStationST 
+o ToolboxST 
+o Mark* VIe Controller 
+o Cimplicity HMI, version 6 or later 
+ 
+===== PAGE 19 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-7 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+3.5 Simulation Platform Design Specifications 
+3.5.1 Tabletop Simulator 
+In addition to a Simulation PC, a Tabletop simulator platform also requires hardware to support 
+the control system application software, and the EGD based communications with the controller.  
+Several recommended configurations are outlined below for Mark* VI applications. 
+ 
+Turbine Simulator, Single-PC Version 
+o 1 – UCVx Mark* VI controller: 
+ IS215UCVEH2A 
+ IS215UCVFH2A 
+ IS215UCVXXX 
+o 1 – Elma Electronics VME Trainer Enclosure # 32V03MMX36N3VGB0-GE 
+o 1 – Standard 10/100 Network Switch such as Black Box # LB8508A 
+o 1 – Simulation PC 
+ 
+Turbine Simulator, Two-PC Version 
+o 1 – UCVx Mark* VI controller: 
+ IS215UCVEH2A 
+ IS215UCVFH2A 
+ IS215UCVXXX 
+o 1 – Elma Electronics VME Trainer Enclosure # 32V03MMX36N3VGB0-GE 
+o 1 – Standard 10/100 Network Switch such as Black Box # LB8508A 
+o 1 – Simulation PC 
+o 1 – HMI PC  
+ 
+Combined-Cycle Simulator, Single-Model 
+o 3+ – UCVx Mark* VI controllers: 
+ IS215UCVEH2A 
+ IS215UCVFH2A 
+ IS215UCVXXX 
+o 1 – Elma Electronics VME Trainer Enclosure # 32V03MMX36N3VGB0-GE 
+o 1 – Standard 10/100 Network Switch such as Black Box # LB8508A  
+o 1 – Simulation PC 
+o 1+ – HMI PC’s 
+ 
+===== PAGE 20 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-8 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+Combined-Cycle Simulator, Multi-Model 
+o 3+ – UCVx Mark* VI controllers: 
+ IS215UCVEH2A 
+ IS215UCVFH2A 
+ IS215UCVXXX 
+o 1 – Elma Electronics VME Trainer Enclosure # 32V03MMX36N3VGB0-GE 
+o 1 – Standard 10/100 Network Switch such as Black Box # LB8508A 
+o 2+ – Simulation PC’s  
+o 2+  – Reflective Memory (RFM) PCI 12” network cards 
+  GE Fanuc # VMIPCI-5576-201 
+o 2+ pairs of fiber-optic cables, 50’ or shorter, 1 pair for each node 
+o 1+ – HMI PC’s 
+ 
+The Tabletop simulator for Mark* VIe applications is very similar to the above configurations, 
+with the following substitutions: 
+o Substitute a UCCx controller for the UCVx controller 
+ IS215UCCAM03A 
+o Substitute a PCI backplane trainer enclosure for the VME backplane trainer enclosure. 
+ 32C04ADX46Y3VG2X-GE2 
+ 
+In addition to the generic software components listed above, the Tabletop Simulator platform 
+requires the following software components: 
+ 
+o QuickSim version 6.1, typically installed on the HMI PC. 
+ 
+===== PAGE 21 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-9 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+3.5.2 ADR Simulator 
+This DP will be applicable only to the advanced dry rig (ADR) simulator configuration. 
+ 
+In addition to at least one Simulation PC, an ADR simulator platform also requires hardware to 
+support direct I/O connections to an actual Mark* VI or Mark* VIe control panel.  
+Three recommended configurations are outlined below. 
+ 
+ADR Turbine Simulator 
+o 1 – Mark* VI / VIe control panel 
+o 1 – Advanced Dry Rig 
+o 1 – Simulation PC 
+o 1 – PCI Reflective Memory (RFM) card, GE Fanuc # VMIPCI-5576-201 
+o 1 - pair of fiber-optic cables, 50’ or shorter 
+o 1+ – HMI PC’s 
+ 
+ADR Combined-Cycle Simulator, Single-Model 
+o 3+ – Mark* VI / VIe control panels 
+o 2 – Advanced Dry Rigs 
+o 1 – Simulation PC 
+o 1 – PCI Reflective Memory (RFM) card, GE Fanuc # VMIPCI-5576-201 
+o 1 – pair of fiber-optic cables, 50’ or shorter 
+o 1+ – HMI PC’s 
+ 
+ADR Combined-Cycle Simulator, Multi-Model 
+o 3+ – Mark* VI / VIe control panels 
+o 2+ – Advanced Dry Rigs 
+o 2+ – Simulation PC’s 
+o 2+ – PCI Reflective Memory (RFM) cards, GE Fanuc # VMIPCI-5576-201 
+o 2+- pairs of fiber-optic cables, 50’ or shorter, 1 pair for each node 
+o 1+ – HMI PC’s 
+ 
+===== PAGE 22 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-10 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+The dry rig simulator requires additional software on the Simulation PC in order to configure and 
+control the ADR.  The following components are required: 
+ 
+o IO Works Manager and Visual IO Works version R04.20 
+o Reflective Memory Driver for Windows VMIPCI/SW-RFM1-ABC-930 
+o IO Works application software for each ADR (DryRigX.vdr) 
+o RFM Command Line Interpreter 
+o Custom generated RFM multiplexer files, one per ADR, placed in the model folder 
+(rfm_mux1.csv) 
+o Custom C block code to start RFM thread placed in Easy5 “Properties” Sub-model 
+ 
+Note that ADR simulators require the use of MSC Easy5 version 7 or later. 
+Simulation models created in earlier versions of Easy5 are not currently supported on 
+ADR platforms. 
+ 
+===== PAGE 23 =====
+CTLDP102 – Controlled Transient Simulation Platforms REQUIREMENTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-11 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+3.5.3 ARTEMIS Simulator 
+ 
+The recommended ARTEMIS platform is the generic Simulation PC.  No additional hardware 
+components are required1.  
+ 
+As the ARTEMIS simulator resides on a single PC, both the HMI and Simulation PC software 
+packages are required, on top of the base PC software package. 
+In addition to these components, the following software elements are required to support the 
+ARTEMIS platform: 
+ 
+o Microsoft .net Framework, versions 1.1 and 2.0, available from the following link 
+http://update.microsoft.com/
+ 
+o ARTEMIS install package, requested from the following link: 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=3306 
+ 
+3.5.4 IONet Packet Simulator 
+ 
+(This section purposely left blank for now) 
+ 
+3.6 Software Licensing 
+The Hummingbird Exceed, Easy5, Microsoft Visual C++ and Compaq Visual Fortran packages 
+are 3
+rd party software requiring proper licenses.  These packages must not be moved or copied 
+to another computer without a valid license in place. 
+The GE software provided on the eTCSS disk may be used freely internal to the C&PE COE.  
+Usage of Cimplicity software is covered by a site license, valid for simulation usage within the 
+C&PE COE only.  The remaining components are either provided by the GE coreload, or are 
+share-ware available from the web. 
+                                                 
+1In order to support EGD communications between the HMI and the Mark VI controller(s) on the ARTEMIS platform, it may 
+be necessary to install a Microsoft Loopback network adapter. 
+ 
+===== PAGE 24 =====
+CTLDP102 – Controlled Transient Simulation Platforms INPUTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 102              Revision 1               20 April 2009 
+                                                
+Uncontrolled when printed or transmitted electronically 
+4. Design Input 
+ 
+Specific procedures created by the Simulation and Modeling Development platforms team to 
+support procurement and maintenance of the recommended simulation platforms are outlined in 
+the following sections. 
+ 
+4.1 New Platform Procurement Procedure 
+Users desiring a new ARTEMIS, TableTop or Advanced Dry Rig simulation platform are 
+requested to visit the Simulation and Modeling Development SupportCentral site, and select the 
+appropriate platform request workflow under the Forms section.  Individuals filling out these 
+forms will be contacted by the Simulation and Modeling Development team to coordinate 
+procuring and setting up the simulation platform
+2. 
+ 
+Persons requesting a new simulation platform will need to be prepared to provide the following 
+information in order to procure a simulation platform: 
+ 
+o End User information, including 
+o Geographical location for platform 
+o Program or project application 
+o Schedule information, including 
+o Temporary or Permanent Setup 
+o Need dates 
+o Financial information, including 
+o BUC, ADN, or EI as appropriate 
+o TIM code 
+ 
+ 
+2 At the present time, the only platform supported by this process is the ARTEMIS system. New workflow forms for Tabletop 
+and ADR platform requests will be available soon. In the meantime, requests for Tabletop and ADR platforms can be 
+submitted by direct email to Bill Below, the Technical Leader for the Simulation and Modeling Development platforms team. 
+ 
+===== PAGE 25 =====
+CTLDP102 – Controlled Transient Simulation Platforms INPUTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+4.2 Existing Platform Maintenance Procedure 
+Users of existing simulation platforms who feel they may need to upgrade their platform to meet 
+a particular need, or who need maintenance of a simulation platform are encourage to visit the 
+Simulation and Modeling Development SupportCentral web site and select the Platforms 
+Maintenance Request workflow, also under the Forms section. 
+The Simulation and Modeling Development team will review such platform upgrade and 
+maintenance requests, and contact the users to discuss specific actions. 
+ 
+===== PAGE 26 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+5. Design and Optimization Procedures 
+5.1 Alignment with Controls Design Process 
+The usage of simulation platforms may also be correlated with the Controls NPI Tollgates.  For 
+the normal application software development cycle, we recommend the use of ARTEMIS 
+platforms for tollgates 1 through 5 (conceptual, preliminary and detailed design), a TableTop 
+platform for the latter stages of tollgate 4 (preliminary design), and an ADR platform for the latter 
+stages of tollgates 5 and 6.  Limited field support during startup (tollgate 7) may be 
+accomplished using the ARTEMIS platform. 
+The figure below shows the alignment of control software development and validation test 
+activities with the NPI tollgates, and the corresponding recommended simulation platforms. 
+ 
+Simulation Design
+· Develop equipment 
+models
+· Preliminary simulation 
+platforms
+Simulation Platforms
+· ARTEMIS desktop 
+simulator
+Simulation Platforms
+· ARTEMIS desktop 
+simulator
+· TableTop HITL 
+simulator
+Simulation Platforms
+· ADR HITL simulator
+·I O N e t  P a c k e t  s i m u l a t o r
+Development & Design Module Tests Integrated System Tests Stage Test (FAT)
+Software Design
+· Design Control 
+Algorithms
+· Preliminary loop 
+Dynamic Studies
+· Code Control Programs
+Software Test
+· Simulate Conditions at 
+Module Boundaries
+· Observe Results are as 
+Expected
+Software Test
+· Integrate into Combined 
+System
+· Optimize SU/SD 
+Strategies
+· Study Control Algorithm 
+and Operational 
+Dynamics
+Software/Hardware  Test
+· Verify Customer HW/
+SW
+·V e r i f y  S U / S D  
+Sequences
+· Verify Operational 
+Dynamics
+· Check Operator 
+Interfaces
+· Check Communications
+· Contingency Operations
+NPI TG4
+NPI TG5
+NPI TG6
+Figure 5 Controls Design Process 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 27 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+5.2 Platform Capability Matrix 
+ 
+The table below highlights some of the key distinguishing features of the three simulation 
+platforms. 
+Feature                 Platform ARTEMIS TableTop Simulator ADR Simulator 
+Operating Mode Non-Real-Time Real-Time Real-Time 
+Debug Features Save / Restore / 
+Pause / Resume Limited Pause / Resume None 
+Controller Firmware Mark* VIe Runtime Mark* VI/VIe Runtime Mark* VI/VIe 
+Runtime 
+I/O Mechanism Direct VARDEF 
+Access EGD Hardwired I/O 
+Operator Interface Cimplicity HMI, 
+Toolbox 
+Cimplicity HMI,  
+Toolbox 
+Cimplicity HMI, 
+Toolbox 
+Controller OS Windows XP QNX QNX 
+Special Hardware None Mark*VI Trainer ADR 
+ 
+Table 1 Simulation Platform Features 
+ 
+Although by no means exhaustive, this feature list may help potential end-users in selecting an 
+appropriate platform for the task at hand. 
+ 
+For instance, users with a primary focus on identifying or diagnosing a plant operability problem 
+may wish to select the ARTEMIS platform, as it has superior debug capabilities. 
+ 
+Alternatively, users wishing to perform an integrated system test of both application and product 
+software may opt for an ADR simulator, as it provides the highest possible fidelity with respect to 
+the control system side of the platform. 
+ 
+The following section provides more in depth discussion of the pros and cons of each type of 
+simulation platform. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 28 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.3 Summary of Platform Limitations and Unique Features 
+5.3.1 Tabletop Simulator 
+The limitations of the Tabletop simulator stem from the inclusion of the Mark* VI or Mark* VIe 
+control processor in the simulation. 
+Current limitations of the Tabletop simulator include: 
+o Strict real-time operation 
+o Inability to simulate controller redundancy 
+o Inability to verify I/O configuration 
+ 
+As compared with the ARTEMIS platform, one of the distinct advantages of the Tabletop 
+simulator platform is the fidelity of the control system application software.  As the Tabletop 
+simulator is executing the same version of runtime as the actual Mark* VI controller, there are 
+no issues with respect to timing of the application software, operation of the alarm manager, or 
+features that may be implemented differently due to operating system limitations. 
+ 
+5.3.2 ADR Simulator 
+The limitations of the ADR simulator stem from the inclusion of a complete Mark* VI or Mark* 
+VIe control panel in the simulation. 
+Current limitations of the ADR simulator include: 
+o Strict real-time operation 
+o Additional dedicated hardware required (control panel, ADR) 
+o Extensive setup requirements (I/O wiring, loop checking, calibration procedures) 
+ 
+As compared with the ARTEMIS and TableTop platforms, the primary advantage of the ADR 
+simulator is the ability to verify the I/O configuration, as hardwired I/O connections are provided 
+by the advanced dry-rig.  
+Simulation of control system redundancy issues may also be addressed with the ADR simulator 
+platform. 
+ 
+5.3.3 ARTEMIS 
+Limitations for the ARTEMIS platform stem primarily from porting the Mark* VIe runtime from the 
+QNX operating system to Windows.  Current limitations include: 
+o Cannot verify I/O configuration, as simulated I/O written directly to/from VARDEF. 
+o Toolbox QNX commands are not supported 
+o There is no low-level monitor interface 
+===== PAGE 29 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-4 
+CTLDP 102              Revision 1               20 April 2009 
+o The controller reboot command from the Toolbox does not work 
+o On a download, the Mark* VI emulator only accepts the files that are needed.  As a 
+consequence, the upload m6b command does not work. 
+o The Mark* VI emulator is more particular about matching Toolbox and Runtime versions. 
+o The Mark* VI emulator only works with very recent versions of Toolbox / Runtime.  Only 
+toolbox version V11.04.02C and later are supported. 
+o MODBUS interface is not supported. 
+o EGD Unicast in not supported. 
+o Does not support EGD pass-thru I/O points 
+o Toolbox graphics windows may work, but are not officially supported in the current 
+release. 
+o There are problems with recognition and proper handling of the variable inversion mask 
+method (tilde ~ operator).  In particular, a tilde – inverted variable cannot be used to 
+enable/disable task execution. 
+o An online-download initializes all variables.  The online-download option with only new 
+variables being initialized is not currently supported. 
+o There is no support for execution profiling. 
+o Forcing EGD and IO points is not supported. 
+o Sensitivity to Windows XP configuration settings, for instance the Firewall.  Several of the 
+Mark* VI emulator processes listen on Ethernet ports, and consequently may be blocked 
+by Windows XP firewall.  Proper configuration of the Windows XP firewall to allow the 
+GESimSdi, GESimEgd and GESimAlm processes is required. 
+o Hosting large combined-cycle models (or similar large simulations with more than 3 
+controller emulators) on a single PC may overload the capabilities of the Microsoft 
+Loopback network adapter.  If this happens, EGD communications between the 
+controllers and HMI will not function properly. 
+ 
+One of the unique advantages of the ARTEMIS platform is the ability to execute the simulation 
+faster, slower, or in step with real-time.  Executing a simulation faster than real-time is useful 
+when performing long or repetitive simulation analysis studies, and productivity is a primary 
+CTQ.  Executing a simulation slower than real-time is a useful feature when increased accuracy 
+of a particular transient, such as a load rejection is required.  Such an increase in accuracy 
+might be obtained for instance by using a different integration rule, or a smaller integration step 
+size in the simulation model, resulting in an simulation that runs slower than real time.  
+Decoupling the execution of the control system application software from strict-real-time 
+operation will also allow ARTEMIS simulators to handle much higher fidelity models that will not 
+execute in real time. 
+Another unique feature of ARTEMIS is the ability to save and restore the state of a simulation.  
+Restoring a previously saved simulation state allows for repeated execution of the same 
+transient (problem debugging), automated setup and execution (operability analysis) and other 
+productivity enhancements.  Another feature that is very useful in debugging is the ability to 
+pause and single-step execution of the simulation. 
+The direct I/O connectivity to the VARDEF implies that the I/O definition process must be 
+===== PAGE 30 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-5 
+CTLDP 102              Revision 1               20 April 2009 
+rigorously checked, as there are fewer mechanisms to identify I/O mismatches with this 
+approach.  It would be possible with ARTEMIS to connect an I/O point from the Easy5 model 
+directly to any internal control system variable. 
+However, the fact that no additional application software is required to accomplish the I/O 
+communication between the model and control system is also a considerable advantage, as 
+fewer changes are required in the application software to support the simulation.  Consequently, 
+there is less likelihood of making inadvertent changes in the application software, or leaving 
+temporary simulation code in place once the analysis is completed.  The integrity of the 
+application software is thus more likely to be preserved with the ARTEMIS system. 
+ 
+5.3.4 IONet Packet Simulator 
+ 
+(This section purposely left blank) 
+ 
+===== PAGE 31 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-6 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.4 Platform Application Guidelines 
+Based on the platform features and discussions in the previous sections, the table below 
+summarizes the recommended simulation platforms for the indicated applications. 
+ 
+Application Recommended Platform Alternate Platforms 
+Application SW Development ARTEMIS TableTop Simulator 
+Module Test ARTEMIS TableTop Simulator 
+Integrated Module Test ARTEMIS TableTop Simulator 
+System Integration Test 
+(Stage Test) 
+ADR Simulator  
+Factory Acceptance Test ADR Simulator TableTop Simulator 
+Product Support, RTS ARTEMIS TableTop Simulator 
+Operability Analysis ARTEMIS TableTop Simulator 
+Conceptual Design Studies ARTEMIS TableTop Simulator 
+Customer Simulation Studies ARTEMIS TableTop, ADR Simulator 
+Operator Training ARTEMIS TableTop Simulator 
+EPIC Regression Testing ARTEMIS  
+EPIC SW Final Checkout ADR Simulator TableTop 
+Table 2 Platform Recommendations by Application 
+ 
+ 
+===== PAGE 32 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-7 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.5 Optimizing Platform Configuration 
+This section will outline some recommendations for arrangement of software components and 
+selection of IP addresses that will help to ensure optimal performance of the simulation platform, 
+and minimize problems with network communications and model configuration. 
+5.5.1 Software Installation 
+The components of the Base PC Software Package may be installed without regard to order.  
+However, the Simulation and HMI PC Software Packages should follow specific installation 
+procedures.  The following tables are typical recommended software installation checklists for 
+these software components.  
+The Technical Leader for Simulation Platforms maintains detailed procedures for installation of 
+these packages.  Current versions of these documents may be obtained from the Simulation 
+SupportCentral web site. 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=3306 
+ 
+1. Install Compaq Visual FORTRAN V6.6, standard edition.  Do a Normal/Full install 
+2. Install Microsoft Visual C++ V6.0.  Be sure to obtain a MS C++ .Net license, in lieu of a V6.0 
+license. 
+3. Install Hummingbird Exceed, version 7.0 or 7.1.  Do not install version 8.0  
+or later if Easy5 version 6 will be installed.  Choose a Typical and/or Personal installation. 
+4. Run the X-server Tune-up when prompted.  This will set Exceed to the proper video 
+resolution for the system. 
+5. Install Easy5 version 6.1.0a.  Do a Standard install using a “Common Group” profile. 
+6. Configure the Easy5 license manager 
+a. Dongle with license file 
+b. Network license 
+7. Install Easy5 version 7.  Do a Standard install using a “Common Group” profile. 
+a. Install base package, version 7.1 
+b. Install patch to upgrade v7.1 to v7.1.1 
+8. Using eTCSS version V04.02.04C or later, install the following components: 
+a. ICN Service, v02.03.03D or later 
+b. EGD Diagnostic Tool 
+c. SDB Exchange, V03.00.04C or later 
+9. Install ActiveState Perl, VisCmp, and WinCVS tools (without regard to order) 
+Table 3 Developer Simulation PC Software Package - Installation Checklist 
+ 
+===== PAGE 33 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-8 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+1. Install Hummingbird Exceed, version 7.0 or 7.1.  Do not install version 8.0  
+or later if Easy5 version 6 will be installed.  Choose a Typical and/or Personal installation. 
+2. Run the X-server Tune-up when prompted.  This will set Exceed to the proper video 
+resolution for the system. 
+3. Install Easy5 version 6.1.0a.  Do a Standard install using a “Common Group” profile. 
+4. Configure the Easy5 license manager 
+a. Dongle with license file 
+b. Network license 
+5. Install Easy5 version 7.  Do a Standard install using a “Common Group” profile. 
+c. Install base package, version 7.1 
+d. Install patch to upgrade v7.1 to v7.1.1 
+6. Using eTCSS version V04.02.04C or later, install the following components: 
+c. ICN Service, v02.03.03D or later 
+d. EGD Diagnostic Tool 
+e. SDB Exchange, V03.00.04C or later 
+Table 4 Analysis-Only Simulation PC Software Package - Installation Checklist 
+ 
+Proper operation of a Mark* VI HMI PC is particularly sensitive to software installation order. 
+ 
+1. Install Cimplicity HMI software. 
+a.  HMI V6.1 (Windows XP) or V5.5 (Windows 2000).  When prompted, do not register 
+the product.  A four-day license will be installed.  Reboot the workstation after the 
+installation. 
+b. Install the Cimplicity HMI Service Packs if required, and reboot the workstation. 
+c. Install the Cimplicity HMI Site License key or use the appropriate Cimplicity 
+registration method. 
+2. Using an appropriate version of eTCSS, install Mark* VI Toolbox and related utilities: 
+a. Mark* VI Toolbox and documentation 
+b. Mark* VI Controller and documentation 
+c. SDB Server and documentation 
+d. System Integration components 
+e. TCI and documentation 
+f. Cimplicity Ext 
+g. TCIMB – Cimplicity Bridge 
+3. During the SDB installation, it will prompt for a path.  Enter the appropriate site folder. 
+Table 5 Mark* VI HMI PC Software Package - Installation Checklist 
+ 
+===== PAGE 34 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-9 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+Fortunately, installation of the Mark* VIe HMI software is somewhat simpler. 
+ 
+1. Install Cimplicity HMI software 
+2. Using an appropriate version of eTCSS, install the following components: 
+a. ToolboxST 
+b. WorkstationST 
+c. Mark* VIe Controller 
+Table 6 Mark* VIe HMI PC Software Package - Installation Checklist 
+ 
+In case both Simulation and HMI Software Packages are installed on the same PC, then it is 
+further recommended to install the Simulation package first, and then the HMI package. 
+ 
+===== PAGE 35 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+5.5.2 Organization of Controls Application Software 
+ 
+In order to support the simulation of multiple jobs on a single HMI PC, we adopt the following 
+folder organization and naming convention for the controls application software, as illustrated 
+below in Figure 6.3 
+ 
+C:
+site_<sitename_1>
+cimproj
+sitename.gef, 
+sitename.hmb
+sdb
+UnitA
+UnitB
+(system data base folder)
+(A-unit control application software)
+...
+screens
+(B-unit control appl. sw, if necessary)
+site_<sitename_2>
+ 
+Figure 6 Controls Application Software File System – HMI PC 
+ 
+The organization of folders and files under the site folder follows the standard Controls COE 
+conventions4. 
+When operational, the TCI service expects two substitute drives to be defined on the HMI PC, 
+F: and G: The F: drive must be mapped to the specific site folder containing the Cimplicity 
+project files, screens, SDB, and unit control application software for the job being simulated.  
+The G: drive points to the folder C:\Program Files\GE Control System 
+Solutions\TCI. 
+The TCI service must be properly initialized to point to this site folder. 
+On Windows XP machines, it is also required that a hardware dongle be attached to an USB 
+port to provide licensing support for TCI. 
+                                                 
+3 Note we have assumed that the C: drive is the root directory for this machine. Occasionally this same folder structure might 
+be implemented on a different root directory, such as D:, particularly on newer core loaded machines. 
+ 
+4 The text string <sitename_1> will typically be chosen to represent a particular job. Multiple site_<sitename> folders 
+may be present on any given HMI machine. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-10 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 36 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+5.5.3 Organization of Easy5 Macro Library Software 
+ 
+Recommended file system directory structures for the Easy5 macro library software for 
+Analysis-Only and Developer Simulator PCs are given below in Figure 7 and Figure 8 
+respectively. 
+ 
+C:
+Ez5_yyyymmdd
+macros
+ac.dc.0, ac.df.0, etc.    (v 6 macro libraries) 
+ac.ezdc, ac.ezdf, etc.  (v 7 macro libraries)  
+C:
+Ez5lib
+Ez5_yyyymmdd
+macros
+ac.dc.0, ac.df.0, etc.    (v 6 macro libraries) 
+ac.ezdc, ac.ezdf, etc.  (v 7 macro libraries)
+ac.lib, bs.lib, etc.         (Fortran / C++ code libraries)
+link_lib 
+winmm.lib, advapi32.lib, user32.lib, kernel32.lib
+code
+ac
+bs
+ca
+cr
+st
+(AC Library Fortran / C++ source code)
+(BS Library Fortran / C++ source code)
+(CA Library Fortran / C++ source code)
+(CR Library Fortran / C++ source code)
+(ST Library Fortran / C++ source code)
+...
+ 
+Figure 7 Easy5 Macro Library Files 
+ – Analysis-Only Simulation PC 
+Figure 8 Easy5 Macro Library Files 
+ - Developer Simulation PC 
+ 
+For an Analysis-Only Simulation PC, all that is required is the single folder Ez5_yyyymmdd5, 
+placed at the root of the C:6 drive, and the sub-folder macros.  This sub-folder contains the 
+Easy5 macro library binary files. 
+In the case of a Developer Simulation PC several additional folders are provided.  The Ez5lib 
+folder contains four Windows system libraries (winmm.lib, advapi32.lib, user32.lib, 
+kernel32.lib) required when rebuilding models, and a file (link_lib) that tells Easy5 to 
+include these four files when linking the model executable file. 
+ 
+The set of sub-folders (ac, bs, etc.) within the Ez5_yyyymmdd\code folder are Microsoft 
+                                                
+ 
+5 The Ez5_yyyymmdd folder corresponds to a particular release of the Easy5 macro libraries. Multiple folders of this type may 
+be present on a given PC, in order to support simulation with different vintage models. Ensure that the environment variable 
+EASY5_USER_LIB points to the proper folder for a given model. See section 5.5.5 for definitions of applicable environment 
+variables. 
+ 
+6 As with the HMI PC, the root directory may be different from C:, particularly for newer core loaded machines. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-11 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 37 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+Developer Studio projects for the Fortran and C++ source code associated with the Easy5 
+macro libraries. 
+For non-ARTEMIS simulator PC’s, the link_lib file should contain the following lines: 
+C:\Ez5lib\winmm.lib 
+C:\Ez5lib\user32.lib 
+C:\Ez5lib\advapi32.lib 
+C:\Ez5lib\kernel32.lib 
+ 
+In the case of an ARTEMIS simulator, some additional folders are required. 
+ 
+C:
+Ez5_yyyymmdd
+ARTEMIS
+EXES
+GESimSdi.exe, GESimEgd.exe, 
+GESimAlm.exe, GESimApp.exe,
+SimulatorUI.exe, Artemis.exe, 
+etc.
+ 
+C:
+Ez5lib
+Ez5_yyyymmdd
+EXES
+GESimSdi.exe, GESimEgd.exe, 
+GESimAlm.exe, GESimApp.exe,
+SimulatorUI.exe, Artemis.exe,
+etc.
+ARTEMIS
+CS
+cs.lib, cs.dll  
+Figure 9 File System for ARTEMIS  
+- Analysis Only Simulation PC 
+Figure 10 File System for ARTEMIS 
+- Developer Simulation PC 
+ 
+For the Analysis-Only PC the folder C:\ARTEMIS\EXES is added, which contains several dll’s, 
+executable, and utility files necessary to support the ARTEMIS executive and Mark* VI 
+emulator. 
+For a Developer Simulation PC another folder C:\ARTEMIS\CS is also added, which contains 
+several files necessary to link with Easy5 when rebuilding an ARTEMIS capable model.  In this 
+case, the link_lib file must reference the cs.lib file as well: 
+C:\Ez5lib\winmm.lib 
+C:\Ez5lib\user32.lib 
+C:\Ez5lib\advapi32.lib 
+C:\Ez5lib\kernel32.lib 
+C:\ARTEMIS\CS\cs.lib 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-12 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 38 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+5.5.4 Organization of Easy5 Simulation Models 
+ 
+It is recommended that all Easy5 models on a given Simulation PC be organized under a 
+common top-level folder on the PC’s root directory, assumed here to be the C: drive.  
+The idea is represented for both Analysis-Only and Developer Simulation PC’s in Figure 11 and 
+Figure 12 below7.  
+ 
+C:
+Ez5_yyyymmdd
+Models
+(Easy5 model files)<Ez5_model_1>
+<Ez5_model_2>
+...
+<Ez5_model_n>  
+C:
+Ez5lib
+Ez5_yyyymmdd
+Models
+(Easy5 model files)<Ez5_model_1>
+<Ez5_model_2>
+...
+<Ez5_model_n>  
+Figure 11 Simulation Model File System 
+ - Analysis Only Simulation PC 
+Figure 12 Simulation Model File System 
+ - Developer Simulation PC 
+ 
+ 
+The recommended arrangement for simulation models on an ARTEMIS platform is identical. 
+ 
+                                                 
+7 The text strings <Ez5_model_1> etc. will be replaced by names of the user’s choice. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-13 
+CTLDP 102              Revision 1               20 April 2009 
+===== PAGE 39 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-14 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.5.5 Simulation Environment Variables 
+ 
+For proper access to the Easy5 software package, two system environment variables should be 
+defined as follows: 
+ 
+EASY5_USER_LIB C:\Ez5_yyyymmdd\macros 
+lm_license_file 29243@<hostname> 8 
+ 
+It is important that the lm_license_file point at a local Easy5 license manager.  For 
+instance, simulators located in Greenville must access the gvleng01 license server, while 
+platforms in Schenectady must access the license manager scheng01, etc.  
+Simulation platforms accessing floating network licenses on the GE LAN from a server 
+more than 25 miles distant will be in violation of the Easy5 master license agreement. 
+ 
+For Developer Simulation PC’s the following system environment variable must also be defined, 
+in order to access some Windows system libraries to be linked with Easy5 models: 
+ 
+EASY5_OBJECT +C:\Ez5lib\link_lib 
+ 
+For an ARTEMIS simulator, the system environment variable PATH must be modified to include 
+the EXES folder: 
+ 
+path C:\ARTEMIS\EXES;C:\... 
+ 
+On all simulator platforms, the following environment variables may also be defined as a 
+convenience when starting up the Easy5 software package. 
+ 
+HOME C:\Models 
+WSHOME C:\Models 
+WSLOGIN C:\Models 
+ 
+                                                 
+8 Replace the string <hostname> with the name of the appropriate license server, such as scheng02, gvleng01, etc.  
+An IP address for the license server may also be used in this field. 
+===== PAGE 40 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-15 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.5.6 IP Addresses 
+ 
+As is the case with a real Mark*VI ICS or Mark*VIe DCS, each component on a simulation 
+network must have a unique IP address.  Following CTLDP031, a recommended procedure for 
+assigning simulation platform IP addresses is illustrated in the following table.  The standard IP 
+address is 192.168.ABC.XYZ, (a typical subnet mask is 255.255.255.0).  Note that the 
+table below is a slight modification to Table 5.1, Section 5.3 of CTLDP031 to allocate IP 
+addresses for simulation computers. 
+ 
+Network A BC X Y Z 
+Type Type Network 
+Number 
+Controller / Device Number Unit 
+Number 
+Type of Device 
+1 = Gas Turbine Controllers 
+2 = Steam Turbine Controllers 
+1 = Unit 1 
+2 = Unit 2 
+ 
+ 
+. 
+ 
+ 
+. 
+ 
+9 = Unit 9 
+1 = R
+0 
+2 = S0 
+3 = T0 
+4 = HRSG_A 
+5 = HRSG_B 
+6 = EX2000 or EX2100_A 
+7 = EX2000 or EX2100_B 
+8 = EX2000 or EX2100_C 
+9 = Not assigned 
+0 = Static Starter 
+UDH 1 01 – 99 
+0 = DCS Controllers, Servers, 
+Workstations, Historians, 
+Simulation Computers 
+02 – 15 = Servers 
+16 – 25 = Workstations 
+26 – 37 = Others stations (viewers) 
+38 = Turbine Historian 
+39 = OSM 
+40 – 86 = DCS Controllers 
+87 – 89 = Instructor Station PC’s 
+90 – 99 = Simulation PC’s 
+Table 7 Recommended Simulator UDH IP Addresses 
+ 
+===== PAGE 41 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-16 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+The following are examples of recommended simulation platform IP addresses: 
+o 192.168.101.131 would be UDH number 1, gas turbine unit number 3, R0 controller 
+o 192.168.101.092 would be UDH number 1, Simulation PC number 3 
+o 192.168.101.088 would be UDH number 1, Instructor station PC number 2 
+ 
+Simulation computers with additional network adaptors for GE LAN connections will receive an 
+additional site-specific IP address from the local DHCP name server. 
+ 
+===== PAGE 42 =====
+CTLDP102 – Controlled Transient Simulation Platforms PROCEDURES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-17 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+5.5.7 LAN Connectivity Issues 
+ 
+Collected below are some miscellaneous recommendations to optimize the simulation 
+configuration.  These are mostly related to connection of the Simulation PC to the GE LAN, 
+which is typically required in order to access the Easy5 license manager. 
+ 
+Miscellaneous Steps to Optimize Simulator Operation: 
+1. Ensure that the Simulation PC is placed in an appropriate domain on the GE LAN, i.e. 
+PSAMER for PC’s in North America. 
+2. Establish a local user account on the Simulation PC, with administrator privileges. 
+3. Disable the following coreload programs, if present 
+o Black ICE (interferes with EGD operation). 
+ 
+It is important for all users of simulation platforms configured with a Developer Simulation PC to 
+recognize the difference between an Easy5 developer (AS, ASTX) and analysis-only (SY) 
+license.  
+Unless a model is begin modified or under development, all simulation platforms should use the 
+analysis-only licenses in order to maximize the availability of Easy5 developer licenses. 
+ 
+ 
+===== PAGE 43 =====
+CTLDP102 – Controlled Transient Simulation Platforms OUTPUTS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+6. Design Outputs 
+6.1 Configured Simulation Platform 
+Primary output of the process is a properly configured simulation platform. 
+ 
+ 
+6.2 Documentation Requirements 
+ 
+No formal documents are created for individual simulation platforms. 
+The Technical Leader for simulation platforms maintains a database of simulation platforms 
+setup and maintained by the Simulation and Modeling Development team.  A spreadsheet of 
+currently active simulation platforms is maintained on the Simulation and Modeling Development 
+SupportCentral site. 
+ 
+6.3 Review Requirements 
+ 
+No formal review process has been established for simulation platforms. 
+ 
+ 
+===== PAGE 44 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-1 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+7. Controlled Transient Simulation Platform Verification and Validation 
+ 
+We emphasize that the verification and validation processes outlined in this document pertain 
+only to the simulation platform.  Checks and procedures for verification of the simulation model 
+are documented in CTLDP101, Controlled Transient Simulation Models. 
+ 
+7.1 Verification Process 
+The intent of the verification process for Controlled Transient Simulation Platforms is to confirm 
+that the platform has been properly configured, that all the relevant software has been properly 
+installed, and that the platform is operating as expected.  This process examines in turn the 
+Simulation PC, the HMI PC, and communications between them (or internal communications, in 
+the case of a single-PC simulation platform like ARTEMIS). 
+ 
+===== PAGE 45 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-2 
+CTLDP 102              Revision 1               20 April 2009 
+7.1.1 Simulator PC 
+ 
+The following checklist should be followed to ensure proper setup and software configuration for 
+a Simulator PC: 
+ 
+1. Verify proper hardware configuration  
+(reference Section 3.4.1) 
+2. Verify presence of additional network interface adapter card, or for ARTEMIS 
+platforms, the Microsoft Loopback adapter 
+(reference Section 3.5.3) 
+3. Verify proper installation of Base PC Software Package  
+(reference Section 3.4.2) 
+4. Verify proper installation of Developer or Analysis-Only Software Package  
+(reference Section 3.4.2) 
+5. Verify proper configuration of Easy 5 macro library file system, and ARTEMIS 
+file system as appropriate 
+(reference Section 5.5.3) 
+6. Verify proper configuration of Easy5 model file system 
+(reference Section 5.5.4) 
+7. Verify proper definition of Easy5 environment variables 
+(reference Section 5.5.5) 
+8. Verify proper operation of Easy5 software package 
+a. Open Easy5, and select SY license feature when prompted 
+b. Open the test model file test_model.mf.0 located in the root 
+directory, C:\Models 
+c. Verify access to the proper macro libraries.  Errors due to improper or 
+missing libraries will be indicated in a pop-up window. 
+d. Execute a short simulation with test_model, and verify proper timing 
+of the model.  After a short delay, the Simulation Time pop-up window 
+should appear, and TIME and CPU Seconds should progress in 
+synchronism, for a real-time simulation. 
+Table 8 Simulator PC Operational Checklist 
+ 
+Following completion of steps 1 thru 8 in Table 8, the Simulation PC operational checkout 
+process is complete.  The user may optionally wish to create shortcuts or quick-launch icons for 
+Easy5 and other tools. 
+===== PAGE 46 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-3 
+CTLDP 102              Revision 1               20 April 2009 
+7.1.2 HMI PC 
+The following checklist should be followed to ensure proper setup and software configuration for 
+a HMI PC: 
+ 
+1. Verify proper hardware configuration  
+(reference Section 3.4.1) 
+2. Verify proper installation of Base PC Software Package  
+(reference Section 3.4.2) 
+3. Verify proper installation of Mark* VI or Mark* VIe HMI Software Package  
+(reference Section 3.4.2) 
+4. Verify proper installation of TCI USB hardware license dongle. 
+5. Verify proper configuration of Controls application software, site folder 
+(reference Section 5.5.2) 
+a. Verify proper definition of the F: and G: drives in particular. 
+6. Verify that the following system services are started: 
+a. EGD Service Control System Solutions 
+b. SDB Server 
+c. TCI (Turbine Control Interface) 
+d. Cimplicity HMI Service 
+7. Open the Mark* VI Toolbox, and verify erro r-free access to an m6b file from the 
+site software folder 
+8. Open the Cimplicity HMI Workbench, and load a project file from the site software 
+folder.  Verify error-free access to Cimplicity by opening up an HMI screen. 
+Table 9 HMI PC Operational Checklist 
+ 
+Following completion of steps 1 thru 8 in Table 9, the HMI PC operational checkout process is 
+complete.  The user may optionally wish to create shortcuts or quick-launch icons to the Mark* 
+VI Toolbox, Cimplicity screens, or other tools. 
+ 
+7.1.3 Communications 
+The final step in verifying proper operation of a TableTop simulator is to check the 
+communications.  This includes verifying proper communications between the simulation model 
+and the controller, and between the controller and the Cimplicity HMI. 
+Specific procedures are detailed below for selected Tabletop and ARTEMIS platforms.  Verifying 
+proper communications for an ADR simulator is more involved, and will not be described here.  
+Section 10 references a document that describes communications checkout procedures for the 
+ADR simulator. 
+ 
+TableTop Turbine Simulator – Single PC Version 
+===== PAGE 47 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-4 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+The following procedure should be used to verify proper communications between the 
+simulation model and the control system on a single-PC Tabletop simulator. 
+ 
+1. Verify Ethernet connectivity of Simulation PC and Mark* VI controller via network switch or 
+crossover cable. 
+2. Confirm that settings in ICN.INI, SIM_ICN.INI files match simulation model and Mark* 
+VI controller EGD exchange configuration 
+3. Verify that the EGD, SDB and TCI services have been started 
+4. Open Easy5, and start the simulation model.  Verify proper model execution. 
+5. Open the Mark* VI Toolbox, and load the m6b file.  Verify the IP address, and go online.  
+Verify status of Mark* VI controller in the Toolbox status bar. 
+6. Open the EGD1 node under the Hardware and IO Definitions section of the m6b file.  Left-
+click on the LINK exchange, and check the health status of the EGD exchanges.  All EGD 
+exchanges should be healthy. 
+7. Alternatively, open the EGD Diagnostic Utility program.  Expand the icon corresponding to 
+the Simulator PC, and verify that all arrow indicators are green. 
+8. Open the Cimplicity HMI project, and screens.  Check for presence of alarms, and data in 
+the Cimplicity screens.  Verify proper operation of screen navigation, buttons, and 
+faceplates as appropriate. 
+Table 10 TableTop Turbine Simulator Communications Checklist 
+ 
+Once the steps in Table 10 have been completed, it is also recommended to perform a series of 
+simple loop-checks for both analog and digital I/O variables on the simulator, using procedures 
+similar to those used in the field. 
+ 
+To verify proper communications from the Mark* VI controller to the model, select an analog or 
+digital I/O point, and force it’s value appropriately.  Select the corresponding I/O point in the 
+Easy5 simulation model, and place it in a Watch List.  Toggle the variables value in the Toolbox, 
+and verify the value tracks properly in the simulation model.  A similar procedure may also be 
+used to test communications from the model to the Mark* VI controller.  Manipulating model 
+variables directly such as turbine speed (typically NGEN) in an Easy5 Watch List should also be 
+visible in the Cimplicity HMI screens. 
+===== PAGE 48 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-5 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+TableTop Combined-Cycle Simulator – Single Model Version 
+ 
+The procedure to verify proper communications between the simulation model and the control 
+system on a combined-cycle tabletop simulator is similar to that described above, with a few 
+variations due to the extra hardware. 
+ 
+1. Verify Ethernet connectivity of Simulation PC, HMI PC and Mark* VI controllers via the 
+UDH network switch. 
+2. On the Simulation PC: 
+a. Confirm that settings in Simulation PC files ICN.INI, SIM_ICN.INI match 
+simulation model EGD exchange configuration 
+b. Verify that the EGD service has been started 
+c. Open Easy5, and start the simulation model.  Verify proper model execution. 
+d. Open the EGD Diagnostic Utility and verify the health of the producer EGD 
+exchanges. 
+3. On the HMI PC: 
+a. Confirm that settings in the ICN.INI file match simulation model and Mark* VI 
+controller EGD exchange configuration 
+b. Verify that the EGD, SDB and TCI services have been started. 
+c. Open the Mark* VI Toolbox, and load all m6b files.  Verify the IP addresses, and go 
+online.  Verify status for all Mark* VI controllers in the Toolbox status bar. 
+d. For each m6b file, open the EGD1 node under the Hardware and IO Definitions 
+section.  Left-click on the LINK exchange, and check the health status of the EGD 
+exchanges.  All EGD exchanges, including peer-to-peer exchanges, should be 
+healthy. 
+e. Alternatively, open the EGD Diagnostic Utility program and verify that all exchange 
+arrow indicators are green. 
+4. Open the Cimplicity HMI project, and screens.  Check for presence of alarms, and data in 
+the Cimplicity screens.  Verify proper operation of screen navigation, buttons, and 
+faceplates as appropriate. 
+Table 11 TableTop Combined-Cycle Simulator Communications Checklist 
+ 
+As described above for the TableTop Turbine simulator, it is also recommended to perform 
+several loop checks with analog and digital signals to verify proper I/O communications. 
+ 
+===== PAGE 49 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-6 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+ARTEMIS Simulator 
+ 
+Verifying proper communications on an ARTEMIS platform is somewhat different from a 
+Tabletop simulator because the communication link between the simulation model and the 
+Mark* VI controller is a direct, shared-memory access to the Mark* VI runtime.  Nevertheless, 
+many steps are common to both platforms, as the EGD protocol is still used for the 
+communications link between the Mark* VI controllers and the Cimplicity HMI. 
+ 
+1. Verify proper configuration and operation of Loopback network adapter. 
+2. Confirm that settings in ICN.INI file matches the Mark* VI controller EGD exchange 
+configuration 
+3. Verify that the EGD, SDB and TCI services have been started 
+4. Open Easy5, and start the simulation model.  Verify proper model execution (model will 
+start but appear to pause).  Terminate the simulation and exit Easy5. 
+5. Start ARTEMIS, and load the simulation model.  Start the simulation and verify proper 
+model execution in the model Watch List(s). 
+6. Open the Mark* VI Toolbox, and load the m6b file.  Verify the IP address, and go online.  
+Verify status of Mark* VI emulator in the Toolbox status bar. 
+7. Perform selected I/O loop checks for both analog and digital signals, using the Mark* VI 
+Toolbox and ARTEMIS Watch List windows.  Verify I/O signals track appropriately in the 
+both the Mark* VI emulator and the simulation model. 
+8. Open the EGD Diagnostic Utility program.  Expand the icon corresponding to the Simulator 
+PC, and verify that all EGD exchange arrow indicators are green. 
+9. Open the Cimplicity HMI project, and screens.  Check for presence of alarms, and data in 
+the Cimplicity screens.  Verify proper operation of screen navigation, buttons, and 
+faceplates as appropriate. 
+Table 12 ARTEMIS Simulator Communications Checklist 
+===== PAGE 50 =====
+CTLDP102 – Controlled Transient Simulation Platforms VALIDATION 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-7 
+CTLDP 102              Revision 1               20 April 2009 
+                                                
+7.2 Validation Process 
+ 
+Normally, validation is associated with those processes whereby lessons learned or actual field 
+data is used to provide a final or ultimate verification of the accuracy or correctness of design 
+calculations. 
+Such a process is not relevant in this case, as there is no concept of field operation for the 
+controlled transient simulation platforms
+9.  Consequently, we shall for the present time view the 
+validation process for simulation platforms as a simple two-step process: 
+1. Confirmation of appropriate platform se lection for the simulation task at hand, and 
+2. Verification of proper platform operation, as described in Section 7.1. 
+ 
+ 
+ 
+9 This situation may change in the near future with the C&PE COE’s involvement in the development of Operator Training 
+Simulators for IGCC applications. 
+ 
+===== PAGE 51 =====
+CTLDP102 – Controlled Transient Simulation Platforms CHECKLIST 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP 102              Revision 1               20 April 2009 
+Uncontrolled when printed or transmitted electronically 
+8. Controlled Transient Simulation Platform Checklists 
+ 
+The table below summarizes various checklists associated with the simulation platforms, as 
+presented earlier in this DP.  These checklists should be exercised when a new simulation 
+platform is being prepared for use, normally in preparation for TG4 or earlier. 
+Section 5.3 presents a number of checklists associated with the initial setup and configuration of 
+a simulator. 
+Section 7.1 presents a number of checklists associated with verification of proper operation of a 
+simulation platform. 
+ 
+No. Action 
+DP 
+Section 
+Ref. 
+PDR 
+TG4 
+DDR 
+TG5 
+DVR 
+TG6 
+DVR 
+TG7 
+Yes 
+/ No Exception 
+1 New Simulation 
+Platform Procurement 
+Input Complete? 
+4.1 
+X     
+ 
+2 Developer PC Software 
+Installation Checklist 
+completed? 
+5.5.1 
+X     
+ 
+3 Analysis-Only PC 
+Software Installation 
+Checklist completed? 
+5.5.1 
+X     
+ 
+4 Mark* VI HMI PC 
+Software Installation 
+Checklist completed? 
+5.5.1 
+X     
+ 
+5 Mark* VIe HMI PC 
+Software Installation 
+Checklist completed? 
+5.5.1 
+X     
+ 
+6 Simulator PC 
+Operations Checklists 
+completed? 
+7.1.1 
+X     
+ 
+7 HMI PC Operations 
+Checklist completed? 7.1.2 
+X      
+8 Communications 
+Operations Checklist 
+completed? 
+7.1.3 
+X     
+ 
+ 
+===== PAGE 52 =====
+CTLDP102 – Controlled Transient Simulation Platforms LESSONS LEARNED 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-1 
+CTLDP 102              Revision 1               20 April 2009 
+9. Lessons Learned 
+ 
+Lessons-learned to date have been incorporated into the body of this document. 
+Future Lessons-learned shall be a trigger for revision of this document noted as such in this 
+section. 
+ 
+===== PAGE 53 =====
+CTLDP102 – Controlled Transient Simulation Platforms REFERENCES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+10-1 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+10. References 
+ 
+CTLDP002 – Control Software Development Process 
+CTLDP004 – Control Software Validation 
+CTLDP006 – Factory NPI Test Process 
+CTLDP016 – Control Software Requirements Process 
+CTLDP031 – EGD Networks 
+CTLDP101 – Controlled Transient Simulation Models 
+ 
+ 
+Lauren Buchalter and Mark* Keating, Simulation Run Setup Instructions, Rev. 2, C&PE COE 
+Fulfillment Integration, Feb. 2, 2006. 
+Lauren Buchalter, Simulation Workstation Setup Instructions, Rev. 1, C&PE COE Fulfillment 
+Integration, Sept. 7, 2005. 
+Mark* Keating, Gas Turbine Simulator Run Checklist, C&PE COE Fulfillment Integration, Feb. 
+5
+th, 2005. 
+W. C. Below, Advanced Dry Rig I/O Simulator Configuration, Rev. 2, C&PE COE Simulation & 
+Modeling Development, Sept. 9, 2004 
+K. D. Minto, TableTop Simulator Maintenance Guide, Rev. 0, C&PE COE Simulation & 
+Modeling Development, July 1, 2003 
+K. D. Minto, TableTop Simulator Operations Guide, Rev. 0, C&PE COE Simulation & 
+Modeling Development, July 1, 2003 
+ 
+ 
+ 
+===== PAGE 54 =====
+CTLDP102 – Controlled Transient Simulation Platforms CONTRIBUTORS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Dean Minto C&PE COE, Simulation & Modeling 
+Development 
+Author- Rev 0 
+Bill Below C&PE COE, Simulation & Modeling 
+Development 
+Editor, Reviewer,Author-Rev 1 Re-affirm and 
+Rev 2- 3Q09 
+Clayton Synard C&PE COE, Simulation & Modeling 
+Development 
+Editor, Reviewer 
+Rob Arnold C&PE COE, Advanced Controls 
+Development 
+Reviewer 
+Anwar Ahmed C&PE COE, Platforms NPI Content Contributor 
+Ken Boggs C&PE COE, Platforms NPI Content Contributor 
+Mark* Keating C&PE COE, Fulfillment Content Contributor 
+ 
+ 
+===== PAGE 55 =====
+CTLDP102 – Controlled Transient Simulation Platforms REVISION HISTORY 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/18/2006 Dean Minto DP Roadmap               
+Description Initial Issue 
+1 04/20/2009 William Below ISO Revision               
+Description  Re-affirmed with agreement between Bill Below,Premal Desai,Pete Andrews, Al Ritter as 
+documented in approved revision request. 
+2                   
+Description 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+ 
+ 
+===== PAGE 56 =====
+CTLDP102 – Controlled Transient Simulation Platforms RECOMMENDATIONS 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP 102              Revision 1               20 April 2009 
+ 
+13. Recommendations 
+13.1 Recommendations for future work 
+We recognize that this document is not particularly explicit in describing how to develop a new 
+simulation platform.  We will look into introducing some design rules in a future revision to deal 
+with that topic.  For now, the focus is limited to the procurement and proper application of 
+existing designs. 
+As mentioned early on, this DP is currently limited in scope to those simulation platforms based 
+on the use of the Easy5 simulation software package, and the Mark* VI and Mark* VIe 
+controllers.  Future revisions are envisioned in order to provide details for the following 
+platforms: 
+o IONet Packet Simulator 
+o Simulation models based on the Aspen software package 
+o Simulation models based on the WSC 3KeyMaster software package 
+It is also true that the bulk of the current document is slanted towards the Mark* VI control 
+system.  More details will need to be added for the Mark* VIe control system. 
+ 
+13.2 Platform Improvement Strategy 
+ 
+It is envisioned that as the simulation platforms become better defined and more uniform, and 
+the Simulation and Modeling Development Platforms team will be better able to maintain these 
+platforms.  
+ 
+It is envisioned that the Simulation and Modeling Development Platforms team will perform 
+periodic audits of simulation platforms on an annual or semi-annual basis.  Such audits should 
+help to identify current or potential operational problems, and provide the information required to 
+schedule platform upgrades.  Consistent scheduled maintenance should improve the quality of 
+simulation service provided to the C&PE COE and EED organizations. 
+ 
+ 
+ 
+===== PAGE 57 =====
+CTLDP102 – Controlled Transient Simulation Platforms APPENDICES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP 102              Revision 1               20 April 2009 
+14. Appendices 
+14.1 Nomenclature 
+ 
+Acronym Description 
+ADR Advanced Dry Rig
+API Application Programming Interface
+ARTEMIS Advanced Real-Time Engine Model Interactive Simulator 
+ATO GE Energy Advanced Technology Operation
+CM&U Chan ges, Modifications and Upgrades
+C&PE Controls and Power Electronics
+COE Center of Excellence
+EED GE Energy Engineering Division
+EGD Ethernet Global Data
+eTCSS electronic Turbine Control Software System
+FAT Factor y Acceptance Test
+NPI New Product Introduction
+HMI Human – Machine – Interface
+HITL Hardware-In-The-Loop
+ICN Inte grated Controls Network communications protocol
+IONet Mark* VIe I/O Communications Network
+m6b Mark* VI application software binary file
+MACCS Mark* VI Advanced Control Code Simulator
+NGW Next Generation Workstation
+PASE GE Energy Performance, Accessories and Systems Engineering 
+QNX Real-Time Operating System for Mark*VI and Mark*VIe controllers 
+RFM Reflective Memory
+RTS Readiness To Serve
+SDB S ystem Database
+SDI Mark* VI runtime Toolbox communications process
+TCI Turbine Control Interface
+TCIMB Turbine control – Cimplicity Bridge
+TMR Triple-Modular Redundant
+UDH Unit-Data-Hi ghway
+USB Universal Serial Bus
+VARDEF Mark* VI runtime Variable Definition process
+ 

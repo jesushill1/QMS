@@ -1,0 +1,2022 @@
+
+===== PAGE 1 =====
+GE ENERGY DESIGN PRACTICE 
+CTLDP310
+ALARM MANAGEMENT
+©
+i
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 2 =====
+Alarm ManagementAttributes
+Attributes
+DPT :ALARM MANAGEMENT
+DPN :CTLDP310
+ITLE
+O I D :09/30/2013
+UMBER
+L R N/ARevision #1
+H RIGINAL  L SSUED  :1-Plant Operation DP ATE
+Strategic Technology Level  T R :Controls/Operability (STL-I, II, III, IV) / Export Control Sections (Y / N):
+ATEST  EVISION
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T STLE C T STLE
+A)A IINB)T C IIN
+C)L F ,T IIN1.0DPS IIN
+2.0D C IIN3.0R IIN
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+4.0I IIN5.0P IIN
+TTRIBUTES ABLE OF  ONTENTS
+6.0O IIN7.0V ,V ,A R IIN
+8.0C IST OF  IGURES ABLES IIN9.0E ,L L COPE IIN
+DP Leadership Team: 10.0R IIN11.0C IIN
+ESIGN  ONCEPT EQUIREMENTS
+12.0R H IIN13.0R IIN
+NPUTS ROCEDURES
+14.0A IIN
+UTPUTS ERIFY ALIDATE SSESS ISK
+Compliance to EEDP-230 Required
+HECKLISTS XPERIENCE ESSONS  EARNED
+A CE:Joe Law6/30/2014
+EFERENCES ONTRIBUTORS
+A FM:Dominique (Wangue) Merville
+EVISION  ISTORY ECOMMENDATIONS
+O GM:Emmanuel Kerrand
+PPENDICES
+DPA :Benjamin Fricaud6/30/2014
+DP :Matthew Mosley6/30/2014
+DPT M :Christian Solacolu, Jerome Lefin, Justin Spade, Bryan Sweet
+PPROVING 
+R D P :
+PPROVING 
+RGANIZATIONAL 
+UTHOR
+COORDINATOR
+©
+EAM EMBERS
+ii
+2013GENERAL 
+ELATED  ESIGN  RACTICES
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 3 =====
+Alarm ManagementAttributes
+DP Applicability  (Owning Organization  = X, Potential User = U)
+X X X
+GEB GEB GEB
+U U U
+USINESS  OR USINESS  OR USINESS  OR
+A T
+A E C COE X
+O
+C &D E S - E S -
+DVANCED  ECHNOLOGY 
+ERO  NERGY ONTROLS 
+T O E S H
+PERATIONS
+E S -O E S -S
+EPEE
+S OMPONENT  EVELOPMENT  S G NERGY  ERVICES  NERGY  ERVICES 
+ESTING  PERATIONS NVIRONMENTAL  ERVICES ARDWARE
+G &IGCC G E
+G T T
+T COE
+NERGY  ERVICES  PTIMIZATION  NERGY  ERVICES  OFTWARE 
+NGINEERING
+H P G .S M E O &G S T
+ERVICES OLUTIONS  ROUP
+J O &G CONMECO &G RCC
+ASIFICATION  ENERATOR AND  LECTRICAL 
+AS URBINE  ECHNOLOGY
+O &G CCC UO &G PIIO &G G T
+ECHNOLOGY
+O &G I P UO &G C PPSD(PPE)U
+YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING IL AS TEAM  URBINE
+P A
+R /S R T
+ENBACHER S E IL AS IL AS OMPRESSORS
+S W T CCOEW S
+Tollgate Association
+IL AS OMPRESSORS IL AS IL AS AS  URBINE
+S T T T S O
+IL AS NDUSTRIAL  LANT IL AS ASE
+H BOP S H T COE
+LANT AND  CCESSORIES 
+ELIABILITY  AFETY EPAIR  ECHNOLOGY
+YSTEM  NGINEERING
+OLAR P TG3TG3TG4TG5TG6P IND URBINE  TG6O IND YSTEMS
+XXXXX
+TEAM  URBINE  ECHNOLOGY HERMAL  YSTEMS THER
+C YDRO  AND  YSTEMS YDRO  URBINE 
+F R
+P R P
+C P D D
+I R
+RE  D D D V OST  THER
+R C S
+R R R R
+R R
+ORRESPONDING 
+ORMAL  EVIEW 
+RODUCT  ISK  RODUCT 
+©
+ONCEPTUAL  RELIMINARY  ETAILED  ESIGN 
+AND  NTRODUCTION AND  EQUISITION OR 
+ESIGN  ESIGN  ESIGN  ALIDATION 
+EQUIREMENTS  OMMERCIALIZATION  ERVICES
+EVIEW EVIEW EVIEW EVIEW
+EVIEWS EVIEWS
+iii
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 4 =====
+Alarm ManagementScope
+Table of Contents
+Attributesii
+List of Figures1-3
+List of Tables1-3
+1. DP Scope1-4
+ 
+1.1   Scope of the DP1-4
+1.2   Background1-4
+2. 1.3 Design Concept2-1   General guidance for use of DP1-4
+ 
+2.1   General design approaches2-1
+3. Design Requirements and Criteria3-1
+2.2   Definition and terminology2-1
+4. Design Input4-1
+ 
+5. Design and Optimization Procedures5-1
+ 
+ 
+5.1   Introduction5-1
+5.2   Roles and responsibilities for alarm management5-2
+5.3   Alarm design principles.5-3
+5.3.1   Method for alarm identification5-3
+5.3.2   Alarm principles and rules5-4
+5.4   Rationalization5-7
+5.5   Plant Area definition5-8
+5.6   Highly managed alarms (HMA)5-8
+5.7   HMI design guidance5-8
+5.7.1   General rules5-8  
+5.7.2   Color coding5-8  
+5.8   Prioritization method5-9  
+5.9   Alarm set point determination5-10  
+5.10   Alarm system maintenance5-10  
+5.11   Testing of the alarm system5-10  
+5.12   Approved advanced alarm management techniques5-10  
+5.12.1   Filtering possibilities5-11  
+5.12.2   Parent Child philosophy5-12  
+5.12.3   Parent Child rules5-12  
+©
+1-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 5 =====
+Alarm ManagementScope
+5.12.4   Shelving technique5-15  
+5.13   Alarm documentation5-16  
+5.13.1   Content of the documentation5-16  
+5.13.2   Format of the documentation5-16  
+5.14   Implementation guidance5-16  
+5.15   Management of change5-17  
+5.16   Training5-17  
+5.17   Alarm history preservation5-18  
+5.18   Related site procedures5-18  
+5.19   Special alarm design consideration5-18  
+5.20   Alarm Management life cycle in GEprocesses & organization5-19  
+5.20.1   NPI (new product introduction process)5-19  
+5.20.2   Standardization/ productization5-19  
+6. Design Output6-1
+5.20.3   Requisition5-20  
+7. Design Verification, Validation and Risk Assessment7-2
+ 
+ 
+7.1   Design verification and validation process7-2
+7.1.1   Off line engineering validation7-2
+7.1.2   Simulation phase validation7-3
+8. 7.2 Design Practice Checklist8-1   Site & customer phase validation7-3
+9. 7.3 Experiences and Lessons Learned9-1   Technical risk assessment7-4
+ 
+ 
+9.1   Defining the category of an annunciation9-1
+9.1.1   Event:9-1
+9.1.2   Diagnostics:9-1
+9.1.3   ALERT:9-1
+9.2   Filling the rationalization table:9-2  
+9.2.1   Parent Child9-2  
+10.References10-1
+9.2.2   Operator guidance9-3  
+11.Contributors11-1
+9.2.3   Active condition of an alarm9-3  
+12.Revision History12-1 9.2.4   Alarm associated with automatic actions9-3  
+13.Recommendations13-1
+©
+1-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 6 =====
+Alarm ManagementScope
+14.Appendices14-1
+14.1   Nomenclature / Keywords14-1
+14.2   Alarm philosophy and alarm viewer tool.14-4
+14.2.1   The GEI100620 describing the live columns of an alarm14-4  
+List of Figures
+14.2.2   The vocabulary discrepancy14-6  
+14.2.3   The help file (HTML)14-9  
+Figure 1: Annunciations Categories Description2-2  
+Figure 2: Alarm Management Roles and responsibilities5-3  
+Figure 5: Parentchild philosophy5-12  
+Figure 6: Parent Child relation example5-14  
+Figure 7: Alarm management in NPI process5-19  
+Figure 8: Alarm management in NPI process5-20  
+Figure 9: Alarm Management requisition process5-21  
+Figure 10: Project database creation process5-22  
+List of Tables
+Figure 11: Offline engineering validation phase7-2  
+Figure 12: Simulation validation phase7-3  
+Figure 13: Site and customer validation phase7-4  
+Figure 14: Alarm viewer screenshot14-4  
+Figure 15: Help file14-9  
+Table 1: Operational Inputs4-1  
+Table 2: Alarm Philosophy sections5-2  
+Table 3: Alarm parameters14-5  
+Table 4: GE and ISA vocabulary correpondance14-8  
+©
+1-3
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 7 =====
+Alarm ManagementScope
+1.DP Scope
+1.1Scope of the DP
+This design practice defines alarm management practices for heavy-duty gas turbine controls, large 
+steam turbine controls, and ICS applications. Most of the practices are independent of the control 
+platform type (Mark V, Mark VI, Mark VIe).
+Due to the lack of documented alarm managementpractices, inconsistent strategy has been applied 
+sometimeseven within the same plant. Poor alarm management strategyhasresulted in incapability 
+from the operator to react fast enough and to avoid unnecessary shutdownsor tripsandfor 
+maintenance team to identify efficiently the root cause of a defect. The intent of this design practice is 
+to formalize common practices to improve the quality and consistency of alarms.
+The purpose of this document is to describe in details how to manage the alarmsin order to be 
+compliant withthestandard ISA 18-2,the main international standarddealing with alarm management.
+Additional comparisons were done also with the draft of the future IEC 62682 that deals also with alarm
+management.TheISA18-2standard describes the structure of the alarm management documents 
+necessary to guide the design team.
+1.2Background
+In the early days of panel board systems, alarms were limited by the material,especially theavailable 
+board space.
+As technology enhanced, the control systemswere tasked to support a higher degree of plant 
+automation. When the digital revolutionstarted in the 80’s, theDistributed Control Systems 
+(DCS)benefits became crucialto the industry. As all of the information that once came across analog 
+instruments could be digitized, stuffed into a computer and manipulated to achieve therequiredcontrol 
+actions the hardware was no more a limitation.
+As a side effect, thealarms becameeasy and costlessto configure and deploy. The unintended result 
+isthatdesignersalarm almost everything. Also the quantity of information/ alarms to be displayed by 
+the alarm system on a computer monitor is phenomenal.Incidents began to increaseas a combination 
+of too much data availablewith too little useful information.
+Mark VIecontrol platformsand alarm viewercontain filtering capability that can help users focus on the
+proper information.
+1.3General guidance for use of DP
+This DP should be applied whenever an alarmis added as part of code development;it may  
+alsobe used to retroactively improve alarm strategy in current generation software. 
+This DP supports the application software coding practices of CTLDP003, and is a step in the 
+overall design process defined inCTLDP002, Controls application Software Development.
+©
+1-4
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 8 =====
+Alarm ManagementConcepts
+2.Design Concept
+2.1General design approaches
+The fundamental purpose of alarm annunciation is to alert the operator to abnormal operating 
+situations. The ultimate objective is to preventpersonal, environmental,physical and economic loss 
+through operator intervention in response to analarm. A key factor in operator response effectiveness 
+is the speed and easewith which the operator can identify the alarms that require immediate action.
+When a major piece ofplant process equipment shuts down, many alarmslinked to this equipment
+become unnecessary. These alarms are no longer independent exceptions from normal operation. 
+They no longer provide the operator important information. Similarly, during startup orshutdown of a 
+process unit, many alarms are not meaningfulor actionable. This wastes time when the operator needs 
+to make important operating decisions and take quickactions. If the resultant flood of alarms becomes 
+too great for the operator to understand, then the basic alarm management system has failed.
+It is not enough to usemultiple priority levels. The solution must be an alarm management system that 
+can dynamically filter the process alarms based on the current plant operation and conditions so that
+only the currently significantand important to operatoralarms are annunciated.
+Dynamic alarm management focuses the operator’s attention by eliminating extraneous alarms, 
+providing recognition of critical problems, and more accurate operator response.
+This alarm philosophy can also be enlarged to the maintenance team. Indeed the necessary 
+information needed by the maintenance team is not the same aswhatan operator would require. 
+Somehow the alarm management system must also provide the necessary features to optimize the 
+maintenance so that it is possible tofocus on the troubleshooting of a specific failure.
+2.2Definition and terminology
+This DP is called Alarm Management but more broadly refers to annunciations. Among those 
+annunciations five categories can be described:
+ANNUNCIATION: An audible and/or visible means of indicating to the operator that calls 
+attention to changes in process conditions. For GE plant annunciations are presentedby the
+alarm viewer. Annunciations include process alarms, events and diagnostics.
+PROCESS ALARMS: An audible and/or visible means of indicating to the operator an abnormal 
+operation of the process. Process alarms include: High level (LVL_1) Alarms, Medium level
+(LVL_2) Alarms, Low level (LVL_3) Alarms and alertsdepending on the priority. All process 
+alarms have an impact on the process.
+ALERTS: Alerts are process alarms that are either not actionable by the operator and / or have 
+no financial, economic and personnel safety impact. 
+DIAGNOSTIC: diagnostics are system, device or instrument failures that have no impact on the 
+process.
+EVENT: events are process annunciations linked to a normal operation event. The events are 
+logged in the system and are used to facilitate the troubleshooting and identify in which order 
+things occurred. The Input Outputs are trackedthrough Sequence of event (SOE) and change 
+©
+2-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 9 =====
+Alarm ManagementConcepts
+of state recorded within 1ms. Other software variables are recorded at each controller cycle 
+(typical 40ms).
+The above definitions are summarized in the below chart:
+Figure 1: Annunciations Categories Description
+For more details refer to the priority section5.8.
+For examples refer to Lessons learned section 9.
+For more definition andacronyms refer to section 14.1.
+©
+2-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 10 =====
+Alarm ManagementRequirements
+3.Design Requirements and Criteria
+Enclosed are some CTQs of the alarm management system:
+Alarms shall be in the localoperatorlanguage in compliance with ECMachinery Directive and 
+displayed in either SI or imperial units and have dual language and units display capability for 
+GEpersonnel.
+Group Control alarm design developed following industry guidelines as part of a plant-level 
+Alarm Management strategy.   
+Adaptive alarms including state based alarm strategies compliant with ISA 18.2 
+Enhanced Operator Effectiveness shall address, 
+Alarming (following ISA 18.2 guidelines)
+Diagnostic workflow (health warning, process alarm, and performance degradation) 
+Have a remote access to the Plant Historian (Data, Alarm, and Events)
+GE already has an alarm management system using toolbox and alarm viewer starting 
+withControlSTversion 4.7 thatis compliant with this DP and ISA18-2.It permits to satisfy the following 
+CTQs:
+Harmonized alarm strategy across the plant (for consistency)
+Minimize the number of process alarms.
+Meaningful and actionable alarms.
+Guide the operator on his decisions based on the alarms he is receiving.
+Alarm structure allowing filtering, ordering the alarms through different criteria.
+Provide advanced features to support alarm analysis.
+Productivity tool for easy import/ exportof alarm configurationcomponents(automation 
+capability).
+Adapted to all the users’profiles (operator or maintenance team).
+©
+3-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 11 =====
+Alarm ManagementProcedures
+4.Design Input
+Prior to implementing the alarm management strategy,the design of the system/unit shall be fully 
+defined.As the alarm fully dependson the technical solution chosen for a system it has to be validated 
+at the end of the design phase.This process is defined in CTLDP002.  Inparticular, the inputs in Table 
+1are needed toimplement strategy.    Most of the design inputs and requirementswill be captured in 
+the ControlsRequirements Specification (CRS) for approval by the cross-functional design teambut all 
+thepieces of information will then be collected in the rationalization table document.
+INPUT  SOURCE  
+Identification    
+Is there a need for an alarm?Protection matrix, FMEA, legacy 
+Alarm definition   
+Application Code naming 
+What is the signal name for the alarm convention
+What is the alarm description? CRS 
+Under which operating condition the alarm should be active? CRS 
+What is the triggering event of the alarm? This could be a logic or a 
+process value limit overrun. CRS 
+Prioritization    
+What is the level of the alarm? Based on severity of consequences and 
+urgency. Design Cell team decision 
+Plant Area    
+To what plant area does the alarm belong? System hierarchy 
+Alarms relationship definition    
+Has the alarm a cause and effect relationship with another alarm or 
+group of alarms. Design Cell team decision 
+Operation and Maintenance information    
+What are the potential causes of the alarm? SDS/ OMM 
+What are the consequences if the operator does not react SDS/ OMM 
+What action should operator/ maintenance team trigger? SDS/ OMM 
+5.Design and Optimization Procedures
+Table1: Operational Inputs
+5.1Introduction
+To fully describe the alarm management strategy an alarm philosophy document has to bebuilt. 
+This philosophy document will be applicable to GE equipment’s (Gas Turbines, Steam Turbine, 
+compressors, HRSG…) to ensure a consistent alarm design when GE is providing multiple equipment’s 
+on site.
+©
+5-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 12 =====
+Alarm ManagementProcedures
+As per ISA 18-2 requirement it will contain the following sections:
+ALARM PHILOSOPHY CONTENTS  REQUIRED   SECTION OF   
+RECOMMENDED   THE DP  REQUIRED RECOMMENDED 
+Purpose of alarm system  Section 3   Y 
+Definitions  Section 14.1   Y   
+References  Section 10     Y 
+Roles and responsibilities for alarm management  Section 5.2   Y   
+Alarm design principles  Section 5.3   Y 
+Rationalization  Section 5.4   Y   
+Alarm class definition  Section 5.5   Y 
+Highly managed alarms (or site equivalent)  Section 5.6     Y 
+HMI design guidance Section 5.7   Y 
+Alarm set point determination  Section 5.8     Y 
+Prioritization method  Section 5.9   Y 
+Alarm system performance monitoring  Section 7   Y   
+Alarm system maintenance  Section 5.10   Y 
+Testing of alarms  Section 5.11   Y   
+Approved advanced alarm management techniques Section 5.12     Y 
+Alarm documentation  Section 5.13   Y   
+Implementation guidance  Section 5.14   Y 
+Management of change  Section 5.15   Y   
+Training Section 5.16   Y 
+Alarm history preservation  Section 5.17   Y   
+Related site procedures Section 5.18     Y 
+Section 5.19  
+Special Alarm Design Considerations    Y 
+Table2:Alarm Philosophy sections
+5.2Roles and responsibilities for alarm management
+Responsibility for the activities of the alarm lifecycle shall be established in the alarm philosophy.This 
+DP being considered as an alarm philosophy document the check and review necessary to  ensure 
+proper application of this DP will belisted in the checklist of this DP. The CTLDP002 checklist shall 
+include a reference to the checklist of this DP to ensure necessary reviews will belaunched.
+©
+5-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 13 =====
+Alarm ManagementProcedures
+Figure 2: Alarm Management Roles and responsibilities
+In the above figure the blue section correspond to the guideline and templates contained in this Design 
+practice and the green section are the project specific documents that will be developed based on the 
+Design Practice.
+5.3Alarm design principles.
+5.3.1Method for alarm identification
+Identification is a general term for the different methods that can be used to determine the possible
+need for an alarm or a change toan alarm.
+Depending on the design process of each team there may be different methods. Several methods could 
+be used in parallel to ensure the list of alarm identified is maximal.
+It is recommended to use FMEA as a reference document to identify the alarms.
+Lessons learned and alarm list of the previous design could be used (when no major change to 
+the design has been made) not only to identify but also to qualify the alarm (through plant 
+operation statistical information).
+Any design document defining alarm or annunciation requirement can be used (protection 
+matrix).
+During system integration alarm requirement will have to be assessed as interactions between 
+system may create new need for alarms that were not identified during the per system designOr 
+may reveal redundant alarms that should be eliminated.
+NOTE: not all those identified alarmswill be kept, some may be removed during rationalization but this 
+full list still hasto be documented.
+©
+5-3
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 14 =====
+Alarm ManagementProcedures
+5.3.2Alarm principles and rules
+The following rules shall be considered:
+Diagnostics (device or system) will not be considered as alarms.  Those diagnostics willalso be 
+documented in the rationalization table and will be available in the alarm viewer but will be part 
+of a different category: diagnostic category.
+Events will be available in alarm viewer and part of the events category. The events will not be 
+part of the rationalization effort.
+Each sensor of the plant will be used for either control or protection. In both casessome 
+process alarms should be associated. When this is not the case the sensor requirement shall be 
+documented (eg code requirement for boiler).
+Each actuator of the plant shall have a way to detectthatit is not working properly (for example 
+for a valve the pressure downstream, valve position feedback…). When detected,an alert or 
+alarm (annunciation depending on the consequences of the failure) should be raised to the 
+operator.
+Annunciation description shall be  clear and factual . It will only describe the fault not the
+potential source or the action operator may have to take. For example the annunciation 
+description should state: “low lube oil header pressure” and not “Potential Lube Oil Pump 
+Failure” when looking at a pressure sensor. The potential source and operator action shall be 
+addressed in Operator guidance documentation to be made available in control system by 
+operator click on theannunciation.
+Alarms should only be annunciated by events requiring operator action, or to warn of impending 
+problems such as equipment failure or outage. The event could involve safety, maintenance, 
+reduced redundancyor abnormal or unexpected plant conditions. The alarm screen MUST not 
+be used as a status field for normal events.  (CTLDP003). Alarm screen should usually be blank 
+and display only active alarms.
+Alertsare annunciationswith a priority lower than thelowlevel described above,andfor 
+annunciationthat are not actionable.For examplean alarm informing the operator that unit 
+tripped on a low lube oil pressure will be an alert because the unit is already tripping through 
+automatic controller action so there is nothing the operator can doat this point on the lube oil 
+system.
+Annunciations MUST be provided for the following cases:
+Failure to achieve expected feedback within a reasonable time following a commanded output.
+Significant deviation between a reference and feedback.
+Significant deviation between redundant process measuring techniques (sensors or model).
+Bad quality sensors. 
+Device trips. 
+Changes in feedback that were not commanded. 
+©
+5-4
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 15 =====
+Alarm ManagementProcedures
+Inputs specifically designed for alarm generation (dirty filter indications, motor overloads, PLC
+alarms, etc.).
+Devices or functions automatically placed out of service or rejected to manual mode of 
+operation.
+Failure of a device or function to respond to an automatic command.
+Devices or processes approaching or exceeding the designed operating conditions.
+Trips to other controllers (such as gas and steam turbine controllers).
+All turbine protection events including trips, shutdowns, runbacks, steps to spinning reserve, soft 
+trips, load rejections, etc. In these cases the one alarm generated must identify the root cause 
+of the event.
+NOTE: Sensor with no alarm or no action associated should be reviewed for elimination.
+©
+5-5
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 16 =====
+Alarm ManagementProcedures
+Texts for alarms shall observe the following rules. For other annunciations, these rules can be 
+considered “shoulds”:
+RuleRationale
+Text shall focus on the probable cause or sensed  Promote a quick determination of cause.
+event.
+Text shall contain no more than 50 characters. Promote quick understanding by operator. Limit 
+amount of screen space required for pop-up 
+displays.
+Text shall not contain abbreviations and acronyms  Ensure clear communication.
+that are unrecognizable to the operator. Standard 
+abbreviations used in the plant (like “HRSG”) are 
+acceptable. (Be aware that alarm texts are 
+translated to other languages.)
+Text shall be in normal sentence case, with the  Readability and consistency.
+first word capitalized, acronyms capitalized, and 
+everything else in lower case. No closing 
+punctuation is to be used.
+If the alarm is communicating a protective  Quickly communicate the protective response that 
+response to a fault, the text shall beginwith that  is in progress.
+response, for example: “Trip -c ompressor stall 
+detected”.
+Text shall use the term “trip” only to refer to a trip  Avoid confusion.
+of the plant or the unit, not of systems at lower 
+levels.
+Text shall not contain the word “alarm”.Avoid redundancy.
+Examples:  
+The following are examples of GOOD alarm text:
+-Compressorstalldetected
+-Dew point sensor fault
+©
+5-6
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 17 =====
+Alarm ManagementProcedures
+The following are examples of POOR alarm text:
+-Spoolpiece supply pressure not normal (whichspool piece?)
+-Isolationvalve did not close (whichisolation valve?)
+-FTG high high–heater trip(“FTG” is probably unrecognizable, the word “trip”should 
+not be used here)
+5.4Rationalization
+The rationalization will ensure that an alarm is meaningful and actionable(if not alert).
+To be meaningful,the alarm will have to follow the alarm principlesdescribedabove and bedefinedin 
+different columns:
+The description of the alarm (being factual information)
+The potential causeof this alarm (to guide the operator understanding) 
+The potential action operator may have to take to solve the problem together with the suggested 
+time required for action.
+The consequences of inaction.
+The alarms also have to be actionable.The GE philosophy is to protect automatically theequipment to 
+avoid any material or humandamage during plant operation. Based on site measurement feedback the 
+plant may automatically trigger some protective actions that will compromise the plantoperation.
+Withinthis philosophy the information provided by thealarm loss of a device for example,is important 
+to know that the system isat lower reliability (single point failure) but in many cases there is no action 
+operator can take during turbineoperation. The prioritization will take into account the fact that no 
+action can be taken from operator stand point. Nevertheless,the operator may decide to shutoff the 
+unit to solve the problem. For all other cases where an action from theoperator is possible it shall be 
+described in the dedicated location.
+As part of the rationalization effort and in order to document in a consistent way the alarms,the 
+following rationalization table format has been built. This document will be in addition to the other 
+design documents for all systems.
+This table contains all the necessary input data for the remainder of the alarm management process: 
+prioritization, plant area designation, advanced features… but also includes information that will be 
+collected in the alarm viewer and available to support and facilitate operator analysis (information 
+defined in the operator guidance format).
+The rationalization will define for each annunciation towhich category it belongs: alarm, alert,
+diagnostic or event category.
+A template for the alarm rationalization table is included in the DP tool as a secondary file.
+©
+5-7
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 18 =====
+Alarm ManagementProcedures
+5.5Plant Areadefinition
+Plant areas are defined as part of the software implementation described in CTLDP003, section 5.1.4. 
+The plant areas follow a hierarchical organization of all the plant equipment, which also drives the 
+software structure. Each alarm is assigned to a plant area to enable corresponding filtering either by 
+user demand or in context-sensitive alarm displays.
+5.6Highly managed alarms(HMA)
+No HMA will be defined as the importance of the alarm will be defined through its prioritization taking 
+into account the safety, environmental and financial aspects.
+5.7HMI design guidance
+Refer to CTLDP013“HMI Screen Development”
+5.7.1General rules
+The vocabulary used in the alarm viewer interface is different from the vocabulary used in this DP and 
+in ISA18-2. The section14.2.2describes the correspondence between Alarm viewer features and ISA 
+names.
+All the information contained in the rationalization table should be available to the operator: alarm type, 
+plant area, priority, triggering event, potential causes, potential effect if no action is taken, and guidance
+to the operator (including guidance for diagnostics and especially field bus diagnostics).
+The CTLDP013 future revision will take into account the alarm management and how it is handled with 
+the HMI screens.
+5.7.2Color coding
+Refer to CTLDP013“HMI Screen Development”.
+©
+5-8
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 19 =====
+Alarm ManagementProcedures
+5.8Prioritization method
+Consequences of Inaction 
+Consequence 
+Consequence  Consequence  Consequence  Consequence 
+Category 5 
+Category 1 (None)  Category 2 (Minor)  Category 3 (Major) Category 4 (Severe) 
+Impact Area  (Personnel) 
+Any personnel 
+None  None  None  None 
+consequence 
+Personnel 
+Minor issue that  Issue that results in 
+Significant release 
+results in no agency  agency notification, 
+None  with serious offsite  Any 
+notification, permit  permit violation or 
+impact. 
+violation or fine  fine 
+Environmental 
+Secondary impact or  Secondary impact or 
+Secondary impact or 
+failure propagation  failure propagation 
+failure propagation 
+None  to equipment or  to equipment or  Any 
+to equipment or 
+production of $50K  production of 
+production of <$50K  
+to $500K  >$500K 
+Financial 
+Operator Urgency (Time to Respond) 
+No Alarm 
+Not Urgent (> 30  Low (LVL_3)  Medium (LVL_2) Medium (LVL_2)  Critical (LVL_1) 
+(ALERT) 
+mins) 
+No Alarm 
+Prompt (15 to 30  Low (LVL_3)  Medium (LVL_2) High (LVL_1)  Critical (LVL_1) 
+(ALERT) 
+mins) 
+Table 3: Priority Table
+No Alarm 
+Medium (LVL_2) High  (LVL_1)   Critical(LVL_1)  Critical (LVL_1) 
+(ALERT) 
+Rapid (5 to 15 mins) 
+The FINANCIAL linehasto be reviewed from a plant stand point to agree on a common strategy. The
+costwill depend on the process in the plant and may vary from one plant to another. No Alarm 
+High  (LVL_1)   Critical (LVL_1)  Critical(LVL_1)  Critical (LVL_1) 
+(ALERT) 
+Immediate (< 5 mins)  
+Alerts are:
+Alarms with a priority lower than low
+Alarm that are meaningful but not actionable 
+Example: Awater wash system pump problemwhile running an off-line water wash is of higher 
+importance than a pressure sensor fault. Indeed if the pump failed it may delay the next startup of the 
+plant and have a high economicimpact.
+©
+5-9
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 20 =====
+Alarm ManagementProcedures
+5.9Alarm set pointdetermination
+The alarm set point determination will be done during the design phase. Some common rule can be 
+applied (refer to CTLDP003section5.7.1.3.) but the final set pointsshould be determined by design 
+team and equipment owner (Control,accessories, reliability team…).
+5.10Alarm system maintenance
+No activity isforeseen to maintain the alarm system. For each project sold to a customer the 
+engineering phase will fully address the alarm management design. There should be no interim alarm. 
+At the end of the commissioning all interim or out of service alarms shouldbe cleanedup.
+Change on the alarm system will be possible only with the application codepassword to ensure it will 
+not be corrupted. This will ensure the alarm change after COD willremain under control.
+5.11Testing of the alarm system
+The requirementsforeach alarm will not change across the time. If some life cycle impacts any alarm 
+set point this will considered in the control system and be taken into consideration during design phase.
+Thehistorical information can be analyzed with the alarm viewer(refer to GEI100620) andcan be used 
+to ensure our alarm system still fits with the initial target and no nuisance alarm appears.
+5.12Approved advancedalarm management techniques
+Introduction: The decision to add an advanced alarm management technique should always be 
+considering the complexity of the technique versus the value brought to the operator.
+General rules:
+o Several alarm management techniques can be used for the same alarm.
+Category 1: (information linking)
+o Information linkingis always used: some of the rationalization table information will be 
+available to operator through alarm viewer(and help files).
+Category 2:(logic based alarming)
+o State based alarming is already used but will remain in the control Logic part of the 
+software and not be managed by the alarm system. (itisdocumented in rationalization 
+table for information and correspond to the active condition).
+o Alarm attribute modification:
+Change set pointdepending on operating condition will not be done by alarm 
+management system (it will be done in the control system logic) but have to be 
+documented in the rationalization table through separate alarms lines.
+Change priority of an alarm after some time delay (could be applied to all 
+alarms). This dynamic priority feature can be used based on time and process 
+condition as long as it does not bring confusion to the operator.***
+o Externally Enabled System will not be used each system having the necessary 
+state/process informationto manage its own alarm.
+©
+5-10
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 21 =====
+Alarm ManagementProcedures
+o Logical Alarm Suppression/ Attribute Modification: parent/child philosophy to be applied: 
+Refer to parent child sections. 
+o Structural class definition to allow an easy filtration of the alarms at any level: seeonly 
+higher priority level of a class
+Category 3: (Model based alarming)
+o Model based alarming is not applicable to our design when complexityrequiring a model 
+is used it shall be includedin the controlapplication code, alarm management shall 
+remain simple to design.
+Category 4: (Additional alarm considerations)
+o Non-control Room Considerations: not applicable there will always be an operator in the 
+control room.
+o Supplementary Alarm Systems: not applicable. If several alarm systems have to be 
+integrated it shall be done in the DCS environment and would be out of GE Scope. If GE 
+owns the DCS this DP should be applied plant wide.
+o Batch Process Considerations: not applicable.
+***A decision was made on the unit side to not use this feature.
+5.12.1Filtering possibilities
+One of the key advanced features of the new alarm viewer platform is the capability to filter alarm from 
+many different stand points and to produce reports.
+All the column of the rationalization table shall be imported in the alarm viewer tool so that filter can be 
+made based on: 
+Plant areaof the alarm
+Priorityof the alarm
+The type of the alarm
+Time window where the alarm became active
+Searching through a specific text stream.
+…
+When a filter is active suchthatnot all the alarmsare visible in the screen the operator is warned that 
+he is using filters. 
+Several filters can be combined and typical combined filters can be saved that would be adapted to a 
+specific profile of user.The customer will have the possibility to create those filtersto address specific 
+needs.
+©
+5-11
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 22 =====
+Alarm ManagementProcedures
+5.12.2Parent Child philosophy
+The parent-child general philosophy is to have a way to manage a group of alarmsthat are linked. If an 
+alarm is not independent from some other alarms then it is possible to hidesome alarmsbecause they 
+do not add value for operators (who already have information through another alarm). 
+The relationship is identified using the following definition:
+Two alarms have a parent-child relationship if they have related causes and the child alarmis 
+uninformative whenever the parent alarm is active. The child alarm is uninformative because it is an 
+inevitable consequence of the parent alarm. If the parent alarm is active, the child alarm provides no 
+additional useful information, and may in fact be misleading about its root cause.
+Typically in a parent-child group only the parent alarmwould be shown and the child-alarmwould be 
+hidden (shown only on an operator request) when the parent-alarmis active.
+Figure 3: Parentchild philosophy
+The hidden alarm remainsavailable in the alarm server so that a user of a different HMI may still see it 
+depending on the filtration profile he uses.
+NOTE: The operator will know that some alarms are hidden through a visual indication.
+5.12.3Parent Child rules
+Enclosed are few rules to help designer identifying parent child groups and defining the parent vs child. 
+The relationship must only be defined only when it is always true in any operating condition.
+5.12.3.1Different alarm levels for the same measurement:
+o H: high (eg high process pressure)
+o HH: very high (eg very high process pressure)
+o HHH: very high (eg very very high process pressure)
+In this case the H alarm has no more interest when the HH alarm is active.
+H alarm would be a child of HH and HHH alarms.
+HH would be a parent of H alarm and a child of HHH alarm.
+©
+5-12
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 23 =====
+Alarm ManagementProcedures
+HHH would be a parent of H and HH alarms.
+The philosophy would remain the same for L alarms.
+Example:if a very high condensate level is detected in the coalescing filters there is no need to show 
+the high level of condensate.
+5.12.3.2The first out Philosophy: 
+As mentioned earlier the interest of advanced features is to bring value to the operator. The first out 
+philosophy is not simply a way to identify which alarm came first in time (this could simply be done by 
+using the time filtering feature of the alarm viewer tool). The real value is to help operator identify 
+indirect cause of an alarm to find out the real root cause of a failure.
+It works as follow:
+If alarmsB, C and D are active and are direct or indirect consequences of alarm A,when all alarms are 
+active A, B, C and D then B, C and D could be hidden. So B, C and D could be defined as child of A 
+(the parent and first out alarm)
+Example:
+ALM1: water pressureat the inlet of a pump low alarm.
+ALM2: flow downstream of the pump low alarm.
+ALM3: electrical fault of the pump.
+We have a direct link between those alarms: 
+ALM2 is a child of ALM1 (indeed if there is no pressure at the inlet of the pump there is no 
+chance to have correct flow downstream of the pump as there is no water in the line)
+ALM2 is a child of ALM3 (if the pump is faulty not running there is no chance to have the correct 
+flow downstream of the pump).
+5.12.3.3Maintenance usage:
+When a group or a system is switched off for some maintenance itis not necessary that all the alarms
+linked to this system remain active. So the off selection of the system or the group is a parent alarm of 
+sub alarms of this system as long as they don’t have an impact on other running systems.
+On the unit side there is no case with this configurationin the moment.
+Example:
+If a redundant pump group is switched of for maintenance and the electrical control drawer is racked 
+out. The alarm linked to this is not useful for operator.
+5.12.3.4Relationship between alarms of the same system:
+Enclosed is an example of relationship between alarms ofa typical water wash system.
+©
+5-13
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 24 =====
+Alarm ManagementProcedures
+5.12.3.4.1System description
+ 
+ 
+Where P1: Pressure upstream the pump;F1: Flow Downstream the pump;P2: pressure in the 
+manifold
+The following alarms could associated to the system:
+ALARM1: Low P1 pressure
+ALARM2: Pump Electrical Fault
+ALARM3: Low F1 flow
+ALARM4: Low P2 pressure in the manifold
+5.12.3.4.2Parent child relations
+Figure 4: Parent Child relation example
+©
+5-14
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 25 =====
+Alarm ManagementProcedures
+Indeed with the low pressure P1 alarm if there is no pressure at the inlet of the system, the pump will 
+have an electrical fault due to cavitation there will be no flow in the line and no pressure in the manifold.
+5.12.3.4.3Benefit
+The benefit will be that insteadof showing 4 alarms when there is no inlet pressure only the root cause 
+of the problem will be shown through a single alarm.
+5.12.3.5Relationship between alarms of different systems:
+The above described rules are applicable to relationship between alarmson one system but the 
+relationship between alarms of different systems shall be explored as well. The following methodology 
+should be used:
+1.Does this alarm have a link with any other system?
+2.Can this alarm be a consequence of afailure in another system?If yes,a parent child 
+relationship can be built.
+3.Can the event that triggered this alarm haveconsequences and trigger alarms in other 
+systems?If yes,a parent child relationship can be built.
+The relationship between alarms can only be established between alarms in the same controller (same 
+device). To create relationship between alarms of different controller the signal of the alarm has to be 
+duplicated in the other controller and communicatedvia EGD. Thus filtering alarms through a specific 
+controller and through parent child will never hide an important parent (root cause) alarm.
+Example:
+Some valves in the water wash system are actuated with compressed air processed in the plant. If for 
+some reason the APU does not work and does not supply correct air pressure to the valve then itis not 
+necessary to indicate that this valve is not following its reference. (The low APU air pressure is a parent 
+of the air actuated valve not following reference).
+5.12.4Shelving technique
+Across the life of a plant it is not unusual that none essential(or redundant)equipment have to be 
+repaired or maintained during operation. In most of the cases the control system under a maintenance 
+period will show alarms linked to this system.
+The shelving is a way to manually hide an alarm through a manual action of the operator to avoid that 
+this alarm becomesa nuisancealarm.
+©
+5-15
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 26 =====
+Alarm ManagementProcedures
+This shelving capability is limited and managed through the engineering configuration of the alarmin 
+the toolboxST:
+Application code allowing this configuration is locked through passwords
+Configuration can define if an alarm is shelvable or not
+Configuration can limit the maximum shelving time.
+Auto-unshelving logics can be configured.
+5.13Alarm documentation
+5.13.1Content of the documentation
+The alarm documentation is a key item of the alarm philosophy as it willsupport operator 
+troubleshooting effortsand issueroot cause analysis.
+All the information that will be collected during the design phase will be kept in the rationalization tables, 
+configured in the ToolboxST and will be used & available for operator through the alarm viewer as well 
+as it will be used for the operation and maintenance manual completion.
+The information contained in this table shall be organized in a proper way so that no confusion can be 
+made during design phase and information to the operator will be meaningful:
+Alarm description
+Potential cause of the alarm
+For each potential cause a short description of what to do.
+Consequence if inaction from operator (to help him decide if and how to act). 
+5.13.2Format of the documentation
+The alarm viewer tool will give the possibility to perform reports. 
+The reports can be:
+1) Outputs of statistical analysis or filtered list of alarms.
+2) All information relative to an alarm available in the alarm viewer and will be presented with the 
+following format:
+Any report based on data filtering through the alarm viewer tool will be available for operator.
+5.14Implementation guidance
+During the commissioning phase (after pre-commissioning) the 10 more frequently occurring alarms 
+should be reviewed at regular intervals.
+©
+5-16
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 27 =====
+Alarm ManagementProcedures
+At the end of the commissioning the following design criteria should be checked based on data 
+collected during the overall commissioning phase:
+Percentage distribution of alarms: 
+o ~80% Low level alarms(LVL_3).
+o ~15% Medium level alarms(LVL_2).
+o ~5% High level alarms(LVL_1).
+Number of alarm per day: ~150 (average 6 per hours or one every 10 min)
+Peak annunciated alarms (during alarm or shut down for example) maximum 10 alarm for 10 
+minutes.
+Chattering and fleeting alarms should be eliminated.
+For a given day there should not be more than 5 stale alarms. A stale alarmbeing an alarm that 
+remains in the alarm state for an extended period of time
+This is not a firm requirement but if the alarm management system is out of these specifications the 
+system should be reviewedandcorrective actions triggered to tend towards the target.
+NOTE: the alarm flood criteria will not be considered as for a combined cycle plant the peak in alarms 
+will be observed during startup and shut down of the plant.
+5.15Management of change
+The master database for alarm management will have the content ofthe rationalization table. It will be 
+maintained by the engineering teams with some password process ensuring each has the control on its 
+alarm section only.
+This database willbe used notonly to build information in alarm viewer and workstation ST tool but also 
+as an input to other team like OMM and commissioning team. 
+The normal process will be that all changes are made first in the database and only then in code or the 
+alarm viewer(the database being the reference).
+If for some reason at theend of the commissioning a checkout showsthat there are differences 
+between databaseand site software then the engineering team will decide where modification should 
+be done to have consistent documents, applylessons learned from the site and ensure site specificities
+are understood and validated.
+If the customer wants to updates alarm attributes content and/or help files the following steps should be 
+followed:
+Collect modifications versus the source database and provide it to GE.
+GE engineering team checksto ensure it does not corrupt previously established relationship or 
+alarm management rules.
+GE through internal tool to update the database, ToolboxST and help file and provide the 
+updated version to the customer.
+5.16Training
+Some GE document will be available to explain the functioning of the alarm viewer tool. Some training 
+sessions could be organized if customer operation team requests it and if it is foreseen in commercial 
+agreement.
+©
+5-17
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 28 =====
+Alarm ManagementProcedures
+5.17Alarm history preservation
+The alarm history preservation will not be changed from the current design applied on all the GE plant 
+system. It is compliant with ISA 18-2 requirements.
+The record of alarm information is done in workstation ST alarm manager software. On each requisition 
+the time duration of the record will be defined (as it also dependson the hardware and size of the hard 
+disk and specific country requirements).
+5.18Related site procedures
+TheOMM (operation and maintenance manual) will use as an input database (rationalization table) 
+than the alarm system.The rationalization table will be filled during design phase and will be agreed by 
+all the team contributing the design of a system.
+The site operation team will have the possibility to set up some login and password to access to the 
+alarm viewer in order to allowthe user to interact completely with the alarm System. This includes 
+performing tasks such as acknowledging, locking, silencing, andreset of alarms, defining or saving 
+views, and defining or saving filters.
+5.19Special alarm design consideration
+All alarm considerations have been described in previous paragraph of this document.
+©
+5-18
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 29 =====
+Alarm ManagementProcedures
+5.20Alarm Management life cycle in GE processes & organization
+5.20.1NPI (new product introduction process)
+During new product introduction the alarm management will be part of thedesign effort and should be 
+considered during each tollgate review described in CTLDP002.
+Figure 5: Alarm management inNPI process
+5.20.2Standardization/ productization
+Based on the several ongoing NPI programs on the standard application code, on the site lessons 
+learned and hot list the productization team will maintain for each standard equipment(gas turbine 9E, 
+gas turbine 9FB.05, steam turbineD12, BOP mechanical,…)a standard database with the following 
+content:
+©
+5-19
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 30 =====
+Alarm ManagementProcedures
+Figure 6: Alarm management inNPI process
+5.20.3Requisition
+Several tasks are defined in the control requisition process to provide on each project customer 
+deliverables. 
+The alarm management requires now more attention and specific tasks will have to be created.
+©
+5-20
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 31 =====
+Alarm ManagementProcedures
+Figure 7: Alarm Management requisition process
+The first step described in the above process consists in creating a alarm database specific to the 
+project based on existing and maintained standard databases (described in previous section). The 
+following process describes how to do it:
+©
+5-21
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 32 =====
+Alarm ManagementProcedures
+Figure 8: Project database creation process
+©
+5-22
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 33 =====
+Alarm ManagementValidation
+6.Design Output
+The design output document supporting alarm management will be a rationalization table filled for each 
+MLI. This will then be collected in a database using a defined format with appropriate attribute for each 
+annunciation.
+©
+6-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 34 =====
+Alarm ManagementValidation
+7.Design Verification, Validation and Risk Assessment
+7.1Design verificationand validationprocess
+There are three main steps for this process,each step having a verification and validation phase.
+7.1.1Off line engineering validation
+The off line engineering process for alarm management can be described as follow:
+Figure 9: Offline engineering validation phase
+Toensure quality of the deliverable during the design phase the following checks should be done:
+The percentageof low, medium and high alarm should be checked during final plant simulation.
+The purpose of the statistical analysis is to ensurewe have a Globalplant consistency as well as a full 
+compliance to ISA criteria.
+Collect rationalization table reviewed by the TL of each team.
+For each system collect number of alarm high medium low, alert, diag, event, alarm involved in 
+parent child relationship.
+Analyze and explain differences with average (plant) and ISA target.  If no good explanation 
+rationalization for the system should be reworked.
+Build a global database (collecting all the ratio tables from the plant).
+Compliance with ISA 18-2checks:(with the global database)
+•Percentage distribution of alarms: 
+~80% Low level alarms(LVL_3).
+~15% Medium level alarms(LVL_2).
+©
+7-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 35 =====
+Alarm ManagementValidation
+~5% High level alarms(LVL_1).
+7.1.2Simulation phase validation
+The simulation phase validation process for alarm management can be described as follow:
+Figure 10: Simulation validation phase
+During dry rig/ simulationtestssomefurther criteria will have to be checked during dry rig testsunder 
+normal plant operating conditions:
+•Number of alarm per day: ~150 (average 6 per hours or one every 10 min)
+•Chattering and fleeting alarms should be eliminated.
+•For a given day there should not be more than 5 stale alarms. A stale alarm being an alarm that 
+remains in the alarm state for an extended period of time.
+The criteria already verified  during statistical analysis will have to be rechecked:
+•Percentage distribution of alarms: 
+~80% Low level alarms(LVL_3).
+~15% Medium level alarms(LVL_2).
+~5% High level alarms(LVL_1).
+•Peak annunciated alarms (during alarm or shut down for example) maximum 10 alarm for 10 
+minutes.
+7.2Site & customer phasevalidation
+The site and customer phase validation process for alarm management can be described as follows:
+©
+7-3
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 36 =====
+Alarm ManagementValidation
+Figure 11: Site and customer validation phase
+On site the alarm system should be tested using the statistical tools. This will allow to:
+Have a clear vision of the number of alarm per day/month/…
+This will helptounderstand the value the alarm management is bringing to the plant operation.
+Check the parent child efficiency: how many time a child and parent alarm areactive in the 
+same time?
+Focus effort on the problematic alarms. (Some further investigation could be done trying to 
+minimize them).
+Help for complex phenomenon: while starting and stopping the unit/ plantfor example.
+Identifying the potential nuisance alarms and evaluating against the target number of alarms. 
+Thissite final audit of the alarms will have to be done at the end of commissioningas per guideline 
+ensuring potential site modification comply with alarm management strategyand there is no deviation 
+to the criteria described in section verification.
+ 
+ 
+7.3Technical risk assessment
+•Alarmdesign  verification  is  performed  through  following  the  procedures for  control  system  
+development  as  specified  in  CTLDP002  –Controls  Software  Development Process(including a 
+reference to the checklist of this DP).
+•    Specifically addressing the application software design, all of the outputs defined in Section 6 are  
+required  at  the  Preliminary  Design  Review  (in  draft  form),  and  at  the  Detailed  Design Review 
+(in final form).
+©
+7-4
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 37 =====
+Alarm ManagementChecklists
+8.Design Practice Checklist
+The below checklist ensure all steps have been properly verified.
+GE Proprietary Information
+DP Number: CTLDP310
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y C o m p l y ?
+C = CDR
+D P   P = PDR
+Q u e s t i o n
+P a r a g r a p h   D = DDR
+N o . R e f e r e n c e Y e s N o N A E x p l a i n  ( i f  n o  o r  N A )
+V = DVR
+Are all the alarm identified in the design  PVR= PVR 
+1 documents (CRS, protection matrix, FMEA)?5.3.1P
+(production 
+All questions must be written so that the correct answer is  design 
+Are all the alarms of the application code in line 
+Yes. validation)
+2 with the alarms identified in the documentations?6D
+Are all the attributes of the alarm properly 
+completed (green status in rationalization table) : 
+class, priority, potential cause, parent child 
+3 relationships, …?6D
+Are there time delays and hysteresis for all alarms 
+4 identified?6D
+Have all the software modification of the 
+simulation phase being taken in to account in the 
+5 rationalization table?7.1SimDV
+Are relationship (parent ship) between alarms of 
+6 different system defined (if any)?7.1SimDV
+Have all the chattering alarms identified during 
+7 simulation been removed/ modified?7.1SimDV
+Is the overall proportion of the alarms still in 
+accordance with the ISA requirement? (Low 80% 
+8 medium 15% high 5%)?7.1SimDV
+Have all the relevant modifications of the as-built 
+application code been considered in alarm 
+9 rationalization table?7.2FieldDV
+Is the overall proportion of the alarms still in 
+accordance with the ISA requirement? (Low 80% 
+10 medium 15% high 5%)?7.2FieldDV
+©
+Have all the chattering, noisy and stale alarms 
+11 been removed?7.2FieldDV
+8-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 38 =====
+Alarm ManagementExperience
+9.Experiences and Lessons Learned
+Some lessons learned have been collected based on initial rationalization effort to drive a more 
+consistent approach from the team. Those rules provide additional details and give a more concrete 
+interpretation of the above DP.It was important to have one person responsible for the overall alarm 
+strategy and able to make decisions and drive consistency across the plant. 
+9.1Defining the category of an annunciation
+9.1.1Event:
+Definition:
+•“Event” category should be considered for annunciation linked to a normal operation event. 
+Anything abnormal should be considered as either diagnostic, alert or alarm category.
+Examples:
+•“OFF LINE WATER WASH SELECTED”. This annunciation should be an event because it is 
+done through an operator manual selection and all permissive are met (otherwise another annunciation 
+would appear). This is a normal operation;nothing abnormal happened at this point. It is interesting to 
+have this information as an event because if something happen and an alarm triggers it can help 
+identify at whish step of the water wash the problem occurred.
+9.1.2Diagnostics:
+Definition:
+•The diagnostic is linked to a device, instrument, system or control hardware failure. It has no 
+direct impact on the process. If one of those failure has a direct impact on the process then it should 
+become a process alarm.
+Examples:
+•If for a pressure measurement in a cavity there are 3 fully redundant sensors and one of those 
+sensors is faulty. This should be a diagnostic. Indeed a device is failed. It has no impact on the process 
+because the control will carry on with the 2 remaining sensors without taking any protective action.
+9.1.3ALERT:
+Definition:
+©
+9-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 39 =====
+Alarm ManagementExperience
+Alerts are process alarms that are :
+a.Either not actionable by the operator 
+AND / OR
+b.Aprocess alarm that has no financial, economic and personal impact. But which impact the 
+process
+Examples:
+None actionable alert:
+•The gas turbine tripped due to high spread in exhaust temperature. This is not actionable 
+because the controller already took the automaticaction to trip the unit.
+Actionable alert:
+•“DETERGENT VALVE CLOSED DURING OFF LINE WATER WASH” this alarm is actionable 
+because during off line the unit is not running so maintenance team can act on the valve with on risk to 
+trip the unit. It impactsthe process because it prevents to finish the offline water wash. It is not an alarm 
+because it does not impact the plant operation (it was stoppedfor some time as the washing was 
+foreseen).
+Guidance:
+•Alarms linked to a device failure while unit is running shall be considered as not actionable as 
+we don’t plan to change the sensor online.
+•Alarms on systems or sensors detected during offline test are considered as actionable as 
+sensor or checks can be made with unit offline (this is the interest of offline tests). 
+9.2Filling the rationalization table:
+9.2.1Parent Child
+•Parent -child relationships will be established within a system but also across systems. An 
+example to keep in mind is the link between APU (air process unit providing air to all pneumatic valves 
+of the plant) pressure feedback alarm and the air actuated valves not tracking.
+•When a relationship between 2 alarms is not clear and true in all operating conditions it should 
+not be mentioned.
+•The parent child column should use the signal nameof the other alarm for reference (in the 
+future it is planned to automate the transfer from table to the software).
+©
+9-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 40 =====
+Alarm ManagementExperience
+•For alarms linked to foundation fieldbus device fault the device coupler failure shall be 
+considered as a potential cause for the failure.
+9.2.2Operator guidance
+•Any potential cause of an alarm should have an associated operator action with the same 
+reference number (even if operator action should be the same for 2 different potential causes).
+•For alarms linked to foundation fieldbus devicefault the device coupler failure shall be 
+considered as a potential cause for the failure.
+•For alarms that are latched, make sure that the operator action includes issuing a reset.
+9.2.3Active condition of an alarm
+It is important to well understand the active condition of an annunciation. Indeed it can lead to create 2 
+separate alarms for a similar event because it has not the same impact depending on the active 
+condition.
+The typical example is the sensor faulty:
+•When unit is running we don’t take the risk to change it on line (some areas are not accessible) 
+so the alarm is considered as not actionable.
+•The same fault becomes actionable (potentially higher priority) when plant is stopped because 
+maintenance team can directly work and the priority may behigher as a consequence could for 
+example preventing plant to start. 
+NOTE: For alarms associated with a start inhibit the priority should be established looking at economic 
+impact of not being able to start the unit.
+9.2.4Alarm associated with automatic actions
+•Check the possibility to have an alarm prior to the automatic action so that operator is warned 
+and can decide if he takes preventive actions or continue to run the plant.
+•Ensure the automatic action is in the alarm designation (so that operator directly understands 
+the impact).
+•Ensure that the consequences of the automatic actions are considered for operator actions 
+description.
+NOTE: Automatic actions can be: runback, transfer combustible, NFSD, trip,…
+©
+9-3
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 41 =====
+Alarm ManagementReferences
+10.References
+The main reference for the alarm management is: 
+o ISA 18-2 Norm. Management of Alarm system for the Process Industries, ISBN: 978-1-936007-
+19-6, Licensee=GE Energy/9993942001, June 2009, 82 p.  
+This standard is the more recent and takes into account previous standards: “ During  the  development  
+of  this  standard  every  effort  was  made  to  keep  terminology  and practices consistent with the 
+previous work of these respected organizations and committees”  
+Previous standards being: 
+ASM  ( A bnormal  S ituation  M anagement) & NIST  ( N ational  I nstitue of  S tandards and 
+T echnology) – 
+1994 –  Abnormal situation management  
+EEMUA  ( E ngineering  E quipment and  M aterials  U sers’  A ssociation) –  
+1999 & 2007-  Alarm Systems (publication 191)  
+NAMUR  (User Association of Process Control Technology in Chemical and 
+Pharmaceutical Industries) –  
+2003 -  NA102 Alarm Managment  
+ISA  ( I nternational  S ociety of  A utomation)  - 
+1955 -  Instrument Alarms and Interlocks committee  
+1965 –  ISA-RP18.1 Specifications & Guides for the use of General purpose Annunciators  
+1979 –  ISA-18.1-1979 Annunciator Sequences and Specifications  
+ 
+Code and standard linked to alarm management:   
+o EEMUA 191  
+o API 1167 (applies to pipelines operators)  
+o Draft IEC 62682 Management of alarms for the process industry  
+o NAMUR NA102 for German market. 
+o More Reliable Power through Alarm Management, PAS Report, September 2010, 4 p.  
+o Documentation and Rationalization as a Methodology for the Design of Process Alarm Systems, 
+Normal NarotamManaging Director of PAS Automation Services and BarendEsterhuizenSenior 
+Engineer, Eskom Generation, Safety Control Systems Conference – IDC Technologies, July 2010, 13 
+p.  
+o The Top 10 Worst-Performing Alarm Systems in Industry, PAS Document, November 2007, 8 p.  
+o IRISnGEN’s Alarm Escalation Module Ensures That No Alarm Ever Goes Unnoticed, IRISnGEN’s 
+brochure, 2009, 1 p.  
+o FoxAlert Alarm Manager, an Extensive Collection of Configurable Alarm Displays to Meet Your 
+Process Alarm Requirements, FoxAlert Product Specification, 2005, 12 p.  
+o FATEK View Software Manual Rapid Advanced Version V1.2, FATEK View Manual product, 2007, 137 
+p.  
+o ISA-TR77.60.04 Norm. Fossil Fuel Power Plant HMI — Electronic Screen Displays, Licensee=GE 
+Energy/9993942001, November 2008, Revision 2008, 30 p.  
+©
+10-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 42 =====
+Alarm ManagementReferences
+o IEC 61131 Norm. Programmable Controllers. Licensee=GE Energy/9993942001, June 2003, 8 Parts, 
+852 p.  
+ 
+GE documentation linked to alarm management  
+o Functional Specification for Operator Interface Philosophy, American Electric Power Integrated 
+Gasification Combined Cycle Plant, MLI R005, DWG No 384A8216, No Revision, 2006, 73 p.  
+o Functional Specification for Operator Interface Philosophy, KOUDIET EDDRAOUCH PROJECT 3 x 400 
+MW COMBINED CYCLE POWER PLANT, SONELGAZ, ALGERIA, MLI R005, DWG No 389A2231, Revision 
+D, March 2010, 46 p.  
+o DCS HMI Graphics, Application Guide, GEI–100678C, Revised, August 2008, 84 p.  
+o Alarm Management, No Revision, February 2010, 2 p.  
+o Design Practice HMI Screen Development, Sanatan KAUSHAL, CTLDP 013,   
+o Design Practice Operational Rule Development, Robert LASILLO, CTLDP 015  
+o Design Practice Controls Application Software Development, Matthew MOSLEY, CTLDP002  
+o Design Practice Controls Application Software Coding, Matthew MOSLEY, CTLDP003  
+o  
+o FunctionalSpecification HMI Object and Faceplate Control Philosophy, Robert ARNOLD, 
+hmi_object_faceplate, No Revision, December 2007, 58 p.  
+o Functional Specification for Operator Interface Philosophy, HADJRET EN NOUSS PROJECT, MLI R005, 
+DWG No 238A1067, No Revision, September 2006, 14 p.  
+o Software Application Guide Draft 2, No Revision, May 2008, 24 p.  
+©
+10-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 43 =====
+Alarm ManagementContributors
+11.Contributors
+Contributor Organization Contribution
+Power and Water EPE 
+Christian Solacolu Engineering Consulting  Validator
+Engineer
+Power and Water EP 
+Bryan Sweet Engineering Consulting  Reviewer
+Engineer
+Power and Water EPE 
+Jerome Lefin Engineering Principal  Reviewer
+Engineer
+Power and Water EP 
+Lester Childs Engineering Principal  Reviewer
+Engineer
+Oil and Gas Engineering 
+Pierluigi Meloni Reviewer
+Manager
+Power and Water EP 
+Matt Mosley Engineering Principal  DP Coordinator & Reviewer, interaction with other DP.
+Engineer
+Power and Water EP 
+Team Member-Alarm Philosophy development and 
+Justin Spade Engineering Technical 
+FE50 coordination
+Leader
+Power and Water GPO 
+Team Member-Alarm Philosophy development and 
+Gautam Chatterji Control Engineering 
+implementation in GPO engineering
+Senior Team Leader
+Power and Water GPO  Team Member–Project management for the 
+Mike Franke Project Management  developments of ToolboxST and Alarm Viewer 
+Development capability.
+Power and Water GPO 
+Team Member–Coordination of the discussion for 
+Eric Besson Combined Cycle Europe 
+first site implementation : Bouchain Project
+Lead Engineer
+Power and Water EP 
+Team Member-Contribution to the philosophy and 
+Carl Toth Engineering Steam 
+Implementation in steam turbine application.
+Controls Lead Engineer
+GE Intelligent Platforms  Team Member –ToolboxST development in 
+Rohan Saraswat
+Technical Leader coordination with FE50 and this DP
+GEIntelligent Platforms 
+Controls &  Team Member –Alarm Viewer ISA18-2 enhancement 
+Johnny Downor
+Communication Lead  in coordination with FE50 and this DP
+Software Engineer
+Power and Water EPE 
+Author–Alarm Philosophy creation, development and 
+Benjamin Fricaud Engineering Technical 
+global alarm management coordination
+Leader
+©
+11-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 44 =====
+Alarm ManagementRevisions
+12.Revision History
+Author / Owner /  Sections Changed
+Revision Date Trigger
+Leader
+009/30/2013Benjamin FricaudDP Roadmap
+Description:OriginalIssue 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+111/22/2013Matthew MosleyReconciliationwith DP3XXX
+Description:Added alarm text guidelines (taken from CTLDP003 and modified). Used the term «plant area » in 
+several places to replace «alarm class».Modifiedprioritization matrix.
+206/30/2014Benjamin FricaudVocabularyXXX
+Description: Defined level  numbers to be in line with macro configuration (high level is LVL_1, medium is LVL_2, 
+and Low is LVL_3)
+3
+Description:
+4
+Description:
+5
+Description:
+6
+Description:
+©
+12-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 45 =====
+Alarm ManagementRecommendations
+13.Recommendations
+Here are some further steps to the alarm management global strategy:
+Additionalbenefits could be built based on Statistical analysis.
+Alarm management strategy should remain in line with UX Visualization efforts.
+©
+13-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 46 =====
+Alarm ManagementAppendices
+14.Appendices
+14.1Nomenclature / Keywords
+Parameter  Unit of 
+Paragraph Description
+or Keyword Measure
+Absolute alarm: An alarm generated when the set pointis exceeded. 
+Acknowledge: The operator action that confirms recognition of an alarm.  
+Advanced alarming: A  collection  of  techniques  (e.g.,  state-based  alarming,  and  dynamic  
+prioritization)  that  can help manage alarm rates in specific situations. 
+Alarm: An  audible  and/or  visible  means  of  indicating  to  the  operator  an  equipment  malfunction, 
+process deviation, or abnormal condition requiring a response. 
+Alarm attributes (Alarm parameters): The  settings  for  an  alarm  within  the  process  control  
+system  (e.g.,  alarm  set point,  alarm priority). 
+Alarm class: A  group  of  alarms  with  common  alarm  management  requirements  (e.g.,  testing,  
+training, monitoring, and audit requirements). 
+Alarm flood (Alarm shower): A  condition  during  which  the  alarm  rate  is  greater  than  the  
+operator  can  effectively  manage (e.g., more than 10 alarms per 10 minutes). 
+Alarm group: A set of alarms with common association (e.g., process unit, process area, equipment 
+set, or service). 
+Alarm historian: The long term repository for alarm records. 
+Alarm log: The short term repository for alarm records. 
+Alarm management (Alarm system management): The processes and practices for determining, 
+documenting, designing, operating, monitoring, and maintaining alarm systems.  
+Alarm philosophy: A  document  that  establishes  the  basic  definitions,  principles,  and  processes  
+to  design, implement, andmaintain an alarm system. 
+Alarm priority: The relative importance assigned to an alarm within the alarm system to indicate the 
+urgency of response (e.g., seriousness of consequences and allowable response time). 
+Alarm set point(Alarm limit, Alarm trip point): The threshold value of a process variable or discrete 
+state that triggers the alarm indication. 
+Alarm summary: A display that lists alarms with selected information (e.g., date, time, priority, and 
+alarm type). 
+Alarm type (Alarm condition): A  specific  alarm  on  a  process  measurement  (e.g.,  low  process  
+variable  alarm,  high  process variable alarm, or discrepancy alarm). 
+Alert: An  audible  and/or  visible  means  of  indicating  to  the  operator  an  equipment  or  
+processcondition  that  requires  awareness,  that  is  indicated  separately  from  alarm  indications,  
+and which does not meet the criteria for an alarm. 
+Annunciator: A device or group of devices that call attention to changes in process conditions. 
+©
+14-1
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 47 =====
+Alarm ManagementAppendices
+Chattering alarm: An alarm that repeatedly transitions between the alarm state and the normal state in 
+a short period of time. 
+Classification: The process of separating alarms into classes based on common requirements (e.g., 
+testing, training, monitoring, and auditing requirements). 
+Clear: An alternate description of the state of an alarm that has transitioned to the normal state. 
+Deviation alarm: An  alarm  generated  when  the  difference  between  two  analog  values  exceeds  
+a  limit  (e.g., deviation  between  primary  and  redundant  instruments  or  a  deviation  between  
+process variable and set point). 
+Discrepancy alarm (Mismatch alarm): An alarm generated by error between the comparison of an 
+expected plant or device state to its actual state (e.g., when a motor fails to start after it is commanded 
+to the on state). 
+First-out alarm (First-up alarm): An alarm determined (i.e., by first-out logic) to be the first, in a 
+multiple-alarm scenario. 
+Highly managed alarm: An  alarm  belonging  to  a  class  with  more requirements  than  general  
+alarms  (e.g.,  a  safety alarm). 
+Instrument diagnostic alarm: An alarm generated by a field device to indicate a fault (e.g., sensor 
+failure). 
+Master alarm database: The authorized list of rationalized alarms and associatedattributes.  
+Nuisance alarm: An alarm that annunciates excessively, unnecessarily, or does notreturn to normal 
+after thecorrect response is taken (e.g., chattering, fleeting, or stale alarms). 
+Out-of-service: The state of an alarm during which the alarm indication is suppressed, typically 
+manually, for reasons such as maintenance. 
+Prioritization: The process of assigning a level of operational importance to an alarm. 
+Rate-of-change alarm: An  alarm  generated  when  the  change  in  process  variable per  unit  time,  
+(dPV/dt),  exceeds  a defined limit. 
+Rationalization: The process to review potential alarms using the principles of the alarm philosophy, to 
+select alarms for design, and to document the rationale for each alarm. 
+Safety function alarm: An alarm that indicates a demand on a safety function. 
+Shelve: A mechanism, typically initiated by the operator, to temporarily suppress an alarm. 
+Stale alarm: An alarm that remains in the alarm state for an extended period of time (e.g., 24 hours). 
+Standing alarm: An alarm in an active alarm state (e.g., unack alarm, ack alarm) 
+State-based alarm (Mode-based alarms): An alarm that is automatically modified or suppressed 
+based on process state or conditions. 
+Statistical alarm: An alarm generated basedon statistical processing of a process variable or 
+variables. 
+Suppress: any  mechanism  to  prevent  the  indication  of  the  alarm  to  the  operator  when  the  
+base  alarm condition is present (i.e., shelving, suppressed by design, out-of-service). 
+System diagnostic alarm: An  alarm  generated  by  the  control  system  to  indicate  a  fault  within  
+Acronyms the  system  hardware, software or components (e.g., communication error). 
+Tag (Point): The  unique  identifier  assigned  to  a  process  measurement,calculation,  or  device  
+within  the control system. 
+Ack: Acknowledge or Acknowledged 
+©
+14-2
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 48 =====
+Alarm ManagementAppendices
+ASRS: Alarm System Requirements Specification 
+BPCS: Basic Process Control System 
+cGMP: current Good Manufacturing Practice 
+EEMUA: Engineering Equipment and Materials Users’ Association 
+EPA: Environmental Protection Agency (US government) 
+ERP: Enterprise Resource Planning 
+ESD: Emergency Shutdown System 
+FDA: Food and Drug Administration (US government) 
+FMEA: Failure Mode and Effects Analysis 
+HMA: Highly Managed Alarms 
+HMI: Human-Machine Interface 
+HAZOP: Hazard and Operability Study 
+MES: Manufacturing Execution System 
+MOC: Management of Change 
+OSHA: Occupational Safety and Health Administration (US government)  
+P&ID: Piping (or Process) and Instrumentation Diagram 
+PHA: Process Hazards Analysis 
+RTN: Return to Normal 
+SIF: Safety Instrumented Function 
+SIL: Safety Integrity Level 
+SIS: Safety Instrumented System 
+SRS: Safety Requirements Specification 
+SOP: Standard Operating Procedure 
+OMM: Operation and maintenance manual
+CRS: Control Requirement Specification
+SDS: System Design Standard.
+©
+14-3
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 49 =====
+Alarm ManagementAppendices
+14.2Alarm philosophy and alarm viewer tool.
+To be able to apply this philosophy the alarm viewer tool shall have the associated capability. The 
+following appendix describeshow the different functions are implemented in the tool.
+14.2.1The GEI100620 describing the live columns of an alarm
+Enclosed is an example of alarm list available to operator on a plant. The operator can decide which 
+columns he want to see and in which order.
+Figure 12: Alarm viewer screenshot
+The figure above is only given for reference.
+From GEI100620 the live alarm columns:
+©
+14-4
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 50 =====
+Alarm ManagementAppendices
+Table 3: Alarm parameters
+©
+14-5
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 51 =====
+Alarm ManagementAppendices
+The table above is only given for reference.
+14.2.2The vocabulary discrepancy
+There are discrepanciesbetween vocabulary used in alarm viewer and the ISA18-2 definition.
+I S A  1 8 - 2  T e r m G E  T e r m D e f i n i t i o n
+A  group  of  alarms  with  common  alarm  management  
+requirements  (e.g.,  testing,  training, 
+Alarm Class monitoring, and audit requirements). 
+Plant area
+A set of alarms with common association (e.g., process unit, process 
+area, equipment set, or 
+Alarm Group service). 
+Represents a group of alarm configuration
+parameters used in configuring  an alarm.
+These parameters include:
+•     Active Unacknowledged Alarm
+display color
+•     Active Acknowledged Alarm color
+•     Normal, Unacknowledged Alarm
+Alarm Class display color
+•     Normal, Acknowledged Alarm
+display color
+•     Sound definition
+•     Priority
+•     Alarm symbol
+A variable can only have one alarm class
+N/A assigned.
+The relative importance assigned to an alarm within the alarm system 
+to indicate the urgency 
+One of the parameters  of response (e.g., seriousness of consequences and allowable 
+Alarm Priority of the Alarm Class response time). 
+Represents one of five  types of
+alarms/events managed in the alarm
+system (for example, Process Alarm,
+N/AAlarm Type Events, Holds, SOES, and Diagnostics).
+©
+14-6
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 52 =====
+Alarm ManagementAppendices
+I S A  1 8 - 2  T e r m G E  T e r m D e f i n i t i o n
+An  audible  and/or  visible  means  of  indicating  to  the  operator  an  
+equipment  or  process 
+condition  that  requires  awareness,  that  is  indicated  separately  
+from  alarm  indications,  and 
+which does not meet the criteria for an alarm. 
+In GE SYSTEM:
+Alerts do not have a formal implementation
+in the alarm system.  However, alert
+behavior is accomplished using the Alarm
+Class in conjunction with the Auto Reset
+property when the variable is configured
+AlertAlert for use.
+A device or group of devices that call attention to changes in process 
+AnnunciatorAnnunciator conditions. 
+A mechanism, typically initiated by the operator, to temporarily 
+Shelve Shelve  suppress an alarm.
+The threshold value of a process variable or discrete state that 
+Alarm setpoint value or logical  Alarm setpoint value  triggers the alarm indication. 
+condition or triggering event The triggering event is documented in GE rationalization tables
+operator action operator action The action the operator should take when a specific alarm activate.
+consequence of 
+consequence of inaction or  inaction or incorrect  The potential consequences of an alarmed event if operator does not 
+incorrect action action react.
+A description of the several potential root causes ordered based on 
+N/APotential Cause their probability and checkability
+The operator action that clears an alarm
+from the alarm display when the alarm has
+been Acknowledged and is in the Normal
+ResetReset condition.
+A  text  string  displayed  with  the  alarm  indication  that  provides  
+additional  information  to  the 
+Alarm messageAlarm Description operator (e.g., operator action). 
+A state based alarm is an alarm that is automatically modified or 
+suppressed based on process state or conditions. 
+The alarm condition documented in GE rationalization table define the 
+State-based alarmAlarm Condition process state  or condition where the alarm is not suppressed.
+©
+14-7
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 53 =====
+Alarm ManagementAppendices
+I S A  1 8 - 2  T e r m G E  T e r m D e f i n i t i o n
+A  specific  alarm  on  a  process  measurement  (e.g.,  low  process  
+variable  alarm,  high  process 
+Alarm Type T B D variable alarm, or discrepancy alarm). 
+a)   absolute alarms,  - An alarm generated when the setpoint is exceeded.
+An  alarm  generated  when  the  difference  between  two  analog  
+values  exceeds  a  limit  (e.g., 
+deviation  between  primary  and  redundant  instruments  or  a  
+deviation  between  process 
+b)   deviation alarms, - variable and setpoint). 
+An  alarm  generated  when  the  change  in  process  variable  per  unit  
+c)   rate of change  time,  (dPV/dt),  exceeds  a 
+alarms, - defined limit. 
+An alarm generated by error between the comparison of an expected 
+plant or device state to 
+its actual state (e.g., when a motor fails to start after it is commanded 
+d)   discrepancy alarms, - to the on state). 
+An alarm generated from a calculated value instead of a direct 
+e)   calculated alarms, - process measurement.
+An alarm with limits that depend on the recipe that is currently being 
+f)    recipe-driven alarms, - executed.
+An alarm that is generated when a pattern of digital signals matches a 
+g)   bit-pattern alarms, - predetermined pattern. 
+h)   controller output 
+alarms, -An alarm that is generated by the controller output state
+An  alarm  generated  by  the  control  system  to  indicate  a  fault  
+i)    systems diagnostic  within  the  system  hardware, 
+alarms, - software or components (e.g., communication error). 
+j)    instrument  An alarm generated by a field device to indicate a fault (e.g., sensor 
+diagnostic alarms, - failure). 
+An alarm for which the setpoint can be changed manually by the 
+k)   adjustable alarms, - operator. 
+l)    adaptive alarms,  - An alarm that can adapt to the process conditions
+An alarm that is automatically re-annunciated to the operator under 
+m)  re-alarming alarms, - certain conditions. 
+An alarm generated based on statistical processing of a process 
+n)   statistical alarms, - variable or variables. 
+Table4: GE and ISA vocabulary correpondance
+An alarm determined (i.e., by first-out logic) to be the first, in a multiple-
+o)   first-out alarms, - alarm scenario. 
+An  alarm  generated  when  the  signal  for  a  process  measurement  
+p)   bad measurement  is  outside  the  expected 
+alarms. - range (e.g., 3.8mA for a 4-20mA signal). 
+©
+14-8
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014
+===== PAGE 54 =====
+Alarm ManagementAppendices
+14.2.3The help file (HTML)
+The help file is an HTML file associated to an alarm. It will provide any information to the operator such 
+as the following column of the rationalization table:
+Figure 13: Help file
+©
+14-9
+2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP310          Revision 230June 2014

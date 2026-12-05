@@ -1,0 +1,1247 @@
+
+===== PAGE 1 =====
+GE ENERGY DESIGN PRACTICE 
+RELDP 100
+Safety Integrity Level Analysis Calculation Methodology
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+i
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 2 =====
+Safety Integrity Level Analysis Calculation MethodologyAttributes
+Attributes
+DPT :Safety Integrity Level Analysis Calculation Methodology
+DP N : RELDP 100
+ITLE
+O I D :3/17/2010 
+UMBER
+L R 3/17/2012Revision 1.0
+H RIGINAL  L SSUED  :2-System/SubSystem level ATE
+Strategic Technology Level  T R :Reliability/Safety (STL-I, II, III, IV) / Export Control Sections (Y / N):
+ATEST  EVISION
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T STLE C T STLE
+A)A IINB)T C IIN
+C)L F ,T IIN1.0DPS IIN
+2.0D C IIN3.0R IIN
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+4.0I IIN5.0P IIN
+TTRIBUTES ABLE OF  ONTENTS
+6.0O IIN7.0V ,V ,A R IIN
+8.0C IST OF  IGURES ABLES IIN9.0E ,L L COPE IIN
+DP Leadership Team: 10.0R IIN11.0C IIN
+ESIGN  ONCEPT EQUIREMENTS
+12.0R H IIN13.0R IIN
+NPUTS ROCEDURES
+14.0A IIN
+UTPUTS ERIFY ALIDATE SSESS ISK
+Compliance to EEDI-220 Required
+HECKLISTS XPERIENCE ESSONS  EARNED
+A CE:Meng-Ling Hsiao3/17/2012
+EFERENCES ONTRIBUTORS
+A FM:Eric Kaufman3/17/2012
+EVISION  ISTORY ECOMMENDATIONS
+O GM:Ralph Kirkpatrick
+PPENDICES
+DPA :Scott Sealing 3/17/2012
+DP :Valerie Booden3/17/2012
+Pablo Acevedo
+DPT M :
+Myriam Couchot
+PPROVING 
+EEDR-400-Management of Functional Safety (IEC 61511)
+PPROVING 
+R D P : EEDR-415  -Safety Integrity Level Targeting and Assessment 
+Design Instructions
+RGANIZATIONAL 
+UTHOR
+COORDINATOR
+©2012 GENERAL 
+EAM EMBERS
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+ii
+Uncontrolled when printed or transmitted electronically.
+ELATED  ESIGN  RACTICES
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 3 =====
+Safety Integrity Level Analysis Calculation MethodologyAttributes
+DP Applicability  (Owning Organization  = X, Potential User = U)
+X X X
+GEB GEB GEB
+U U U
+USINESS  OR USINESS  OR USINESS  OR
+A T
+UA E UC COEU
+O
+C &D E S - E S -
+DVANCED  ECHNOLOGY 
+U
+T O E ERO  S NERGY H ONTROLS 
+PERATIONS
+E S -O E S -S
+U EPEE U
+S OMPONENT  EVELOPMENT  S G NERGY  ERVICES  NERGY  ERVICES 
+ESTING  PERATIONS NVIRONMENTAL  ERVICES ARDWARE
+G &IGCC G E
+G T T U U U
+T COE
+NERGY  ERVICES  PTIMIZATION  NERGY  ERVICES  OFTWARE 
+NGINEERING
+H P G .S M E O &G S T U
+ERVICES OLUTIONS  ROUP
+J UO &G CONMECUO &G RCC U
+ASIFICATION  ENERATOR AND  LECTRICAL 
+AS URBINE  ECHNOLOGY
+O &G CCC UO &G PIIO &G G T U
+ECHNOLOGY
+O &G I P UO &G C UPPSD(PPE)U
+YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING IL AS TEAM  URBINE
+P A
+R /S X UR T
+ENBACHER S E IL AS IL AS OMPRESSORS
+S W T CCOE U W S U
+Tollgate Association
+IL AS OMPRESSORS IL AS IL AS AS  URBINE
+S T T UT S UO
+IL AS NDUSTRIAL  LANT IL AS ASE
+H BOP S UH T COEU
+LANT AND  CCESSORIES 
+ELIABILITY  AFETY EPAIR  ECHNOLOGY
+YSTEM  NGINEERING
+OLAR P TG3TG3TG4TG5TG6P IND URBINE  TG6O IND YSTEMS
+XXXXXXX
+TEAM  URBINE  ECHNOLOGY HERMAL  YSTEMS THER
+C YDRO  AND  YSTEMS YDRO  URBINE 
+F R
+P R P
+C P D D
+I R
+RE  D D D V OST  THER
+R C S
+R R R R
+R R
+ORRESPONDING
+ORMAL  EVIEW 
+RODUCT  ISK  RODUCT 
+ONCEPTUAL  RELIMINARY  ETAILED  ESIGN 
+AND  NTRODUCTION AND  EQUISITION OR 
+ESIGN  ESIGN  ESIGN  ALIDATION 
+©2012 GENERAL  EQUIREMENTS  OMMERCIALIZATION  ERVICES
+EVIEW EVIEW EVIEW EVIEW
+ELECTRIC COMPANY
+EVIEWS EVIEWS
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+iii
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 4 =====
+Safety Integrity Level Analysis Calculation MethodologyContents
+Table of Contents
+Attributesii
+List of Figuresvi
+List of Tablesvi
+List of Equationsvi
+1. Scope1-1
+ 
+1.1   Topics Covered by this Design Practice1-1
+1.2   Topics Not Covered by this Design Practice1-1
+1.3   Related Design Practices1-1
+2. Design Concept2-1
+1.4   Acronyms and Definitions1-2
+ 
+2.1   Design Function2-1
+3. Design Requirements and Criteria3-2
+2.2   Design Process2-1
+ 
+3.1   Input Requirements3-2
+3.1.1   Definition of SIFs3-2
+3.1.2   SRS Targets3-2
+3.2   Quantitative Analyses3-2
+3.3   Qualitative Analyses3-2  
+4. Design Input4-1
+3.4   Documentation3-3  
+3.5   Applicable Codes and Standards3-3  
+ 
+4.1   Safety Targets4-1
+4.2   DetailedComponent Data4-1  
+5. Design and Optimization Procedures5-1
+4.3   Component Failure Rates4-1  
+4.4   Proof Test, Diagnostic & Refurbishment Coverage4-2  
+ 
+5.1   Effective Failure Rates5-1
+5.2   Probability of Failure on Demand5-1
+5.2.1   Markov Model (exSILentia Program)5-1
+5.2.2   Simplified Equations5-2
+5.3   Probability of Failure Continuous (PFH)5-2
+5.4   PFD to Dangerous Failure Rate5-3  
+5.5   Mean Time to Fail Spurious5-3  
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+iv
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+avg
+===== PAGE 5 =====
+Safety Integrity Level Analysis Calculation MethodologyContents
+5.6   Optimization5-4  
+5.7   Total System Response Time5-4  
+5.8   Safe Failure Fraction5-5  
+5.9   Qualitative Analysis5-5  
+5.9.1   Gap Assessment5-6  
+5.9.2   Fault Tolerance5-6  
+5.10   Shared SIS Allocations5-6  
+6. Design Output6-7
+7.   Design Verification, Validation and Risk Assessment7-1
+ 
+8. Design Practice Checklist8-1
+7.1   Design Review Process7-1
+9. Field Experiences/Lessons Learned9-1
+ 
+10.References10-1
+ 
+11.Contributors11-1
+12.Revision History12-1
+13.Recommendations13-1
+12.1   Revision History for Template and Content Guide12-1
+14.Appendices14-1
+14.1   Appendix A14-1
+14.2   Appendix B14-3
+14.3   Appendix C14-6
+14.4   Appendix D14-8
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+v
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 6 =====
+Safety Integrity Level Analysis Calculation MethodologyContents
+List of Figures
+Figure 1: Fault Tree Diagram for Effective Failure Rate Calculation Example14-2  
+Figure 2: exSILentia Tool Arrangement14-3  
+Figure 3: Part Group Assembly14-4  
+Figure 4: Device Failure Rate Selection from SERH Database14-4  
+List of Tables
+Figure 5: Device Failure Rate Entry –User Defined14-5  
+Figure 6: Example of SIS General Requirements, page 114-8  
+Figure 7: Example of SIS General Requirements, page 214-9  
+Table 1: Equations for Calculating Average PFD*5-2  
+Table 2: Design Practice Checklist8-1  
+List of Equations
+Table 3: Hardware Safety Integrity: Architectural Constraints on Type A Safety-Related 
+Subsystems (IEC61508)14-6  
+Table 4: Hardware Safety Integrity: Architectural Constraints on Type B Safety-Related 
+Subsystems (IEC 61508)14-6  
+Table 5: Minimum hardware fault tolerance of sensors and final elements and non-
+programmable logic solvers (IEC 61511)14-7  
+Table 6: Summary of Fault Tolerances (Source: Ineris)14-7  
+Equation 1. Frequency of Dangerous Failure per Hour5-3  
+Equation 2. Dangerous Failure Rate from PFD 5-3  
+Equation 3. Mean Time to Fail Spurious for a Component5-3  
+Equation 4. System MTTFS5-4  
+Equation 5. Safe Failure Fraction5-5  
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+vi
+avg
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 7 =====
+Safety Integrity Level Analysis Calculation MethodologyScope
+1.Scope
+1.1Topics Covered by this Design Practice
+This DP describes the methodology used to perform Safety Integrity Level (SIL) assessmentsin 
+accordance with IEC 61511.This DP begins with pre-defined SIL targets, given failure rates for the 
+individual system components, and outlines the analysis methodology to determine numerical results to 
+support SIL compliance.
+The purpose of this DP is to provide the methods for calculating various quantitative and qualitative 
+results in a SIL analysis.  The calculations provided in this DP include: the Probability of Failure on 
+Demand (PFD), the Risk Reduction Factor (RRF),Probability of Failure per Hour (PFH), the Mean Time 
+to FailSpurious (MTTFS), the Safe Failure Fraction (SFF) and corresponding fault tolerance, the total 
+response time of the system, and a qualitative gap assessment.  The tools used to perform these 
+calculations are commercially available.
+This DP also includes the detailed process of calculating effective failure rates for components, such as 
+steam valves.  This process will yield a single effective failure rate that sums up the overall failure 
+probability of a series of related sub-systems and components.
+1.2Topics Not Covered by this Design Practice
+This DP assumes that an Accident Scenario Review (ASR) has already been conducted to determine 
+the necessary Safety Instrumented Functions (SIFs) and that SIL targeting has already been 
+accomplished for each defined SIF;therefore, the SIL targeting procedure is not included in this DP.  
+See EEDR-415for ASR AND SIL Targeting.
+This DP does not include the details of a Failure Modes, Effects, and Diagnostics Analysis (FMEDA),
+which is used to determine relevant component failure modes.  Itassumes the failure rates are 
+previously determined and available for use in the SIL analysis.
+This DP does not discuss the detailed procedure of completing a SIL analysis.  Itis to be used as a 
+guide for calculating numerical values associated with the SIL analysis, but this is not meant to be an 
+all-encompassing procedural outline.  For the complete SIL targeting and analysis procedure, see 
+EEDR-415.  For the overall SIL complianceprocedure, see EEDR-400.
+1.3Related Design Practices
+TheSIL targeting procedure and high-level SIL procedure are outlined in EEDR-415, which supports 
+EEDR-400.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 8 =====
+Safety Integrity Level Analysis Calculation MethodologyScope
+1.4Acronyms and Definitions
+The following acronyms and definitions may be defined in EEDR-400 and EEDR-415.  They are 
+repeated here for convenience.  In case of conflict between this DP and the Energy level 
+documentation, EEDR-400 and EEDR-415will take precedence.  
+Acceptable Risk Threshold
+Level of personnel safety risk determined by the business in incidents/hour
+ASR –Accident Scenario Review
+Numerical risk assessment to perform a layer ofprotection analysis and SIL targeting.  The ASR 
+process involves evaluatingscenarios by which personnel may be injured and identifies layers 
+of protection to mitigate risk to personnel.
+Continuous Mode
+Where in the event of a dangerous failure of the safety instrumented function a potential hazard 
+will occur without further failure unless action is taken to prevent it
+Dangerous Failure
+Failure thathas the potential to put the system in a hazardous or fail-to-function state.
+Dangerous Undetected Failure
+Failure thathas the potential to put system in a hazardous or fail-to-function state and is
+undetected by diagnostics or testing.
+DiagnosticTest
+Automatic Periodic test performed during normal operation to detect failures in a safety-related 
+system so that, if necessary, the system can be restored as close as practical to the new
+condition(online check, Partial stroke test, etc.)
+DP –Design Practice
+DRB –Design Record Book
+Controlled document retention systemin accordance with ISO standards.
+Effective Failure Rate
+Failure rate derived from acombination of multiple sub-systems and represented as asingle 
+entity.
+exida ®
+Third-party certification agency
+FMEDA –Failure Mode,Effects, andDiagnostic Analysis
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-2
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 9 =====
+Safety Integrity Level Analysis Calculation MethodologyScope
+Procedure to evaluate a component or system by failure mode, based on the detectability of a 
+failure, frequency of occurrence, and resulting outcome as either safe or dangerous.  Totaling
+therates of the individual failure modes yields the component or system safe and dangerous 
+failure rates.
+Fault Tolerance
+Ability of a functional unit to continue to perform a required function in the presence of faults or 
+errors.
+High Demand 
+Where the frequency of demands for operation made on a safety-related system isgreater than 
+once per year or greater than twice the proof test interval
+IEC –International Electrotechnical Commission
+Low Demand Mode
+Where the frequency of demands for operation made on a safety-related system is no greater 
+than once per year orno greater than twice the proof test interval
+MTTFS –Mean Time to Fail Spurious
+Mode of Operation
+Way in which a safety-related system is intended to be used, with respect to the frequency of 
+demands made upon it, which may be eitherLow Demand Mode (PFD ) or High 
+Demand/Continuous Mode (PFH).
+MooN
+Instrumented system, or part thereof, made up of “N” independent channels,which are so 
+connected, that “M” channels(or paths) are sufficient to perform the safety instrumented 
+function.  
+PFD –Probability of Failure on Demand
+The likelihood that the system will fail when a demand of the function is requestedat any point 
+in time.  Commonly referredto as the probability of failure.
+PFD –Average Probability of Failure on Demand
+The average likelihood that the system will fail when a demand of the function is requested.  
+Determined by integrating the PFD(t) over the refurbishment period, divided by the 
+refurbishment period.  Approximation yields PFD ~PFD/2
+avg
+PFH –Probability of Failures per Hour (for High and Continuous Demand functions)
+Equivalent to the dangerous failure rate
+PSE–Product Safety Engineering
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-3
+Uncontrolled when printed or transmitted electronically.
+avg
+RELDP 100               Revision 1.0               17 March 2012
+avg
+===== PAGE 10 =====
+Safety Integrity Level Analysis Calculation MethodologyScope
+Proof Test
+Periodic test performed to detect failures in a safety-related system so that, if necessary, the 
+system can be restored to an “as new” condition or as close as practical to this condition.
+The objective of a proof test is to test for any failures that are not revealed during normal 
+operation, i.e. any failures that are not detected by automatic diagnostics. 
+Redundancy
+Use of multiple elementsor systems to perform the same function; redundancy can be 
+implemented by identical elements or by diverse elements.
+Refurbishment Interval
+Scheduled replacement or renewal to“as good as new”condition based on the more restrictive 
+component useful life or the needed interval to satisfy the RRF requirement.
+RRF –Risk Reduction Factor (for Low Demand functions)
+Necessary risk reduction required to ensure the risk is reduced to a tolerable levelequivalent to 
+1/PFD .
+Safe Failure
+Failure thatdoes not have the potential to put the safety-related system in a hazardousstate
+SERH –Safety Equipment Reliability Handbook
+IEC 61511accepted failure rate database published by exida
+SFF –Safe Failure Fraction
+Fraction of the overall random hardware failure rate of a device that results in either a safe 
+failure or a detected dangerous failurethat is mitigated in a timely fashion.
+SIF –Safety Instrumented Function avg
+Safety function with a specified safety integrity level thatis necessary to achieve functional 
+safetywith sensors,logic solvers and final elements
+SIL –Safety Integrity Level
+Discrete level (from onetofour) for specifying the safety integrity requirements of the safety 
+instrumentedfunctions to be allocated to the safety instrumented system.  SIL level 4 has the 
+highest level of safety integrity; SIL level 1 has the lowest.
+SIL Targeting
+®
+Process of identifying the necessary Safety Instrumented Function Risk Reduction Factorbased 
+onfrequency of hazard, layers of protection, and the acceptable risk threshold.This is also 
+called SIL allocation
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-4
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 11 =====
+Safety Integrity Level Analysis Calculation MethodologyScope
+SIS –Safety Instrumented System
+Instrumented system used to implement one or more Safety Instrumented Functions.  A SIS is 
+composedof any combination of sensor(s), logic solver(s), and final element(s).
+SRS –Safety Requirements Specification 
+Specification that contains the safety integrity requirements of the safety instrumented functions 
+that have to be performed by the safety instrumented system(s).
+TUV –Technischer Überwachungs-Verein (Technical Inspection Association)
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-5
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 12 =====
+Safety Integrity Level Analysis Calculation MethodologyRequirements
+2.Design Concept
+2.1Design Function
+SIL complianceensures that aproduct is aligned with international safety standards IEC 61508and
+IEC 61511.This DP details theanalysisnecessary to support SILassessment.  The results from this DP 
+roll in toEEDR-415, which gives instructions on SIL targeting and assessments.  EEDR-415rolls in to
+the Management of Functional Safety procedure, EEDR-400. 
+2.2Design Process
+This design practice gives details on performing the SIL analysis calculations, as required in EEDR-
+415.In general, component and system inputs are utilized to determine the quantitative and qualitative 
+results of a safety function.  The quantitative results include the achieved RRF, system response time, 
+Safe Failure Fraction, and spurious trip rate.  The qualitative results include the IEC 61511 gap analysis 
+and system fault tolerance.  The resulting outputs are then compared to the system requirement to 
+determine compliance to IEC 61511.  If the results do not adequately satisfy these requirements, then 
+this design practice can be used to analyze alternative designs.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+2-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 13 =====
+Safety Integrity Level Analysis Calculation MethodologyRequirements
+3.Design Requirements and Criteria
+3.1Input Requirements
+Section 4 details the necessary inputs to perform the SIL analysis.  These include proper definition of 
+the SIF, safety targets(SRS),andcomponent design details.These details are required to satisfy 
+IEC61511.Pay attention to the mode of operation, because the sensors used to activate or deactivate 
+the SIF have to be involved in the assessment.
+3.1.1Definition of SIFs
+SIFs shall be targeted based on risk and defined through the ASR process.  The definition of the SIF
+shall include the hazard, operating mode, safe state of the system, and reliability requirements.  This 
+information is contained in a Safety Requirements Specification (SRS) found in the SAFER database.
+3.1.2SRS Targets
+The SRS provides the SIL, RRF or PFH tobe achieved, the mode of operation of the SIF, and the 
+maximum rate of spurious trips. 
+3.2Quantitative Analyses
+The quantitative analysis verifies that the three targets established in the SRS are fulfilled:
+Probability of dangerous failure on Demand (PFD)or Probability of Failure per hour (PFH)
+System response time
+Spurious trip rate (MTTFS)
+Leverage a previous analysis of a similar system when possible, and modify it with appropriate 
+changes. The same components are often used for similar systems, so failure rates and component 
+data can often be reused. Any change in inputs needs to be verified through SIL analysis.
+3.3Qualitative Analyses
+Thequantitative analysis allows verification ofthe design tofulfil the IEC61511 requirements in terms
+of:
+Safe failure fraction (SFF)
+Fault Tolerance
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+3-2
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 14 =====
+Safety Integrity Level Analysis Calculation MethodologyRequirements
+3.4Documentation
+To avoid uncontrolled changes to the safety system and its functions, proper revision control of 
+documentation is necessary to satisfy IEC61511.  The necessary documentation resulting from this 
+design practice shall include the analysis files for performing the calculations, reference sources to all 
+input information, and proper storage of the results.Store documentation per PWQMS 4.2.4.Only the 
+finalrevisions of the analysis files are to be stored with the documentation for a project.
+3.5Applicable Codes and Standards
+A SIL assessment is conducted to ensure that a product meets all of the criteria required in the SRS 
+and in IEC61508 and IEC 61511, international safety standards for components and systems.  Section 
+11 is the primary section of IEC 61511that is relevant to this design practice.The remainder of the IEC 
+61511 specificationiscovered by other documents,such as EEDP-400,EEDR-415.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+3-3
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 15 =====
+Safety Integrity Level Analysis Calculation MethodologyInputs
+4.Design Input
+4.1Safety Targets
+The safety targets are defined based on the frequency of demand of the SIFand other layers of 
+protection present to mitigate the hazard.For demand mode SIFs,the target is represented as a risk 
+reduction factor (RRF),and for continuous mode SIFs,the target is represented as a probability of 
+dangerous failure per hour (PFH).  Each low demand SIF hasan associated RRF target that needs to
+beachievedin order to meet the quantitative SIL compliancerequirement.  The RRF targets are 
+determined based on EEDR-415as a constant reduction factor,needed to meet the safety standards of 
+IEC 61511.  The RRF isthe expected number of times the safety system can be implemented with only 
+one failure.  A greater target indicates a need for greater safety protection, while a greater achieved 
+RRFindicatesa high reliability system.  The SIL analysis is to support the design in meeting the SIL 
+targets.  The RRF targets are also listed in the SRS file for each SIF, which are located in the SAFER 
+database.  In a similarmanner, the high or continuous demand SIFs have an associated PFH target 
+insteadof the RRF target.
+4.2Detailed Component Data
+Design engineers provide details for each of the components in the system, including:
+Device Tag Numbers
+Functional specificationsprescribing details such as response time and useful life requirements
+Customer and GE schematics, P&IDs,and layout drawings
+Relevant FMEAs
+Available or possible Proof Test proceduresand diagnostic testing 
+Refurbishment procedures
+Mean Repair Time and Mean Restore Time
+Business or manufacturer required Proof Test Interval and Refurbishment Interval
+Alibrary of available proof tests,online checks,and their associated high-level procedure including 
+prerequisites,is available with their coverage. 
+4.3Component Failure Rates
+Failure rate data must be compiled for each component in the safety system.  The failure rates are
+determined with the following priority:
+1.FMEDA results for an actual GE part
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+4-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 16 =====
+Safety Integrity Level Analysis Calculation MethodologyInputs
+2.exida /TUV certified component publication reports
+3.Safety Equipment Reliability Handbook (SERH) published by exida ®
+4.Other databases (use must be justified)
+®
+In order to make sure a similar component has the same failure rate taken for calculation, the failure 
+rates used are stored in DRBREL-37428, SIL Assessment Templates.
+4.4Proof Test,Diagnostic &Refurbishment Coverage
+Coverage is the percentage of the undetected failure rate addressed by the test compared to the global 
+undetected failure rate. It shouldbe determined using the followingpriority:
+-TUV/exida certificate
+-Data provided by FMEDA 
+-Safety Equipment Reliability Handbook (SERH) published by exida
+Per industry practice,the refurbishment coverage is setto 100%.
+Online checkscan be proposed to improve the diagnostics, for example demonstrated operational 
+characteristics from a vibration sensor. In that case, the FMEDA will be used to evaluate the coverage. 
+®
+®
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+4-2
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 17 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+5.Design and Optimization Procedures
+5.1Effective Failure Rates
+In order to perform a SIL analysis, the failure rates of all of the components in the safety system must 
+be known.  Several of the components are actually assemblies of multiple sub-components.  For 
+example, a steam valve is comprised of the actual valve parts, a cartridge dump valve, and an actuator 
+to control the motion.
+An effective failure rate should be calculated for the assembly components to account for all testing and 
+refurbishments, by performing an analysis on the sub-component individual failure rates.  Currently, this 
+is performed manually using a combination of the exSILentia software tool and simplified equations.
+5.2Probability of Failure on Demand
+An analysis is conducted using the failure rates and configuration of the lowest-level components.  The
+exSILentia software will output a PFD .  This is the probability of failure on demand for the entire 
+system of sub-components.  The PFD can then be converted to a new dangerous failure rate. This 
+process is reiterated for several different assembly levels (sub-component, component, sub-system, 
+system, etc.) to find the overall effective failure rate of the desired assembly.  An example using a 
+steam valve assembly is demonstrated in Appendix A.  The interval between tests should be 
+maximized to minimize customer downtime, while still achieving the required risk reduction.  Further 
+details on optimization can be found in Section 5.9.
+Several different analysis methods can be used to calculate the average probability of failure on 
+demand (PFD ).  The approved methods are detailed in the following sections.
+5.2.1Markov Model (exSILentia Program)
+The exSILentia software program created by exida is the preferred method to calculate PFD values. 
+Other tools based on the Markov model can also be used;however,the exSILentia software has been 
+avg
+certified by TUV and also contains the SERH failure rate database.This analysis tool uses a Markov 
+Model to perform complex calculations.  A Markov model looks at a sequence of events and analyzes  avg
+the tendency of one event following another, and then continues the process again by generating a new 
+sequence of random but related events similar to the original.  The Markov model assumes that the 
+future is independent of the past given the present.  This means that the likelihood of a failure in the 
+future is only dependent on the current state of the system, and is not based on the performance of the 
+system in the past.
+The benefits of a Markov model are that it can be used to analyze very complex sequences of events.  
+Performing these complex calculations by hand would be lengthy and cumbersome, but the exSILentia 
+software is capable of quickly and easily executing this analysis with accuracy.  The software only 
+requires the user to input the individual component failure rates and the necessary testing and 
+maintenance details and the program will do the rest.  The simplicity of operation and the accuracy of 
+the Markov analysis make the exSILentia tool the preferred method for calculating failure probabilities.  
+avg
+An exSILentia user’s manualcan be obtainedfrom exida .
+®
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+®
+===== PAGE 18 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+An example of the exSILentia tool arrangement, part group assembly and failure rate properties are 
+shown in Appendix B.  The resulting equations from the Markov model analysis without diagnostic or 
+proof testing are shown in the second column of Table 1.
+5.2.2Simplified Equations
+Another method of determining the PFD is to use simplified equations to approximate the results with 
+hand calculations.  These equations are used for performing the effective failure rate calculations and 
+can also be used as a check to verify the exSILentia results.  These equations are not as accurate a 
+method as using the Markov model approach with the exSILentia software, but are generally quicker.
+The Markov model is the preferred method.The downsidefor using simplified equationsis that the 
+errors are generally on the conservative side, potentially leading to increased life cycle costs based on 
+testing intervals and design configurations.  Complex equations are defined for many possible 
+avg
+component configurations (i.e. 1oo1, 2oo3, etc.) based on classical methods like the Markov model.  
+These equations usually require the aid of a computer program to perform the complicated analysis 
+calculations.  However, simplified estimates of these equations can be written to quickly and easily 
+compute the PFD values, which providegood enough results for a rough analysis.
+Table 1 shows a list of possible component configurations and the accompanying equations that can be 
+used to find both the PFD exact solution and the simplified estimate.  Notethat the only inputs required 
+are the undetected dangerous failure rate ( ) and the time period before inspection and repair (T), and 
+do not account for diagnostic or proof testing.  These equations are to be used for identical components 
+only; it is assumed that the failure rates between components are the same.
+Table1: Equations for Calculating Average PFD*
+PFDavg Exact Solution by Classical Methods and Markov Models for Case of Undetected  Simplified 
+Configuration
+Failures Equations
+1oo1 1 + (1/ T) [exp(- T) -1]  T/2
+1oo2 1 + (2/ T) [exp(- T) -1] – (1/2 T) [exp(-2 T) -1] ( T) /3
+2oo2 1 + (1/2 T) [exp(-2 T) -1]  T
+1oo3 1 + (3/ T) [exp(- T) -1] – (3/2 T) [exp(-2 T) -1] + (1/3 T) [exp(-3 T) -1] ( T) /4
+5.3Probability of Failure Continuous (PFH) * Bukowski, Julia V.  A Comparison of Techniques for Computing PFD Average . IEEE 0-7803-8824-0. 2005.
+2oo3 1 + (3/2 T) [exp(-2 T) -1] – (2/3 T) [exp(-3 T) -1] ( T)
+If a SIF is operating in the continuous mode, the target is expressed in terms of frequency of a  3oo3 1 + (1/3 T) [exp(-3 T) -1] 3 T/2
+dangerous failure per hour(PFH).  The required frequency of dangerous failures per hour is determined 
+1oo4 1 + (4/ T) [exp(- T) -1] – (3/ T) [exp(-2 T) -1] + (4/3 T) [exp(-3 T) -1] – (1/4 T) [exp(-4 T) -1] ( T) /5
+by considering the risk (in terms of hazard rate) caused by failure of the SIF,alongwiththe failure rate 
+2oo4 1 + (3/ T) [exp(-2 T) -1] – (8/3 T) [exp(-3 T) -1] + (3/4 T) [exp(-4 T) -1] ( T)
+of other equipment that leads to the same risk.
+3oo4 1 + (4/3 T) [exp(-3 T) -1] – (3/4 T) [exp(-4 T) -1]2( T)
+4oo4 1 + (1/4 T) [exp(-4 T) -1]2 T
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-2
+Uncontrolled when printed or transmitted electronically.
+2
+3
+2
+RELDP 100               Revision 1.0               17 March 2012
+4
+3
+2
+===== PAGE 19 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+When the system is made of components completely and quickly repairable with constant failure and 
+repair rates (e.g. dangerous detectedfailures), the equation for PFH becomes:
+Equation 1:Frequencyof Dangerous Failure per Hour
+1
+=
+PFH is an output of exSILentia.
+5.4PFD to Dangerous Failure Rate
+The PFD can be computed using either of the aforementioned methods.  Once the PFD is known, 
+the dangerous failure rate can be calculated using the refurbishment interval of the component.  The 
+formula to perform this calculation is provided in the equation below.  Note that the refurbishment 
+interval is typically given in yearsand failure rate in failures per hour.  Refurbishment intervals that are 
+not in hours will need a conversion factor applied.
+PFD 2
+Equation 2:Dangerous Failure Rate from PFD
+Refurbishm ent  Rate
+avg
+avg avg
+5.5Mean Time to Fail Spurious
+A spurious failure occurs when the unit trips or is shut down with no safety hazardpresent.  In other 
+words, the safety system shuts down the unit when it doesn’t need to.  This prevents excessive 
+spurious trips, which may lead the operator to ignore or disable the alarms.  
+The Mean Time toFail Spurious (MTTFS) is calculated for each of the individual components 
+automatically in the exSILentia software, but it can also be calculated by hand.  Two types of failures 
+can lead to a spurious trip: safe undetected ( ) and safe detected ( ).  The spurious trip rate, or the 
+MTTFS, is calculated by taking the inverse of the total safe failure rate, as shown in Equation 3below. 
+Since MTTFS is generally documented in years, the factor of 8760 is included to convert the failure  avg
+rates from hours to years.
+avg
+Equation 3:Mean Time to Fail Spurious for a Component
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-3
+Uncontrolled when printed or transmitted electronically.
+SU SD
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 20 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+1
+MTTFS
+8760
+= safe detected failure rate (failures/hour)
+SD SU
+= safe undetected failure rate (failures/hour)
+MTTFS = Mean Time to Fail Spurious (years to fail)
+SD
+The total MTTFS for each SIF is calculated by performing a roll up of the individual component values.    
+SU
+The system MTTFS is calculated by adding the inverse of the MTTFS for each component in the SIF 
+(see Equation 4).  This yields the value of the MTTFS for the SIF, which takes all of the components 
+into account.
+Equation 4:System MTTFS
+1 1 1 1
+...
+MTTFS MTTFS MTTFS MTTFS
+5.6Optimization
+The proof tests and refurbishment interval are an outcome of the calculation. The objective is to 
+achieve the target minus10%. If the refurbishment or the proof test cannot be performed online, these 
+intervals should be consistent with the maintenance outage intervals of the frame, in accordance with 
+the RRF.  Several maintenance plans can fulfil the target; a trade-off may be necessary between 
+refurbishment intervals and proof tests intervals.
+Optimize all parameters in the sections above by iteration of each SIF model to minimize the risk 
+reduction factor that will still achieve the required SIL target. For each iteration, ensure that test and 
+refurbishment intervals for each component are transferred to the same components in all of the SIF 
+models. The goal is to reduce lifecycle costs by providing the customer with the longest proof test and 
+refurbishment intervals that meets the target risk reduction factor.Work with design owners, Product 
+system 1 2 n
+Safety, and program managers as needed during this process.
+5.7Total System Response Time
+The total system response time is the time it takes for the safety system to reach a safe state once it 
+has detected an unsafe event (such as an overspeed or vibration condition).  The overall response time 
+includes the individual response times for all of the components involved.  Therefore, the system 
+response time will be unique for each SIF because they each incorporate different sensor components.  
+For example, the overspeed system response time will be the sum of the response times for the 
+magnetic speed sensors, the logic controller, and the final elementsto achieve a safe state.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-4
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 21 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+In order to calculate the response time of the system, the response times must be known for each of 
+the components.  Each component’s functional specification should contain a response time or a range 
+of acceptable response times.  The maximum response time should be used for this calculation 
+because it will provide the most extreme result.  The goal of this calculation is to determine the 
+maximum time it will take for the system to reach a safe state based on the current configuration.
+It is important to understand the sequence of events that must take place in order to bring the system to 
+a safe state.  The majority of components will be operated in a set sequence, where one component 
+will not be triggered until the preceding event is finished.  This is not always the casethough, and some 
+components will operate simultaneously.  In this situation, the component with the longest response 
+time is the only component included in the system response (assuming all of the components were 
+triggered at the same time).  For example, in the event that a steam turbine needs to be shut down, the 
+main valves, intermediate valves, and admission valves must all be closed to isolate steam flow.  All of 
+these valves will be triggered simultaneously by the same mechanism, butthe admission control valve 
+takes the longest to close so this is the only valve that needs to be considered for the overall system 
+response.
+The result of the achieved response time needs to be within the safety requirements stated in the SRS.  
+This value is to represent the maximum time a hazardouscondition can exist without exceeding the 
+acceptable risk thresholdas defined in the ASR.
+5.8Safe Failure Fraction
+The safe failure fraction (SFF) is defined as the percent of failures that do not result in adangerous 
+situation.  The “safe” failures in the SFF are comprised of the total safe failures (detected and 
+undetected), the residual failures that have no effect, and the detectable dangerous failures( ).  The 
+unsafe failures are represented by the dangerous undetected failures( ).  The dangerous detected 
+failures are included because it is assumed that they can be discovered in time to alleviate the threat of 
+danger.  Another way of stating this equation is the probability that the failure is not dangerous and 
+undetectable.  The formula for the SFF is shown in Equation 5.
+SFF 1 100
+Equation 5:Safe Failure Fraction
+The SFF is used to determine the necessary fault tolerance for the component.  In Section 5.9.2, the 
+relation between SFF and fault tolerance is detailed, with a higher SFF resulting in a lower fault 
+tolerance requirement.
+DD
+5.9Qualitative Analysis
+DU
+Several analyses need to be conducted that are not computational, but qualitative in nature.  These 
+include the gap analysis and the fault tolerance check, described below in further detail.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-5
+Uncontrolled when printed or transmitted electronically.
+DU
+DD DU SD SU
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 22 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+5.9.1Gap Assessment
+A gap assessment is a qualitative analysis of the SIL processused toverify that all aspects of the IEC 
+61511 requirements have been satisfied.  The gap assessment is also used as a checklist during the 
+SIL certification audit as proof that the appropriate SIL procedure was followed to ensure compliance 
+with IEC61511.This assessment is conducted by the SIL Compliance Leader, the third party, or used 
+as an internal audit.
+5.9.2Fault Tolerance
+Fault tolerance is synonymous with redundancy in the system.  The fault tolerance is the number of 
+redundant components that can fail without having a failure to the system as a whole.  For example, if a 
+sensor has a 1oo2 configuration, the fault tolerance would be one because one of the sensors can fail 
+and the system will still maintain performance.  The reverse is also true; in other words, if a system has 
+a fault tolerance equal to 2, the components must have at least a 1oo3 configuration with a minimum of 
+one component functioning properly to not have a system failure.For multiple redundancies, the 
+procedure outlined in IEC 61511-2, can identify the fault tolerance requiredusing SFF when available.In
+case of programmable sensors, the hardware fault tolerance requirements are provided by IEC 61508 
+(see Appendix C).
+5.10Shared SIS Allocations
+If a SIS contains components from both GE and the partner/customer, a budget will be provided for 
+their portion of the SIS.
+PFD customer portion = PFD SIF –PFD GE portion
+PFH customer portion = PFH SIF –PFH GE portion
+Best practiceisto reduce the customer scope by an additional 5% for safety margin.  The component 
+fault tolerance and failure rates should also be considered when specifying customer requirements.
+avg avg avg
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-6
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 23 =====
+Safety Integrity Level Analysis Calculation MethodologyOutputs
+6.Design Output
+Document the finalrevision ofthe following items per PWQMS 4.2.4:
+Assumptions and inputs
+Optimized SIF achieved results (RRF/PFH and MTTFS)
+Customer SIL Assessment Drawings, consisting of the following:
+o SIF List
+o SIS General Requirements (see Appendix D)
+o SIF S&R Summary for each SIF
+o Final Functional Block Diagram for each SIF
+o Component Requirements Summary
+o Testing Requirements Summary
+exSILentia analysis file and any supporting effective calculation files (e.g. excel)
+Design changes implemented to achieve SIL targets
+SIF system response time capability results and calculation details
+Qualitative/Gap Assessment
+DP Checklist
+PFD /PFHbudget for the customer, when applicable
+SRS Summary for each SIF, as required
+avg
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+6-7
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 24 =====
+Safety Integrity Level Analysis Calculation MethodologyConcepts
+7.Design Verification, Validation and Risk Assessment
+7.1Design Review Process
+Design reviews are inaccordance with PW-120.  Additional guidance for performing Safety Functional 
+Assessments,as well as the design review deliverables, is stated in EEDR-415.
+Any new SIF or new assessment shall be validated during a design review presenting the calculation 
+assumptions, the target and the margin. 
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+7-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 25 =====
+Safety Integrity Level Analysis Calculation MethodologyChecklists
+8.Design Practice Checklist
+The following checklist provides a list of significant items established in this design practice.
+Table2: Design Practice Checklist
+Comply?
+DP 
+Question                                                                   
+Paragraph 
+Have all inputs been provided?3.1,4.1,
+No. Reference YesNoNA  Explain (if no or NA)
+1 4.2,4.3,
+4.4
+     Put an X in the 
+Has the assessment been 
+appropriate box
+2 performed using the appropriate  All questions must be written so that the correct  5.2.1
+tools? answer is Yes.
+    
+Has the data source requirement 
+3 4.3
+been satisfied?
+Has the system response time been 
+4 3.2,5.7     
+calculated?
+5Has the MTTFSbeen calculated?3.3,5.5
+    
+Has the SFF been determined for 
+6 3.3,5.8
+each component?
+    
+Has each component fault tolerance 
+3.3,5.8,
+7 been determined based on SIL level      
+5.9.2
+and SFF?
+Was 100% refurbishment coverage 
+8 4.4     
+used?
+Has the time between system  tests 
+been optimized for maximum 
+    
+9 interval while still achieving the  5.2
+necessary Risk Reduction Factor?
+Has the Gap Assessment been      
+10 5.9.1
+performed?
+11Have the results been reviewed?7.1
+Have all inputs and effective  3.1,3.2,
+calculations been documented in a  5.1,5.2,     
+12
+controlled database? 5.3,5.4,
+  
+5.5,5.7
+Have the outputs been documented 
+13 3.4,6
+in a controlled database?
+    
+    
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+8-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 26 =====
+Safety Integrity Level Analysis Calculation MethodologyExperience
+9.Field Experiences/Lessons Learned
+Leverage as much as possible from previous analyses and pre-existing work.
+o If possible, it is highly recommended to begin with a completed analysis from a similar 
+system and modify the analysis with the appropriate changes.
+o The same components are often used for similar systems, so the failure rates and 
+component data can usually be leveraged.  Verification needs to be performed on 
+different designs to confirm failure rates and modes remain the same.
+Keep all revisions of the analysis and accompanying tracking file so that changes can be 
+followed from one version to the next.
+o Increment the revisions starting with Rev01 and increasethe number with each new 
+version.
+Work with the design owners, Product Safety, and the program manager as necessary to meet 
+the targets and optimize the results.
+o Several iterations of the process may be needed to meet the SIL targets.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+9-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 27 =====
+Safety Integrity Level Analysis Calculation MethodologyReferences
+10.References
+1.PW-120–Technical Review Instructions
+2.PWQMS 4.2.4 –Record Control
+3.PWQMS 6.2.3–Controlled Titles
+4.EEDR-415–Safety Integrity Level Targeting and Assessment
+5.EEDR-400–Management of Functional Safety
+6.CEO-WI-010 System Safety Review Process
+7.CEO-WI-051 System Safety Risk Evaluation
+8.IEC61508 Functional Safety of Electrical / Electronic / Programmable Electronic Safety-Related 
+Systems
+9.IEC61511 Functional Safety –Safety Instrumented Systems For The Process Industry Sector
+10.PW-180 Design for Reliability Instructions
+11.Bukowski, Julia V.  A Comparison of Techniques for Computing PFD Average . IEEE 0-7803-
+8824-0.2005.
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+10-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 28 =====
+Safety Integrity Level Analysis Calculation MethodologyContributors
+11.Contributors
+Contributor Organization Contribution
+Scott SealingProduct Safety & Life Cycle Reliability Eng.Author
+Pablo AcevedoTechnical Risk and Human Factors Eng.Co-Author
+Myriam CouchotPrincipal Eng, ComplianceCo-Author
+Sarah ClevelandTechnical Risk and Human Factors Eng.Co-Author
+Jessica BrownProduct Safety Eng.Co-Author
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+11-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 29 =====
+Safety Integrity Level Analysis Calculation MethodologyRevisions
+12.Revision History
+12.1Revision History for Template and Content Guide
+Author / Owner /  Sections Changed
+Revision Date Trigger
+Leader
+New DP for SIL 
+03/17/2010Scott Sealing XXXXXXXXXXXXXX
+Calculations
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Description: Initial design practice to outline detailed SIL calculations and analyses
+13/17/2012Scott SealingScheduled RevisionXXXXX
+Description: Scheduled review & re-issue
+2Pablo AcevedoScheduled RevisionXXXXXXXXXXXX
+Description:  Moved examples and Fault Tolerance tables to appendix; added sections for design  optimization, 
+PFH, and shared SIS allocation; updated definitions and acronyms to be consistent with IEC standards; 
+removed specific design review requirements;added example of SIS General Requirements document;worked 
+lesson’s learned into body of document; general updatesbased on process refinement over the last three years
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+12-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 30 =====
+Safety Integrity Level Analysis Calculation MethodologyRecommendations
+13.Recommendations
+It is recommendedthat detailed closed form equations should be included for improved verification of 
+model results.As opposed tothe simplified equations in Section 5.2.2, these should take into account 
+the diagnostic and proof testing. 
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 31 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+14.Appendices
+14.1Appendix A
+Example of finding the Effective Failure Rate for an assembly:
+A steam valve assembly consists of a control valve and a stop valve connected in series.  However, 
+these valves actually share several common parts (such as the housing), which could result in failure to 
+both simultaneously.  Therefore, a rollup of the components must be done in the manner described 
+above.  The fault tree diagram is shown in Figure 1(Appendix B), which rolls up the sub-component 
+failure rates to that of the sub-system effective failure rate. 
+Both the control valve and stop valve are comprised of lower level components, including an actuator, a 
+cartridge dump valve, and the actual valve parts.  The failure rates for these three sub-components can 
+be identified using sources detailed in Section 4.3.An exSILentia analysis is conducted on these sub-
+components using a 3oo3 configuration to find an effective PFD for the stop and control valves (see 
+Figure 1(a) & (b)).  The PFD is then used to calculate an effective dangerous undetected failure rate 
+for each valve.  The relation between PFD and is detailed in Section 5.4.
+The next step is to determine the effective dangerous undetected failure rate of the entire steam line 
+including both valves.  The calculated effectivedangerous undetectedfailure rates for the valves 
+themselves are used in an analysis using a 1oo2 configuration (see Figure 1(c)).  A 1oo2 is used 
+because the valves are connected in series and closing either valve can isolate the steam.  The result 
+of this analysis is a PFD for the overall steam line, which can be converted to an effective dangerous 
+undetected failure rate.  But this analysis does not take into account the common componentsthat can 
+result in  both valves failing.
+avg
+A third analysis must be conducted using the common components between the valves as a unique 
+element.  The effective dangerous undetectedfailure rate for both the stop and control valve is  avg
+analyzed with the commoncomponents in a 2oo2 configuration to yield the final effective PFD (see 
+avg eff
+Figure 1(d)).The accompanying effective failure rate can be calculated from the PFD , providing the 
+overall effective failure rate for the steam line.  This effective dangerous undetectedfailure rate will be 
+used in the final system analysis to represent the failure rate for isolating the steam line. 
+A similar analysis process should be followed for any component that is comprised of several sub-
+components in order to determine the effective failure rate.  This technique can also be used to account 
+and take credit for components having a shorter refurbishment interval thanthat of the system.
+avg
+avg
+avg
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-1
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 32 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+Figure 1: Fault Tree Diagram for Effective Failure Rate Calculation Example
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-2
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 33 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+14.2Appendix B
+This appendix shows an example of the exSILentia tool arrangement, part group assembly,and failure 
+rate properties.  
+Figure 2: exSILentia Tool Arrangement
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-3
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 34 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+Figure 3: Part Group Assembly
+Figure 4: Device Failure Rate Selection from SERH Database
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-4
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 35 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+Figure 5: Device Failure Rate Entry –User Defined
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-5
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 36 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+14.3Appendix C
+Fault Tolerance Tables
+61508
+The fault tolerance is determined based on the safe failure fraction of the component, the architecture 
+type, and the highest SIL level of the functions that utilize the component.The architecture type is 
+defined as either “A” or “B”.  Type A components are described as simple devices with well-known 
+failure modes, while Type B components are more complex, involving microcontrollers or 
+programmable logic.  The actual requirements to determine the appropriate fault tolerance are outlined 
+in IEC 61508.  Tables 3 and 4(shown below) are taken from this standard and show how the fault 
+tolerance is determined.  A hardware fault tolerance of N means that N+1 faults could cause a loss of 
+the safety function.  The final step is to then ensure that the system configuration meets all of the 
+necessary tolerances.
+Hardware Fault Tolerance 
+Safe Failure Fraction 
+0 1 2 
+< 60%SIL 1 SIL 2SIL 3 
+60% - < 90% SIL 2 SIL 3 SIL 4 
+90% -< 99% SIL 3 SIL 4SIL 4 
+ SIL 3 SIL 4 SIL 4 
+Table3: Hardware Safety Integrity: Architectural Constraints on Type A Safety-Related 
+Subsystems (IEC 61508)
+Hardware Fault Tolerance 
+Safe Failure Fraction 
+0 1 2 
+< 60% Not Allowed SIL 1 SIL 2 
+60% - < 90% SIL 1 SIL 2 SIL 3 
+90% - < 99% SIL 2 SIL 3 SIL 4 
+ SIL 3 SIL 4 SIL 4 
+Table4: Hardware Safety Integrity: Architectural Constraints on Type B Safety-Related 
+Subsystems (IEC 61508)
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-6
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 37 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+61511
+Components and subsystems selected for use as a part of a safety instrumented system for SIL 1 to 
+SIL 3 applications are either in accordance with IEC 61508-2 and IEC 61508-3, as appropriate, or else 
+they are in accordance with IEC 61511.
+For all subsystems except programmable sensors, the minimum hardware fault tolerance is shown in 
+Table 5, provided that the dominant failure mode is to the safe state or dangerous failures are detected. 
+Otherwise, the fault tolerance is increased by one.
+SIL Minimum Hardware Fault Tolerance 
+1 0 
+2 1 
+3 2 
+4 Special requirements apply (see IEC 61508) 
+Table5: Minimum hardware fault tolerance of sensors and final elements and non-
+programmable logic solvers (IEC 61511)
+Table 6is a summary of fault tolerances for the various types of components.
+Fault Tolerance 
+For IEC61508 certified or  Generic Fail Safe or with  Generic Not Fail Safe 
+SIL 
+Proven In Use  Auto Diagnostics  and with No Auto 
+components  Components  Diagnostics Components 
+1 0 0 1 
+2 0 1 2 
+3 1 2 3 
+4 Not Possible 
+Table6: Summary of Fault Tolerances (Source: Ineris)
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-7
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 38 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+14.4Appendix D
+Example of the SIS General Requirements
+Figure 6: Example of SIS General Requirements, page 1
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-8
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012
+===== PAGE 39 =====
+Safety Integrity Level Analysis Calculation MethodologyAppendices
+Figure 7: Example of SIS General Requirements, page 2
+©2012 GENERAL 
+ELECTRIC COMPANY
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-9
+Uncontrolled when printed or transmitted electronically.
+RELDP 100               Revision 1.0               17 March 2012

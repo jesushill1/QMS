@@ -1,0 +1,3237 @@
+
+===== PAGE 1 =====
+g 
+GE ENERGY         DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 210 
+Gate-pulse Transformers 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 2 =====
+Gate Pulse Transformer Design  
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+Attributes  
+DP TITLE: G ATE-PULSE TRANSFORMERS. 
+DP NUMBER: CTLDP  210 
+PLANNED/ISSUED DATE: 12/09/2005  
+HIERARCHY LEVEL: 3 - COMPONENT DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                         12/05/2008 
+APPROVING FM:  WILLIAM COLLARD                                               12/05/2008 
+CURRENT ORGANIZATIONAL GM:  ROB GARRY 
+DP AUTHOR:  TODD GREENLEAF                                               12/05/2008 
+DP TEAM MEMBERS: A NTHONY KLODOWSKI 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES-ES 
+SOFTWARE 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  PST COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  OIL & GAS INDUSTRIAL PLANT  ENERGY SERVICES-
+NETWORK RELIABILITY 
+PRODUCTS AND SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+GTI  OIL & GAS THERMODYN    
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING  ES  W IND ENERGY  
+PPSD(PPE)  ES - EER  HYBRID POWER GEN. 
+SYSTEMS 
+ 
+OIL & GAS  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+===== PAGE 3 =====
+Gate Pulse Transformer Design  
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+   X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP 210                Revision 1           05 December 2008 
+R
+ECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+Gate Pulse Transformer Design TABLE OF CONTENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+TABLE OF CONTENTS
+1. Scope  1-1 
+1.1.1 Intent of this Gate Pulse Transformer DP 1-1 
+1.1.2 Gate Pulse Transformer History 1-1 
+1.1.3 Internal GPT Desi gn vs. Outsourcing 1-2 
+1.1.4 Adequate Specifications for Global Sourcing 1-2 
+1.1.5 General Guidance for Use of DP 1-2 
+2. Design Concept 2-1 
+2.1.1 General Function of GPT Applications 2-1 
+2.1.2 Gate Pulse Transformer Advantages 2-1 
+2.1.3 Gate Transformer Disadvantages 2-2 
+2.1.4 Why the Gate Pulse Transformer DP is needed 2-2 
+2.1.5 Common Gate Pulse Amplifier Topologies Utilizing GPT 2-2 
+2.1.6 High Voltage Switch – Wind Ener gy Power Supply (IS210AEPSG1A) 2-3  
+2.1.7 Gate Control of Thyristor – Turbine Controls Exciter EX2100 2-4 
+3. Design Requirements and Criteria 3-1 
+3.1.1 Simplified Transformer Model 3-1 
+3.1.2 Gate Pulse Transforme r Design Specifications 3-1 
+3.1.3 GPT Operational Characteristics 3-1 
+3.1.4 GPT Mechanical and P ackaging Characteristics 3-3 
+3.1.5 GPT Test Specificat ions and Validation 3-3 
+3.1.6 GPT Supplier Qualifications 3-3 
+3.1.7 GPT First Articl e Test Results 3-3 
+3.1.8 Magnetic Material Data 3-4 
+4. Design Input 4-1 
+4.1 GPT Operational Characteristics 4-1 
+4.1.1 Ambient Operating Temperature 4-1 
+4.1.2 Input Voltage 4-1 
+4.1.3 Output Voltage, Turns-Ratio 4-1 
+4.1.4 Phase Polarity 4-2 
+4.1.5 Power Ratings – Output Current, VA Rating 4-2 
+4.1.6 Operating Frequency, or On-time Duty Cycle 4-3 
+4.1.7 Volt-Time Product 4-3 
+4.1.8 Primary Inductance 4-4 
+4.1.9 Leakage Inductance 4-5 
+4.1.10 DC Resistance (DCR) 4-5 
+4.1.11 Voltage Regulation 4-5 
+4.1.12 Inter-Winding Capacitance 4-6 
+4.1.13 Insulation Systems 4-8 
+4.1.13.1 High Potential – HIPOT 4-8 
+4.1.13.2 Partial Discharge – Inception and Extinguish 4-8 
+4.1.14 Resetting the Transformer Core 4-10 
+===== PAGE 5 =====
+Gate Pulse Transformer Design TABLE OF CONTENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP 210                Revision 1           05 December 2008 
+4.1.14.1 Driving beyond 50% Duty Cycle - IGBT Gate Drive Design Example 4-11  
+4.1.14.2 Driving beyond 50% Duty Cycle - SCR Gate Drive Design Example 4-11  
+4.1.15 Self-Resonance 4-13 
+4.1.16 Core Materials 4-14 
+4.2 Mechanical and Packaging Specifications 4-14 
+4.2.1 Initial Mechanical Concepts 4-14 
+4.2.2 Bobbin Materials 4-15 
+4.2.3 Potting Materials 4-15 
+4.2.4 Insulation Material and Methods 4-15 
+4.2.5 PWB High Voltage Cr eep and Clearance 4-16 
+4.2.6 Conductor Insulation 4-16 
+5. Design and Optimization Procedures 5-1 
+5.1.1 Highly Accelerated Li fetime Testing – HALT 5-1 
+5.1.1.1 Electrical HA LT Parameters 5-1 
+5.1.1.2 Mechanical HALT Parameters 5-2 
+5.1.2 GPT Software Models 5-2 
+6. Design Output – th e GPT Specification 6-1 
+6.1 Mechanical Specifications 6-1 
+6.1.1 Mechanical Outline a nd Electrical Schematic 6-1 
+6.1.2 Transformer Component Materials 6-2 
+6.2 Operational Characteristics 6-4 
+6.2.1 Winding Turns-ra tio and Taps 6-4 
+6.2.2 DC Resistance (DCR) 6-5 
+6.2.3 Primary Inductance (Ope n – Circuit Inductance) 6-5 
+6.2.4 Leakage Inductance (Short – Circuit Inductance) 6-5 
+6.2.5 Volt-Time Capacity 6-5 
+6.2.6 Inter-winding Capacitance 6-6 
+6.2.7 VA Rating, Continuous Current Rating 6-6 
+6.2.8 Safety Agency Requirements 6-6 
+6.3 Insulation Properties 6-7 
+6.3.1 High Potential Ratings – HIPOT 6-7 
+6.3.2 Partial Discharge Ra tings (PD) – Corona 6-7 
+6.4 Environmental Conditions 6-7 
+6.5 Cleaning 6-8 
+6.6 Packaging 6-8 
+6.7 First Article Test Data 6-8 
+6.8 First Application Data 6-9 
+6.9 Magnetic Material Datasheets 6-9 
+7. Gate Pulse Transformer Performance Validation 7-1 
+7.1.1 Inductance Measurement Methods 7-1 
+7.1.1.1 Primary Inductance Measurement 7-1 
+7.1.1.2 Leakage Inductance Measurement 7-1 
+7.1.2 Inductance Measurement Tools 7-1 
+===== PAGE 6 =====
+Gate Pulse Transformer Design TABLE OF CONTENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ vi 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+7.1.2.1 LCR Meters 7-1 
+7.1.2.2 Pulsed Current I nductance Measurement 7-2 
+7.1.3 Volt-time Product Measurement 7-4 
+7.1.4 DCR Measurement 7-4 
+7.1.5 Measuring Primary-S econdary Capacitance 7-5 
+7.1.5.1 Capacitance Measu rement Example: 7-6 
+8. Design Practice Checklist 8-1 
+8.1 GPT Design Process for Printed Wiring Assemblies (PWA) 8-1 
+8.2 Checklist 8-2 
+9. Field Experiences/Lessons Learned 9-1 
+9.1.1 Lessons Learned 9-1 
+9.1.1.1 EX2100 Gate Pulse Transient Response 9-1 
+9.1.2 Failure Modes Experienced with Gate Drive / Pulse Transformers 9-3  
+9.1.2.1 Failure Mode: Insulation Br eakdown in HV applications 9-3 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1.1 Improvement Strategy 13-1 
+13.1.1.1 Pending Proj ects for 2006: 13-1 
+14. Appendices 14-1 
+14.1.1 Nomenclature 14-1 
+ 
+List of Figures 
+FIGURE 1: POWER CONVERTER NPI DRIVES GPT DEVELOPMENT.............................................................................1-1  
+FIGURE 2: ISOLATED POWER SUPPLY AND GATE DRIVER ..........................................................................................2-1  
+FIGURE 3: NON-ISOLATED GATE DRIVE AND GPT.........................................................................................................2-1  
+FIGURE 4: TYPICAL DC-DC FORWARD CONVERTER TOPOLOGY – EXTERNAL SWITCH......................................2-3 
+FIGURE 5: DRIVING TOTEM POLE MOSFETS (OR IGBTS) SIMULTANEOUSLY .........................................................2-3  
+FIGURE 6: ISOLATED ACTIVE GATE CONTROL OF SCR ................................................................................................2-4  
+FIGURE 7: SIMPLIFIED PULSE TRANSFORMER MODEL.................................................................................................3-1  
+FIGURE 8: PHASE POLARITY OF TRANSFORMER............................................................................................................4-2  
+FIGURE 9: VOLT-TIME PRODUCT, PULSE WAVEFORMS................................................................................................4-3  
+FIGURE 10: DEFINITION OF VOLT-TIME PRODUCT IN REAL APPLICATIONS...........................................................4-4  
+FIGURE 11: SIMPLIFIED VOLTAGE REGULATION MODEL............................................................................................4-6  
+FIGURE 12: EFFECTS OF INTER-WINDING CAPACITANCE AND HIGH DV/DT ..........................................................4-7  
+FIGURE 13: PARTIAL DISCHARGE PHENOMENON..........................................................................................................4-9  
+FIGURE 14: CROSS SECTION OF MATERIAL SUSCEPTIBLE TO CORONA.................................................................4-10  
+FIGURE 15: PULSE TRANSFORMER CONSTANT VOLT-SECONDS..............................................................................4-11  
+FIGURE 16: ORIGINAL AEPS PWM DRIVER WITH 50% DUTY LIMIT..........................................................................4-12  
+FIGURE 17: GPT DRIVER CURRENT INCREASED AND GPT DRIVING TO 65% DUTY-CYCLE...............................4-12 
+FIGURE 18: SCR GATE DRIVER USING GPT WITH ZENER DIODE AS RESETTING CIRCUIT.................................4-12 
+FIGURE 19: SCR GATE DRIVER AND GPT TURN-ON TURN-OFF CURRENT FLOW .................................................4-13  
+FIGURE 20: MECHANICAL VIEWS, PIN LOCATIONS, AND SCHEMATIC.....................................................................6-2  
+FIGURE 21: SIMPLE PULSED-CURRENT EVALUATION CIRCUIT..................................................................................7-3  
+FIGURE 22: TYPICAL INDUCTANCE MEASUREMENT WAVEFORMS ..........................................................................7-3  
+FIGURE 23: NON-LINEAR CURRENT - INDUCTANCE CURVE........................................................................................7-4  
+FIGURE 24: KELVIN 4-WIRE DCR MEASUREMENT..........................................................................................................7-4  
+===== PAGE 7 =====
+Gate Pulse Transformer Design TABLE OF CONTENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+vii 
+CTLDP 210                Revision 1           05 December 2008 
+FIGURE 25: SIMPLE OHMS LAW DCR MEASUREMENT ..................................................................................................7-5  
+FIGURE 26: TEST CIRCUIT TO MEASURE PARASITIC CAPACITANCE. .......................................................................7-6  
+FIGURE 27: MEASURING CPS, WAVEFORMS OF PRIMARY AND SECONDARY..........................................................7-6  
+FIGURE 28: GPT DESIGN PROCESS FOR PRINTED WIRING ASSEMBLIES (PWA)......................................................8-1  
+FIGURE 29: DEFINING GPA DI/DT SPECS BASED ON A REAL GPT MODEL................................................................9-2  
+FIGURE 30: LESSON LEARNED, INSULATION BREAKDOWN........................................................................................9-5  
+FIGURE 31: THERMAL STRESS ON INSULATION SYSTEMS ..........................................................................................9-5  
+FIGURE 32: ENAMEL WIRE INSULATION SCRAPPED OFF SHORTS ADJACENT TURNS..........................................9-6 
+ 
+List of Tables 
+TABLE 1: SUMMARY EXAMPLE 323A2335P2 GPT PARAMETERS............................................................................. ....6-4 
+ 
+List of Equations 
+Equations have been embedded in the text and are not specifically referenced as individual entities. 
+ 
+===== PAGE 8 =====
+Gate Pulse Transformer Design CONCEPT 
+ 
+ 
+1. Scope 
+1.1.1 Intent of this Gate Pulse Transformer DP 
+This DP focuses on Gate Pulse Transformer (GPT) component design, a phase that runs 
+concurrent with development of Gate Drive Amplifier (GPA) PWAs. The GPA development is 
+part of the upper level Semiconductor Power Converter NPI.  
+Figure 1 illustrates how the GPT development lines up with the Power Converter NPI.  
+Power Converter NPI
+Power Bridge
+Development
+Power Converter
+Control Hardware
+NPI
+Semiconductor
+Bridge Gate Drive
+Amplifier PWA NPI
+Gate Pulse
+Transformer
+DSP Development
+I/O Interface
+PWA Hardware
+Developments Supporting HW
+Component Design
+ 
+Figure 1: Power Converter NPI drives GPT Development 
+This DP presents practical aspects of proper specification, measurement, and validation of GPT 
+parameters, in and out of the intended application. It is intended as a guideline for the NPI 
+Electronics Design Engineer about to take on the PWA design of a semiconductor gate pulse 
+amplifier involving the gate pulse transformer. Some of the more common gate drive topologies 
+are illustrated as application examples. 
+Emphasis is placed on high voltage insulation systems, high voltage isolation and partial 
+discharge (corona). Most all of the DP information is also applicable to high frequency 
+transformers used in dc-dc converter applications, where high voltage isolation exists between 
+source and load. 
+Discussion is limited to the conventional form-factor (discrete windings, core and bobbin) with no 
+attempt to characterize planar magnetic design. 
+1.1.2 Gate Pulse Transformer History 
+Gate Drive Transformers, Gate Pulse Transformers, Base Drive Transformers, or simply Pulse 
+Transformers are terms often used interchangeably to describe the category of magnetic 
+components used to control Semiconductor Power Switches. In the DP presented here, the term 
+Gate Pulse Transformer, or GPT, will be used exclusively. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 9 =====
+Gate Pulse Transformer Design CONCEPT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-2 
+CTLDP 210                Revision 1           05 December 2008 
+The design of Gate Pulse Transformers was once a specialized field, with application to 
+semiconductor control held as proprietary technology. Knowledge in the design community has 
+evolved and the Pulse Transformer has now become somewhat of a commodity item within the 
+global supply chain. There are many transformer manufactures that now offer “off-the-shelf” 
+solutions to Gate Pulse Transformer needs. 
+Special cases still exist where custom GPT design is required. In either case, the designer must 
+fully understand all GPT design parameters if proper system operation is expected. 
+1.1.3 Internal GPT Design vs. Outsourcing 
+The Transformer Designer and the Magnetic Manufacturing Industry has changed a great deal 
+in the past two decades.  
+In the past, magnet component designs were conceptualized, specified, designed, evaluated 
+and manufactured by the same OEM that engineered the upper level system spec. These 
+OEMs had engineering teams employing one to many engineers with in-depth knowledge of 
+magnetic components.  
+A market trend toward outsourcing has pushed most of this magnetic design process out of the 
+OEM and into the global market community. Services offered through the Magnetic Component 
+manufacturers range from build-to-spec (manufactured per OEM drawing) to build-to-concept 
+(OEM provides application specs). The quality of services offered range from excellent to poor. 
+At times, poor designs result from a transformer manufacturer building to the OEMs ambiguous 
+specifications.  
+1.1.4 Adequate Specifications for Global Sourcing 
+In today’s global economy, manufacturers of magnetic components are constantly looking for 
+cost savings. Low cost, low-grade materials that find there way into magnetic components can 
+lead to low system level performance and customer dissatisfaction.   
+Consider the case of Gate Pulse Transformers with high voltage isolation requirements. Low-
+grade insulation materials chosen by a manufacturer to reduce cost can create a potential for 
+safety hazards.  
+The design engineer will do best to understand, specify and document all possible parameters, 
+consistent with the intended application and safety requirements. Highly detailed specifications 
+can reduce material substitution and/or misapplication. 
+1.1.5 General Guidance for Use of DP 
+No mater what level of magnetic design is outsourced, the semiconductor gate drive design 
+engineer must have a solid knowledge of magnetic component parameters, specifications, and 
+methods to validate performance for high reliability. 
+This DP is intended as guide to identify all pertinent parameters of the Gate Pulse Transformer 
+and offer some methods used to evaluate these parameters. 
+===== PAGE 10 =====
+Gate Pulse Transformer Design CONCEPT 
+ 
+2. Design Concept 
+2.1.1 General Function of GPT Applications 
+Why the Gate Pulse Transformer? 
+When the Gated Device must have galvanic isolation from the Control, the two main approaches 
+to solve this are: 
+1) Develop an Isolated Power Supply with t he Common referenced to the Source of the 
+MOSFET/IGBT; Active gate drive is employed directly at the MOSFET gate and control 
+signals span the high-voltage isolation barrier through optical or magnetic coupling (see 
+Figure 2).  
+2) The Gate Control is referenced to Contro l Common, and the Gate Pulse Transformer is 
+used for Gate Drive Isolation (see  
+3) Figure 3 ). 
+ 
+ 
+S
+D
+G
+S
+D
+G
+PWM Power
+Controller
+RGU
+RGL
+Lower
+Gate
+Drive
+UCOM
+Upper Gate
+Command
+Main
+Control
+Power
+LCOM
+Lower Gate
+Command
+Upper
+Gate
+Drive QG
+LCOM
+Transformer
+ 
+S
+D
+G
+S
+D
+G
+PWM Power
+Controller
+RGU
+RGL
+Isolated
+Power
+Supply
+Lower
+Gate
+Drive
+UCOMUpper Gate
+Command
+Main
+Control
+Power
+LCOM
+Lower Gate
+Command
+Inverter
+Upper
+Gate
+Drive
+Transformer
+  
+Figure 3: Non-Isolated Gate Drive and GPT Figure 2: Isolated Power Supply and Gate Driver 
+  
+Not shown in the above topologies is Fault Feedback, in particular, Desaturation detection – a 
+desirable function in high-energy power bridge control. Since the typical Desat detection 
+requires active devices operating at the same potential as the device being monitored, the Gate 
+Pulse Transformer solution of  
+Figure 3 does not lend itself well to this requirement. 
+2.1.2 Gate Pulse Transformer Advantages 
+The GPT has advantages over other forms of semiconductor gate drives, such as: 
+• Galvanic Isolation between the ground-potential Control and HV Bridge (many kV) 
+• Gate Drive with fewest components and lowest cost 
+• High reliability - less complexity, more robust, efficient 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 11 =====
+Gate Pulse Transformer Design CONCEPT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP 210                Revision 1           05 December 2008 
+• Allows for gate drive voltage level scaling (via turns ratio) and polarity control 
+• Provides inherent impedance matching between driver and low Z, capacitive load 
+• Optimization of gate signals (single pulse, train pulse, stepped voltage pulses) 
+• Can control multiple isolated devices in a synchronized manner 
+• Provide Negative Gate Bias to turn off the Power Switch, avoids transient induced turn-on 
+2.1.3 Gate Transformer Disadvantages 
+• More challenging to create a DESAT fault signal 
+• Saturation limits the on-time for a given transformer core size; Limited in duty-cycle to 
+around 50% (more with complex techniques)  
+• Transformer size increases as switching frequency decreases 
+• High frequency operation limited by parasitic elements (increased waveform distortion) 
+2.1.4 Why the Gate Pulse Transformer DP is needed 
+Many design engineers still view the field of practical magnetic design and application as some 
+sort of “black magic”, comprehended only by those holding PhDs in Power Conversion 
+Electronics. This DP addresses the design level applicable to New Product Introduction (NPI) 
+engineering. These days, the high-level mathematics and software modeling for the GPT design 
+is more often left up to the transformer manufacturer engineering team. The NPI engineer needs 
+to understand how to properly validate the resulting GPT design in the application and 
+document the final design properly.  
+2.1.5 Common Gate Pulse Amplifier Topologies Utilizing GPT 
+A few of the more common gate drive topologies are presented below. These topologies utilize 
+the GPT and in all cases, leverage the GPT advantages of simple, reliable gate drivers, which 
+provide isolation between the semiconductor power device and the controlling device. 
+ 
+===== PAGE 12 =====
+Gate Pulse Transformer Design CONCEPT 
+High-Side Forward Converter (Buck Converter) 
+ 
+SD
+G
+Ground Reference
+Logic / Forward
+Regulator
+Controller
+High-Side MOSFET Forward Converter
+Gate
+Transformer
+VIN
++V
+- V
+VOUT
++V
+- V
+ 
+Figure 4: Typical DC-DC Forward Converter Topology – External Switch 
+One of the more common DC-DC Forward Converters is shown in Figure 4. For input voltages 
+up to 60Vdc, and low to medium output power, recent developments in high voltage, High Side 
+Driver ICs allows for integration of the MOS switch, operating non-isolated. For applications with 
+input voltages exceeding 60Vdc, the choices are limited. One must either develop an isolated 
+power buss and gate driver, or apply the Gate Pulse Transformer. 
+2.1.6 High Voltage Switch – Wind Energy Power Supply (IS210AEPSG1A) 
+Figure 5 illustrates the topology applied in the Wind Energy Control Power Supply. In this 
+application, the AEPS is a Switched-Mode Power Supply (SMPS) required to operate with an 
+Input Voltage from 200 – 1600Vdc. 
+S
+D
+G
+S
+D
+G
+PWM Power
+Controller
+COM
+High Voltage Switch
+RGU
+RGL
+QG
+QG
+Dual-Secondary Winding GPT
+VOUT
++V
+- V
+ 
+Figure 5: Driving totem pole MOSFETS (or IGBTs) Simultaneously 
+Operating over such a wide input band (10-to-1) is challenge enough; now consider the number 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-3 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 13 =====
+Gate Pulse Transformer Design CONCEPT 
+of practical, board-mounted semiconductors available to handle switching voltages beyond 
+1600Vdc (plus transients). Few exist. The alternative was this totem pole topology, which can be 
+applied effectively to two or more devices. The Gate Pulse Transformer is an excellent solution 
+for this approach, offering voltage isolation between devices and the ability to switch devices 
+simultaneously. All MOS Gate devices in the totem pole are coupled tightly to one another 
+through magnetic flux coupling of the Pulse Transformer with Multiple Secondary Windings.  
+2.1.7 Gate Control of Thyristor – Turbine Controls Exciter EX2100 
+ 
+RG
+G
+A
+K
+SCR
+S
+D
+G
+MOSFET
+Gate Driver
+COM
+Vss COM
++
+VGATE
+CBULK
+SCR Gate Drive using Gate
+Pulse Transformer
+ 
+Figure 6: Isolated Active Gate Control of SCR 
+Figure 6 illustrates the common Thyristor (SCR) Gate Amplifier Topology. This particular 
+topology is one that was applied in the Turbine Control EX2100 Exciter product. This active gate 
+driver takes advantage of the GPTs inherent impedance transformation, high voltage isolation 
+and desire for optimization of gate pulse wave shape.  
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-4 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 14 =====
+Gate Pulse Transformer Design REQUIREMENTS 
+ 
+3. Design Requirements and Criteria 
+3.1.1 Simplified Transformer Model  
+ 
+Simplified Lossy Linear Transformer Model
+LLpRp
+LP
+LLs Rs
+CS
+NP : NS
+M
+iP iS
+VP
++
+_
+VS
++
+_
+LSRC
+CPS
+CP
+RG
+Source
+RL
+ RG   = Source Internal Impedance
+ VP   = Primary Voltage, Applied
+ RP   = Primary Winding DC Resistance
+ RS   = Secondary Winding DC Resistance
+ RL   = Secondary Load Resistance
+ RC   = Core Loss (Eddy and Hysteresis Loss)
+ CP   = Primary Shunt and Distributed Capacitance
+ CS   = Secondary Shunt and Distributed Capacitance
+ CPS  = PRI-to-SEC Interwinding capacitance
+ LP    = Mutually Coupled Primary Inductance (Magnetizing)
+ LS    = Mutually Coupled Secondary Inductance
+ LLP  = Primary Leakage Inductance
+ LLS  = Secondary Leakage Inductance
+ iP     = Current, Primary Winding
+ iS     = Current, Secondary Winding
+ NP   = Number of Turns, Primary Winding
+ NS   = Number of Turns, Secondary Winding
+ M    = Coupling Coefficient (M=1, Completely Coupled)
+ 
+Figure 7: Simplified Pulse Transformer Model 
+ 
+The circuit depicted in Figure 7 represents the typical Pulse Transformer model. All major 
+parasitic elements are represented. These parasitic elements are those that tend to cause non-
+linearity (distortion) of the output waveform, relative to the applied waveform (the source).  
+3.1.2 Gate Pulse Transformer Design Specifications 
+Many transformer manufacturers do not specify each and every possible transformer parameter. 
+This is because they either inadvertently omit parameters in their specification, or the 
+parameter(s) are not explicitly defined, but rather a function of other parameters provided. The 
+design engineer must understand the relationships between all parameters to be able to 
+interpret the ambiguous ones.  
+The well-defined transformer specification should outline all possible parameters for Operational 
+Characteristics, Test Specifications and Mechanical & Packaging.  
+3.1.3 GPT Operational Characteristics 
+Below is a list of Gate Pulse Transformer parameters that fall into the Operational 
+Characteristics group.  These should be considered the minimum list of parameters documented 
+in the GPT specification. Specific USL and LSL have such dependence on System Level CTQs, 
+that it is not practical to define exact specifications for each.  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 15 =====
+Gate Pulse Transformer Design REQUIREMENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP 210                Revision 1           05 December 2008 
+• Ambient Operating Temperature 
+Maximum, Minimum Operating based on specific, system level Power Converter CTQs; 
+Typical specification is –20C to +85C 
+• Input Voltage 
+Specific to Gate Pulse Amplifier PWA concept. Best specified as a Waveform - Square-
+wave, Pulsed Voltage with specific On-time and Off-time 
+• Output Voltage, Turns-Ratio 
+Specified as Open Circuit Voltage, based on the applied Input Voltage above. 
+• Phase Polarity  
+Specified with an Elementary as outlined in section 4.1.4  
+• Power Ratings – Continuous Output Current, VA Rating 
+Specific to Gate Pulse Amplifier PWA concept. Both Output Current (Amperes) and Power 
+Rating (Volt-Amperes) can be specified. These parameters are driven by the particular 
+power bridge components and GPA concept. Due to the complex waveforms involved with 
+the GPT, it is best to specify Volt-time Product and Continuous Current. 
+• Operating Frequency, or Duty Cycle 
+Specific to Gate Pulse Amplifier PWA concept. Frequency specified in kHz, Duty-cycle 
+Specified in On-Time Pulse (in microseconds) 
+• Volt-Time Product 
+Specific to the System Level CTQs for the Power Converter. Specified as Volt-microseconds 
+• Primary Inductance 
+Based on the GPA concept, On-time Pulse required by the Power Converter 
+Semiconductors, and frequency. Specified in Micro-Henrys. 
+• Leakage Inductance 
+Inherent to the GPT design, based on design trade-offs (see section 4.1.9); typically 
+specified as 1% of the Primary Inductance; Minimum value is desired as defined by the 
+Power Bridge Semiconductor specification for required pulse rise-time.  
+• Voltage Regulation 
+Target value should be less than 2%; tighter, as manufacturing process is understood. 
+• Inter-winding Capacitance 
+A practical value of less-than 15pF is easily achieved; the goal will be to reduce to minimum 
+refer to Section 4.1.12). 
+• DC Resistance 
+Level of DC resistance is driven by the wire selection, based on required current carry 
+capability, accepted AC resistance loss, and number turns required to meet mean 
+inductance value. One other factor is desire to utilize DCR as a means to suppress parasitic 
+resonance (damped by the existence of minimum level of DCR); Practical tolerance levels 
+are +/-10% based on normal wire gauge tolerance, and slight variation in length of wire per 
+turn – cause by variation in actual placement of wire on the bobbin. 
+===== PAGE 16 =====
+Gate Pulse Transformer Design REQUIREMENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-3 
+CTLDP 210                Revision 1           05 December 2008 
+• Insulation Systems 
+Insulation systems are directly driven from the upper-level System Requirements; these will 
+include HIPOT and Partial Discharge. Limits are specified as Lower Spec Limits. 
+Components not achieving the minimum specified levels are considered non-conforming 
+material.  
+3.1.4 GPT Mechanical and Packaging Characteristics 
+Below is a list of Gate Pulse Transformer parameters that fall into the Mechanical and 
+Packaging Characteristics group.  This list addresses materials and process requirements and 
+is considered the minimum list of parameters that should be documented in the GPT 
+specification. 
+• Mechanical Outline and Electrical Schematic 
+• Construction – form factor 
+• Environmental Conditions 
+• Lead Material – Solder, thermal profile 
+• Coatings and potting materials 
+• Cleaning 
+• Device Markings 
+• Shipment Packaging  
+3.1.5 GPT Test Specifications and Validation 
+The GPT Test Specifications and Validation are comprised of specification and validation data 
+for each and every one of the Operational, Mechanical and Packaging Requirements associated 
+with the particular Gate Pulse Transformer. 
+3.1.6 GPT Supplier Qualifications 
+The formal PPAP should trigger at the commencement of GPT Selection (off-the-shelf) or GPT 
+Design (Custom). This will lockdown initial GPT requirements and drive coordinated changes 
+between the manufacturer and end user. At the end of the PPAP process, the design is secured 
+against any unauthorized supplier deviations for that particular component.  
+3.1.7 GPT First Article Test Results 
+It is important for the design engineer to include as much First Application description and First 
+Article performance data in the magnetic component specification as possible. Of course, this 
+task applies only as the component evaluation and specification matures. 
+A record of such information will pay back many times in the future -  
+a. During the process of s pecifying and validating alternative sources. The magnetic 
+component supplier can use this data for simulation and empirical testing. 
+b. Designers of new product can better under stand expected performance of the existing 
+===== PAGE 17 =====
+Gate Pulse Transformer Design REQUIREMENTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-4 
+CTLDP 210                Revision 1           05 December 2008 
+components when applied to new applications. 
+3.1.8 Magnetic Material Data 
+Magnetic material manufacturers have been known to change material mixes without notifying 
+suppliers and OEM users. Unfortunately, the change is often slight and imperceptible, revealed 
+late in the manufacturing process, or worse, in the field.  
+It is wise to include the original Magnetic Core Material Spec sheet in that transformer 
+specification as a tool to verify existence of such change. Things to include in the specification 
+are: 
+a. Normal Core Material Permeability, Flux  Density, Power Loss, Currie Temperature 
+b. Permeability Curves, as a function of  Temperature, Frequency, Magnetic Field 
+Strength, Flux Density 
+c. Power Loss Curves 
+===== PAGE 18 =====
+Gate Pulse Transformer Design INPUTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+4. Design Input 
+4.1 GPT Operational Characteristics  
+4.1.1 Ambient Operating Temperature 
+One of the most important and most often ambiguous specifications is Temperature. The 
+Ambient Operating Temperature is one parameter that directly affects most all transformer 
+parameters. 
+A Manufacture will often specify “Operating Temperature”. Clarification is needed when 
+reference is not given to “Ambient”. The “Operating Temperature” could be interpreted as 
+Ambient or the Absolute transformer core temperature that the transformer will operate to. 
+Never assume all transformer specifications will hold over the Ambient temperature extremes; 
+they do not. This must always
+ be validated. 
+Variation in core material performance is most affected by temperature. Each core material has 
+a well-defined Currie Temperature, the temperature beyond which the core material properties 
+change drastically. This most often presents itself as saturation of the core, leading to excessive 
+current flow, thermal stress and physical destruction of core material. The core material must be 
+selected based on Maximum Operating temperature and expected internal temperature rise due 
+to calculated loss. Most often, the conventional core materials will satisfy these parameters. 
+When temperature margins are slight (such as optimizing for smallest physical size in high 
+ambient temperature) there are hybrid materials possessing higher than normal Currie 
+Temperatures, but the trade off is higher cost. 
+Example: 
+Typical Currie Temperature for conventional materials is 125C. 
+An existing Manufacturer Specification states the following temperature spec: 
+ OPERATING TEMPERATURE -40C TO +130C 
+Does this mean Ambient Operating Temperature? 
+The Transformer’s Core Temperature during operation? 
+Is this assuming we are operating at full power rating? 
+4.1.2 Input Voltage 
+Quite often, the Input Voltage is not defined in the GPT Vendor datasheet, but is buried in the 
+Volt-time Product specification. Other times, only the Input Voltage is specified and the Volt-time 
+product is not. If specifying the Input Voltage, the actual waveform must be specified also, 
+typically provided as pulse with 50% Duty Cycle, along with either a Frequency or On-time 
+definition. The On-time Specification is most definitive. 
+4.1.3 Output Voltage, Turns-Ratio 
+The Output Voltage parameter is not always explicitly defined in a transformer specification. 
+Inclusion is usually based on the type of transformer specified. The power supply transformer is 
+===== PAGE 19 =====
+Gate Pulse Transformer Design INPUTS 
+most likely to define the Output Voltage, whereas the Pulse Transformer will often define only 
+the turns-ratio. So long as one is specified, both are defined. 
+When the manufacturers datasheet only specifies Output Voltage, interpretation can be unclear. 
+Often it is left to assumption that the Output Voltage is specified with application of specified 
+Input Voltage level and secondary load that draws specified Maximum Output Current. 
+A better way is to define the Open Circuit Output Voltage, Turns-Ratio and Regulation. Voltage 
+at the Output Circuit is then defined simply as: 
+P
+S
+PRISEC
+N
+NV V= ,   or    
+P
+S
+INOUT
+N
+NV V=  
+For any given Input Voltage and knowledge of Turns-Ratio, we can compute Output Voltage (for 
+the Open Circuit value). We can then use the Voltage regulation factor to predict the voltage 
+under load. 
+4.1.4  Phase Polarity 
+The polarity of the transformer windings should always be clearly defined in the transformer 
+schematic. This is most often indicated in the transformer schematic by a “black dot” indicating 
+the “start” of the winding. An example schematic and phase relationship is shown in Figure 8.  
+Schematic
+13
+42
+V1-2 V4-3, V3-4
+ 
+Figure 8: Phase Polarity of Transformer 
+4.1.5 Power Ratings – Output Current, VA Rating 
+The Power Rating of a transformer will often be provided in the manufactured datasheet as an 
+Output Current Rating based on nominal Output Voltage, VA rating, or both. In a well-defined 
+specification, both are present. 
+The Output Current Rating defines steady state current carry capability of the Secondary 
+Winding, based on Copper Loss, internal heating, and maximum capability of the core.  
+The VA rating is most often defined as the product of Output Voltage and Output Current (Volts 
+x Amps) rating of the Transformer Secondary. This VA rating can be ambiguous if winding 
+reference is not defined. Though rare, some transformer manufacturers rate VA based on Input 
+Power; this is poor practice.   
+In application, the Pulse Transformer should operate with an applied VA level at 75% or less 
+than the Design VA Rating; this derating level is at the Maximum Ambient Operating 
+Temperature.
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 20 =====
+Gate Pulse Transformer Design INPUTS 
+4.1.6 Operating Frequency, or On-time Duty Cycle 
+Quite often, the Manufacturer’s datasheet will specify Operating Frequency, with the assumption 
+of operating with a 50% On-time Duty Cycle. For the Pulse Transformer, the On-time Duty Cycle 
+specification, with reference to intended Operating Frequency or Period is more appropriate. If 
+the On-time Duty cycle is stated, either the Frequency or Volt-Time product must be provided. 
+The more common Gate Control drive circuits will call upon the GPT to operate over a switching 
+frequency range from 1 – 200kHz. This is one of the many parameters that will dictate the Core 
+materials when selected by the Transformer Manufacturer.  
+The most basic ‘rule-of-thumb’ is that increase in operating frequency allows reduction in 
+physical size of the magnetic core involved. For a given power rating, increasing the operating 
+frequency allows a reduction in the required Volt-time Product rating, which allows the reduced 
+size of the core. 
+4.1.7 Volt-Time Product 
+The Volt-Time Product is a measure of how much energy can be stored in a given transformers 
+magnetic field. Since this is a true product of Applied Voltage and Time, both parameters are 
+proportional; increasing applied voltage will reduce the time required to reach core saturation.  
+The Minimum Volt-Time Product requirement for the Gate Pulse Transformer is based on: 
+1) Minimum Operating Frequency – most specif ications assume the 50% On-Time Duty 
+Cycle when applying the parameter of “Frequency”; more importantly is an understanding 
+of the Pulse On-time.  
+2) Maximum applied Pulse Voltage level 
+ 
+Figure 9 depicts waveforms for the Ideal and Typical Gate Pulses. Theoretically, the Volt-time 
+Product is evaluated as:  Volt-Time   ()∫
+=
+=
+1
+0
+ 
+t
+t t
+t dt V
+ 
+V(t)
+t0 t1 t2
+Period
+Duty
+t0 t1 t2
+Ideal Pulse Waveform Real Pulse Waveform
+V(t)
+ 
+Figure 9: Volt-Time Product, Pulse Waveforms 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-3 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 21 =====
+Gate Pulse Transformer Design INPUTS 
+As shown in Figure 9, a real gate-pulse has no well defined ‘end-time’, so a definition of one 
+needs to be defined. 
+In actual practice, the end of the usable volt-time product occurs when the transformer core 
+begins to saturate. It is at this point when the transformer will transfer no more energy to the 
+load. Core saturation is defined as the point on the Current curve where di/dt reaches a non-
+linearity of 10%. Figure 10 defines a true meaning of maximum usable V-t Product.  
+When matching V-t product between an existing transformer and the intended application, the 
+design engineer must consider the distortion products involved with the non-ideal transformer. 
+Actual transformer V-t Capability should exceed Required V-t Capability by at least 125% at 
+highest operating temperature. Final testing in the application is the best (and only) method to 
+validate that the level of margin chosen enough. Variation in operating temperature and core 
+materials accounts for the majority of V-t variation. Validation testing is performed at System 
+Ambient temperature extremes.   
+Voltage
+0
+V+
+iL
+VL
+Volt-Time Product Evaluation
+t0 tn
+ΔV
+Greater than 10%
+Non-Linearity
+indicates Saturation
+ 
+Figure 10: Definition of Volt-time Product in real applications 
+4.1.8 Primary Inductance 
+The Primary Inductance (also called Magnetizing or Open-Circuit Inductance) is the inductance 
+of the Primary Winding. It is the value as measured with an Open-Circuit (no load on the 
+Secondary winding). The terms Primary Inductance, Magnetizing Inductance and Open-Circuit 
+Inductance are the same thing and many manufactures use these terms interchangeably. 
+The Minimum Primary Inductance that will be required for the Gate Pulse Transformer is based 
+on the following requirements: 
+a. Maximum On-Time Pulse Length 
+b. Peak Drive Current – wit hout saturation of the core 
+c. Maximum applied Pulse Voltage level 
+These parameters are related to Primary Inductance, and one another, by the simple 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-4 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 22 =====
+Gate Pulse Transformer Design INPUTS 
+relationship: 
+t
+i
+L
+d
+dL V= ,      or     
+i
+t
+L
+d
+dV L= ,    where, 
+ L, the inductance to be calculated 
+ d t, the On-Time Pulse, based on Minimum Frequency 
+ d i, the Peak Current, over entire pulse without saturation of Core 
+ 
+As can be seen from this simple relationship, for a particular peak applied pulse voltage, VL, and 
+maximum Pulse Time, dt, there is a Minimum Inductance, L, required to prevent saturation of the 
+core due to large induced pulse current. 
+4.1.9  Leakage Inductance 
+Leakage Inductance of the transformer is a parasitic element, related to the inductive coupling 
+between the Primary and Secondary windings. This coupling factor is often referred to as the 
+Coefficient of Coupling. The tighter the coupling (M=1 being totally coupled), the lower the value 
+of leakage inductance. 
+Leakage inductance directly affects the following: 
+1) Voltage Regulation; higher leakage degrades output vo ltage regulation. 
+2) Volt-time Product performance 
+3) Limits di/dt; higher leakage resu lts in slower pulse rise-times 
+4) Linearity distortion of the output waveform 
+As a “rule-of-thumb”, a reasonable value (design target) of Leakage Inductance is 1% of the 
+Magnetizing Inductance. 
+4.1.10   DC Resistance (DCR) 
+Each winding of a transformer has DC Resistance based on the conductor used. Transformer 
+voltage regulation is highly dependant on the level of DCR that exists. In the Pulse Transformer, 
+where pulsed currents reach many Amperes, the effects of DCR can become significant. 
+Primary and Secondary Winding DCR values of the typical, well-designed Pulse Transformers 
+range from a few Ohms down to a few milliohms.  
+DCR is one of the elements traded off in designing for good Voltage Regulation. The limit of 
+reduction in DCR is based on required number of turns (for given inductance requirement), 
+current carry capability (thermal stability of the conductor involved) and level of regulation 
+required. 
+4.1.11   Voltage Regulation 
+Figure 11 depicts the simple Voltage Regulation Model for the Pulse Transformer. The Primary 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-5 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 23 =====
+Gate Pulse Transformer Design INPUTS 
+and Secondary Winding copper loss (DCR) and Leakage Inductance are the major parasitic 
+elements that affect voltage regulation of the transformer, thus the desire to reduce these to a 
+minimum. 
+ 
+A well-prepared transformer specification will explicitly define Voltage Regulation, Leakage 
+Inductance, Magnetizing Inductance and DCR.  
+ 
+Simplified Voltage Regulation Model
+VLLPSVRPS
+VLM
+iP
+VP
++
+_
++
+_
+RG
+Source
+VRL
+ RG         = Source Internal Impedance
+ VP         = Transformer Input Terminal Voltage
+ VRPS    = Voltage Drop, Primary + Secondary  Winding  DCR
+ VLLPS   = Voltage Drop, Primary + Secondary Leakage Inductance
+ VLM      = Voltage Across Magnetizing Inductance = Output Terminal Voltage
+ VRL      = Output Terminal Voltage
+++ __
++
+_
++
+_
+ 
+Figure 11: Simplified Voltage Regulation Model 
+4.1.12  Inter-Winding Capacitance 
+Inter-winding capacitance has proven itself many times as one parasitic element of greatest 
+importance in Isolated Gate Driver Performance. 
+Referring to Figure 7, inter-winding capacitance exists between individual windings of the 
+transformer. Capacitance will exist between Primary and Secondary, and from one Secondary 
+to another. As frequency increases, the level of inter-winding capacitance will become 
+significant to gate driver operation. For this reason, it is desirable to reduce this capacitance to a 
+minimum. A well-designed Pulse Transformer will exhibit a Primary to Secondary capacitance in 
+the low Pico-Farad range (<< 15pF). 
+Consider the gate drive system of Figure 12, where the gate drive(s) control both Upper and 
+Lower semiconductor switches in one bridge leg. High rates of semiconductor switching can 
+lead to very high levels of dv/dt. Under the influence of this high dv/dt, current will be induced 
+through the path where parasitic capacitance exists.  
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-6 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 24 =====
+Gate Pulse Transformer Design INPUTS 
+CM
+CGS
+CPS
++P
+CM
+CGS
+CPS
+- N
+UPPER GATE
+DRIVE CIRCUIT
+LOWER GATE
+DRIVE CIRCUIT
+CC
+Ohms  C,f  2Hzπ=CX
+Capacitive Reactance
+dt
+dvC iC =
+Circulating Currents
+CM = Miller Junction Cap
+Parasitic Capacitance
+CGS = Gate-Source Cap
+CPS = Inter-winding Cap
+CC =  Circuit Capacitance
+iP
+RG
+RG
+φ
+ 
+Figure 12: Effects of Inter-Winding Capacitance and high dv/dt 
+ 
+Figure 12 outlines one possible current flow path, iP. Current flows through the Miller 
+Capacitance of the Upper MOSFET, induced by high dv/dt of a fast switching device. The 
+current is then present at the Upper MOSFET Gate. There it has two paths to take, through the 
+transformer Inter-winding capacitance, CPS, and the MOSFET Gate-Source Capacitance, CGS. 
+The magnitude of current flow back into the Gate Drives increases as the ratio of capacitance 
+CPS/CGS increases. 
+ 
+Past experience suggests that disturbances due to this type of capacitive coupling (and the 
+resulting current flow) will occur at some level of dv/dt, resulting in one or more of the following 
+disturbances: 
+a. Unintentional gating of one or more semicond uctors in the bridge. This is often termed 
+“sympathetic gating” – inadvertent gating caused by induced currents into gate driver 
+or directly into the device’s gate. This condition can lead to High Current Shoot-
+through across the affected bridge leg. The result is stress and failure of bridge 
+semiconductors. 
+b. False detection of Desaturation (DESAT) in cases where semiconductors in the 
+bridge are monitored for such – as direct result of noise injection into gate drives or 
+other control hardware 
+c. Real Desaturation due to actual S hoot-Though Currents – with results of DESAT 
+detection and/or power semiconductor failure.  
+d. Sporadic operation of main system contro ller (CPU, FPGA, HV Isolation devices, etc.) 
+controlling the Gate Driver function and/or other critical system functions 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-7 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 25 =====
+Gate Pulse Transformer Design INPUTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-8 
+CTLDP 210                Revision 1           05 December 2008 
+Design Practice to reduce effects of Inter-winding Capacitance in the application 
+• Design / specify for minimum value of inter-winding coupled capacitance. A practical 
+minimum limit will be established during the design phase. Minimum Capacitance is a 
+top CTQ and parameters should be traded of with this in mind. 
+• Slow down the switching – increasing RG. There is a trade-off between rate of 
+switching time (dv/dt) and switching loss in the semiconductor bridge. The Gate Driver 
+Designer needs early collaboration with the Power Bridge Designer to determine 
+tolerable minimum level of di/dt, in coordination with acceptable switch loss. 
+• Add intentional Gate Capacitance across CGS (from Gate to Source) to swamp out the 
+effects of the Miller Capacitance, directing more of the parasitic currents to the Source 
+of the switch device. This approach has the obvious effect of increased demands on 
+the gate driver (to overcome the increased loading effects).  
+ 
+4.1.13 Insulation Systems 
+By nature of its application, the Gate Pulse Transformer becomes one of the primary High 
+Voltage Isolation barriers in the power bridge system. This application places high differential 
+voltages between Primary-to-Secondary and Secondary-to-Secondary windings.  
+The System Specification dictates explicit High-Potential (HIPOT) and Partial Discharge (PD) 
+requirements for the Insulation System of the Pulse Transformer.  
+The High Voltage Insulation System Level Requirements are ultimately dictated by the Safety 
+Agency Approval Standards for the intended application (such as NEMA, UL, CSA, CE). 
+After review of the System Level Specification and the product Safety Agency Requirements, 
+the designer can specify the level of Insulation System Requirement for the Pulse Transformer. 
+These parameters are described to the transformer manufacturer through the Insulation Test 
+Requirements. 
+4.1.13.1  High Potential – HIPOT 
+The High Potential Test (HIPOT) validates the “Strength” of the Transformer Insulation System. 
+The typical HIPOT test involves application of an AC or DC test voltage between transformer 
+Primary to Secondary, Secondary to Secondary, Primary to Case (ground), and/or Secondary to 
+Case (ground), and any internal (faraday) shields. 
+ A typical HIPOT requirement will specify both a voltage level and duration (such as 5KVAC,rms 
+for 60 seconds). The required level is based on Safety Agency Approval Standards specific to 
+the product in which the device will be applied. This will be defined in the System Level 
+Specification of the application.  
+4.1.13.2  Partial Discharge – Inception and Extinguish  
+Partial Discharge (PD) – often referred to as ‘Corona’ – must be considered in transformer 
+designs where Primary to Secondary Peak Voltage levels approach or exceed 1000V-peak with 
+===== PAGE 26 =====
+Gate Pulse Transformer Design INPUTS 
+anticipation of transients. 
+Partial Discharge Testing validates the “Health” of the Transformer Insulation System. It is a 
+form of Longevity Test for Transformer Insulation Systems. 
+The PD test is a nondestructive method of detecting small defects in the insulation system that 
+produce the Corona Effect – a condition which could lead to catastrophic transformer failure. 
+Applied Test Voltages and Detection Levels are set to identify a potential for premature 
+insulation breakdown.  
+Since the phenomenon of Corona is often not well understood by new transformer designers, an 
+overview of the basics is warranted -  
+a. Partial discharge, as defined by ASTM, is a type of localized discharge resulting from 
+transient gaseous ionization in an insulation system when the voltage stress exceeds a 
+critical value. 
+b. As the voltage stress is increased, anomalies in the insulation system will result in partial 
+discharge or Corona inception. As the voltage stress is reduced, Corona extinction will 
+occur.  
+c. The partial discharge cycle repeats rapidl y during the operation of the transformer. 
+Excess energy dissipated during these repeating cycles causes deterioration of the 
+insulation system resulting in premature failure. 
+d. Producing ‘corona-free’ m agnetic components involves proprietary manufacturing 
+processes and requires special measurement equipment to validate tight quality controls. 
+This requires choosing a vendor that is experienced with the manufacturing of ‘corona-
+free’ designs, is able to produce such a design with repeatable performance, and 
+possesses the necessary equipment to test each and every piece it produces. This limits 
+sourcing of ‘corona-free’ transformers to only a few elite manufacturers. 
+Corona Inception Voltage (if Anomoly Present)
+Voltage Across Circuit
+Time
+Voltage
+-V
++V
+0
+Voltage Across Anomoly
+Corona Extinguish Voltage
+Application of Test Voltage to
+detect Partial Discharge events
+ 
+Figure 13: Partial Discharge Phenomenon 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-9 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 27 =====
+Gate Pulse Transformer Design INPUTS 
+V(potential)
+Void
+(anomoly)
+Insulation
+Material
+Deterioration Path
+Deterioration Path
+Transformer
+Winding or
+conductor
+Transformer
+Winding or
+conductor
+++ +__
+_
+_
+Cross-section of Potted Transformer
+ 
+Figure 14: Cross Section of Material susceptible to Corona 
+A typical PD specification will include: 
+a. Partial Discharge Inception Voltage defined as the voltage present when a charge flow of 
+above 10 Pico-Coulombs is present. 
+b. Partial Discharge Extinction Voltage defined as the voltage present when a charge flow of 
+below 10 Pico-Coulombs is present. 
+There is a hysteretic affect between Inception and Extinction Voltage. As one begins to 
+understand the PD concept, it is easy to see the desire for highest practical level of hysteresis. 
+4.1.14  Resetting the Transformer Core 
+Like other transformers, the GPT core requires a reset after each positive gate pulse. This is 
+what tends to limit pulse duty cycle in simple gate drives to 50%. In the Wind Energy AEPS 
+application, a Linear Tech LT1105 PWM controller drives a gate pulse transformer, which in turn 
+drives the SMPS Buck Converter switches. In order to operate over an extended input voltage 
+range, the pulse transformer duty cycle had to be extended beyond the 50% On-time. To do 
+this, a special circuit topology was used to ‘reset’ the transformer core to a higher voltage level 
+during the “off” pulse time. 
+Since the core flux must be reset each pulse cycle, transformers transfer ac signals only. Figure 
+15 illustrates the property often referred to as “constant volt-seconds”. The shaded volt-time 
+area in A must equal that of B. Pulse A is considered the On-time (positive gate pulse) and 
+Pulse B the Off-time for the gated device. If the Constant Volt-second property is not satisfied, 
+the result is an increasing DC bias that will rise rapidly and saturate the core.  
+Figure 15 (left-hand plot) shows the typical upper limit of duty cycle for a primary side AC source 
+that is symmetric (both positive and negative maximum voltage equal). The Constant Volt-
+Second property dictates that if the ON-time duty cycle is to increase beyond 50%, the source 
+must drive the negative pulse to a proportionally larger magnitude if the volt-time product if 
+areas A and B are to remain equal. 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-10 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 28 =====
+Gate Pulse Transformer Design INPUTS 
+V
+-2V
+T
+T/2
+A
+B
+66% ON-Time Duty Cycle
+V
+T
+A
+B
+T
+-V
+50% ON-Time Duty Cycle  
+Figure 15: Pulse Transformer Constant Volt-seconds 
+4.1.14.1   Driving beyond 50% Duty Cycle - IGBT Gate Drive Design Example 
+The AEPS Power Supply is a good example of driving the GPT past the typical 50% duty cycle. 
+In the original AEPS design (Figure 16), a maximum of 50% duty cycle met the system 
+requirements for minimum AEPS Input Voltage. The gate voltage of the PWM controller was 
+nominal 15V during Turn-on. At turn-off, the GPT is like all other inductor; it opposes the change 
+in flow of current, even though the voltage has now reversed. The energy in the transformer 
+must be dissipated. This is accomplished with the Zener Diode. The fly back energy is 
+dissipated in the 15V Zener Diode and since the fly-back voltage level is equivalent to the gate 
+voltage, the time to dissipate is 50% of the total switch time. This is fairly straightforward. 
+One would deduce that to increase the duty-cycle beyond the present 50%, all that is needed 
+would be to increase the Zener Diode Voltage rating. This would normally be true. The AEPS, 
+turned out to be a special case where the PWM controller chip would only source a limited 
+current, with upper level of just above that of the 50% duty-cycle. This added another 
+requirement. The solution is shown in Figure 17. The PWM controller drives the base of an 
+Emitter-follower that sources 15V (nominal) Gate Turn-on Voltage to the primary at MOSFET 
+turn-on. The Follower circuit is fed from a high current source, the P23 (23Vdc) buss. At turn-off, 
+the primary flies back against the higher 23Vdc buss and the energy is dissipated faster, 
+extending the duty cycle to a nominal 15/23 = 65%  
+4.1.14.2   Driving beyond 50% Duty Cycle - SCR Gate Drive Design Example 
+Figure 18 illustrates a preferred SCR Gate Driver topology for Pulsed SCR Applications. The 
+SCR is gated ON with the voltage available at VGATE. The Zener diode is used to reset the GPT 
+to a voltage equal to VGATE + VZENER at turn-off, thus increasing the duty cycle proportionally. 
+Voltage and power dissipation, in accordance with practical design methods, will be the limiting 
+factors. 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-11 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 29 =====
+Gate Pulse Transformer Design INPUTS 
+REG
+PWMFBK
++15VDC
+Gate
+23Vdc
+VIN
+COM COM
+G
+RGU
+Power
+Converter
+FET
+PWM
+Controller
+Example: GP Transformer Gate Drive that limits
+Duty-cycle to 50% (VGATE = VFLYBACK)
+IFLYBACK
+Vz
++
+_
+Path
++
+_
+ 
+Figure 16: Original AEPS PWM Driver with 50% Duty Limit 
+REG
+PWMFBK
++15VDC
+Gate
+COM
+COM
+G
+RGU
+Power
+Converter
+FET
+PWM
+Controller
+Example: GP Transformer Gate Drive Increases
+Duty-cycle to 70% (VFLYBACK > VGATE)
+Emitter
+Follower
+23Vin
+23Vin
+IFLYBACK
+Path
++
+_
+Vz
+ 
+Figure 17: GPT Driver Current Increased and GPT driving to 65% Duty-Cycle 
+RG
+G
+A
+K
+SCR
+S
+D
+G
+MOSFET
+Gate Driver
+COM
+Vss COM
++
+VGATE
+CBULK
+SCR Gate Drive using Gate
+Pulse Transformer
+VZENER
++
+_
++
+_
+ 
+Figure 18: SCR Gate Driver using GPT with Zener Diode as Resetting Circuit 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-12 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 30 =====
+Gate Pulse Transformer Design INPUTS 
+RG
+G
+A
+K
+SCR
+S
+D
+G
+MOSFET
+Gate Driver
+COM
+Vss COM
++
+VGATE
+CBULK
+SCR Gate Drive using Gate
+Pulse Transformer
+VZENER
++
+_
++
+_
+ 
+Figure 19: SCR Gate Driver and GPT Turn-on Turn-off Current Flow 
+4.1.15   Self-Resonance  
+The desire to minimize both leakage inductance and parasitic capacitance in the GPT can lead 
+to a self-resonance condition in the transformer. Susceptibility to this condition is dependant on 
+relative magnitudes of parasitic leakage inductance, parasitic capacitance and copper losses 
+(forming the classic LCR circuit). The result can be an unstable step response (a highly distorted 
+gate pulse driving the semiconductor gate). The instability is easy to detect as evident in the 
+output waveform, seen as overshoot and ringing at turn-on and/or turn-off of the semiconductor. 
+Ringing at the Turn-off is problematic since it will lead to re-triggering of the semiconductor, 
+developing undue loss in the IGBT or FET. Typical specifications for MOSFET and IGBT gate 
+voltages in the area of +/-20V maximum, so voltages associated with ringing can easily exceed 
+this. The result can be catastrophic.  
+Overshoot can be controlled by snubbing (passive RC or Active Device Snubbing), but 
+introduces loss in the circuit. A better approach is to understand the particular self-resonant 
+points, the parasitic elements involved, and modify the design of the GPT to suppress the 
+resonance. Such resonance points can be determined with a network analyzer that can sweep 
+from DC to 10MHz. 
+Significant points to remember are: 
+a. Parasitic Capacitanc e represents a Zero 
+b. Parasitic Inductance represents a Pole 
+c. Copper loss can be utilized as a damping mechanism 
+d. Use external snubbing as a last choice 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-13 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 31 =====
+Gate Pulse Transformer Design INPUTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-14 
+CTLDP 210                Revision 1           05 December 2008 
+4.1.16  Core Materials  
+There is a huge selection of core materials to choose from. This is one area for the Gate Drive 
+designer to lean on the experience and expertise of the Magnetic Manufacturing Design 
+Engineer. Here are just some of the parameters that will dictate the core material selection: 
+a. Power Rating (VA), acceptable power lo ss (should strive for lowest possible) 
+b. Primary Inductance; required permeability for desired number primary turns 
+c. Operating Temperature; sum of Ambient temp and self-heating from Power Loss 
+d. Operating Frequency; tied to  magnetic hysteresis loss 
+4.2  Mechanical and Packaging Specifications 
+For new design developments, specifying mechanical parameters is often difficult. With some 
+proven experience and some general guidelines, the number of iterations can be reduced to a 
+low number. 
+When an existing transformer can be leveraged as a starting point for a new design this can 
+often be a huge advantage. One caution to the designer is - never assume that an existing 
+design is robust, no matter how ‘mature’ it appears to be. This statement applies to internally 
+specified designs as well as the ‘off-the-shelf’ components. 
+Whether starting a design from scratch or leveraging an existing design, the designer will soon 
+find that the Magnetic, Electrical and Insulation System Specifications of the transformer will 
+dictate many of the Mechanical Specifications. 
+4.2.1   Initial Mechanical Concepts 
+1) General Dimensions – the usual goal for any PWB mounted component is minimal size. 
+Final dimensions are most often dictated by: 
+a. Operating Frequency 
+b. Power Ratings (VA) 
+c. Voltage Isolation Class 
+2) Pins – base metal and plating material  is often dictated by the following: 
+a. Current carrying capability 
+b. Strength; depends on total size, mass and mass distribution 
+c. Total number of pins required and how they are distributed about the footprint. 
+d. Plating compatibilit y with soldering process 
+3) Pins Shape (square, round), Tolerance (per PCB process) 
+4) Pin spacing – dictated by voltage isolat ion between pins (voltage creep and strike)  
+5) Consider the need for “Keying” the transform er on the PCB to force correct placement at 
+assembly. Often this only involves skipping one pin on the bobbin, which likely will be 
+===== PAGE 32 =====
+Gate Pulse Transformer Design INPUTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-15 
+CTLDP 210                Revision 1           05 December 2008 
+required for voltage isolation anyhow. 
+4.2.2 Bobbin Materials 
+Specific Bobbin Materials are often not specified, but should be verified against the board 
+manufacturing processes: 
+Understand the PWB manufacturing process and temperature profiles that the transformer will 
+encounter – this will define the bobbin materials that should not be used 
+Nylon has been specified in the past, but pins were found to melt out of the bobbin during wave-
+solder process of PWB. The temperature level was dictated by PWB components other than the 
+transformer, so subsequent material change was required. 
+Define a preliminary pin placement in Bobbin based on the desired PCB placement of circuits 
+driving and fed from the transformer. Consider voltage isolation requirements between primary 
+and secondary circuits. The goal is to place bobbin pins in locations that yield the most direct 
+connection between transformer windings and associated circuits with minimum trace overlap. 
+Consider skipping pins where practical. Pulling the unused pin(s) affords a method to polarize 
+the assembly (avoiding improper insertion) and increases voltage isolation between circuits (by 
+increasing creep and strike distances). 
+4.2.3 Potting Materials 
+Potting materials are required when a Partial Discharge spec is to be met, or the system 
+requirement calls for encapsulation to prevent moisture migration. Among the total GPT market, 
+these are the exception. Most often the potting requirement places the GPT in the “custom” 
+transformer list. Potting drives the cost up substantially. 
+i. Varnish – recent PWB Cleanliness testing indicates that the standard varnish used by 
+many manufacturers contributes to large amounts of ionization found on a finished 
+PWB (per IPC standards). This PWB requirement should be investigated early on in the 
+design. 
+ii. Epoxy – this material can be a liability if used as a potting material in magnetic designs. 
+The coefficient of expansion for Ferrite Core materials, Bobbin material and epoxies are 
+quite different. Encapsulation of magnetic components with epoxy can lead to 
+inductance variation over temperature, core cracking, severing of internal wire-to-pin 
+connections, and other possible mechanical stress failures. 
+iii. Silicon Based – experience with Silicon based material proves this to be a good choice, 
+in the fact that no failure modes have been associated with its use. 
+4.2.4 Insulation Material and Methods  
+Consider the tapes used to separate windings specified for high voltage isolation. Polyimide 
+Film tapes have much lower operating temperatures than Kapton. Softening of tapes can lead to 
+winding shift and melt-through, resulting in thinning of the dielectric thickness. This can lead to 
+isolation fault sights. Thicker tapes will not provide insurance against unusually high 
+temperature events, such as occurs with transformer over-loads. 
+===== PAGE 33 =====
+Gate Pulse Transformer Design INPUTS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-16 
+CTLDP 210                Revision 1           05 December 2008 
+4.2.5 PWB High Voltage Creep and Clearance 
+PWB Creep and Clearance places inherent requirements on the PC mounted Gate Pulse 
+Transformer, as defined by Safety Agency Approval Standards per application. Minimum 
+Transformer Pin spacing will need to be considered. At first, this almost seems a trivial exercise, 
+but in system applications where mains are 460Vac and above, the Primary to Secondary GPT 
+isolation requirements drive pin spacing to dimensions that no longer lend themselves to 
+compact PWB designs. 
+There are two basic approaches: 
+a. Space pins to a minimum distance to m eet Clearance, slot the PCB to meet Creep 
+b. Space pins to a minimum distanc e to meet both Clearance and Creep. 
+4.2.6 Conductor Insulation  
+Enamel wire insulation – there are many temperature and thickness ratings. Consider the 
+application, operating temperatures and potential of insulation breakdown failure modes.  
+===== PAGE 34 =====
+Gate Pulse Transformer Design OPTIMIZATION PROCEDURES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+5. Design and Optimization Procedures 
+5.1.1 Highly Accelerated Lifetime Testing – HALT 
+Validation of the GPT under HALT conditions will quickly reveal weakness in many important 
+electrical and mechanical areas. The HALT can be the platform to evaluate performance of 
+electrical parameters at temperature extremes. The HALT is an excellent way to document the 
+actual breaking point of such parameters.  
+Mechanical stress applied during HALT will reveal problems with the general physical 
+construction of the transformer and strengths of materials used. 
+Sections 5.1.1.1 and 5.1.1.2 below outline critical parameters to be evaluated during the HALT – 
+those that will provide the more meaningful data. The results are best documented in the First 
+Application Data section (6.8) of the final GPT Specification. Knowledge of actual hard failure 
+points provides insight to the level of margin designed into the component. 
+The GPT HALT can consist of tests performed at two different assembly levels, at the GPT 
+Component Level (an array of GPTs mounted to a substrate PCB and excited with the test 
+signals), and the GPT in the Application Level HALT (as part of the PWB level HALT). 
+5.1.1.1 Electrical HALT Parameters 
+a. Volt-Time Product  
+The V-t product should be evaluated during the HALT using the Pulse Test 
+Measurement (see Section 7.1.3). This test is performed on the GPT at the 
+component level. Data is recorded for a minimum 10 piece sample set at 
+temperatures of 25C, Maximum Ambient, and Max Ambient + 10C. 
+Determine the temperature at which a hard failure is observed (the temperature where 
+the Measured V-t Product is less than the Specified V-t Product); Per Section 4.1.1, 
+the practical limit of this test is defined by the Currie Temperature, at which point the 
+magnetic properties are altered, the core saturates, and results become erroneous. 
+b. Primary Inductance 
+Measurement of Inductance by either the LCR Meter, Pulse Test, or combination 
+should be performed on the GPT at temperatures of 25C, Maximum Ambient, and 
+Max Ambient + 10C. This is best performed on the GPT at the component level. 
+c. Pulse Current Waveform 
+Oscilloscope pictures of the GPT Pulsed Current as applied in the intended 
+application is valuable entities in the First Article Application section of the GPT 
+Specification.  Records of typical waveforms at temperatures of 25C, Maximum 
+Ambient, and Max Ambient + 10C are valuable in validating present performance for 
+use as future reference (second source evaluations, material changes, etc.). 
+ 
+===== PAGE 35 =====
+Gate Pulse Transformer Design OPTIMIZATION PROCEDURES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP 210                Revision 1           05 December 2008 
+5.1.1.2 Mechanical HALT Parameters  
+The HALT is a valuable opportunity to push the mechanical attributes of the GPT beyond normal 
+limits. Both Soft- and Hard-failures can be presented during HALT. 
+Below are some examples of GPT weaknesses verified during past HALTs:  
+a. Pin to Bobbin Interface 
+The Pin to Bobbin interface has been a weakness in past designs. Soft and Hard failures 
+show up in HALT when pins were extracted from the bobbin under influence of high 
+temperature and vibration. Separation between internally served wire and pin resulted in 
+soft (intermittent) and hard (short or open) failures. Potting of the transformer tends to 
+transmit more vibration to internal parts of the transformer. Soft, hard, or no failure, the 
+GPT should be meticulously torn down after the HALT to examine any adverse affects of 
+high temperature and/or vibration. 
+b. Core Materials 
+High Vibration levels in presence of high temperature can cause core materials to crack 
+(with application of normal levels of excitation currents). This is especially prevalent in 
+transformers that are potted. Different thermal coefficients of materials involved can place 
+high stress on the core. This condition has been successfully monitored in past HALTs by 
+measuring excitation currents during the test. Rapid increases in RMS current or 
+saturation are indicative of mechanical alteration of the core. Again, careful teardown of 
+the GPT after the HALT will reveal valuable information on the effects of high thermal and 
+vibration extremes. In the case of the potted transformer, the best first step would be an 
+X-ray examination of the core. 
+5.1.2 GPT Software Models 
+Spice or Saber Models can be powerful tools during gate driver development. A quality 
+transformer design manufacturer will likely create a software model of the transformer on their 
+preferred platform. The Circuit Designer should investigate the possibility of procuring this model 
+from the manufacturer. Availability can apply to both of-the-shelf designs and custom designs. 
+Ownership of such a model will be invaluable during the circuit development, but one must be 
+cautious of reliability in the simulation results. 
+Of course, the gate driver designer can model the transformer quite easily, starting with the 
+Simplified GPT Model in Figure 7. This model can be built initially as parameters are defined, 
+and validated further as empirical data is obtained. 
+Optimization of the model is obtained by –  
+a. Start with Simplified GPT Model paramete rs – use first-pass mean values; Verify 
+simulation circuit working as expected 
+b. Modify the Model parameters to reflect the actual distribution data set (Mean and 
+Standard Deviation) for the initial GPT build;  
+c. Validate Simulation circuit result s with that of the actual circuit. 
+===== PAGE 36 =====
+Gate Pulse Transformer Design OPTIMIZATION PROCEDURES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+CTLDP 210                Revision 1           05 December 2008 
+ 
+To be useful, the transformer model has to be validated first before the model can be trusted to 
+predict in-circuit results. This requires validation of the model against performance in the actual 
+application. It is unwise to assume that the manufacturer has validated the model, even if they 
+claim that it was (they will not have the GPA circuit to validate). Since gate drives vary so widely, 
+experience has proven that the same transformer model will not hold true for one gate drive 
+topology to another.  
+===== PAGE 37 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+6. Design Output – the GPT Specification 
+The Gate Pulse Transformer Design Specification includes all Operational Characteristics, 
+Mechanical and Packaging Specifications. In the following sections, each parameter entry in the 
+GPT Specification represents an output. 
+Since the GPT and its intended application vary so widely, it is not possible to lock down specific 
+parameter magnitudes and tolerance, so numerical examples are provided for reference only.  
+The reference design example provided below is that of GE Part Number 323A2335P2. 
+6.1 Mechanical Specifications 
+6.1.1 Mechanical Outline and Electrical Schematic 
+a. The Mechanical Outline s hould identify at minimum, the Front and Bottom Views. 
+b. Electrical Schematic identifies Pins, Phasing, Tap(s), which winding referenced as 
+Primary and Secondary. 
+c. Component Label; content, placement 
+Design Example 323A2335P2: 
+T11
+5
+8
+4
+2
+PRI. SEC.412
+.610
+.750
+MAX
+.147
+.031
+MAX (NOTE 6)
+.025 SQ. PINS
+WHITE DOT
+FOR PIN #1
+IDENTIFICATION
+FRONT VIEW
+NOTES:
+1. ALL DIMENSIONS IN INCHES.
+2. TOLERANCE:  AS SHOWN.  ALL OTHERS +/- .031.
+3.      INDICATES LIKE POLARITY ON WINDING
+4. PINS 3, 6 AND 7 ARE TO BE REMOVED BY VENDOR.
+5. PIN MATERIAL: BRONZE
+6. CORE AND WINDING ASSEMBLY TO BE WITHIN .032 OF
+    CENTER OF CUP IN BOTH THE "X" AND "Y" AXIS.
+7. CORE AND WINDING ASSEMBLY MAXIMUM TILT
+    OF .032 WITHIN THE CUP IN EITHER THE "X" OR "Y" AXIS
+412
+.989
+.250
++.031
+BOTTOM VIEW
+5 8
+0.500 +/- .02
+0.15 +/- .020
+.400
++.020
+.600 + .02
+.925
+.300 +/- .031
+(NOTE 7)
+THIS DIMENSION IS TO BE MET AT BASE OF PIN WHERE
+IT EXITS BOBBIN.
+NO BENDING OR FORMING OF LEADS PERMITTED.
+MFG AND MFG P/N
+GE PART NUMBER
+DATE CODE WKYR
+COMPONENT LABEL:
+BICON B9622
+323A2335P2
+4205
+SCHEMATIC
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 38 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-2 
+CTLDP 210                Revision 1           05 December 2008 
+Figure 20: Mechanical Views, Pin Locations, and Schematic 
+6.1.2 Transformer Component Materials 
+b. Bobbin Material – Material Composition, Color 
+Include exact material description – polymer compositions, thermal ratings, flammability, etc. 
+Color of the material (dyes, pigment types) should be specified, if possible. 
+ 
+Design Example 323A2335P2: 
+The 323A2335P2 Design Example does not define this material explicitly, but should. The 
+bobbin material used in the present production is a cast Nylon and is subject to pin release 
+under normal flow-soldering processes. A better choice would have been a thermoset 
+material, the subject of a future design change (pending project, 13.1.1.1). 
+c. Pin Lead Material – So lder, thermal profile  
+A definition of the lead material is required. Solder coated, Tin-Plated Copper with Steel 
+Core is the preferred pin material based on trade-off between solderability and mechanical 
+strength. 
+It is excellent practice to provide a pull-strength force definition.  
+A wave-solder temperature profile would be a fine addition to the GPT specification. This 
+would assure compatibility between the GPT materials and the PWB manufactures process. 
+Design Example 323A2335P2: 
+a. Pin Material – defined in the Mechanical Outline ( 6.1.1) 
+b. Lead Dressing – any leads that are inte rnally connected shall be firmly anchored 
+to the coils before soldering and shall be soldered with a non-corrosive solder flux. 
+c. Pin Pull-strength – leads shall sustain a gradual pull of 3 pounds applied axially for 
+one minute without damage. 
+d. Solderability - Transformer leads shall be easily soldered, so that non-corrosive 
+solder will flow and adhere. After one year’s storage in the manufacturer’s shipping 
+container, the unit shall be capable of meeting the above soldering requirements. 
+In no case are these leads to be coated with any foreign material that makes 
+soldering difficult. 
+No Solder temperature profile is provided in the 323A2335P2 spec. This should have been. 
+d. Magnetic Core Material 
+Explicit definition of all suitable core materials is required in the specification. Include primary 
+Manufacturer, Manufacturers Core Material Part Number and any possible equivalent 
+materials. The Manufactures Material Data Sheets should be included in the GPT 
+Specification for future reference (refer to 3.1.8). 
+Design Example 323A2335P2: 
+===== PAGE 39 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-3 
+CTLDP 210                Revision 1           05 December 2008 
+Core to be a ferrite “E” core, Thompson GER 19X8X5, B50 material or equivalent. After 
+the windings and insulation tape are placed on the bobbin and the cores inserted, a metal 
+retaining clip is placed around the core to maintain the set electrical parameters. 
+e. Conductor Insulation 
+Define the conductor for each winding explicitly – Metallurgical Composition, Cross-sectional 
+Shape, Gauge (AWG, or equivalent), and Insulation.  
+The most prevalent wire insulations are Enamel, Teflon and Nyleze. 
+Design Example 323A2335P2: 
+The 323A2335P2 Design Example does not define this explicitly, but should. 
+f. Winding Barrier Tapes 
+Insulation barriers (usually tapes) should be specified explicitly. Including reference to 
+Manufacturer, Manufacturer Part Number, and some particulars (Tape material, Thickness, 
+Dielectric Strength per layer, etc.) 
+Design Example 323A2335P2: 
+The 323A2335P2 Design Example does not define this explicitly, but should. 
+g. Encapsulation – Potting Material 
+Definition of the exact potting material is not always possible. Much of the process related to 
+potting the GPT to meet PD requirements is proprietary to the GPT manufacturer. The 
+323A2335P2 design example does define a process of vacuum impregnation; the is a basic 
+process of potting to drive out anomalies that affect PD levels, but is not the proprietary 
+process involved with PD-free material process optimization. 
+Design Example 323A2335P2: 
+Prior to the coil and core assembly being potted the coil is to be completely dried. 
+Assembly is then placed in a square insulated housing and filled with two part GE 
+RTV627 or equivalent. Prior to curing of encapsulating material, a vacuum technique 
+shall be used to remove air from the encapsulated transformer. The transformer shall be 
+constructed so that it is compatible to cleaning per paragraph 
+h. Coatings 
+Any varnish or adhesives used for final coating, material adhesion, or as a process step 
+toward encapsulation with other materials, requires documentation in the GPT specification. 
+Explicit detail on materials used and dry/cure process must be stated. Air-dry varnish (and 
+many adhesives) has a reputation to outgas over extended periods of time and will adversely 
+affect PWB Cleanliness Requirements (see Potting Materials, Varnish, 4.2.3). Any material 
+that has a potential to outgas must be well understood and documented. 
+Design Example 323A2335P2: 
+The 323A2335P2 Design Example does not use internal adhesives or coatings beyond the 
+actual potting material, though this specification should have defined the absence of such. 
+===== PAGE 40 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-4 
+CTLDP 210                Revision 1           05 December 2008 
+i. Outer Case Material 
+Case materials are typically used only with potted transformers as a means to contain 
+potting materials, or as an outer insulation (these represent a cost in production). A definition 
+in the GPT of any case material used is good practice. 
+ 
+Design Example 323A2335P2: 
+The 323A2335P2 Design Example does not define this explicitly, but should. The material 
+used in present production is a thermoset polymer. 
+6.2 Operational Characteristics  
+Below is a parameter table to summarize the GPT Electrical Parameters. The data shown is 
+for the Design Example 323A2335P2 – some data is not available for this example. 
+Parameter Mean USL LSL Units 
+Ambient Operating Temperature 40 +85 -20 C 
+Turns Ratio, PRI – SEC1 1 0.98 1.02 N: 1 
+Continuous Current Rating(4),   0.6 Amps 
+Operating Frequency(3) 25   KHz 
+Volt-Time Product, V•t   350 V-μSec 
+Primary Inductance (1), LM 1.6 1.2 2.0 mH 
+Leakage Inductance (1), LL  16  μH 
+Voltage Regulation (2)    % 
+Capacitance, PRI – SEC1  15  PF 
+DCR, Primary Winding 230   mOhms
+DCR, Secondary 1 Winding 340   mOhms
+1. Pins 1-4, 25C, Test Frequency of 25kHz, 1.0VAC,rms 
+2. At mean applied Input Voltage, with Secondary Load equal to mean VA rating 
+3. First Application frequency 
+4. Both Primary and Secondary 
+Table 2: Summary Example 323A2335P2 GPT Parameters 
+6.2.1 Winding Turns-ratio and Taps 
+Describe turns-ratio as Primary-to-Secondary, N: 1, and any corresponding taps.  
+Design Example 323A2335P2: 
+a. Transformer has two isolated windings, Primary-to-Secondary turns ratio of 1:1 
+(one turn Primary to one turn Secondary). 
+b. Primary is Center-tapped, with tap tolerance of +/-2% 
+===== PAGE 41 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-5 
+CTLDP 210                Revision 1           05 December 2008 
+c. Refer to Mechanical View and Schematic 
+ 
+6.2.2 DC Resistance (DCR) 
+List DCR for all conductors, measured at temperature of 25C, one entry per winding.  
+Design Example 323A2335P2: 
+Winding Pins DCR Temperature Tolerance 
+Primary 1 – 4 0.230 Ohms 25C +/-20% 
+Secondary 5 – 8 0.340 Ohms 25C +/-20% 
+6.2.3 Primary Inductance (Open – Circuit Inductance) 
+Define the Mean Value Inductance, Inductance Tolerance, Ambient Test Temperature, Applied 
+Test Frequency, And Applied Test Voltage. 
+Design Example 323A2335P2: 
+ Primary Inductance, measured Pins 1 – 4; 
+ Measured Inductance………….. 1.6mH +/-25% 
+ Ambient Temperature…………. 25C 
+ Test Frequency………………… 25kHz 
+ Test Excitation Voltage………... 1.0VAC 
+6.2.4 Leakage Inductance (Short – Circuit Inductance) 
+Define the Maximum Value Inductance, Ambient Test Temperature, Applied Test Frequency, 
+And Applied Test Voltage. Define the Short Circuit (all secondary windings shorted). 
+Design Example 323A2335P2: 
+ Test Configuration
+: Short Circuit Secondary Winding, Pins 5 – 8  
+ Leakage Inductance, measured at Pins 1 – 4; 
+ Measured Inductance…………..  16uH Maximum 
+ Ambient Temperature…………. 25C 
+ Test Frequency………………… 25kHz  
+ Test Excitation Voltage………... 1.0VAC 
+6.2.5 Volt-Time Capacity 
+The V-t Product (or Capacity) is defined with a Minimum Magnitude, Ambient Temperature, 
+reference to the particular drive winding (typically the main Secondary) and reference to test 
+circuits. It is best practice to add the test configuration as outlined in Section 7.1.3 
+===== PAGE 42 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+Design Example 323A2335P2: 
+Minimum Volt-time Product, 350V-microseconds, with non-reversing reset circuit. Sample 
+Evaluation Test Circuit shown below. 
+LDUT
+CCHG
+iL
+VL
++
+_
++
+RCHG
+SD
+G
+VCC
+Gate Drive Current
+Probe
+Voltage
+Probe
+Pulse Test Evaluation Test Setup  
+6.2.6  Inter-winding Capacitance 
+Specification is defined for each Winding-to-Winding capacitance. Either a maximum 
+capacitance is defined, or a mean capacitance with upper and lower limits is preferred. Limits 
+are established from distribution data from First Article sample lots. 
+Design Example 323A2335P2: 
+ Inter-winding Capacitance, Pins 1 – 8, 15pF Maximum 
+6.2.7  VA Rating, Continuous Current Rating 
+As previously stated in Section 4.1.5, the VA Rating and/or the Current rating can be specified 
+for the GPT. If VA is specified, an exact Test Voltage magnitude and Duty Cycle must be 
+defined. Ratings for each winding must be specified clearly. The actual test temperature must 
+be defined. This best specified at Maximum Ambient Operating Temperature. 
+Design Example 323A2335P2: 
+The transformer must carry the following DC currents at Maximum Ambient Operating 
+Temperature of +85C: 
+Primary Winding Current Rating, 600mA DC 
+Secondary Winding Current Rating, 600mA DC 
+6.2.8  Safety Agency Requirements 
+Agency requirements are driven from System Level CTQs; these include ASA, NEMA, CSA, etc. 
+Design Example 323A2335P2: 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-6 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 43 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-7 
+CTLDP 210                Revision 1           05 December 2008 
+Transformer design to comply with all applicable electrical requirements defined in 
+ASA/NEMA, JIC, UL506 and CSA 
+6.3  Insulation Properties 
+6.3.1  High Potential Ratings – HIPOT 
+Include specific HIPOT Ratings driven from Upper Level Specifications and Safety Agency 
+Requirements; 
+Design Example 323A2335P2: 
+ Vendor to test all materials 100% 
+a. Each transformer is tested 100% for HIPO T rating. Each shall withstand Minimum HIPOT 
+Test Voltage of 5000VAC(RMS), 60Hz, for 60 Seconds from Winding to Winding;  
+b. Each transformer shall withstand mini mum HIPOT Test Voltage of 2000VAC(RMS), 
+60Hz, for 60 Seconds from Any Single Winding to Transformer Case; 
+6.3.2 Partial Discharge Ratings (PD) – Corona  
+Include the specific PD Ratings driven from Upper Level Specifications and Safety Agency 
+Requirements;  
+GE Salem considers the following PD definitions: 
+a. PD Extinguish Voltage is the voltage at which PD levels decrease below 10 Pico-
+Coulombs, as the PD Test Voltage is reduced from a voltage level that first produces the 
+PD Inception (PD is present). Applied test Voltage is defined as an RMS Voltage 
+Magnitude, 60Hz AC Voltage - VAC (RMS). 
+b. PD Inception Voltage is the voltage at which PD levels increase above 100 Pico-
+Coulombs, as the PD Test Voltage is increased from a condition of no PD. Applied test 
+Voltage is defined as an RMS Voltage Magnitude, 60Hz AC Voltage - VAC (RMS). 
+Design Example 323A2335P2: 
+ Vendor to test all materials 100% 
+a. PD Extinguish – Corona Mu st Extinguish (Less-Than 10 Pico-Coulomb) at voltage no 
+less than 2500VAC (RMS), after
+ increasing the PD Test Voltage beyond that which 
+causes PD Inception, measured as a partial-discharge rate Greater-Than 100 Pico-
+Coulomb. 
+b. PD Inception – Corona Must NOT Incept at applied test voltage levels Less-Than 
+2800VAC (RMS); Inception Voltage is considered the voltage at which exists a Partial 
+Discharge Breakdown of Greater Than 100 Pico-Coulomb. 
+6.4  Environmental Conditions 
+Define both allowable Storage and Operating Environment (Temperature, Humidity, and 
+Corrosive Materials) 
+===== PAGE 44 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-8 
+CTLDP 210                Revision 1           05 December 2008 
+Design Example 323A2335P2: 
+A. Storage – Transformer shall be capable of being stored at an ambient temperature 
+from -40°C to +85°C. 
+B. Transformer shall be capable of operation at an ambient temperature from -20°C 
+to +85°C without damage to the unit. Transformer shall be capable of continuous 
+operation at a relative humidity of 90% at 40°C for 24 hours  
+6.5  Cleaning 
+This defines the allowable cleansing materials for the transformer, considering before and after 
+mounting to the PWB assembly. In recent years, the more typical PWB washes are of low VOC 
+so degradation of the GPT materials is now less of a concern. 
+Design Example 323A2335P2: 
+After cleaning with detergent water, or after cleaning with denatured alcohol, the transformer 
+must be capable of meeting all parameters of this specification. 
+6.6 Packaging 
+This refers to the Packaging of the Transformer and the markings on the Transformer proper 
+and the external packaging. Each component must be marked for proper identification – this 
+process must be explicitly defined in the specification. 
+Design Example 323A2335P2: 
+a. Device Markings – Each transformer shall be marked with the vendor’s name, part 
+number, E.I.A. type date code and GE catalog number 323A2335P2. A clearly 
+visible white dot to be placed on the side of the housing to indicate location of pin 
+1. These markings shall be clear, readily visible and resistant to heat and cleaning 
+materials as indicated in the Mechanical Outline (6.1.1).  
+b. Shipment Packaging  
+i. Shipping carton to be of such c onstruction that each transformer is 
+packaged so as to prevent damage to the coil and leads. 
+ii. Shipping carton must be marked with GE catalog number 323A2335P2. 
+6.7  First Article Test Data 
+a. Vendor Sample Dataset – provide (or link to ) statistical data provided by the Vendor for 
+the First Article Sample Set.  
+b. Validation Dataset – provide (or link to) statistical data obtained during the internal 
+evaluation of the First Article Sample Set (same sample set as above). Distribution data 
+(Mean and Standard Deviation) for each possible electrical and magnetic parameter 
+should be documented (links to Minitab or Excel datasets work well, though will not be 
+directly accessible to second-source vendors).  
+===== PAGE 45 =====
+Gate Pulse Transformer Design OUTPUT 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-9 
+CTLDP 210                Revision 1           05 December 2008 
+6.8  First Application Data 
+Material in this section should contain data from the original PWB design: 
+a. PWB DFSS Score Card Data influenced by t he GPT (distribution data for gate rise-times, 
+scope waveforms, etc.) 
+b. Highly Accelerated Lifetime Test Data 
+i. Document the HALT procedure, St ress Limits (temperature, vibration 
+extremes), Soft- and Hard-failure limits. 
+ii. Document distribution data for El ectrical Parameters (V-t Product, 
+Inductance, etc.) 
+iii. Pulsed Current Waveforms 
+6.9  Magnetic Material Datasheets 
+Document in this section of the specification all possible Manufacturer Material Datasheets 
+pertaining to the original Magnetic Core Materials used. This can include B-H Curves, 
+Permeability Curves, etc – refer to suggested documents outlined in Section 3.1.8. 
+ 
+===== PAGE 46 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+7. Gate Pulse Transformer Performance Validation 
+7.1.1 Inductance Measurement Methods 
+7.1.1.1 Primary Inductance Measurement 
+Primary, Magnetizing, and Open-Circuit Inductance are interchangeable terms. Referring to the 
+Simplified Transformer Model, the Primary Inductance is measured by the No Load, or Open 
+Secondary connection. Here we apply the signal to the Primary and measure the resultant 
+Inductance. The result is a sum of Primary and Leakage Inductance. Since Leakage Inductance 
+of a properly designed transformer will have less than 1% of the Primary Inductance magnitude, 
+the Leakage part is often negligible. In cases where leakage inductance is more substantial, the 
+parts can be separated after the leakage inductance measurement is calculated. 
+7.1.1.2 Leakage Inductance Measurement 
+ 
+ Fact: Leakage Inductance dictates Voltage Regulation. 
+Referring to the Simplified Transformer Model, Leakage Inductance is measured by the Short 
+Circuit Load, or Shorted Secondary connection. A short circuit placed at the Secondary 
+Terminals is reflected back to the Primary Winding and effectively shorts the Primary 
+(Magnetizing) inductance. The measurement of inductance at the Primary Terminals is now only 
+that of the Leakage Inductance (and the Primary DCR). 
+  
+7.1.2 Inductance Measurement Tools 
+7.1.2.1 LCR Meters 
+The most simple inductance measurement tools available to the design engineer is the LCR 
+meter. This tool is not without limitations. In general, if this tool is to be used during collaboration 
+between Design CTQs (the Circuit Design Engineer) and manufacturing specifications (the 
+Transformer Manufacturer), one of the more capable LCR meters should be used. At a 
+minimum, the LCR meter chosen for use should measure the desired inductance, along with 
+other dominating parasitic elements, and impedance at a particular test frequency set by the 
+operator. 
+Places where LCR meter falls short: 
+a. Low Excitation Current - Inductance is a f unction of current. Most LCR meters inject a 
+test signal through the inductor with such low excitation current that the inductance 
+readings can be misleading. In most cases, the LCR meter is not suitable in 
+determining the saturation level of the inductor under test. Some LCR meters do allow 
+a DC Current Bias to be injected during the measurement by means of an external 
+source. 
+b. Frequency Dependence – many LCR meters hav e limited settings of Test Frequency. 
+Since the designer will want flexibility to test the inductance at the actual operating 
+===== PAGE 47 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+frequency, an LCR meter with variable frequency should be chosen. 
+The Magnetic Component manufacturer must specify the Inductance (as measured with the 
+LCR Meter) with both Frequency and Voltage magnitude if correlation between Design CTQs 
+and manufacturing specs is to be possible. 
+7.1.2.2  Pulsed Current Inductance Measurement 
+Recall the simple mathematical relationship for the Inductor -  
+t
+i
+L
+d
+dL V= ,  L being the inductance of the Inductor or Transformer Winding 
+Using this simple relationship and a simple test setup comprised of simple components, the 
+inductance of single or multiple winding magnetic components can be measured.  
+This measurement method is superior to most LCR meters in that: 
+a. The inductance is measured at the actual current levels seen in the application. 
+b. The inductance measured is independent of frequency 
+c. The Saturation Current level is validated 
+d. Test Equipment is simple and can easily be scaled to meet any current level that 
+match actual application currents 
+Figure 21 illustrates the hardware for a simple inductance measurement pulse tester. Figure 22 
+shows the resulting Voltage and Current waveforms as captured on the digital oscilloscope. The 
+pulse tester applies the Voltage Pulse to the inductor (scope CH1) with the resultant current 
+driven through the inductor (scope CH2). Use of the simple mathematic relationship above 
+yields the Inductance. In the example shown, inductance was determined at the maximum 
+current level seen by the inductor in the actual application (7 Amps) and it is easy to determine 
+the level of Saturation Current (above 9 Amps). In this example, the DCR parasitic of the 
+winding is not accounted for. In most cases, its contribution is negligible. The design engineer 
+should determine the DCR and the absolute contributions for DCR and Inductance separately.  
+Figure 23 illustrates the apparent non-linearity in the inductor current waveform. Note that at low 
+currents, the current is quite linear whereas at high current levels, the non-linearity indicates the 
+approaching saturation area. Measurement of inductance levels will be quite different at these 
+tow extremes; this makes the case for the problems associated with the LCR meter with low 
+excitation currents and the preference for the Pulse Current Measurement method. 
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-2 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 48 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+        
+LDUT
+CCHG
+iL
+VL
++
+_
++
+RCHG
+SD
+G
+VCC
+Gate Drive Current
+Probe
+Voltage
+Probe
+Pulse Test Evaluation Test Setup  
+Figure 21: Simple Pulsed-Current Evaluation Circuit 
+ 
+323A2307P6 Inductance Measurements
+EPSM L1 Inductance
+di/dt Dump Test
+CH1: VL; 2V/div
+CH4: IL; 2A/div
+Measurement Performed  at 7A dc:
+di/dt = 0.6A/50uSec
+VL = 6.24V
+L = VL(dt)/di = 520uH @ rated 7A dc
+ 
+Figure 22: Typical Inductance Measurement Waveforms 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-3 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 49 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+i
+0
+Inductance Measured at different
+Current Levels yield different values
+TimeLCR Measurement
+with zero DC Bias
+LCR Measurement
+with DC Bias
+i
+t
+L
+d
+dV L=
+ 
+Figure 23: Non-Linear Current - Inductance Curve 
+7.1.3 Volt-time Product Measurement 
+Using the same pulse test setup as outlined for Primary Inductance in Section 7.1.2.2, the Volt-
+time Product can be evaluated. Section 4.1.7 serves as explanation of the correct Applied 
+Voltage and Time (end of usable volt-time product occurs when the transformer core begins to 
+saturate). This parameter is highly dependant on Ambient Temperature, so measured values 
+should be documented at both 25C (room temperature) and the Specified Maximum Ambient 
+Temperature. Volt-time product will drop in magnitude at elevated temperatures. 
+7.1.4 DCR Measurement 
+Typical Pulse Transformers have Primary and Secondary windings with fewest possible turns of 
+the heaviest wire possible to carry the rated currents without stress failures. This means that the 
+DC resistance of the winding is in the milliohm range.  
+The windings of the transformer can be measured using a DMM that has Kelvin connections 
+where the parasitic resistance of the test leads can be removed from the measurement. If the 
+parasitic can be eliminated, this is a very accurate method. 
+An alternative method is simple Ohms Law. The Primary and/or Secondary winding can be 
+driven with a current source. The level of current should be the limited to that of the maximum 
+RMS current specified for the winding to be tested. With current flowing through the winding, an 
+accurate measurement of current and voltages can produce accurate winding resistance values. 
+DUT
+DMM - KELVIN Connected
+4-Wire
+  
+Figure 24: KELVIN 4-wire DCR Measurement 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-4 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 50 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+RCURRENT LIMIT DUT
+VDC
+RSENSE
+IDC
++ _
++
+_
+VDCR
+VDC Current
+Probe- or -
+VDC
+ 
+Figure 25: Simple Ohms Law DCR Measurement 
+7.1.5 Measuring Primary-Secondary Capacitance 
+The magnitude of parasitic capacitance between windings can be determined empirically by 
+measurement of current flow through the parasitic path when excited by a controlled source. 
+The source used is a sinusoidal generator at 1MHz, applied between the windings of interest.   
+Capacitance is calculated as follows: 
+ 
+EQ1:  LOADSECC R V i=  
+EQ2:   C PRIi V Z=  
+EQ3:  LOADC R Z X− =2
+ 
+EQ4:  ) 10 1 )( )( 2 (
+1
+6x XC
+Cπ=  
+ 
+Using the test circuit outlined in Figure 26, it is possible to measure frequency, phase shift, V
+PRI, 
+& VSEC. 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-5 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 51 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+Ω100 Ω100
+Signal Generator
+5Vrms, 1MHz
+Sinewave
+Scope Com
+Parasitic
+Capacitance
+Cps
+VSEC
+(Scope CH4)
+VPRI
+(Scope CH1)
+RLOADRPRI
+ 
+Figure 26: Test Circuit to measure Parasitic Capacitance. 
+ 
+7.1.5.1 Capacitance Measurement Example: 
+Figure 27 illustrates test results for a sample transformer, taken on a Tektronix 744 
+Oscilloscope, measurement made with at least 500 waveform samples to increase accuracy. 
+Shown are the Voltage Waveforms of Primary (applied voltage) and Secondary windings for test 
+transformer in circuit of Figure 26; Sample component id 323A2335P1 Gate Pulse Transformer. 
+ 
+ 
+Figure 27: Measuring CPS, Waveforms of Primary and Secondary 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-6 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 52 =====
+Gate Pulse Transformer Design VERIFY, VALIDATE, ASSESS RISK 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-7 
+CTLDP 210                Revision 1           05 December 2008 
+Test Results: 
+Measured -  
+Signal Frequency,  1.008 MHz 
+Phase Shift, -91.7 deg 
+V
+PRI, 5.012 V 
+VSEC, 48.52 mV 
+Calculated -  
+IC, 48.52uA 
+ZT, 10329.76 Ohms 
+XC,  10329.76 Ohms 
+ 
+ Calculated Parasitic Capacitance: CPC = 15.3pF 
+ 
+===== PAGE 53 =====
+Gate Pulse Transformer Design Checklist 
+ 
+8. Design Practice Checklist 
+8.1 GPT Design Process for Printed Wiring Assemblies (PWA) 
+PWA / GPT
+Design
+System Level CTQ
+Flowdown
+Product Saftey
+Review / Agency
+Validation
+PWA / Gate Driver
+Concept
+Pulse Transformer
+CTQ
+Transformer Spec
+Generation
+Open PPAP
+Pass CTQ Spec to
+Transformer MFG/ENG
+MFG Generates
+Concept / Spec
+Engineering
+Review
+Approve?
+Sample
+Operational Characteristics
+ Ambient Operating Temperature
+ Input Voltage
+ Output Voltage, Turns-Ratio
+ Phase Polarity
+ Power Ratings - Output Current, VA Rating
+ Operating Frequency, or Duty Cycle
+ Volt-Time Product
+ Primary Inductance
+ Leakage Inductance
+ Voltage Regulation
+ Inter-winding Capacitance
+ DC Resistance
+ Insulation Systems
+ Resetting the Transformer Core
+ Self-Resonance
+ Core Material Selection
+ Archive First Application, First Article Data
+PWA Prelim Concept Review
+Attendees:
+ PWA Design Engineer
+ Systems Engineer
+ Mechanical Engineer
+ Safety / Agency Engineer
+Mechanical and Packaging
+ Mechanical Outline and Electrical Schematic
+ Construction - form factor
+ Environmental Conditions
+ Lead Material - Solder, thermal profile
+ Coatings and potting materials
+ Cleaning
+ Device Markings
+ Shipment Packaging
+GPT Evaluation
+Component  Level
+PWA Function Level
+Update SW Model
+Met
+PWA
+Level
+PWA Prototype
+Transformer Specification Package
+Meets
+Comp
+Level
+Close PPAP
+   Component First Article Test Results
+ Sample Lot Statistical Data
+ Pulse-test Waveforms
+     PWA First Application Notes
+ Bread-board / Prototype Perf Data
+ Pulse Waveforms
+        Test Spec and Validation Methods
+Design Process
+Design Review/Tollgates
+PWA Detail Design Review
+Attendees
+ PWA Design
+ Systems
+ Mechanical
+ Safety / Agency
+ Product Dev
+ Manufacturing
+ Product Service
+ Production Control
+ Sourcing
+ Test Development
+ SQE
+ MFG Quality
+PWA Final Design Review
+N
+N
+Y
+Y
+N
+Y
+PWA Concept Review
+Attendees:
+ PWA Design
+ Systems
+ Mechanical
+ Safety / Agency
+ Product Dev
+ Manufacturing
+ Product Service
+ Production Control
+ Sourcing
+ Test Development
+ SQE
+ MFG Quality
+     Pulse Transformer Software Model
+ Validate model against Perf Data
+Figure 28: GPT Design Process for Printed Wiring Assemblies (PWA) 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 54 =====
+Gate Pulse Transformer Design Checklist 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-2 
+CTLDP 210                Revision 1           05 December 2008 
+8.2 Checklist 
+Section Design Requirement Yes N/A Exception 
+3 All design requirements have been met for this 
+design as defined in Section 3 of this design 
+practice. 
+   
+4 All inputs have been documented for this design 
+as defined in Section 4 of this design practice. 
+   
+5 The output of this process was developed and 
+confirmed through the process defined in Section 
+5 of this design practice. 
+   
+6 The output of this process has been documented 
+and entered into the retention system as defined in 
+Section 6 of this design practice. 
+   
+7 The applicable design and product validation 
+methods have been applied and documented as 
+defined in Section 7 of this DP. 
+   
+9 All experience from this process has been 
+considered for retention as Lessons Learned.  
+Applicable LL’s have been documented for 
+incorporation in a future DP revision. 
+   
+ 
+===== PAGE 55 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+9. Field Experiences/Lessons Learned 
+9.1.1 Lessons Learned 
+9.1.1.1 EX2100 Gate Pulse Transient Response  
+Specifying Realistic Gate Pulse Performance for the Thyristor (SCR) Gate Pulse 
+Amplifiers 
+As part of the NPI for GE Turbine Controls EX2100 Exciter, the development of a Gate Pulse 
+Amplifier (GPA) drove the need to design a Gate Pulse Transformer (GPT). In this experience, 
+lessons were learned in properly interpreting performance specifications during CTQ Flow-
+down. Understanding this highlighted the affects of Leakage Inductance and the GPT high 
+Voltage Insulations System. 
+One of the more ambiguous System Level Specifications was that of the SCR Gate Amplifier 
+Gate Pulse Rise-time. This specification is one of the most important SCR Performance CTQs, 
+common to all pulsed-gate semiconductor applications.  
+The original EX2100 System Spec for gate rise-time (based on past experience with the 77mm 
+SCR) was provided as: 
+a. SCR Gate Pulse Rise-time of 2.5A/us 
+b. GPA output short circuit Peak Current of 2.0A 
+c. GPA output open circ uit Voltage of 30Vp 
+ 
+The existence of typical GPT parasitic elements leads to non-linearity of the GPT Output driving 
+the semiconductor gate. The lesson learned in the EX2100 experience is that gate pulse rise-
+time is best specified over discrete intervals of time. 
+The following outlines the final CTQs for the EX2100 Gate Pulse Amplifier PWA 
+(IS200EGPAG1A) and how it was determined: 
+ 
+d. GPA output short ci rcuit di/dt of 2.5A/ ms (first 200ns) 
+e. GPA output short ci rcuit di/dt of 1.5A/ ms (10 - 90% Output) 
+f. GPA output short circui t Peak Current of 2.0A 
+g. GPA output open circuit Voltage of  30VpGPA output Volt-time product ³ 350 mV-s 
+h. Maintain minimum acceptable performance with 60C amb 
+ 
+===== PAGE 56 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+2.0A
+1.5A
+1.0A
+0.5A
+0
+t0 0.2u t90% 5t
+I90%
+IGM
+di/dt =
+2.5A/uSec
+10% Current
+di/dt = 1.5A/uSec
+  Specifications
+  LSL for Time  t0 to 0.2uSec:
+  LSL for Time  t10% to t90%:
+sec5 . 2μAdt
+di =
+sec5 . 1μAdt
+di =
+Response for the
+Ideal GPT Model
+di/dt = 2.5A/uSec
+Response for the
+Real GPT Model
+LSL
+USL
+ 
+Figure 29: Defining GPA di/dt specs based on a real GPT model 
+ 
+Figure 29 illustrates the Gate Pulse Amplifier response as seen at the secondary of the GPT 
+(under load). The original di/dt specification of 2.5A/us represents that which can only be 
+expected for the ideal GPT.  For the real model of the GPT, a linear region exists only at the 
+start of the pulse where current is low. As higher levels of current are driven through the GPT, 
+the evidence of parasitic elements dictates a non-linear response. Inter-winding Capacitance 
+dominates the initial response, with Leakage Inductance taking at higher current levels. 
+Empirical data involving various GPA topologies, GPTs and SCR loads suggest that the high 
+current region can be approximated as an exponential curve.  
+Interpreting the di/dt Specification 
+The challenge is to interpret the original EX2100 spec to account for the entire waveform. This 
+allows for a rough starting point to grade performance of the GPT driving the SCR.  
+Defining the Upper Spec Limit (USL) – 
+For the USL, the original specification of 2.5A/us was used. 
+Defining the Lower Spec Limit (LSL) –  
+Based on the USL of di/dt, 2.5uSec from t = 0 to t = 200ns, and adopting the exponential 
+approximation for levels from 10% to 90% of the final current value, a baseline LSL was 
+calculated for subsequent DOE. From this,  
+ Assuming that  
+⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ − =
+−
+τ
+t
+GM e I i1  
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-2 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 57 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+ Therefore,   ⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ − =
+−
+τ
+t
+GM edt
+dI
+dt
+di 1  
+Solving for the time constant at the known operating point: 
+ For 0A @ t0 to 0.5A @0.2uSec,   6952 . 0=τ  
+From this, the minimum rise-time for the interval of 10% to 90% current can be found: 
+  at   and    A i2 . 0% 10= nSec t73= A i8 . 1% 90=  at Sec tμ6 . 1=    
+Solving for di/dt from 10% to 90% we find: 
+ Sec Adt
+di μ05 . 1=  
+ Assuming a Design Margin of 150% , the LSL is chosen at 1.50A / uSec 
+Final Specification, Gate Pulse Rise-time:  LSL = 2.5A/u s, 0 < t < 200nSec 
+ USL =2.5A/us, t > 200ns 
+ 
+• Leakage Inductance is the Primary Parasitic in High Gate Current Region. 
+An EX2100 GPT DOE revealed that the primary influence on Gate Pulse Amplifier rise time was 
+the level of GPT Leakage Inductance.  
+Decreasing leakage inductance increases di/dt at higher current levels, so the goal is to 
+minimize this parasitic. 
+• The HV Insulation System of the GPT directly affects Leakage Inductance. 
+The GPT DOE indicated also indicated that attainable PD levels were inversely proportional to 
+leakage inductance. The magnitude of Leakage Inductance increases dramatically as coupling 
+between the Primary and Secondary decreases. The primary decoupling mechanism is the 
+insulation material (Tape and/or Potting agents). 
+9.1.2 Failure Modes Experienced with Gate Drive / Pulse Transformers 
+The following are a few examples of GPT common failure modes and root cause. 
+9.1.2.1 Failure Mode: Insulation Breakdown in HV applications 
+Root Causes: 
+a. Current carrying capability  of the Primary and/or secondary not coordinated with the 
+source and available over-current protection devices. For example, the load (secondary-
+side) circuit fails shorted, presenting low impedance to the secondary winding. The GPT 
+itself has very low impedance, therefore offers negligible current limit, as reflected back to 
+the Primary. The best practice is to coordinate the Primary and secondary load with some 
+current limit protection. Fuses are the simplest method. When not present, one possibility 
+is that the transformer windings overheat, the insulation melts and breaks down, and then 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-3 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 58 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-4 
+CTLDP 210                Revision 1           05 December 2008 
+the primary to secondary short together (see Figure 31). In applications where the 
+Primary-Secondary difference voltage is very high, such as MOSFET and IGBT power 
+converters, the result is catastrophic system failure. 
+b. Manufacturing process capability for insulation is not well controlled. Figure 30 shows a 
+cross-section of a GPT configuration used in early stages of GE Wind Energy 1.5MW 
+Power Converter development. The primary insulation is Kapton Tape. Potting Material is 
+used to achieve significant PD and HIPOT ratings. The Kapton Tape has a very high 
+thermal rating, reducing the possibility of thermal stress related failures. Potting reduces 
+the chance of winding shift (as Figure 31). The manufacturing process associated with 
+placing the tape
+ turned out to be highly skill-based (requires constant retraining of 
+assembly personnel) and not well controlled (prone to human error). This turned out to be 
+key factor in the insulation breakdown. The lessons learned here were as follows: 
+ 
+I. During the GPT manufacturing, each GPT is tested for specified PD and HIPOT. 
+Although the PD and HIPOT ratings were sufficient for the application (as flowed 
+down from System Level CTQs) and that the transformers passed these test levels, 
+the breakdown still occurred. The root cause was that the tape was not placed 
+correctly (Figure 30). 
+II. It was determined that the PD test will not detect tape anomalies, nor will the 
+specific magnitude of PD standoff voltage predict likelihood of breakdown in the 
+future. 
+III. The hypothesis is that t he lack of tape overlap in this insulation region accelerates 
+PD over a short time, as compared to the correctly aligned tape regions. The 
+acceleration factor is not predicted by the PD test. 
+IV. A test that does
+ detect the tape misalignment is a Meg-Ohm Insulation Test. The 
+specific levels can predict the expected lifetime more readily that the PD test. This 
+test is not a traditional test for this type of transformer but has proven itself well. To 
+validate this, experiments were run to measure Insulation Resistance Tests on 
+groups of transformers, a group with perfect tape placement, and the others with 
+intentional, incrementally poor placement. Data indicated a clear correlation 
+between degree of insulation placement, Insulation Resistance, and potential 
+failures. This screening is now one of the parameters required on this particular 
+transformer. The screening is provided at the Transformer Manufacturer on 100% of 
+product. 
+===== PAGE 59 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+INSULATION
+BREAKDOWN
+PATH
+TAPE NOT POSITIONED CORRECTLY
+PD ACCELERATES INSULATION FAILURE
+Silicon
+Potting
+Material
+KAPTON
+TAPE
+TRANSFORMER
+CROSS-SECTION
+ 
+Figure 30: Lesson Learned, Insulation Breakdown 
+ 
+c. Tape and Thermal Stress 
+Figure 31 illustrates the need to properly specify insulation materials in the GPT. Illustrated is 
+the failure mode in which the insulation tape used to separate windings has melted and lead 
+to insulation breakdown.  
+FTFT
+Insulation
+Breakdown
+Figure 31: Thermal Stress on Insulation Systems 
+ 
+d. Damaged Enamel Insulation Shorting Adjacent Turns 
+As unusual as it would seem, a past root cause of Insulation Breakdown Failure was 
+damage to individual wire insulation. This anomaly caused shorting of adjacent windings, 
+high inductive currents in the shorted loops, melting of tape, and eventual Primary to 
+Secondary breakdown (see Figure 32). The Manufacturer was made aware of this failure 
+and it was traced back to a faulty bobbin winder. The tool was abrading the enamel 
+insulation, scraping off random areas along the length of the wire. Corrective action was 
+machine adjustment and periodic inspection. 
+There are many grades of enamel wire insulation. Thicker enamels do exist that would be 
+less susceptible to abrasion, but are harder to strip and solder, so there is an increased labor 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-5 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 60 =====
+Gate Pulse Transformer Design FIELD EXPERIENCE & LESSONS LEARNED 
+associated with their use. This needs to be traded off during specification. This root cause 
+appears to be unusual, but one that should be considered nonetheless. 
+ 
+Figure 32: Enamel Wire Insulation Scrapped off Shorts Adjacent Turns 
+Insulation
+Breakdown
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-6 
+CTLDP 210                Revision 1           05 December 2008 
+===== PAGE 61 =====
+Gate Pulse Transformer Design REFERENCES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 10-1 
+CTLDP 210                Revision 1           05 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+10. References 
+ASTM International Standards – Document D 1868 – 93, Standard Test Method for Detection and 
+Measurement of Partial Discharge (Corona) Pulses in Evaluation of Insulation Systems 
+ 
+Butler Windings  - Pulse Transformers 
+ 
+NEMA Standards Publication No. ICS 1-2000 (Industrial Control and Systems General Requirements)
+ 
+ 
+===== PAGE 62 =====
+Gate Pulse Transformer Design CONTRIBUTORS 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP 210                Revision 1           05 December 2008 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Jay Hylton PGT C&PE PN Controls NPI Mentor, alternate test methods 
+Tony Klodowski PGT C&PE PN Controls NPI Mentor 
+   
+   
+===== PAGE 63 =====
+Gate Pulse Transformer Design REVISION HISTORY 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP 210                Revision 1           05 December 2008 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0   12/09/2005  Todd D Greenleaf  DP Roadmap               
+Description: Initial Issue 
+1   12/05/2008  Todd D Greenleaf  ISO Revision               
+Description 
+2                   
+Description 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 64 =====
+Gate Pulse Transformer Design APPENDICES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP 210                Revision 1           05 December 2008 
+ 
+13. Recommendations 
+13.1.1    Improvement Strategy 
+13.1.1.1 Pending Projects for 2006: 
+I. Wind Energy 1.5MW Power Converter IGB T Gate Driver Transformer re-design 
+(IS210AEBIH1BA)  
+a. A change in the GPT form factor was im plemented in 3Q of 2005 to improve the 
+insulation of the transformer. This addressed the Lesson Learned outlined in 
+Section 9.1.2.1 
+b. Specifics of this project will be appended to this DP at a later date. 
+II. Wind Energy 2.XMW Control Power Supply Gate Pulse Transformer Material Change 
+a. A change in GPT Bobbin Material for the GPT used in Wind Energy and Turbine 
+Controls is in process. The material will address thermal issues associated with 
+loosening of Pins during the Wave Soldering process. The present material is Cast 
+Nylon, with undefined temperature profile. The present solution requires hand 
+soldering of the GPT to avoid thermal stress. The new material will be a 
+Thermoset and offers superior thermal performance. 
+ 
+===== PAGE 65 =====
+Gate Pulse Transformer Design APPENDICES 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP 210                Revision 1           05 December 2008 
+ 
+14. Appendices 
+14.1.1 Nomenclature 
+Variable or 
+Term 
+Units Description 
+Core Defl Mils, peak 
+to peak 
+GDS21 output, core vibration, mils, peak to peak, radial, on D1, at twice 
+line frequency 
+ 

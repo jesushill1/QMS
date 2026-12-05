@@ -1,0 +1,1795 @@
+
+===== PAGE 1 =====
+g 
+GE ENERGY         DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 204 
+   
+Power Electronics Grounding Practices 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. i 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 2 =====
+CTLDP204:  Power Electronics Grounding Practices ATTRIBUTES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii 
+CTLDP 204                    Revision 1                    26 September 2008 
+Attributes  
+DP TITLE: P OWER ELECTRONICS GROUNDING PRACTICES 
+DP NUMBER: CTLDP204 
+PLANNED/ISSUED DATE: 09/26/2008               REVISION 1 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                          09/26/2008 
+APPROVING FM:  PEDRO MONCLOVA                                               09/26/2008 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  BRIAN LINDHOLM                                                   09/26/2008 
+DP TEAM MEMBERS: D AVID WILMER, DONALD FELTNER, PAUL PATE 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES-ES 
+SOFTWARE 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  PST COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  OIL & GAS INDUSTRIAL PLANT  ENERGY SERVICES-
+NETWORK RELIABILITY 
+PRODUCTS AND SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+GTI  OIL & GAS THERMODYN  HYDRO GENERATOR COE  
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING  ES  W IND ENERGY  
+PPSD(PPE)  ES - EER  HYBRID POWER GEN. 
+SYSTEMS 
+ 
+OIL & GAS  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+===== PAGE 3 =====
+CTLDP204:  Power Electronics Grounding Practices ATTRIBUTES 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+      X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii 
+CTLDP 204                    Revision 1                    26 September 2008 
+- 
+TOLLGATE 
+ASSOCIATION: 
+   X X X X X  
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+  
+1 
+ 
+X
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+CTLDP204:  Power Electronics Grounding Practices TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv 
+CTLDP 204                    Revision 1                    26 September 2008 
+TABLE OF CONTENTS
+1 .  Scope 1-1 
+1.1 .  Describes What DP Covers 1-1 
+1.2 .  Give History or Background of DP 1-1 
+1.3 .  Responsibilities in Context of DP 1-1 
+1.3.1 .  Engineering 1-1 
+1.3.2 .  Manufacturing 1-1 
+1.3.3 .  Field Installer/Customer 1-1 
+2 .  Design Concept 2-1 
+2.1 .  General Function of Application 2-1 
+2.1.1 .  Circuit Grounding 2-1 
+2.1.2 .  Equipment Grounding 2-1 
+2.1.3 .  Electrical Component Grounding 2-1 
+2.2 .  Philosophy of DP to Meet Function 2-1 
+2.3 .  Why DP is Needed 2-1 
+3 .  Identify Design Requirements and Criteria 3-1 
+3.1 .  References to Applicable Codes & Standards 3-1 
+4 .  Design Input 4-1 
+4.1 .  System Elementary 4-1 
+5 .  Design and Optimization Procedures 5-1 
+5.1 .  Identify Circuits to be Grounded 5-1 
+5.1.1 .  Circuits to be Grounded 5-1 
+5.1.2 .  Other Circuits to be Grounded 5-2 
+5.1.2.1 .  Secondary Side of Instrument Transformers 5-2 
+5.1.2.2 .  Secondary Side of Control/Power Transformers 5-2 
+5.1.2.3 .  Other Isolated Circuits 5-2 
+5.2 .  Identify Equipment to be Grounded 5-2 
+5.2.1 .  Equipment to be Grounded 5-3 
+5.2.1.1 .  Permanent Equipment 5-3 
+5.2.1.2 .  Portable Equipment 5-3 
+5.3 .  Identify Electrical Components to be Grounded 5-4 
+5.3.1 .  Components to be Grounded 5-4 
+5.3.2 .  Parts to be Grounded 5-4 
+5.4 .  Circuit Grounding Methods 5-5 
+5.4.1 .  Sizing the Grounding Conductor 5-5 
+5.5 .  Equipment Grounding Methods 5-5 
+5.6 .  Grounding Methods for Parts of Components 5-7 
+5.6.1 .  Grounding Methods for Parts of Components 5-7 
+5.7 .  Detailed Grounding Instructions 5-9 
+5.7.1 .  Equipment Grounding:  Enclosures 5-9 
+5.7.2 .  Equipment Grounding:  Attaching Devices and Modules to Panels 5-11 
+5.7.3 . Equipment Grounding:  Attaching Devices and Modules to Doors 5-12 
+5.7.4 .  Equipment Grounding:  Terminal Connections 5-12 
+===== PAGE 5 =====
+CTLDP204:  Power Electronics Grounding Practices TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v 
+CTLDP 204                    Revision 1                    26 September 2008 
+5.7.5 .  Circuit Grounding:  Terminal Connections 5-13 
+5.7.6 .  Equipment Grounding:  Assembly of Structural Parts 5-14 
+5.7.7 .  Electrical Component Grounding:  Mounting Electrical Components 5-14 
+5.7.8 .  Special Component Grounding 5-15 
+5.7.8.1 .  Hinged Items 5-15 
+5.7.8.2 .  Aluminum Heater Bracket 5-16 
+5.7.8.3 .  Mounting Heater on Insulators 5-16 
+5.7.8.4 .  Grounding Convenience Outlets 5-17 
+5.7.8.5 .  Grounding Devices in the European Union 5-18 
+5.7.8.6 .  Grounding Circuit Breaker Cases 5-19 
+5.7.8.7 .  Grounding SB Switches 5-20 
+6 .  Design Output 6-1 
+6.1 .  Updated System Elementary 6-1 
+6.2 .  Cut-Charts 6-1 
+6.3 .  Bills-of-Material 6-1 
+6.4 .  Assembly Prints 6-1 
+7 .  Design Verification, Validation, and Risk Assessment 7-1 
+7.1 .  Ground Continuity Checks 7-1 
+7.1.1 .  Grounded Circuits 7-1 
+7.1.2 .  Grounded Parts of Electrical Components 7-1 
+7.1.3 .  Enclosures and Structural Parts 7-1 
+7.1.4 .  Testing Notes 7-1 
+8 Design Practice Checklist 8-1 
+8.1 .  Tollgate 3:  Conceptual Design 8-1 
+8.2 .  Tollgate 4:  Preliminary Design 8-1 
+8.3 .  Tollgate 5:  Detailed Design 8-2 
+8.4 .  Tollgate 6:  Design Validation and Production 8-3 
+8.5 .  Tollgate 7:  Post Shipment 8-4 
+9 .  Field Experiences/Lessons Learned 9-1 
+9.1 .  Field Experiences 9-1 
+9.2 .  Lessons Learned 9-1 
+10 .  References 10-1 
+11 .  Contributors 11-1 
+12 .  Revision History 12-1 
+13 .  Recommendations 13-1 
+13.1 .  Describe recommendations for future study or work. 13-1 
+14 .  Appendices 14-1 
+14.1 .  Nomenclature 14-1 
+ 
+===== PAGE 6 =====
+CTLDP204:  Power Electronics Grounding Practices TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. vi 
+CTLDP 204                    Revision 1                    26 September 2008 
+List of Figures 
+Figure 1:  Enclosure Grounding................................................................................................ 5-9  
+Figure 2:  Door Grounding.......................................................................................................5-10  
+Figure 3:  Removable Access Panel Grounding......................................................................5-10  
+Figure 4:  Grounding to Enclosures.........................................................................................5-11  
+Figure 5:  Inter-Panel and Bus Grounding ...............................................................................5-12  
+Figure 6:  Equipment Grounding Terminals.............................................................................5-13  
+Figure 7:  Circuit Grounding Terminals....................................................................................5-14  
+Figure 8:  Component Grounding ............................................................................................5-15  
+Figure 9:  Aluminum Heater Bracket........................................................................................5-16  
+Figure 10:  Grounding Convenience Outlets ...........................................................................5-17  
+Figure 11:  Illustration of PE Terminal .....................................................................................5-18  
+Figure 12:  Circuit Breaker Grounding .....................................................................................5-19  
+Figure 13:  SB Switch Grounding ............................................................................................5-20  
+ 
+List of Tables 
+Table 1:  Purposes of Grounding.............................................................................................. 2-1  
+Table 2:  Circuit Grounding Conductor Sizing .......................................................................... 5-5  
+Table 3:  Equipment Grounding Conductor Sizing.................................................................... 5-6  
+Table 4:  Bonding Jumper Sizing.............................................................................................. 5-8  
+Table 5:  Engineering Grounding Checklist for Tollgate 3 ........................................................ 8-1 
+Table 6:  Engineering Grounding Checklist for Tollgate 4 ........................................................ 8-1 
+Table 7:  Engineering Grounding Checklist for Tollgate 5 ........................................................ 8-2 
+Table 8:  Engineering Grounding Checklist for Tollgate 6 ........................................................ 8-3 
+Table 9:  Manufacturing Grounding Checklist for Tollgate 6..................................................... 8-4 
+Table 10:  Field Installer/Customer Grounding Checklist for Tollgate 7.................................... 8-4 
+===== PAGE 7 =====
+CTLDP204:  Power Electronics Grounding Practices SCOPE 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+1.  Scope 
+1.1.  Describes What DP Covers 
+This DP covers safety grounding for the purpose of protecting personnel against electrical shock 
+or burn and to protect equipment from fire or other damage due to ground faults. It is GE Energy 
+policy to comply with safety requirements of certifying laboratories such as UL, CE, and CSA. 
+This DP defines practices which are reasonable interpretations of such requirements which are 
+applicable to GE Energy products. 
+1.2.  Give History or Background of DP 
+This DP is derived heavily from GE Salem Standing Instruction Document ISS501.  From this 
+baseline, several additions and clarifications were implemented by the DP review team. 
+1.3.  Responsibilities in Context of DP 
+1.3.1.  Engineering 
+Engineering shall specify all circuit, equipment and component grounding requirements.  Such 
+material lists, wire tables, drawings, or other appropriate means (including this DP) shall specify 
+the type, size, connection points and terminal identification means (if required) for the circuit 
+grounding conductor and equipment grounding conductor. 
+Engineering shall provide instructions to Manufacturing for any part not listed in this DP or 
+whenever it becomes necessary to modify the methods described for parts listed in this DP. 
+1.3.2.  Manufacturing 
+Follow the bonding methods described in this DP for the parts to be grounded.  Additional 
+Engineering Instructions are not required for components discussed in this DP. 
+1.3.3.  Field Installer/Customer 
+The elementary diagram shall show the circuit ground conductor.  The interconnection diagram 
+or instruction book shall show how the equipment will be grounded, whether by the equipment 
+grounding terminal (“PE” or Protective Earth) to earth ground or by the intrinsic grounding 
+provided by installer's means of mounting. 
+===== PAGE 8 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN CONCEPT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+2.  Design Concept 
+2.1.  General Function of Application 
+Grounding is applied to three different “subsystems” GE Power equipment containing power 
+electronics: 
+2.1.1.  Circuit Grounding 
+Live circuits may be grounded to limit the voltage which might otherwise occur due to lightning, 
+failure of insulation, or spacing. 
+2.1.2.  Equipment Grounding 
+Equipment Grounding applies to equipment enclosures, resistor "dog houses", open panel 
+frames and all other structural metal parts such as bases, brackets and supports which are 
+fastened in place. 
+2.1.3.  Electrical Component Grounding 
+Parts of electrical components which are not intended to carry current, but are made of metal or 
+other conducting material which could become energized due to insulation or spacing failure, 
+must be evaluated by engineering. If there is a likelihood of a failure, or that a voltage could 
+exist, and the possibility of persons touching an unintentionally energized part exists, then it 
+must be grounded. Any part which could create a significant hazard shall be bonded to the 
+equipment grounding terminal. 
+2.2.  Philosophy of DP to Meet Function 
+This DP provides specific guidelines on how to properly perform circuit grounding, equipment 
+grounding, and electrical component grounding.  The purposes of grounding are three-fold (Ref: 
+NEC 250-1): 
+Table 1:  Purposes of Grounding 
+To stabilize the voltage to 
+earth during normal operation 
+To limit voltages caused by lightning or by 
+accidental contact with higher voltage lines 
+To facilitate the operation of overcurrent 
+devices under ground-fault conditions 
+2.3.  Why DP is Needed 
+If grounding is performed improperly, there is increased risk of injury to personnel and increased 
+risk of damage to the equipment.  Grounding should not be done on an “ad hoc” basis. 
+===== PAGE 9 =====
+CTLDP204:  Power Electronics Grounding Practices REQUIREMENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+3.  Identify Design Requirements and Criteria 
+3.1.  References to Applicable Codes & Standards 
+All designs for grounding power conversion equipment shall be compliant with the National 
+Electric Code 2005, article 250. 
+Additionally, the design may need to be compliant with equipment-specific requirements from 
+UL, CE, and/or CSA. 
+All designs shall meet at a minimum the standards and requirements of this DP regardless of 
+country of destination. Additional requirements may be imposed based on destination, but no 
+requirements of this DP may be reduced. 
+===== PAGE 10 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN INPUT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+4.  Design Input 
+4.1.  System Elementary 
+The primary input for developing a grounding scheme for the product is the main system 
+elementary.  This is a master circuit schematic that shows all conductors, electrical devices, and 
+connection points throughout the product.  It is developed primarily by the systems engineer, 
+with additional input coming from the power electronics engineer. 
+System elementaries are kept on the AutoCAD server (\\Vasalacad1misge\AUTOCAD\release) 
+in DWG format.  Users who do not have AutoCAD can used a web-based interface tool 
+(http://pgc.salem.ge.com/tribal/acadarchive/) to obtain copies of the elementaries in PDF format. 
+Early in the product development process, the team will usually be working with drafts of the 
+system elementary that do not show all ground connections.  As ground connections are 
+identified (using the procedures of Section 1), they should be added to the elementary. 
+===== PAGE 11 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+5.  Design and Optimization Procedures 
+5.1.  Identify Circuits to be Grounded 
+Each circuit above 25V should be identified in the system elementary.  Once all of the circuits 
+are identified, determine if each of these circuits will be grounded or floating.  This section 
+provides some guidelines on what types of circuits are typically grounded, but there are 
+numerous industry-specific exceptions that are beyond the scope of this DP.  The power 
+electronics engineer shall make the final decisions concerning which circuits will be grounded 
+and which will not. 
+Circuits which are "Hazardous Live" in normal operation as defined by EN 61010-1 article 6.3.1 
+must then be identified. This standard considers first voltage, then current, and finally 
+capacitance to make the classification. Refer to this standard and Appendix A for full details if 
+the summary below does not apply exactly. 
+The voltage threshold for classification as "hazardous live" is 30Vrms, 42.4 peak for non-
+sinusoidal signals, or 60Vdc. Circuits operating below this level are considered "not 
+hazardous live". 
+a. If the voltage exceeds any of these thresholds, threshold for current available into 
+a 2000 ohm load to ground (human body model - parallel combination of 1500Ω 
+and 0.22µF, in series with an additional 500Ω) is 0.5mA RMS, 0.7mA peak, or 
+0.2mA dc. Circuits exceeding these levels (voltage and current) are considered 
+"hazardous live". 
+b. If the voltage exceeds any of these thresholds, the threshold is 45µC stored 
+electrical charge or 350mJ stored energy, for voltages up to 15KV peak or dc. 
+Circuits exceeding either level (voltage plus either level of stored energy) are 
+considered "hazardous live". 
+Circuits which are "not hazardous live" in normal operation, but could become "hazardous live" 
+in single-fault condition e.g. a ground fault on a floating system, must be provided with fault 
+detection and annunciation mechanisms to be considered "not hazardous live" for purposes of 
+applying practices for bonding of enclosures. 
+5.1.1.  Circuits to be Grounded 
+GE Energy normally considers grounding requirements only for circuits originating in GE Energy 
+equipment.  Grounding requirements for circuits in GE Energy equipment which are supplied 
+from remote sources should be met by those supplying the source of power. These grounding 
+requirements shall be coordinated by Engineering. 
+AC circuits supplying rectifier equipment may originate from a transformer located in GE Energy 
+equipment. However, the NEC does not require grounding of AC circuits, "...used exclusively for 
+rectifiers supplying only adjustable speed industrial drives" (Ref: NEC 250.21(2)). 
+===== PAGE 12 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2 
+CTLDP 204                    Revision 1                    26 September 2008 
+5.1.2.  Other Circuits to be Grounded 
+5.1.2.1.  Secondary Side of Instrument Transformers 
+One side of the secondary circuit of instrument transformers shall be grounded where the 
+primary windings are connected to circuits of 300 volts or more to ground, and where the 
+primary windings are connected on switchboards irrespective of voltage, and if any of the 
+following situations exist (Ref: NEC 250.170): 
+ The circuit supplies only meters or recorders; i.e., it does not supply regulator signals, 
+protective relays, etc. 
+ The circuit extends outside the equipment; i.e., it supplies meters or other devices 
+remotely located from the equipment lineup. 
+ The circuit supplies devices having live parts which are easily accessible from outside the 
+enclosure, i.e., it supplies a door mounted switchgear overcurrent relay which has a front 
+cover which can easily be removed to expose live parts. 
+Exception: Circuits where the primary is connected to less than 1000 volts and no live parts are 
+exposed/accessible to non-qualified persons. 
+5.1.2.2.  Secondary Side of Control/Power Transformers 
+One side, or the neutral, of the secondary circuit of a control or power transformer having a 
+secondary voltage rating of 51 to 150 volts, after grounding, shall be grounded if any of the 
+following situations exist [Ref: NEC 250.20(B)(1)]: 
+ The circuit supplies convenience outlets or lighting fixtures. This does not include special 
+purpose sockets which will not accept standard appliance plugs or standard outlets 
+having a warning nameplate such as "WARNING - Ungrounded 115 Volt Supply - Use for 
+Oscilloscope Only". 
+ The circuit extends outside the equipment; i.e., it supplies remotely located operators 
+devices, etc. 
+ The circuit supplies devices having live parts which are easily accessible from outside the 
+enclosure; i.e., it supplies an indicating light which exposes live parts when a bulb is 
+replaced. 
+5.1.2.3.  Other Isolated Circuits 
+Other isolated circuits may be grounded to enhance safety or performance of specific 
+equipments. 
+5.2.  Identify Equipment to be Grounded 
+All conductive surfaces that are near live conductors carrying voltages above 25V shall be 
+grounded under the equipment grounding guidelines listed in section 1. 
+It is particularly important that all conductive surfaces that are subject to “casual contact” by 
+equipment operators be properly grounded per the equipment grounding guidelines listed in 
+section 1.  They should be grounded even if no live conductors are particularly close by. 
+===== PAGE 13 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3 
+CTLDP 204                    Revision 1                    26 September 2008 
+5.2.1.  Equipment to be Grounded 
+Equipment Grounding applies to equipment enclosures, resistor "dog houses", open panel 
+frames and all other structural metal parts such as bases, brackets and supports which are 
+fastened in place.  Metal parts of electrical components are covered in Section 6: Grounding 
+Parts of Electrical Components. 
+Installation codes such as the NEC require that the enclosure and all accessible structural parts 
+of fixed equipment shall be grounded regardless of circuit voltages. (Ref: NEC 250.112). 
+5.2.1.1.  Permanent Equipment 
+All GE Energy equipment shall have the enclosure and all structural parts made of metal or 
+other conducting material bonded to an equipment grounding terminal or to an equivalent 
+means for the field installer/customer to connect the equipment structure to true ground (PE). 
+(Ref: NEC 250.4) 
+In addition to the requirements of NEC, GE Energy design practice requires that the path to 
+ground from circuits, equipment and conductive enclosures shall be permanent and continuous, 
+and designed to maintain effective grounding under normal operation, maintenance while 
+connected to a power source, and under fault conditions until protective circuits can operate to 
+remove power source(s) and/or dissipate stored energy. Device-to-device wiring (daisy-
+chaining) of grounded or grounding circuits is prohibited.  The use of two leads crimped into one 
+terminal is permissible. 
+An equipment grounding terminal shall be provided on all equipment intended for installation.  A 
+single equipment grounding terminal may serve the following: 
+ A single enclosure or structure. 
+ An entire shipping section or PCR provided the bonding requirement is met. 
+ A user installed lineup of several shipping sections provided each individual shipping 
+section meets the bonding requirement and bonding between sections is by GE Energy 
+supplied ground bus or bonding plates. 
+NOTE: Per CSA grounding tests for cases using powder-coat paint, initiated in 1994, a ground 
+bus shall be required between cases on integral lineups. 
+5.2.1.2.  Portable Equipment 
+Portable equipment, such as a Maintenance Module, shall have a grounding means such that: 
+ If GE Energy provides the power supply cord, the green or green/yellow conductor shall 
+be bonded to the equipment enclosure. 
+ If GE Energy provides a receptacle for plug connection of the power supply cable, a 
+bonding jumper shall connect the grounding terminal of the receptacle to the equipment 
+enclosure. 
+===== PAGE 14 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-4 
+CTLDP 204                    Revision 1                    26 September 2008 
+ If there is a means of energizing the equipment without plugging in the ground 
+connection, the equipment shall have the following warning label (part 218A4980P12): 
+WARNING: HAZARD OF ELECTRICAL SHOCK OR BURN 
+GROUND CASE BEFORE CONNECTING POWER 
+5.3.  Identify Electrical Components to be Grounded 
+Any unusual equipment falling under the categorization described by section 2.1.3 shall be 
+identified by the power electronics engineer on the project.  These components should be 
+explicitly listed in the system elementary. 
+5.3.1.  Components to be Grounded 
+Parts of electrical components which are not intended to carry current, but are made of metal or 
+other conducting material which could become energized above levels classified "hazardous 
+live" due to insulation or spacing failure, must be evaluated by engineering. If there is a 
+likelihood of a failure, or that a "hazardous live" voltage could exist, and the possibility of 
+persons touching an unintentionally energized part exists, then it must be grounded. Any part 
+which could create a significant hazard shall be bonded to the equipment grounding terminal as 
+described in 4.2.1.1. 
+Certain operator devices have sufficient creepage path and/or insulation ("double insulation") so 
+that the probability of a part becoming unintentionally energized is minimal. 
+Installation codes such as NEC require enclosures and all other parts accessible from outside 
+the enclosure to be grounded, but do not require any internal parts to be grounded. GE Energy 
+practices recognize that there are internal parts which may be touched by maintenance 
+personnel during tune-up and adjustment which must also be grounded. 
+Nonconductive coatings on equipment to be grounded, shall be removed or broken through from 
+contact surfaces to assure good electrical continuity (Ref: NEC 250.12). 
+5.3.2.  Parts to be Grounded 
+All conductive non-current carrying parts of electrical components which are accessible from 
+outside the enclosure shall be bonded to the equipment grounding terminal. 
+All conductive non-current carrying parts not accessible from outside the enclosure shall be 
+bonded to the grounding terminal if there is a reasonable probability of the part being energized 
+to  "hazardous live" or more by a spacing or insulation failure and if either of the following 
+situations exist: 
+ The part must be touched during operation, testing or adjustment while the equipment is 
+energized. In general, this applies to parts of components requiring manual operation 
+such as pushbuttons, switches, reset levers, etc.  
+ The part is likely to be unintentionally touched while the equipment is energized and is 
+part of a component energized  "hazardous live" from a grounded supply or at more than 
+150 volts from an ungrounded supply [Ref: NEC 250.21(2)]. 
+===== PAGE 15 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-5 
+CTLDP 204                    Revision 1                    26 September 2008 
+5.4.  Circuit Grounding Methods 
+A grounding conductor shall connect the circuit to be grounded to the equipment grounding 
+terminal or to any metal structural part of the equipment which is bonded to the grounding 
+terminal. 
+(b) The path to ground from circuits, equipment and conductor enclosures shall be permanent 
+and continuous. (Ref: 4.2.1.1 above). The daisy-chaining of grounded or grounding circuits is 
+prohibited. 
+The grounding conductor shall connect to the circuit to be grounded upstream of any 
+overcurrent device or pluggable connector. In general, the grounding conductor should connect 
+directly to the terminal of the transformer or other device where the circuit originates. It is 
+permissible to ground an AC circuit on the DC side of a rectifier if there are no overcurrent or 
+disconnect devices between the rectifier and source of supply. 
+The insulation of the circuit grounding conductor shall be either green/yellow stripe conforming 
+to EN60204-1 (70% green/30% yellow), or bare (uninsulated).  Soldered connections shall not 
+be used for grounding/grounded circuits. Use pressure (crimped) connectors. (Ref: NEC 250-8). 
+5.4.1.  Sizing the Grounding Conductor 
+The grounding conductor size shall be as follows: 
+Instrument transformer grounding conductor:  12AWG minimum (copper) (Ref: NEC 250.178). 
+For all other AC circuits, the grounding conductor size is based on the circuit conductor size 
+(convert bus to equivalent ampacity). 
+Table 2:  Circuit Grounding Conductor Sizing 
+Circuit Grounding Circuit Grounding 
+AWG10 and  
+smaller 
+Same as Circuit 
+(14AWG minimum) 4/0 thru 350 MCM AWG2 
+AWG8 thru AWG2 8AWG 400 thru 600 MCM 1/0 
+AWG1 and 1/0 6AWG 650 thru 1100 MCM 2/0 
+2/0 and 3/0 4AWG Over 1100 MCM 3/0 
+  Bus Work 25% Ampacity 
+ 
+For all DC circuits the minimum size of the grounding conductor is the same as the circuit, 
+except that it shall not be smaller than AWG No. 8 (Ref: NEC 250.166). 
+ 
+5.5.  Equipment Grounding Methods 
+The equipment grounding method shall be one of the following types: 
+ A steel plate containing a brazed copper bus stub welded to the enclosure and/or base 
+(REF. 278A1788). When this is done, each enclosure must be tied to earth ground. 
+===== PAGE 16 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-6 
+CTLDP 204                    Revision 1                    26 September 2008 
+ A ground bus between cases. 
+ A terminal board point (or receptacle point for plug connected equipment) bonded to the 
+structure by a jumper. 
+ For ground protection only (not EMC) star washers that penetrate the paint under each 
+hinge will provide ground protection. 
+ A star washer for each hinge connected to a painted metal part. 
+Each hinge-mounted part (e.g. a desktop or door) which has electrical equipment mounted on it 
+(or which is possible to become inadvertently energized "hazardous live" during normal 
+operation, fault, or failure) must be bonded to the grounded enclosure/chassis using a ground 
+strap. Only if it can be shown that inadvertent energization is highly unlikely (such as the door of 
+an enclosure containing no energized parts) may the ground strap be omitted. A ground strap is 
+required for each hinged part regardless of country of destination, and when required for EMC. 
+Equivalent types of grounding terminals are permitted provided that the installer can connect 
+their grounding conductor without loosening the factory bonding between the terminal and the 
+structure. 
+The equipment grounding terminal shall be sized to accept a grounding conductor of the size 
+specified in NEC. The copper conductor size is based on the rating of the overcurrent device 
+protecting the largest source of power supplied to the GE Energy equipment as shown below. 
+(REF: NEC Table 250-122).  This conductor size reference also applies to grounding bases to 
+the enclosure when a base has a high amperage device mounted such as a contactor, breaker, 
+etc.(high amperage=100A or greater) (meets or exceeds C.S.A. requirements). 
+Table 3:  Equipment Grounding Conductor Sizing 
+Overcurrent 
+Amps 
+Cond. Size 
+(AWG) 
+Overcurrent 
+Amps 
+Cond. Size 
+(AWG) 
+Overcurrent 
+Amps 
+Cond. Size 
+(MCM) 
+15 14 400 3 2000 250 
+20 12 500 2 2500 350 
+30 10 600 1 3000 400 
+60 10 800 0 4000 500 
+100 8 1000 2/0 5000 700 
+200 6 1200 3/0 6000 800 
+300 4 1600 4/0   
+ 
+Equipment grounding terminals shall be easily identifiable by the field installer/customer  
+Regardless of country of destination, engineering shall identify the terminal for the external 
+protective conductor by marking with the letters “PE” (See drawing 323A2443). 
+ Note: Standard hardware and methods used to assemble panel frameworks, bases, 
+resistor racks, transformer supports, etc., provide an adequate ground path without 
+===== PAGE 17 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-7 
+CTLDP 204                    Revision 1                    26 September 2008 
+bonding jumpers provided the paint or other non-conductive surface is pierced in at least 
+two locations for each assembled part. 
+ Note: Cases within a line up must be connected by ground bus, or a bonding plate with at 
+least two bolts.  
+ 
+5.6.  Grounding Methods for Parts of Components 
+All conductive non-current carrying parts of electrical components which are accessible from 
+outside the enclosure shall be bonded to the equipment grounding terminal. 
+All conductive non-current carrying parts not accessible from outside the enclosure shall be 
+bonded to the grounding terminal if there is a reasonable probability of the part being energized 
+to 50 volts or more by a spacing or insulation failure and if either of the following situations exist: 
+ The part must be touched during operation, testing or adjustment while the equipment is 
+energized. In general, this applies to parts of components requiring manual operation 
+such as pushbuttons, switches, reset levers, etc. 
+ The part is likely to be unintentionally touched while the equipment is energized and is 
+part of a component energized "hazardous live" from a grounded supply or at more than 
+150 volts from an ungrounded supply. [Ref: NEC 250.20(B)(1)] 
+5.6.1.  Grounding Methods for Parts of Components 
+Printed Wiring Board (PWB) Cards with metal fronts which require grounding shall have the 
+metal front bonded to the designated grounded pin, or shall be grounded by metal-to-metal 
+bonding to a conductive rack which in turn is grounded. Where any new electronic card is 
+designed, Engineering shall: 
+ Identify the pin to be used for grounding the metal card front. 
+ Show the bonding connection on the card elementary, and wire table. If the bonding 
+connection is an insulated wire, it shall be green with a yellow stripe. 
+ When applicable, Engineering is to list this ground wire in the back-plane wire-table. 
+All other parts which require grounding shall be bonded to the equipment grounding terminal by 
+one of the methods below: 
+Metal-to-metal contact shall be grounded by one of the following: 
+ Welding, brazing or similar fusing of metal for bare or painted metal. 
+ Bolting or similar pressure fastening for clean bare metal. 
+ Bolting painted metal surfaces which will provide good contact if star washers are used 
+on both sides. 
+ Bolting painted metal surfaces with a star washer under the bolt head and the bolt being 
+thread rolling type or thread cutting type or threading into a weld nut or is serrated head, 
+thread rolling screw/bolt. 
+===== PAGE 18 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-8 
+CTLDP 204                    Revision 1                    26 September 2008 
+ If either metal is aluminum, the surface must have a conductive surface treatment (such 
+as tin-plating or chromate conversion) or use star washers to pierce the non-conductive 
+(anodized or oxidized) surface finish. 
+Abrading (removal of the surface finish) directly under the bolt head/star washer combination 
+even if a ground wire is present: 
+ Hard varnish or epoxy painted surfaces. 
+ Anodized or oxidized aluminum surfaces. 
+ Waxed Parkerized surfaces. 
+ Black oxide and oiled surfaces. 
+Use of bonding jumper from the part to be grounded to the grounding terminal or to some other 
+bonded part and shall be bare, green with yellow stripe, green or marked green. The preferred 
+color is green with a yellow stripe conforming to EN60204-1 (70% green/30% yellow). 
+When a device requires grounding according to Section 6.0.1 and when a compressible material 
+is present between the device and its metal mounting surface, ground wires or other additional 
+steps to ensure an adequate ground are required. Such type devices include, but are not limited 
+to: 
+ Oil tight switches, lights, etc., which are mounted using compressible gaskets to obtain a 
+seal. 
+ Plates mounted on silicon rubber to seal a joint. 
+In the cases where compressible materials are present between a device and its mounting 
+surface, a screw or screw thread with star washers under the screw head and/or nut cannot be 
+considered an adequate ground since the insulating material may cold-flow and therefore relax 
+enough to eliminate the ground connection during equipment life, or may not create a ground 
+initially. 
+For bonding jumpers, the jumper shall be sized by Engineering as follows: 
+Table 4:  Bonding Jumper Sizing 
+For Circuit 
+Conductor Size 
+Use Grounding 
+Conductor Size 
+AWG 10 or smaller Same as circuit conductor 
+(AWG 14 minimum) 
+AWG 8 through AWG 2 AWG 8 
+AWG 1 and larger AWG 6 
+Bus Convert by Ampacity 
+ 
+===== PAGE 19 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.  Detailed Grounding Instructions 
+5.7.1.  Equipment Grounding:  Enclosures 
+STAR WASHER
+HEX HEAD BOLT
+LOCK WASHER
+FLAT WASHER
+ENCLOSURE FLANGE
+WELD NUT
+DETAIL "A"
+PANEL
+GROUND BUS
+HEX HEAD BOLT
+FLAT WASHER
+LOCK WASHER
+BACK BASE
+WELD NUT
+DETAIL "B"
+ENCLOSURE FLANGE
+STAR WASHER
+KEPS NUT (N269)
+DETAIL "C"
+DOOR HINGE
+DETAIL
+"A"
+DETAIL
+"D" OR "E"DETAIL
+"C"
+DETAIL
+"A"
+DETAIL
+"F"
+DETAIL
+"B"
+(SERRATED)
+SCREW
+TAPTITE
+FLAT WASHER
+LOCK WASHER
+ENCLOSURE
+BOTTOM
+WELD NUT ON
+BACK OF BASE
+ANGLE
+STAINLESS STEEL
+HEX HEAD BOLT
+DETAIL "F"
+ENCLOSURE
+WELD STUD
+TOP FLANGE
+KEPS NUT (N269)
+STAR WASHER
+DETAIL "D"
+TOP
+FLANGES
+DETAIL "E"
+TOP FLANGE
+KEPS NUT (N269)
+STAR WASHER
+ENCLOSURE SIDE
+BACK BASE
+BOTTOM STIFFENER
+BACK BASE
+*
+* THD. ROLLING PREFERRED
+HEX HEAD ACCEPTABLE
+(PAINTED) (PAINTED)
+SIDE
+PAINTED
+PAINTED PAINTED
+STAR WASHERS MUST
+IMPORTANT!
+PENETRATE PAINTED SURFACES
+PAINTED
+PAINTED
+PAINTED
+PAINTED
+FRONT OF
+ENCLOSURE
+ 
+Figure 1:  Enclosure Grounding 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-9 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 20 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+THREAD ROLLING
+SCREW
+PAINTED DOOR PAINTED PLATE
+A
+BACK VIEW OF DOOR
+SEE DETAIL
+HINGE SIDE
+OF DOOR
+SEE DETAIL
+AIR FILTER/FAN
+DOOR PLATE
+PAINTED
+A
+B
+THREAD ROLLING
+SCREW (1/4)
+PAINTED DOOR
+PAINTED FILTER FLANGE
+STAR WASHER
+FLAT WASHER
+LOCK WASHER
+NUT
+PAINTED PLATE
+B
+(INSIDE OF DOOR)
+ 
+Figure 2:  Door Grounding 
+  
+  
+Figure 3:  Removable Access Panel Grounding 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-10 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 21 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.2.  Equipment Grounding:  Attaching Devices and Modules to Panels 
+STARWASHER
+PAINTED SURFACE
+DEVICE
+WELD NUT
+BOLT MAY BE THREAD ROLLING,
+THREAD CUTTING, OR STANDARD THREAD
+STARWASHER
+PAINTED SURFACE
+DEVICE
+CAPTIVE (CAGE OR TINNERMAN) NUT
+PAINTED METAL
+GREEN/YELLOW WIRE
+(A)
+(B)
+STAR WASHERS MUST
+IMPORTANT!
+PENETRATE PAINTED SURFACES
+  3) USE STAR WASHERS AS SHOWN IN DETAIL
+BOLT MAY BE THREAD ROLLING (NO STAR
+WASHER REQUIRED) OR STANDARD
+FLAT WASHER
+THREAD ROLLING SCREW
+NOTES:
+  1) OMIT STAR WASHER FOR PLATED, BARE
+     STAINLESS STEEL, OR ALUMINUM PARTS.
+  2) FLAT WASHERS MAY BE ADDED
+     FOR OVERSIZED HOLES OR TO
+     PROTECT TERMINAL FROM BOLT HEAD.
+     A ON A MINIMUM OF TWO MOUNTING
+BOLTS FOR EACH DEVICE.
+  4) A CAGE NUT DOES NOT PROVIDE AN
+ADEQUATE GROUND.  USE A WIRE AS
+SHOWN OR A SIMILAR GROUNDING
+METHOD.
+ 
+Figure 4:  Grounding to Enclosures 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-11 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 22 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+C
+B
+A
+HEX HEAD BOLT
+FLAT WASHER
+ENCLOSURE SIDE
+STAR WASHER
+KEPS NUT (N269)
+ENCLOSURE SIDE
+INTER-PANEL GROUNDING
+BOTH BOTTOM BOLTS TO BE ASSEMBLED AS SHOWN
+STAR WASHER
+IMPORTANT!
+STAR WASHERS MUST
+PENETRATE PAINT
+BUS CONNECTOR KEPS NUT
+(N269)
+ CARRIAGE BOLT (N657)
+GROUND BUS
+GROUND BUS CONNECTION
+HEX HEAD BOLT
+FLAT WASHER
+STAR WASHER
+NUT
+SIDE OF BUSWAY
+OVERHEAD BUSWAY GROUNDING
+STAR WASHER
+(STEEL) (STEEL)
+FLAT WASHER
+LOCK WASHER
+ALL PIECES OF BUSWAY TO BE GROUNDED TOGETHER
+STAR WASHERS NEEDED ON TWO SCREWS PER CONNECTION
+SIDE OF BUSWAY
+NOTE:
+DIAGRAMS A AND C ARE
+EQUIVALENT. DIAGRAM A IS
+PREFERRED.
+ 
+Figure 5:  Inter-Panel and Bus Grounding 
+5.7.3. Equipment Grounding:  Attaching Devices and Modules to Doors 
+If a door-mounted device contains voltages high enough to be considered “hazardous live”, then 
+a bonding wire shall be used to connect the exterior shell or frame of the device to the ground 
+bus or PE ground point of the enclosure.  Simply using a ground strap to connect the device to 
+the door itself is not sufficient. 
+5.7.4.  Equipment Grounding:  Terminal Connections 
+Engineering shall specify the type, size, and location of the equipment grounding terminal and 
+the terminal bonding jumper, if required. Manufacturing shall assemble as shown below if no 
+specific instructions are given. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-12 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 23 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+STUD/BOLT WELD NUT WELD STUD
+TERMINAL BOARD
+TERMINAL BOARD
+(SCREW OR STUD TYPE)
+COPPER OR ALUMINUM BUS
+STEEL STRUCTURE
+WELD STUDWELD NUTSTUD/BOLT
+FLF
+C F
+F
+LA
+F
+B
+DFLLF A BA F L B
+C
+A F L B
+C
+A F L B
+C
+F
+STEEL STRUCTURE
+ 
+ (A) Installer/user’s connector for this grounding conductor. 
+ (B) Assemble this hardware for installer’s use. 
+ (C) Use star washer for painted structure with clearance hole. May use star washer or 
+lock washer for threaded hole or for bare structure. 
+ (D) Connect bonding jumper to structure. Jumper may be bare or insulated. Engineering 
+shall specify the color if insulated. 
+ (F) Flat washer. 
+ (L) Spring lock washer. 
+Figure 6:  Equipment Grounding Terminals 
+5.7.5.  Circuit Grounding:  Terminal Connections 
+Engineering shall specify the type, size and connection points for any circuit grounding 
+conductors or bonding jumpers which are required. Manufacturing shall make the connection to 
+the structure or to other non-current carrying part by one of the methods shown below unless 
+Engineering provides other instructions. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-13 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 24 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+BOLT WITH WELD STUD
+F L
+C
+F L
+C
+A FB
+C
+F
+STEEL STRUCTURE
+D E F
+THREAD ROLLING
+SCREWCLEARANCE HOLE
+BOLT WITH WELD NUT
+OR THREADED HOLE  
+ (A) Bonding or grounding jumper connector - must be ring type or spring spade. 
+ (B) Bonding or grounding jumper - may be bare or insulated. 
+ (C) Use star washer for painted steel. May use star washer or lock washer for clean bare 
+stainless or galvanized steel. 
+ (D) Bolt may be standard thread, thread cutting or thread rolling types but not sheetmetal 
+type. Lock washer may be omitted for thread rolling bolt and flat washer may also be 
+omitted if bolt has a wide shoulder head (no serrations under the bolt head). 
+ (F) Flat washer. 
+ (L) Spring lock washer. 
+Figure 7:  Circuit Grounding Terminals 
+5.7.6.  Equipment Grounding:  Assembly of Structural Parts 
+Manufacturing shall follow standard methods for assembling enclosures, framework, bases, 
+supports, and other structural parts. The paint must be pierced in at least two locations on 
+members bolted together (using star washers or other means) or a grounding jumper must be 
+used. Grounding jumpers may be either bare or green/yellow insulated. 
+Star washers should not be used with bolts that are carrying heavy structural loads.  Experience 
+has shown that the star washers will become excessively compressed in situations involving 
+mechanical shock or vibration, allowing the hardware to loosen over time.  If two large structural 
+members need to be grounded together, a grounding jumper should be used instead. 
+5.7.7.  Electrical Component Grounding:  Mounting Electrical Components 
+This section lists certain electrical components which always require special mounting methods. 
+For all electrical components, modules, and subassemblies not listed here, Manufacturing shall 
+use the methods and hardware specified below unless Engineering provides specific job 
+instructions for other methods. 
+Components mounted on insulating base or supports - use standard methods and hardware. If 
+Engineering specifies a bonding jumper, connect it to the component as shown in Section 5.7.5. 
+Components mounted by welding, riveting or other methods not using threaded fasteners follow 
+job instructions. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-14 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 25 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+Components mounted on metal bases or supports by threaded fasteners - use methods and 
+hardware shown below. 
+STEEL BASE OR SUPPORT
+COMPONENT OR MOUNTING BASE
+STAR WASHER (SEE NOTE 1)
+STAR WASHER (SEE NOTE 2)
+BOLT/SCREW (SEE NOTE 3)
+COMPONENT OR MOUNTING BASE
+STEEL BASE OR SUPPORT
+LOCK WASHER
+STUD
+WELD
+G
+C
+B
+F
+HOLEHOLE
+FLAT WASHERB
+C
+F
+A
+THREADED
+BOLT WITH
+CLEARANCE
+BOLT WITH
+ASM
+B
+A
+OVERSIZED
+HOLE
+C
+G
+F
+B
+B
+F
+C
+THREAD ROLLING
+SCREW
+G
+F
+B
+ 
+ Use star washer on painted metal part - Omit on bare stainless, galvanized steel, or 
+aluminum with a conductive finish (such as tin-plating or chromate conversion). 
+ Use star washer on painted metal - May use star washer or lock washer on bare 
+stainless, galvanized steel, or aluminum with a conductive finish (such as tin-plating or 
+chromate conversion). 
+ Bolt C may be standard thread, thread cutting, or thread rolling type. Star washer B may 
+be omitted for thread rolling screw against bare metal part. A KEPS nut may also be used 
+here. 
+Figure 8:  Component Grounding 
+5.7.8.  Special Component Grounding 
+5.7.8.1.  Hinged Items 
+For EMC, any hinged item which has electrical or electronic equipment mounted on it is to have 
+a separate flexible earth (ground) conductor to run across the hinge to the enclosure structure. 
+All hinged items regardless of country of destination must have a separate flexible earth 
+conductor unless the item does not have items with voltages "hazardous live" mounted on it and 
+is highly unlikely to be energized "hazardous live" by insulation or clearance failure. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-15 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 26 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.8.2.  Aluminum Heater Bracket 
+A thread rolling screw or star washer is required to form a ground path from the heater to the 
+bracket. The bare aluminum part has a non-conductive oxide that is formed on its surface. This 
+oxide layer must be cut through in order to form a ground path. The preferred method in this 
+case is the connection made by the thread rolling screw in a non threaded hole, or the 
+connection made by the serrated head of the thread rolling screw biting into the metal. Both 
+actions break the oxide on the surface of the aluminum and form a gas-tight contact area. 
+Similarly, when connecting the bracket to the painted panel surface, a ground path is required. 
+Therefore, use thread rolling screws. The screws cut through the paint to form a ground path. A 
+typical setup is shown below. 
+HEATER MOUNTING
+BRACKET
+SPACE HEATER
+HEATER
+TERMINALS
+#10 THREAD-ROLLING
+SCREWS
+"X"
+IF:
+ HEATER IS 250V OR LESS, THEN
+X = 0.15 (MIN)
+ HEATER IS 251V-500V, THEN
+X = 0.30 (MIN)
+HEATER
+SPRING SPADE
+TERMINALS
+ 
+ Connecting bracket to tin-plated copper heater: The preferred method is to use #10-32  
+thread rolling screws.  
+ Connecting bracket to painted panel:  (1) Standard 90" panel mounting: use thread rolling 
+screws, (2) Non standard panels; mounting to weld studs: use a star washer between 
+bracket and painted surface of panel. 
+Figure 9:  Aluminum Heater Bracket 
+5.7.8.3.  Mounting Heater on Insulators 
+Heaters may be connected in series up to a maximum voltage of 480V to ground. Heaters used 
+at 480V and below should not be mounted on insulators. If a heater is operating above 480V 
+and is mounted on insulators, it must have a ground wire as shown in Figure 4, Figure 7, or 
+Figure 11. 
+If the heater is used at full rating, special high temperature wire must be used. This shall be 
+specified by Engineering. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-16 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 27 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.8.4.  Grounding Convenience Outlets 
+MOUNT WITH GROUND TERMINAL
+Grounding
+Convenience Outlets
+(OUTLET COVER PLATE NOT SHOWN)
+NON-METALLIC BASE
+NON-METALLIC BASE
+OUTLET MOUNTED ON
+GREEN SCREW
+GREEN WITH YELLOW STRIPE
+FRAMEWORK OR OTHER
+GROUNDED STRUCTURE
+#14 WIRE
+(OUTLET COVER PLATE NOT SHOWN)
+GROUNDED STEEL BASE
+OUTLET MOUNTED ON
+STEEL BASE
+GROUNDED
+(C)
+NOTE: USE GROUND WIRE SHOWN IN (B) WHEN GEDS SUPPLIES POWER WIRE
+(FOR CUSTOMER-WIRED OUTLETS)
+COVER PLATE
+BEFORE INSTALLATION
+UTILITY BOX
+STEEL BASE
+GROUNDED
+USE THREAD ROLLING
+SCREWS
+(A)
+BREAK OFF EARS
+INTO BOX
+OUTLET MOUNTED IN UTILITY BOX
+MOUNTED ON STEEL BASE
+OR OTHER GROUNDED STRUCTURE
+(B)
+OPTIONAL MOUNTING
+DOWN OR TO THE LEFT
+THREAD ROLLING
+SCREW
+ 
+Figure 10:  Grounding Convenience Outlets 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-17 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 28 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.8.5.  Grounding Devices in the European Union 
+ 
+STAR WASHER 
+PAINTED SURFACE
+DEVICE 
+GREEN/YELLOW WIRE
+Method of Grounding Devices for European Union 
+Equipment
+STD. THREAD BOLT
+HEX HEAD BOLT 
+TERMINAL
+(GROUND BUS)
+PE 
+ 
+Figure 11:  Illustration of PE Terminal 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-18 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 29 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.8.6.  Grounding Circuit Breaker Cases 
+This method also applies to Lockout Brackets
+(GREEN/YELLOW)
+SAFETY GROUND WIRE
+FIG. 8.6
+PER ISS501-03,
+GROUND TO PANEL SCUFF BRACKET SURFACE
+IF NECESSARY.
+STARWASHERS MUST
+IMPORTANT!
+PENETRATE PAINTED SURFACES
+SEE DETAIL "A"
+DETAIL "A"
+*
+MOUNTING BRACKET
+Safety Grounding of Switch Operating
+Mechanisms
+MOLDED CASE SWITCH
+*
+THREAD
+ROLLING
+SCREW
+FLAT WASHER
+STAR WASHER
+STAR
+WASHER
+LOCKOUT BRACKET
+STAR WASHER
+ 
+Figure 12:  Circuit Breaker Grounding 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-19 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 30 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN AND OPTIMIZATION  
+5.7.8.7.  Grounding SB Switches 
+MOUNTING
+PANEL
+STARWASHERS
+METAL
+ESCUTCHEON
+(PLASTIC OR METAL)
+PISTOL-GRIP HANDLE
+WITH POINTER
+SWITCH
+STARWASHERS MUST
+IMPORTANT!
+PENETRATE PAINTED SURFACES
+ 
+Figure 13:  SB Switch Grounding 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-20 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 31 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN OUTPUT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+6.  Design Output 
+The primary output of the grounding system design efforts are detailed part drawings and 
+instructions that will enable the factory to reliably implement proper grounding on each piece of 
+equipment.  This information is typically stored in the follow three places: 
+6.1.  Updated System Elementary 
+At the end of the process, the system elementary (described in Section 4.1) should be updated 
+to completely show all circuit and electrical component grounds.  Equipment grounds may or 
+may not be shown at the discretion of the systems engineer. 
+6.2.  Cut-Charts 
+In the main part drawing system, cut-charts for all grounding cables should be created.  These 
+drawings are currently maintained in Excel format in MyWorkplace 
+(http://myworkplace.consind.ge.com/).  A empty template for proper cut-charts can be found 
+here:  \\varoadv01psge\proe_data\Mechanical\Wiring_Information\Cutchart_Template.xls. 
+6.3.  Bills-of-Material 
+Bills-of-material (BOMs) for the product should include a complete listing of the appropriate star 
+washers and other paint-penetrating hardware, grounding cables, etc. needed to achieve proper 
+grounding.  BOMs for most GE Energy power conversion equipment can be found on the MRP 
+system located on azure.corporate.ge.com (accessed via X3270-based telnet). 
+6.4.  Assembly Prints 
+The detailed assembly instruction used in the factory show explicitly where grounding hardware 
+needs to go.  If special steps (such as grinding away excessively tough epoxy-based paint) are 
+required, explicit note of those steps should be added to the drawings.  These drawings are 
+typically published to the ProductView server (http://varoadv03psge/eds/). 
+===== PAGE 32 =====
+CTLDP204:  Power Electronics Grounding PracticesVERIFICATION, VALIDATION, & RISK 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+7.  Design Verification, Validation, and Risk Assessment 
+7.1.  Ground Continuity Checks 
+In manufacturing, the test and inspection team shall inspect each GE Energy built equipment to 
+ensure compliance with these grounding practices and that specified hardware and methods are 
+used. 
+In manufacturing, the test and inspection team shall test ground continuity as specified below as 
+part of each New Design Safety Review. Test and Inspection may perform ground continuity 
+audit tests on additional equipment or parts of equipment as they consider it necessary for 
+assurance of compliance on production equipment. 
+Bonding tests shall be performed after all assembly and wiring is complete where the structure 
+or other non-current carrying parts are used as part of the ground path. The following points 
+shall be tested: 
+7.1.1.  Grounded Circuits 
+Measure bonding to the connection point between the grounding conductor and the circuit to be 
+grounded. 
+7.1.2.  Grounded Parts of Electrical Components 
+Measure bonding from the grounding conductor to: 
+ Each part accessible from outside the enclosure. 
+ Each internal part accessible only from inside the enclosure. 
+7.1.3.  Enclosures and Structural Parts 
+Measure from grounding conductor to the following (NOTE: Many of these grounding paths will 
+have been tested in 1 or 2 above and need not be repeated): 
+ Each hinged mounted part, except adhesive-mounted metal nameplates. 
+ Each enclosure for resistors, transformers, etc., when the component enclosure is 
+outside the equipment enclosure. 
+ Each metallic barrier, cover or case guarding components. 
+ Each internal part - particularly parts which might be touched. 
+7.1.4.  Testing Notes 
+When measuring for ground continuity and bonding, the measuring probes must be sharp 
+enough to penetrate the painted surfaces. 
+===== PAGE 33 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN PRACTICE CHECKLIST 
+8  Design Practice Checklist 
+8.1.  Tollgate 3:  Conceptual Design  
+Table 5:  Engineering Grounding Checklist for Tollgate 3 
+Step Description Status 
+3 Identify all power circuits and determine whether or not they 
+should be grounded.  See Section 5.1 for guidelines on what 
+circuits should be grounded. 
+ 
+ 
+Microsoft Excel 
+Worksheet
+Whether or not a power circuit is grounded can have a major impact on the design of a system.  
+Grounding decisions on power circuits should be made during the concept phase. 
+8.2.  Tollgate 4:  Preliminary Design  
+Table 6:  Engineering Grounding Checklist for Tollgate 4 
+Step Description Status 
+4A Identify all other electrical components that might need to be 
+grounded.  See Section 5.3 for guidelines on what electrical 
+components should be grounded. 
+ 
+4B Identify any special grounding requirements coming from UL, 
+CE, and/or CSA. 
+ 
+ 
+Occasionally the grounding of certain electrical components will require special consideration.  
+This should be done during the preliminary design phase. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 34 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN PRACTICE CHECKLIST 
+8.3.  Tollgate 5:  Detailed Design 
+Table 7:  Engineering Grounding Checklist for Tollgate 5 
+Step Description Status 
+5A Identify all conductive external surfaces and other conductive 
+surfaces subject to casual contact, as these will all need to be 
+grounded..  See Section 5.2 for guidelines on what equipment 
+needs to be grounded. 
+ 
+5B Determine how to properly ground each of the power circuits 
+that was identified in Step 3 as needing to be grounded.  See 
+Sections 5.1 and 5.7 for guidelines on how to ground power 
+circuits. 
+ 
+5C Determine how to properly ground each of the electrical 
+components that was identified in Step 4 as needing to be 
+grounded.  See Sections 5.6 and 5.7 for guidelines on how to 
+ground electrical components. 
+ 
+5D Determine how to properly ground each conductive external 
+and casual contact surface that was identified in Step 5A.  
+See Sections 5.5 and 5.7 for guidelines on how to create 
+equipment grounds. 
+ 
+5E Create cut-charts and/or drawings for all grounding cables 
+that are required for the system and make sure that they are 
+published in the appropriate drawing repository.  See Section 
+6.1 for more details. 
+ 
+5F Ensure that all grounding cables and hardware are listed 
+properly in the BOM for the equipment.  See Section 6.3 for 
+more details. 
+ 
+5G Ensure that the assembly prints for the equipment contain 
+detailed instructions on how to install all of the grounding 
+cables and hardware.  See Section 6.4 for more details. 
+ 
+ 
+Microsoft Excel 
+Worksheet
+All remaining grounding details should be finalized during the detailed design phase. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-2 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 35 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN PRACTICE CHECKLIST 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-3 
+CTLDP 204                    Revision 1                    26 September 2008 
+8.4.  Tollgate 6:  Design Validation and Production 
+Table 8:  Engineering Grounding Checklist for Tollgate 6 
+Step Description Status 
+6A If a grounding technique that relies on the penetration of paint 
+is used, it should be prototyped and tested in the laboratory. 
+ 
+6B If a grounding technique that relies on the penetration of paint 
+is proved to be difficult in the lab, then the factory test 
+instructions for the equipment must contain notes on how 
+verify (and if necessary, fix) a proper ground. 
+ 
+6C Double-check:  Have all circuits been evaluated and the 
+appropriate methods of grounding applied per this DP 
+(Section 5.1) in the design output? 
+ 
+6D Double-check:  Has all equipment been evaluated and the 
+appropriate methods of grounding applied per this DP 
+(Section 5.5) in the design output? 
+ 
+6E Double-check:  Have all electrical components been 
+evaluated and the appropriate methods of grounding applied 
+per this DP (Section 5.6) in the design output? 
+ 
+6F Double-check:  Have all special grounding requirements 
+coming from UL, CE, and/or CSA (identified in step 4B) been 
+applied in the design output? 
+ 
+ 
+In the design validation phase, all of the details necessary for production in the factory should be 
+finalized. 
+===== PAGE 36 =====
+CTLDP204:  Power Electronics Grounding Practices DESIGN PRACTICE CHECKLIST 
+Table 9:  Manufacturing Grounding Checklist for Tollgate 6 
+Step Description Status 
+6F During assembly:  Are all assemblers aware of the relevant 
+grounding instructions (both the general ones found in 
+Section 5.7 and any specific ones described in Checklist Item 
+5G) associated with the unit? 
+ 
+6G During inspection:  Have all relevant grounding instructions 
+(both the general ones found in Section 5.7 and any specific 
+ones described in Checklist Item 5G of Table 7) been 
+implemented in the unit? 
+ 
+6H During test:  Have all relevant ground continuity and bonding 
+tests (as described in Section 7.1) been performed?  Extra 
+attention should be paid to any items identified in Checklist 
+Item 6B. 
+ 
+ 
+In the production phase, all of the details necessary for production in the factory should be 
+verified and implemented. 
+8.5.  Tollgate 7:  Post Shipment 
+Table 10:  Field Installer/Customer Grounding Checklist for Tollgate 7 
+Step Description Status 
+7A Have the customer connections been validated per the design 
+documents (interconnection diagram, instruction book, or 
+equivalent means per Section 1.3.3 of this DP)? 
+ 
+7B Have the installers performed ground continuity and bonding 
+tests (per Section 7.1)?  This is particularly important when 
+any bonding method that relies on the penetration of paint is 
+used. 
+ 
+ 
+Microsoft Excel 
+Worksheet
+In the post-shipment phase, the personnel responsible for unit installation should verify that 
+proper grounding has been achieved. 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-4 
+CTLDP 204                    Revision 1                    26 September 2008 
+===== PAGE 37 =====
+CTLDP204:  Power Electronics Grounding Practices LESSONS LEARNED 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+9.  Field Experiences/Lessons Learned 
+9.1.  Field Experiences  
+The greatest source of grounding failures is failure to penetrate paint.  Modern powder-coat 
+paints are very tough, and star washers will frequently fail to penetrate the paint all the way 
+down to the metal.  Grounding part 151X1230EA05MP01 provides more reliable penetration of 
+powder-coat paints and should be used instead when using screw-mounted panels or cover 
+plates. 
+9.2.  Lessons Learned 
+If at all possible, use galvanized or stainless steel instead of painted steel.  These unpainted 
+metals can be grounded very easily and reliably.  When paint must be used (typically on 
+external cabinet surfaces), grounding should be verified during factory test as described in 
+Section 7.1. 
+Star washers should not be used with bolts that are carrying heavy structural loads.  Experience 
+has shown that the star washers can become excessively compressed in situations involving 
+mechanical shock or vibration, allowing the hardware to loosen over time.  If two large structural 
+members need to be grounded together, a grounding jumper should be used instead.  If one 
+member is substantially smaller than the other, then star washers can generally be used without 
+mechanical risk. 
+===== PAGE 38 =====
+CTLDP204:  Power Electronics Grounding Practices REFERENCES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+10.  References 
+The National Electric Code (NEC) section 250. 
+EN 50178 Electronic equipment for use in power installations. 
+EN 61010-1 Safety requirements for electrical equipment for measurement, control and 
+laboratory use. 
+C22.2 No. 14 Industrial Control Equipment. 
+UL 508C Industrial Control Equipment. 
+===== PAGE 39 =====
+CTLDP204:  Power Electronics Grounding Practices CONTRIBUTORS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+11.  Contributors 
+ 
+Contributor Organization Contribution 
+B.E.Lindholm GE Controls 
+Center of 
+Excellence 
+Initial draft based on Salem ISS501. 
+D.J. Feltner GE Controls 
+Center of 
+Excellence 
+Convert NEC references to 2005 version.  Clarified definition of 
+“hazardous live”. 
+C.D. Harbourt GE Controls 
+Center of 
+Excellence 
+Additional review. 
+R.K. McFalls GE Controls 
+Center of 
+Excellence 
+Additional review. 
+D.S. Wilmer GE Controls 
+Center of 
+Excellence 
+Additional review.  Clarified instructions for door-mounted devices. 
+P.S. Pate GE Controls 
+Center of 
+Excellence 
+Information on grounding part 151X1230EA05MP01.  Additional lesson 
+learned. 
+===== PAGE 40 =====
+CTLDP204:  Power Electronics Grounding Practices REVISION HISTORY 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+12.  Revision History 
+    DP Sections Changed 
+Revision 
+# Date DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 11/16/2005 Brian Lindholm                
+Description:  Initial Issuance 
+1 09/26/2008 Brian Lindholm ISO Revision.     X    X    X  
+Description:  Various Minor Updates 
+2                   
+Description 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 41 =====
+CTLDP204:  Power Electronics Grounding Practices RECOMMENDATIONS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+13.  Recommendations 
+13.1.  Describe recommendations for future study or work. 
+This design practice only addresses grounding for safety.  It does not address grounding for 
+electromagnetic interference (EMI/EMC) control, which is instead described in CTLDP209 
+(entitled “EMC Grounding Practices”). 
+===== PAGE 42 =====
+CTLDP204:  Power Electronics Grounding Practices APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1 
+CTLDP 204                    Revision 1                    26 September 2008 
+ 
+14.  Appendices 
+14.1.  Nomenclature 
+ 
+Variable or Term Description 
+Bonded  Any conducting path with a resistance of 0.1 Ohm or less. (Ref: 
+NEC 250-51) 
+Significant Potential A maximum 4 volts for two times overload current setting of a 
+device (Ref: CSA). 
+Grounded 
+Not having any significant potential above ground due to failure of 
+insulation or spacing between live parts and the enclosure. (Ref: 
+NEC 250-43). 
+External Protective 
+Conductor 
+A conductor supplied at installation required for protection against 
+electric shock for exposed conductive parts or the main earthing 
+(grounding) terminal. (Ref: EN60204-1) 
+Electromagnetic 
+Compatibility (EMC) 
+A term that is used in the European Union standards that refers to 
+a machine's ability to operate harmoniously with other machines 
+in its environment.  "EMC" replaces the older terms "EMI" 
+(Electromagnetic Interference) and "RFI" (Radio Frequency 
+Interference). 
+ 

@@ -1,0 +1,2712 @@
+
+===== PAGE 1 =====
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+i 
+ 
+GE ENERGY       DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 014 
+Signal Naming Convention 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+CTLDP 014 - Signal Naming Convention ATTRIBUTES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+ii 
+ 
+Attributes  
+DP TITLE: S IGNAL NAMING CONVENTION 
+DP NUMBER: CTLDP  014 
+ORIGINAL ISSUED DATE: 11/17/2005   
+LATEST REVISION : 12/15/2010                     REVISION 2 
+HIERARCHY LEVEL: 2  - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Export Control Strategic Technology 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to EEDP230 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                         12/15/2011 
+APPROVING FM:  D AVE BOWERS                                                     12/15/2011 
+CURRENT ORGANIZATIONAL GM:  R OBERT GARRY      
+DP AUTHOR:  R OBBY CHHATWAL                                               12/15/2011 
+DP TEAM MEMBERS: ROBERT ARNOLD, ROBERT IASILLO, JONATHAN THATCHER, 
+DAVID BOWERS, DEAN BAKER, WILLIAM HURST 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  O IL & GAS RC COMPRESSORS  E NERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  O IL & GAS CC COMPRESSORS  E NERGY SERVICES-ES 
+SOFTWARE 
+ 
+STEAM TURBINE TECHNOLOGY  O IL & GAS STEAM TURBINE  PST  COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  O IL & GAS INDUSTRIAL PLANT  E NERGY SERVICES-NETWORK 
+RELIABILITY PRODUCTS AND 
+SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  H YDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+GTI  OIL & GAS THERMODYN  H YDRO GENERATOR COE  
+AERODYNAMICS ENGINEERING  O IL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC TECH  EPE  ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING  ES  W IND ENERGY  
+PPSD(PPE)  ES - EER  HYBRID POWER GEN. 
+SYSTEMS 
+ 
+OIL & GAS  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+===== PAGE 3 =====
+CTLDP 014 - Signal Naming Convention ATTRIBUTES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+iii 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+   X  X X 
+TOLLGATE 
+ASSOCIATION: 
+ 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - 
+     X    
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+PROBABILISTIC 
+STATUS: 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+CTLDP014 - Signal Naming Convention TABLE OF CONTENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+iv 
+ 
+TABLE OF CONTENTS
+1. Scope  
+1.1 DP Scope 1-1 
+1.2 Background 1-1 
+1.3 General Guidance for Use of DP 1-1 
+1.4 Glossary References 1-1 
+2. Design 
+Concept 2-1 
+2.1 Philosophy of DP to Meet Function 2-1 
+2.2 Need for this DP 2-1 
+2.3 Interfacing Components and Systems 2-1 
+3. 
+Identify Design Requirements and Criteria 3-1 
+3.1 Generic CTQ's 3-1 
+3.2 Applicable Codes & Standards 3-4 
+4. Design 
+Input 4-1 
+5. 
+Design and Optimization Procedures 5-1 
+5.1 Signal Naming Conventions 5-1 
+6. Design 
+Output 6-1 
+7. Design 
+Verification, Validation, and Risk Assessment 7-1 
+7.1 Possible Failure Modes 7-1 
+7.2 Verification and Validation 7-1 
+8. 
+Design Practice Checklist 8-1 
+9. 
+Field Experiences/Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision 
+History 12-1 
+13. Recommendations 13-1 
+13.1 Future study or work 13-1 
+13.2 Improvement Strategy 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature 14-1 
+14.2 Signal Nomenclature - Abbreviations and Acronyms 14-2 
+14.3 Advanced Machine Signal Naming Chart (Version as  of 20/SEP/05) 14-1 
+14.4 Legacy Signal Naming Convention (Existing Signals) 14-2 
+14.5 Signal Naming for Plant Controls Applications 14-8 
+ 
+===== PAGE 5 =====
+CTLDP014 - Signal Naming Convention TABLE OF CONTENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+v 
+ 
+List of Figures 
+1 Figure 2.3.1  Control Code Software Signal Development 
+2 Figure 5.1.1  Signal Name Selection 
+3 Figure 5.1.2  Signal Naming Example 
+4 Figure 14.4.1  Legacy Code Sign al Name Location Reference 
+5 Figure 14.4.5  Plant Controls ISA Signal Naming Guide 
+ 
+List of Tables 
+1 Table 3.1.1  Maximum Signal Character Length per Control System Architecture 
+2 Table 4.1  Signal Naming Inputs and Sources 
+3 Table 5.1.1  Signal Name  Attribute Definitions 
+4 Table 5.1.2  System/Location Code Designations 
+5 Table 5.1.3  Functional Code Designations (IEEE Electrical Device-based) 
+6 Table 5.1.4  Signal Name Suffix Code Designations 
+7 Table 5.1.5  Character Set Definition for Signal Names 
+8 Table 6.1  Signal Naming Ou tputs and Documentation Methods 
+9 Table 14.2.1  Accepted Signal Nomenclature - Abbreviations and Acronyms 
+10 Table 14.4.1  System/Location Codes of Legacy Signal Names 
+11 Table 14.4.2  Instrumentation and Device  Function Codes of Legacy Signal Names  
+12 Table 14.4.3  Examples of Comm on Signal Name Convention Usage 
+13 Table 14.4.4  Sample of Key Legacy Signal Names 
+14 Table 14.4.5  Signal Naming chart for Plant Controls (per ISA) 
+List of Equations 
+None Provided in this Design Practice  
+ 
+===== PAGE 6 =====
+CTLDP014 –Signal Naming Convention  CONCEPT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+1-1 
+ 
+ 
+1. Scope 
+1.1 DP Scope 
+This design practice outlines the set of rules established to name signals.  A structured signal 
+naming co
+nvention is required to facilitate the software design governed by CTLDP002.  This 
+document sets the criteria to identify controls software signal name attributes of both structure 
+and content for Heavy Duty Gas Turbines, Steam Turbines and Plant Controls applications.  
+Other technologies may operate with alternative guidelines. 
+1.2 Background 
+A number of documents exist to provide guidance on this subject.  This DP is to supersede 
+those historical docum
+ents and provide the process with a documented method that should 
+continue to develop and refine the convention as the device list and software evolve, proving the 
+current practices insufficient. 
+1.3 General Guidance for Use of DP 
+This design practice should be us
+ed as a reference when generating new signal names.  The 
+end user should utilize the tables provided in this document to select the most appropriate 
+nomenclature for a given signal.  The use of these rules is open to interpretation.  Where 
+possible, precedence of either examples provided within this document or found in the 
+available code shall be referenced to help determine the most appropriate signal name 
+given a choice of values for a single attribute of the signal name.  There is a reference to 
+legacy naming conventions for Heavy Duty Gas Turbines and Steam Turbines to provide the 
+user with insight as to how signal names were developed for purpose of interpreting legacy code 
+in Section 14.4 of this design practice.  Section 14.3 is provided with a version of the Advanced 
+Machine (H-class) signal naming chart.  Section 14.5 includes the information on Plant Controls 
+DCS Signal Naming convention. 
+The development of future software tools should utilize the naming convention contained here in 
+any efforts to facilitate automated checks of, or even the generation of signal names given the 
+design attributes for a signal. 
+1.4 Glossary References 
+There is a Glossary of terms in Section 14.1.  The first use of each term is denoted within this 
+document as bold, italic. 
+ 
+ 
+===== PAGE 7 =====
+CTLDP014 –Signal Naming Convention  CONCEPT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+2-1 
+ 
+ 
+2. Design Concept 
+2.1 Philosophy of DP to Meet Function 
+This DP is to incorporate signal naming conventions that are currentl
+y unique by technology 
+groups in an effort to establish common practice within the COE.  The source of the information 
+will be leveraged from existing documentation. 
+2.2 Need for this DP  
+This design practice provides the basis for selection of signal name through evaluation of the 
+signal source and purpose.  A consistent process of selection is required in or
+der to meet the 
+CTQ’s of signal name end use.  Adherence to these practices will promote a more standardized 
+nomenclature to provide unique signal names that are intuitive and fit the software structure 
+requirements. 
+2.3 Interfacing Components and Systems 
+Figure 2.3.1 is provide
+d to illustrate a typical process interface in the generation of controls 
+software.  The inputs for consideration in signal naming are shown on the left side of the figure.  
+Signal types are annotated for the purpose of grouping signals for future reference in the 
+application of the signal naming conventions in Figure 5.1.1.  This process flow is to 
+communicate a high level understanding of where signals originate.  Both the source and type 
+need to be considered when developing the name for a signal. 
+===== PAGE 8 =====
+CTLDP014 –Signal Naming Convention  CONCEPT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+2-2 
+ 
+Figure 2.3.1  Control Code Software Signal Development 
+Connection 
+Diagrams
+Piping Schematics 
+and P&IDs
+Electrical 
+Schematics
+Electrical Single 
+Line Diagram
+Controls 
+Requirements 
+Specification 
+(CTLDP016)
+Performance 
+Specification
+CIMPLICITY
+Legacy Screens 
+be Leveraged
+Variables
+Logicals
+I/O Signal 
+Allocation in 
+Toolbox 
+Application
+Internal 
+Logic/Control 
+Software 
+Development
+HMI I/O 
+Defintions
+(Alarms/Indication)
+EPIC
+Legacy Code to 
+be Leveraged
+Constants
+  Field Tunable
+  Calculated (per implentation/Non-Field tunable)
+  Fixed (Single value for all implementation)
+Variables (Analogs)
+Logicals (Booleans / Discrete I/O)
+Device Signal Types
+On-base
+  GT & Accessories
+  ST & Accessories
+  Generator & Accessories
+Off-base
+  BOP
+Device Tag 
+Nomenclatures
+Other Signal 
+Sources Include:
+Owner’s Signals,
+GPP Interface,
+Other Equip and 
+Accesories
+0414 or VE14 
+Device Summary
+0445
+Interconnection 
+Diagram
+Software Signal Types
+Analog (Variables)
+  4-20mA
+  0-5V
+  Pulsed
+Discrete (Logicals)
+  NO
+  NC
+  Digitally Xmitted 
+Analog Value
+  Digitally Xmitted 
+Discrete Value
+ 
+ 
+===== PAGE 9 =====
+CTLDP014 –Signal Naming Convention REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+3-1 
+ 
+ 
+3. Identify Design Requirements and Criteria 
+3.1 Generic CTQ's 
+The generic, short list of CTQ’s for a signal name are as follows: 
+• Unique – A signal name, by defi
+nition of the purpose for generation, must be a unique 
+string of characters to specifically identify the value that is portrayed by the name.  It 
+would otherwise be subject to conflicts in control execution since it is used as a discrete 
+memory address/pointer in the code.  This requirement is the most significant restraint 
+within the scope of control software.   
+Signal names generated for control software implementation must translate across 
+multiple frame sizes, and turbine configurations, (Gas-only, Liquid or Dual Fuel, Simple or 
+Combined Cycle, etc.).  The signal names generated for control software have been 
+established and maintained as legacy such that nomenclature, once defined for a given 
+circumstance, is dedicated to that purpose and shall not be redefined for others. 
+• Intuitive – A signal name shall convey information about the value and source that is 
+represented.  Many different users interface with the signal from the original programmer 
+to the plant engineer.  Communication of the intended signal use should be consistently 
+translated by all users through the character string that is assigned to name the signal.  A 
+signal name is intuitive when the components of the name can be explained with the 
+definitions established for this design practice (Functional Code, System Code, 
+Functional Modifiers and accepted mnemonic definitions). 
+This may breakdown due to translation of code to an alternative language for operation in 
+an environment other than the original programmed language (presumably English in 
+most cases).  Consistency of nomenclature is imperative to lessen the impact of this 
+occurrence.  
+The signals and corresponding long descriptions in the example that follows are from the 
+online Device Dictionary.  These have been selected as examples of signal names that 
+do not readily convey information about the source and/or purpose of the value assigned 
+to the signal.  These signals may be familiar to the individuals that first defined them, 
+those that have been involved in the specific roll out of the control software and site 
+startup, but the name does not convey enough information to discern which field device is 
+associated with the control signal. 
+ 
+ 
+Signal Name Long Name Why is it Bad? 
+K30ASVL Switch Failure Alarm Delay 
+Constant 
+This may be acceptable if it is employed as a 
+generic constant.  If it is used for a specific 
+process the Long Name does not identify the 
+purpose (which switch?). 
+===== PAGE 10 =====
+CTLDP014 –Signal Naming Convention REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+3-2 
+ 
+FSGN Q -TBQC-009 Position 
+Fdbk Transfer Valve (Hi 
+Value Select 
+Neither the Signal name nor Long Name 
+provides information about the process being 
+measured.  In Mark V the “Q-TBQC-009” 
+identified the pin location for the I/O point. 
+FT Flow Transmitter Neither the Signal name nor Long Name 
+provides information about the process being 
+measured. 
+FT-2 Flow Transmitter Device may be identified correctly, but the Long 
+Name does not provide information about the 
+process being measured. 
+ 
+Examples what are considered to be intuitive signal names based on the use of the 
+definitions provided in this design practice are listed below.  While these signals may at 
+first not be familiar.  The signal name structure and content can be interpreted with the 
+use of the prescribed methods in this design practice.  These are presented as examples 
+of “good” signal names and long names. 
+ 
+Field Device Signal Name Long Description 
+71WD-5 D_71WD5 WD Tank Level 
+Virtual Device K30FTGL Fuel Gas Temp Limit Low 
+96AC-3 A_96AC3 Turbine Inlet Air Evap Cooler Recirc Flow 
+Virtual Device L71FL0003H Fuel Oil Level High 
+Not Device Related KABSPR Abso lute Pressure Compensation 
+ 
+• Specified Length – A signal name shall be limited in the number of characters that may 
+be used to form the character string.  The character count upper limit is often defined by 
+the control system architecture or firmware.  There are other limiting factors to consider 
+when defining the signal name structured length.  Reference Table 3.1.1 for known 
+character limits (maximum) by controls platform. 
+o HMI factors – space and alignment on displays 
+o Ability to consistently organize lists of  signals in a meaningful sequence may place 
+a lower limit on the character count such as the use of leading zeros (01) to 
+facilitate an intended order of signal names in a list: 
+ TTXD1, TTXD10, TTXD2, TTXD3 
+ TTXD01, TTXD02, TTXD03, TTXD10 
+ 
+ 
+===== PAGE 11 =====
+CTLDP014 –Signal Naming Convention REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+3-3 
+ 
+ 
+Table 3.1.1  Maximum Signal Character Length per Control System Architecture 
+ 
+Control Platform 
+Maximum 
+Allowable 
+Signal 
+Name 
+Characters Limiting Factor 
+DCM 12 Memory availability and display limits 
+MARK III 12 Memory availability and display limits 
+MARK IV 8 Memory availability and display limits 
+MARK V-A 12 BBL Algorithm architecture limit 
+MARK V-B 12 BBL Algorithm architecture limit 
+MARK VI (ToolBox Ver. 10.01.01C and earlier) 7 ToolBox structure ( Macro Pin limit).  The 
+Module Pin limit is 12 characters. 
+MARK VI (Post - ToolBox Ver. 10. 01.01C) 12 ToolBox structure (Macro & Module Pin 
+limit) 
+MARK VIe 12* ToolBoxST has expanded on the allotted 
+characters per signal name to a total of 31*.  
+This allowance should be kept in reserve 
+and a 12-character limit maintained for 
+commonality and disciplined nomenclature 
+selection. 
+ 
+ 
+• Limited Character Set – A signal name shall be limited in the range of characters that 
+may be used to form the character string.  The character library is often defined by the 
+control system firmware and tool set.  The list of acceptable characters and more 
+importantly, unacceptable characters are defined in Table 5.1.5.  The list of acceptable 
+characters is specific to the 12-character set originated in the software development 
+process of CTLDP002.  The region portion of a signal name, and other control platform 
+conventions have not been addressed in this DP.  This is a function within the control 
+platform and Toolbox (or similar) application.  This DP addresses the signal name 
+required for defining a unique memory position in the controls code prior to 
+implementation in a unit-specific application. 
+ 
+ 
+===== PAGE 12 =====
+CTLDP014 –Signal Naming Convention REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+3-4 
+ 
+3.2 Applicable Codes & Standards 
+This design practice is unique to General Electric rotati
+ng equipment and related accessories.  
+The functional identification portion of signal names is rooted in the IEEE electrical device 
+nomenclature. 
+• ANSI/IEEE C37.2-1996, I EEE Standard Electrical Power System Device Function 
+Numbers and Contact Designations 
+===== PAGE 13 =====
+CTLDP014 –Signal Naming Convention INPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+4-1 
+ 
+ 
+4. Design Input 
+Prior to drafting nomenclature, an understanding of the signal purpose is required.  In particular, 
+the following inputs need to be considered when creating a new signal name.   
+Table 4.1  Signal Naming Inputs and Sources 
+Input Source 
+Signal Type 
+What signal type is required? Controls Requirements Document (CTLDP016) 
+Device Summary (0414 or VE14) 
+Signal Make-up 
+What is the function/attribute conveyed by the signal? Controls Requirements Document (CTLDP016) 
+Existing Signals 
+Is there a signal specifically defined for the intended use already 
+in existence? 
+Device Dictionary (Link Here) 
+M6B, TRE, tcw or other Control Software File 
+used for the code implementation of the signal. 
+Related Device 
+If any, what hardwired device will this signal interface? Controls Requirements Document (CTLDP016) 
+Device Summary (0414 or VE14) 
+===== PAGE 14 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-1 
+ 
+5. Design and Optimization Procedures 
+5.1 Signal Naming Conventions 
+Heavy Dut
+y Gas Turbine and Steam Turbine control code have historically followed very similar 
+conventions.  Variation exists as a result of the reliance on interpretation of a “most” 
+representative signal name as opposed to a rigid set of rules that would produce a single 
+outcome given a set of inputs.  Figure 5.1.1 is intended to provide a user with a consistent 
+process for evaluating a set of inputs to determine a signal name.  There is an element of 
+interpretation that remains in the selection of signal name components from the referenced 
+tables. 
+For example: 
+A signal associated with an alarm action may be determined to fit into several functional 
+categories listed in Table 5.1.2.  Per convention established in GT and ST nomenclature, 
+“30” properly identifies a signal function as an alarm. 
+ 
+Signal Name Signal Long Name (Description) 
+L30BT14 LOAD GEAR BEARING METAL TEMP HI 
+ 
+Historical signal names illustrate the results of leaving signal names to interpretation.  
+From previous guidelines, 
+30 = Annunciator Relay, 74 = Alarm Relay, A = Alarm or ALM = Alarm 
+Signal Name Signal Long Name (Description) 
+30DE STARTING DIESEL ALARM RELAY 
+74SM1 STARTING MEANS ALARM 
+S30A QD1-DTBD-100 CUSTOM ER ALARM (SILENCE) BELL 
+T30IVO_ALM ISOLATION VLV OPEN WITH DAMPER OPEN ALARM TIMER 
+30GMSALARM QD2-DTBB-089 GMS - GEN OVERHEATING ALARM 
+ 
+In the last three signals, there is redundancy in the naming to designate the alarm 
+function (“30” and “A”, “30” and “ALM” as well as “30” and “ALARM”).  The examples 
+provided are existing signals from the Device Dictionary.  In future signal name selection, 
+the user should note clarifications of the functional identifiers (Table 5.1.2) “30” and “74”.  
+The mnemonic designation of an alarm (“ALM”, “A”, “ALARM” or other mnemonics), shall 
+not to be used to identify alarm function when the functional identifier “30” is part of the 
+signal name with the exception of the requirement 5.3.5 of CTLDP003.  This exception 
+requires the addition of a suffix “_A” (from Table 5.1.4) to uniquely identify a secondary 
+signal created to avoid use of an alarm logic variable elsewhere in software. 
+===== PAGE 15 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-2 
+ 
+A signal name is to be constructed with the signal make-up captured in the nomenclature.  
+Signal type, function, system and associated devices all come together as components of a 
+signal name.  The structure of a signal name is based on this information and sequenced to 
+provide a consistent communication of the signal purpose. 
+Given the need to generate a new signal name, this DP describes steps in to create a unique, 
+intuitive and valid structure.  These steps follow the process as defined in Figure 5.1.1.  
+Appendix 14.2 provides a list of abbreviations and acronyms that have been utilized in legacy 
+code as an aid to both interpret existing signal names and use accepted abbreviations and 
+acronyms to build signal long names of new signals. 
+Figure 5.1.2 is an example of a process system that requires several signal names to facilitate 
+control software development.  The scope within the example is limited to actuating a solenoid 
+valve (20WD-1) based on level measurements of a storage tank and a Run Status from the 
+pump used to fill the tank.  There would be other controls associated with this fictitious process 
+loop that have not been included in this example.  The figure depicts the logic associated with 
+field device I/O as well as the control code used to establish a control action based on 
+permissives developed in the control code. 
+===== PAGE 16 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-3 
+ 
+Figure 5.1.1  Signal Name Selection  
+ 
+Constant, 
+Logical or 
+Variable
+First Character 
+Designation of 
+“L”
+Logical
+Variable
+Constant 
+New Signal
+Verify Signal as 
+Existing or New
+Device Dictionary 
+Nomenclature search on Long Description Field 
+Device search for possible signal names
+Signal List
+Search on PIN Names in affected M6b fo
+r
+existing signal or conflicts 
+Yes
+Utilize existing 
+signal name.  Do 
+not create a new 
+instance for 
+purposes of 
+nomenclature-only 
+No End
+Virtual Device
+Select Characters 
+for Function 
+(Tables 5.1.3)
+ and use 
+Sequence number 
+if applicable
+Yes
+Does the newly created signal name conflict with any 
+existing signals 
+ regardless of signal purpose 
+Device Dictionary 
+Device search for new signal name conflict within 
+existing Device Dictionary entries
+ 
+Signal List 
+Search on PIN Names in affected M  6b for
+existing signal conflicts 
+Unique Signal
+Proceed with 
+Signal Name 
+Conflict Resolution 
+Process
+No
+Enter Signal 
+Name and Long 
+Name in Control 
+Code 
+End Yes
+First Character  
+Designation of  
+“K” 
+No
+Select Character  
+String of 
+Abbreviations or  
+Acronym for 
+Function 
+(Table 14.2.1)
+I / O Signal
+No
+Utilize the Device 
+Name as the 
+signal name. 
+Yes
+Add an  
+underscore  ( “ _ ” )  to  
+prefix the  
+Character String 
+Software Signal  
+Type Definition 
+Develop Signal  
+Long Name  
+( Description )  
+based on Signal  
+Attributes 
+Reference Table  
+5 . 1 . 4  for Suffix  
+Modifiers as  
+needed to identify  
+signal make - up 
+Signal Suffix 
+Required
+No
+Yes
+General Location 
+or System 
+Designation
+(Table 5.1.2)
+General Location 
+or System 
+Designation
+(Table 5.1.2)
+First Characters  
+Designated as 
+ “A_ ” 
+Does the signal require a suffi
+to uniquely identify function 
+( HIHI ,  Deadband, etc.) or 
+redundancies
+Notes : 
+1 .   Examples of the signal name constructs defined
+     in this process are provided in the text of Section 
+     5 . 1  following the example provided in  
+     Figure  5 . 1 . 2 
+Analog or 
+Digital
+First Characters  
+Designated as 
+ “D_ ” 
+Digital 
+I/O
+Analog 
+I/O
+Can the signal be defined with one of 
+the Functional Descriptors in Table  
+5 . 1 . 3  or is is a software -  specific  
+function 
+ 
+ 
+ 
+===== PAGE 17 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-4 
+ 
+Develop the signal Long Name – the text written for the long name field (description) is to clarify 
+the exact signal make-up, including a clear statement of logic sense.  The long name should be 
+written such that if the signal type is a logical, the long name defines a “TRUE” value.  For 
+analog, or variable signals, the long name should be a brief description of the measured 
+parameter.  A long name shall follow the structure of System and/or Major Component, Process 
+Variable (or control element) and the State.  All signal long names for Alarms shall be entered in 
+upper-case only and are limited to 39 Characters (also reference requirement 5.3.2 of 
+CTLDP003 for guidance on developing alarm description text).  All other signal long names shall 
+be entered in Title-case and are limited to 50 characters in length with Acronyms in all-caps. 
+Examples
+:  
+Signal Name System and/or 
+Major Component 
+Process Variable      
+(or Control Element) State Signal Long Name 
+L14LP_RR LP SHAFT ROTATION REVER SE LP Shaft Rotation Reverse 
+D26OL_H OL COOLING FAN INLET AIR TEMP HI OL Cooling Fan Inlet Air 
+Temp HI 
+L39_AXT_GAS GT AXIAL POS TRIP GT Axial Pos Trip 
+D63FL_H FL PRESS HI FL Press HI 
+===== PAGE 18 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-5 
+ 
+With a signal long name developed, the signal name can be considered.  Table 5.1.1 
+establishes the definitions of the signal name attributes that shall be considered based on the 
+signal type.  Reference Figure 5.1.2 for an example of signal name constructs using the 
+elements defined in Table 5.1.1.  The method illustrated in Figure 5.1.1 shall be followed to 
+evaluate the signal name attributes. 
+Table 5.1.1  Signal Name Attribute Definitions 
+Signal 
+Type Function 
+System 
+(Process) Sequence Suffix 
+Device Tag What is the Device?  
+Reference Tables 5.1.3 
+for Functional Identifier 
+Constructs. 
+Reference Table 
+5.1.2 for list of 2-
+Charater System 
+Codes. 
+What is the sequence 
+number/identifier 
+associated with the 
+device?  Reference the 
+drawing that specifies 
+the device for available 
+sequence numbers. 
+Is the device part of a 
+redundancy scheme (i.e. 
+more than one device 
+measuring the same 
+process parameter)?  
+Prefix the Suffix string 
+with an underscore (“_”) 
+and use A/B/C 
+designations to denote 
+redundancy within a 
+given control scheme. 
+IO Point 
+Prefix a “D” and 
+reference the Device 
+Tag Function 
+Reference the related 
+Device Tag Sequence 
+number 
+Prefix the Suffix string 
+with an underscore (“_”) 
+and reference Table 5.1.4 
+to find the related Device 
+Tag Suffix 
+Virtual 
+Device 
+What is the device 
+function that is 
+represented by the 
+software emulation?  
+Reference Tables 5.1.3 
+for Functional Identifier 
+Constructs. 
+Reference the related 
+Device Tag Sequence 
+number 
+Prefix the Suffix string 
+with an underscore (“_”) 
+and reference Table 5.1.4 
+to find related Device Tag 
+Suffix or apply Suffix 
+based on software 
+scheme.  Is there a need 
+to generate a unique 
+signal name that has the 
+identical 
+System/Function/ 
+Sequence construct as 
+another point? 
+Software 
+Function 
+Is this a software function that is not identifiable through a device function 
+nomenclature?  Reference Table 5.1.2 for list of 2-Charater System 
+Codes.  Prefix the mnemonic character string with an underscore (“_”) 
+and utilize abbreviations and acronyms to depict the signal purpose.  
+Reference Table 14.2 for list of recognized abbreviations and acronyms. 
+===== PAGE 19 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-6 
+ 
+Figure 5.1.2  Signal Naming Example 
+ 
+20WD-1
+96 WD - 1 <
+42 WD - 1 
+71 WD - 5 
+k 2 
+Move 
+k 1 
+> 
+D_71WD2 L20WD1_OL 71 WD 5 _ L 
+L 20 WD 1 _ O 
+D _ 42 WD 1 
+L 71 WD 5 _ H 
+D_20WD1
+Signal  
+Type   
+Function   
+System 
+(Process) Sequence Suffix   
+  Reference Table 5.1.1 for Summary of Signal Name Attribute Selections 
+Ladder  ( Relay) Logic 
+representation of Control Code to 
+operate a solenoid valve to control
+level in a Deminerealized Water 
+(WD )  tank based on level device 
+Inputs.
+Signal Name  ( Device Tag)Signal Long Description 
+42 WD 1 - D _42 WD 1  ( 42 WD - 1)WD PMP RUNNING IO / DT
+71 WD 5 - D _71 WD 5  ( 71 WD - 5)WD TK LVL HI HI IO / DT
+71 WD 1 L K 71 WD 5 _ L WD TK LVL LO SP VD
+71 WD 1 H K7 1 WD 5 _ H WD TK LVL HI SP VD
+71 WD 1 L L 71 WD 5 _ L WD TK LVL LO VD
+71 WD 1 H L 71 WD 5 _ H WD TK LVL HI VD
+20 WD 1 O D _20 WD 1  ( 20 WD - 1)WD TK LVL SOL VLV OPEN CMD IO / DT
+20 WD 1 L L 20 WD 1 _ O WD TK LVL SOL VLV OPEN SEAL IN VD
+96IO / DT WD 1 - A_96 WD 1  ( 96 WD - 1)WD TK LVL 
+k n 
+Field 
+Device 
+Constant 
+Value 
+NOT
+Block
+AND
+Block
+OR
+Block
+Normally 
+Opened
+Contact
+Normally  
+Closed 
+Contact 
+Relay
+Coil
+Diagram Symbology 
+< 
+> 
+COMPARATOR
+Block 
+Field 
+Device 
+Control  
+Code 
+Field
+Device
+Control  
+Code 
+ 
+===== PAGE 20 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-7 
+ 
+Is the signal to document an I/O point? 
+I/O Point – Confirm that the device tag meets the structure requirements given below 
+and utilize the device tag name as is documented for the control software signal name.  
+Note that all hyphens (“-“) included in the format of a device tag name shall be stripped 
+out of the character string when naming the corresponding control software signal. 
+First Characters – “D_” to identify signal as a Digital I/O point or “A_” to identify 
+signal as an Analog I/O point 
+Function – Two (2) characters designated by Function Codes (Tables 5.1.3) 
+System/Location – Two (2) characters designated by System/Location Code 
+(Table 5.1.2) 
+Sequence – Characters to designate sequence number and alpha character suffix 
+to indicate redundant devices (if required) 
+Examples:  
+Field Device Tag Signal Long Name Signal Name 
+96FG-2A Interstage Fuel Gas Press  D_96FG2A 
+20WP-3 Water Injection Purge Solenoid Vlv D_20WP3 
+63FL-2 Liquid Fuel Press HI D_63FL2 
+ 
+Note: Reference Section 14.4 if Legacy Naming Convention is to be used to 
+match existing legacy names in software. 
+ 
+Is the signal name to document a Constant, Logical or Variable software function? 
+Constant – First Character Designation “K” for a Constant.  Consider next evaluation of 
+signal (Virtual Device or not). 
+Logical – First character designation of “L”.  Consider next evaluation of signal (Virtual 
+Device or not). 
+Variable – Consider next evaluation of signal (Virtual Device or not). 
+Is the signal name to document a signal derived from a field device (i.e. a virtual device in 
+software implementation)?  This could be an alarm, a calculated value based on an input, or a 
+control signal or annunciation of a device as a control software output? 
+Virtual Device – Utilize the same naming structure as an I/O point.  If there is a 
+corresponding I/O point, modify field device tag for an appropriate function (Tables 5.1.3) 
+and use the sequence identifiers (i.e. device-sequence number).  The system/location 
+code for the field device should agree with the system/location code selected for the 
+signal name.  If the system codes differ, confirm that the codes are in agreement as far 
+the system being specified and default to the System/Location codes documented in 
+Table 5.1.2 of this design practice. 
+===== PAGE 21 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-8 
+ 
+Examples:  
+Field 
+Device 
+Tag 
+Virtual Device Created in Code based on 
+Field Device Input Signal Long Name Signal Name 
+96GG-5B The 4-20mA signal from 96CG-5B is input to 
+a comparator to establish an overcurrent 
+situation.  The result of the comparator is 
+the Virtual Device. 
+Generator Amps 
+Overcurrent  
+L50EL5B_H 
+96FG-1 The 4-20mA signal from 96FG-1 is input to 
+a comparator to establish a valve-closed 
+status.  The result of the comparator is the 
+Virtual Device. 
+Fuel Gas Control Vlv 
+Pos Closed 
+L33FG1_C 
+None There is no related-device.  The function of 
+this array is to capture/indicate a status.  An 
+“83” function  
+Tuning Constant 
+Override Flag Array 
+L83CA_TC_AR 
+ 
+Not Field Device-Related (Internal Software Point-only) – When a signal cannot be 
+defined with a device nomenclature, a mnemonic string is used.  The string of characters 
+must meet the CTQs of this design practice and preferably have precedence established 
+in existing control software.  Add a prefix underscore (“_”) to the mnemonic string to 
+offset it from either the system/location or signal type (K or L) code and identify the signal 
+name as a mnemonic base as opposed to a functional definition.  This is one of three 
+possible uses of an underscore within the signal name character string (others are to 
+offset the I/O designation and signal suffixes (Table 5.1.4)). 
+Examples of Software Tags not related to Field Devices:  
+Field Device Tag Signal Long Name Signal Name 
+None Gas Fuel Specific Heat Ratio KFG_CP 
+None Fuel Gas Constant  KFG_RGAS 
+ 
+===== PAGE 22 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-9 
+ 
+Does the signal name require a suffix to identify a specific purpose?  This suffix is used as a 
+trigger for the end user to signify a unique function.  Reference Table 5.1.4 for a list of signal 
+suffixes available for use. 
+Signal Name Signal Long Name 
+LCA_FMI_F Ares Filter Matrix Inversion Failure Flag 
+KCTD_X_AR CTD Bias X-Array (CPR) 
+K33S2_C S2 Vlv Close 
+ 
+Signal Name Validation – Is the signal name unique (i.e. the signal does not exist in the 
+database)?  The new signal name should be cross-referenced against the Device Dictionary 
+and Control Software file that it is to be implemented in to identify conflicts with existing 
+nomenclature. 
+Unique Signal Name – Proceed with code development utilizing the newly defined signal 
+name after validation.  This name shall be submitted for entry in the Device Dictionary. 
+Non-Unique Signal Name (conflict with existing nomenclature) – Determine whether an 
+alternative nomenclature should be developed.  Are the two signals intended for identical 
+use (i.e. is there a need for the “new” signal or should the existing signal be utilized)?  
+This may require modification of the existing signal definition in terms of defined values, 
+calculation methods and ranges to resolve a conflict.  If the “new” signal use is 
+determined to be different from the existing signal scope, a modified signal name 
+construct is required.  This may be accomplished through use of the Functional 
+Modifier/Limit character or adding an alphanumeric character as a suffix to distinguish the 
+“new” signal from the existing signal name.  The resulting string of characters must meet 
+the CTQs of this design practice and preferably have precedence established in existing 
+control software.  The revised signal name must again be validated to prove it is unique. 
+ 
+ 
+===== PAGE 23 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-10 
+ 
+Table  5.1.2  System/Location Code Designations 
+Air & Service Gasses (non-
+Fuel) Fuels S team  
+AA Atomizing (0425) FA  Common Header/Control  SE Steam Extraction 
+AC Compressor Inlet (0469 & 0471) FB Scrubber (0484) SH High Pressure (Main) 
+AE Air Extractions FC Compressor (4015) SI Injection (0431) 
+AH Hydrogen (4027 & 4028) FF Forwarding (0427) SL Cooling and Seal 
+AI Instrument/Control (0419) FG Gas (0422) SM Mid Pressure (ReHeat) 
+AL Cooling and Seal (0417) FH Performance Heater (4002) SO Low Pressure 
+AN Nitrogen FK Startup Heater Water 
+AP Purge Air FL Liquid (0424)  WA Condensate 
+AS Compressed/Service FP Purge (0477) WB Boiler Feedwater 
+AV HVAC (0436) FS Syngas WC Cooling (0420) 
+AX Combustion Exhaust (0471) Oils (non-Fuel) WD Deminearlized 
+Electrical Equipment & 
+Service Levels 
+OH Hydraulic (0434) WI Injection (0462) 
+ED DC OL Lube (0416) WP Potable 
+EL Load/Generator (0440 & 0495) OT Trip (0418) WW Wash (0442 & 0461) 
+EM Single & 2-Phs VAC   Protection & Safety 
+EN 3-Phs VAC <500VAC   PF 
+Fire Detection & Protection 
+(0426) 
+EO 3-Phs VAC <1500VAC   PG Generator Protection (0403) 
+EP 3-Phs VAC <15,000VAC   PH Hazardous Gas (0474) 
+ES Static Starter (0421)   PV Vibration & Clearance 
+ET Transformers   Controls & Monitoring 
+EU Uninterruptible Power (120 VAC)   CA 
+Turbine Control Software / 
+Models (ARES) 
+EW Switchyard   CB Balance of Plant (BOP) Control 
+EX Generator Excitation   CM Burner Management 
+    CP Performance Monitoring (0492) 
+    CT Turbine Control Hardware (0415) 
+ 
+Figure 5.1.3  Functional Code Designations (IEEE Electrical Device-based) 
+===== PAGE 24 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-11 
+ 
+IEEE Electrical Device Designations (2 pages) 
+01 Master Element 33 Position Switch 65 Governor 
+02 Sequence Timer 34 Master Sequence 66 Notching Or Jogging Device 
+03 Checking Relay 35 Brush-Operating Or Slip-Ring 
+Shorting Device 
+67 AC Directional Overcurrent Relay 
+04 Master Relay 36 Polarity Or Polarizing Voltage Device 68 Blocking Relay 
+05 Stopping Device 37 Undercurrent Or Under Power Relay 69 Permissive Control Device 
+06 Starting Circuit Breaker 38 B earing Protective Device 70 El ectrically Operated Rheostat 
+07 Rate-Of-Rise Relay 39 Mechanical Condition Monitor – used 
+for vibration sensor/switch 
+71 Liquid Or Gas Level Relay 
+08 Control Power Disconnecting Device 40 Field Relay 72 DC Circuit Breaker Or Contactor 
+09 Reversing Device 41 Field Circui t Breaker 73 Load-Resistor Contactor 
+10 Unit Sequence Switch 42 Running Circuit Breaker 74 Not used in GT & ST signal naming 
+11 Multi-Function Device 43 Manual Transfer Or Selective Device 75 Position Changing Mechanism 
+12 Overspeed Device 44 Unit Sequence St arting Relay 76 DC Overcurrent Relay 
+13 Synchronous Speed Device 45 At mospheric Condition Monitor – 
+used primarily for fire and smoke 
+detection 
+77 Pulse Transmitter 
+14 Speed Relay  46 Reverse-Phase Or Phase-Balance 
+Current Relay 
+78 Phase-Angle Or Out-Of-Step 
+Protective Relay 
+15 Speed Or Frequency Matching 
+Device 
+47 Phase-Sequence Voltage Relay 79 AC Reclosing Relay 
+16 Not used in GT & ST signal naming 48 Incomplete Sequence Relay 80 Liquid Or Gas Flow Relay 
+17 Shunting Or Discharge Switch 49 Machine Or Transformer Thermal 
+Relay 
+81 Frequency Relay 
+18 Accelerating Or Decelerating Device 50 Inst antaneous Overcurrent Relay 82 DC Reclosing Relay 
+19 Starting-To-Running Transition 
+Contactor 
+51 AC Time Overcurrent Relay 83 Automatic Selective Control Or 
+Transfer Relay 
+20 Valve (Solenoid) 52 AC Circuit Breaker Or Contactor 84 Operating Mechanism 
+21 Distance Relay 53 Exciter Or DC Generator Rela y 85 Carrier Or Pilot-Wire Receiver Relay 
+22 Equalizer Circuit Breaker 54 Turning Gear Engaging Device 86 Locking-Out Relay 
+23 Temperature Control Device 55 Power Factor Relay 87 Differential Protective Relay 
+24 Volts Per Hertz Relay 56 Field Application Relay 88 Auxiliary Motor Or Motor Generator 
+===== PAGE 25 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-12 
+ 
+IEEE Electrical Device Designations (2 pages) 
+25 Synchronous Or Synchronism - 
+Check Device 
+57 Short Circuiting Or Grounding Device 89 Line Switch 
+26 Temperature Sensing Device 58 Rectific ation Failure Relay 90 Regulating Device 
+27 Undervoltage 59 Overvoltage Relay 91 Voltage Directional Relay 
+28 Flame Detector 60 Voltage Or Current Balance Relay 92 Voltage and Power Directional Relay 
+29 Isolating Contactor 61 Density Switch  Or Sensor 93 Field-Changing Contactor 
+30 Annunciator Relay (used for Alarms 
+in GT & ST signal naming ) 
+62 Time-Delay Stopping Or Opening 
+Relay 
+94 Tripping Or Trip-Free Relay 
+31 Separate Excitation Device 63 Liquid Or Gas Pressure Or Vacuum  96 Transducer 
+32 Directional Power Relay 64 Ground Protective Relay   
+ 
+Table  5.1.4  Signal Name Suffix Code Designations 
+Limits Control Functions Modifiers 
+3H Hi-Hi-Hi limit value AR Array A Alarm 
+HH Hi-Hi limit value B Bias F Fault / Failure 
+H Hi limit value DB Deadband M Median Select 
+L Lo limit value DG Derivative Gain X Auxiliary 
+LL Lo-Lo limit value IG Integral Gain Y Time Delayed Off 
+3L Lo-Lo-Lo limit value PG Proportional Gain Z Time Delayed On 
+O Open(ed) RS Rate Select   
+C Close(d) SF Scaling Factor   
+  TC Time Constant   
+  TD Time Delay   
+  TV Tracking Variable   
+ 
+===== PAGE 26 =====
+CTLDP014 –Signal Naming Convention D ESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+5-13 
+ 
+Table 5.1.5  Character Set Definition for Signal Names 
+The list of acceptable characters that follows is specific to the 12-character set originated in the 
+software development process of CTLDP002.  The region-portion of the signal name and other 
+control platform conventions have not been addressed in this DP.  This is a function within the 
+control platform and Toolbox (or similar) application.  This DP addresses the signal name 
+required for defining a unique memory position in the controls code prior to implementation in a 
+unit-specific application. 
+Accepted Characters Unacceptable Characters 
+1 2 3 4 5 6 7 8 9 0 _ 
+Q W E R T Y U I O P A S D F G H J K L 
+Z X C V B N M 
+** lower case characters (q w e r t y u 
+I o p a s d f g h j k l z x c v b n m) are 
+acceptable for legacy applications  
+    ~ ` ! @ # $ % ^ & * ( ) - + = 
+      { [ } ] | \ : ; “ ‘ < , > . ? / 
+  
+===== PAGE 27 =====
+CTLDP014 –Signal Naming Convention DESIGN OUTPUT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+6-1 
+ 
+6. Design Output 
+Prior to drafting nomenclature, an understanding of the signal purpose is required.  In particular, 
+the following inputs need to be considered when creating a new signal name.   
+Table 6.1  Signal Naming Outputs and Documentation M
+ethods 
+Output Documentation Method 
+Signal Long Name 
+What is the newly established signal description? Control Software (CSP, M6B, TRE, tcw or other 
+file) 
+Controls Design Standard – documentation of 
+signals and signal usage 
+Signal Name 
+What is the newly established signal? Control Software (CSP, M6B, TRE, tcw or other 
+file) 
+Controls Design Standard – documentation of 
+signals and signal usage 
+Approved Exceptions 
+Were exceptions to the content of this design practice reviewed 
+and approved through the Design Review Process (PG-120) 
+Provide documentation of the approved 
+exception per the Improvement Strategy 
+included in this document (Section 13.2). 
+===== PAGE 28 =====
+CTLDP014 –Signal Naming Convention VERIFY, VALIDATE, ASSESS RISK 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+7-1 
+ 
+7. Design Verification, Validation, and Risk Asses sment 
+7.1 Possible Failure Modes 
+• Signal long name is missing, c
+onfusing or misleading – This failure mode leaves end 
+users without a clear description of the software value identified by the signal name.  This 
+can have a range of effects from none to potential damage to equipment or unsafe acts if 
+a user takes action based on an incorrect assumption of a signal value. 
+• Non-unique signal name – This outcome could go undetected and the impact is 
+dependent on the signals that are in conflict.  This defect is best avoided through a 
+complete review of existing signal names prior to assigning a name to a new signal. 
+• Signal name contains too many characters – This may occur if a signal is generated 
+for a control platform that supports a given number of characters and then the code is 
+implemented on another platform that is limited to fewer characters (e.g. a MK V solution 
+employed on a Mark IV platform). 
+• Signal name employs a non-std coding for system, location or function – This can lead 
+to confusion in signal name interpretation and use. 
+7.2 Verification and Validation 
+Verification of signal names is left to the indiv
+idual creating the name.  Where exceptions to the 
+methods and definitions contained in this design practice are determined to be necessary to 
+satisfy the software design requirements, the exceptions shall be noted as part of the checklist 
+in Section 8.0 of this document and brought to the attention of the design review group.  This 
+design review must consider the proposed exception and determine if this is acceptable or not.  
+All exceptions shall be validated by the Detailed Design Review (DDR) process (PG-120) and 
+noted per the Improvement Strategy outlined in Section 13.2 of this document. 
+ 
+===== PAGE 29 =====
+CTLDP014 –Signal Naming Convention DESIGN PRACTICE CHECKLIST 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+8-1 
+ 
+8. Design Practice Checklist 
+The following checklis
+t is to be reviewed with another controls engineer who has not originated 
+the signal names prior to a Detailed Design Review (DDR) for any control application software.  
+Any exceptions taken to the requirements MUST be raised for approval at the Design Review.  
+See the referenced section of this design practice for further details. 
+ 
+Section Design Requirement Yes N/A Exception
+3.1 Is the signal long name clear in communicating the signal 
+description? 
+   
+3.1 Is the signal name unique?    
+3.1 Is the signal name intuitive?  Is the signal purpose 
+communicated through the nomenclature? 
+   
+3.1 
+Does the character length of the signal name fit the 
+specifications of the controls platform it is to be 
+implemented in?  Reference Table 3.1.1 for maximum 
+character counts per platform. 
+   
+5.1 Is the system identifier portion of the signal name found in 
+Table 5.1.2 
+   
+5.1 Is the functional identifier portion of the signal name found 
+in Table 5.1.3 
+   
+5.1 Are any Signal Name Suffixes used and if so, are they 
+found in Table 5.1.4  
+   
+5.1 Are all characters used in the string of the signal name 
+found in Table 5.1.5 as Accepted Characters 
+   
+14.2 Are all mnemonic strings of the signal name found in 
+Table 14.2 as Accepted Abbreviations and Acronyms 
+   
+ 
+===== PAGE 30 =====
+CTLDP014 –Signal Naming Convention FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+9-1 
+ 
+ 
+9. Field Experiences/Lessons Learned 
+This section is to be updated as CTLDP014 is applied.  Particular examples have been 
+incorporated into section 5, to help communicate the intent of the requirement
+s.  Reference 
+Section 13.2 for guidelines to submit Lessons Learned that may be incorporated to enhance 
+future revisions of this Design Practice. 
+ 
+===== PAGE 31 =====
+CTLDP014 –Signal Naming Convention REFERENCES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+10-1 
+ 
+ 
+10. References 
+CTLDP002 – Controls Software Development Process 
+CTLDP016 – Control System Requirements Process 
+Device Dictionary online applic
+ation (Link Here) 
+H-Machine, Advanced Machine Signal Naming Chart refer to Section 14.3 for a copy (Version 
+as of 20/SEP/05) 
+GEH-6403 Toolbox for a Mark VI Turbine Controller (Chapter 11 – Signal Concepts) 
+GEH-6400 ToolboxST User Guide for Mark VIe Control 
+PG-120, Design Review Procedure, PGT Quality Manual 
+ 
+===== PAGE 32 =====
+CTLDP014 –Signal Naming Convention CONTRIBUTORS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+11-1 
+ 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Bobby Iasillo Controls & Power Electronics COE – 
+NPI Controls Application 
+Co-author and reviewer 
+Joe Law Chief Engineer’s Office Reviewer and contributor 
+Jonathan Thatcher Controls & Power Electronics COE – 
+NPI Controls Application 
+Reviewer and contributor 
+Dean Baker Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Dave Stuebner Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Dave Tillie Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Dave Bowers Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Bill Coes Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Ann Phillips Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Randy Hurst Controls & Power Electronics COE - 
+Fulfillment 
+Reviewer and contributor 
+Michael Alexander Controls & Power Electronics COE – 
+NPI Controls Application 
+Reviewer and contributor 
+Mark Disch Controls & Power Electronics COE – 
+NPI Controls Application 
+Reviewer and contributor 
+===== PAGE 33 =====
+CTLDP014 –Signal Naming Convention REVISION HISTORY 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+12-1 
+ 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 11/17/2005 Rob Arnold DP Roadmap               
+Description – Initial Issue 
+1 12/19/2008 Randy Hurst ISO Updated            x   
+Description – Reaffirmed by Joe Law and Randy Hurst on Nov 13,08  with major revision planned for release in 
+2009 
+2 12/15/2011          Robby Chhatwal  x    x x  x x x x x x x 
+Description - Planned update to incorporate updates identified through use.  Included acceptable Legacy 
+Naming Convention practices and added Signal Naming guidelines for Plant Controls Applications 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 34 =====
+CTLDP014 –Signal Naming Convention RECOMMENDATIONS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+13-1 
+ 
+ 
+13. Recommendations 
+13.1 Future study or work 
+• 
+There are unique solutions in place currently between COE functions and even within 
+specific groups such as Gas Turbines (F technology, Advanced Machine and the 
+recommendations of the now superseded, Device Nomenclature Standard).  This DP 
+should facilitate discussions across COE groups and promote a more unified practice, as 
+naming conventions are refined.  The ability to craft an entirely new practice of naming 
+conventions is hindered by the commitment to support legacy systems and utilize 
+established software in future implementations.  A discussion of how to decouple the 
+legacy from the future must take place in order for the naming convention to evolve and 
+better integrate with a plant-wide control scheme.  If the COE is to consider taking on 
+control software origination beyond turbine sets, this must be considered to facilitate a 
+signal nomenclature that fulfills the CTQs established in this design practice. 
+• The referenced Device Dictionary onli ne application is a broken process (Link Here).  
+There are over 147,000 entries that were pulled from the online tool to help establish the 
+table provided in Section 14.2.  It is not known how many actual, unique signal names 
+have been created to facilitate the controls software in the operating fleet.  This tool 
+should be revived to provide end users with a complete set of data for evaluating signal 
+names.  Through discussions it has been defined as a repository of all entries in the 
+Device Summary and there used to be a process in place to enter Signal Names from 
+Mark V code.  There is apparently no process in place to coordinate Mark VI (and 
+beyond) signals. 
+13.2 Improvement Strategy 
+It is impossible to ident
+ify every iteration and application of the signal naming conventions in this 
+first revision of this design practice.  As it is used in the design process, it is expected that the 
+convention herein will evolve quickly at first. 
+The following defines the recommended re-issue schedule: 
+ Revision 1:  December 2008 
+ Revision 2:  December 2010 
+ Revisions eDP standards thereafter. 
+ 
+The contents of this design practice will be most useful if it is easy to recommend updates to it.  
+Users of this DP to submit enhancements/lessons learned via the EED Design Practice 
+Processes Support Central tool 
+(link here). 
+At the next scheduled revision, the DP owner will review the active list of recommended 
+modifications for inclusion. 
+ 
+===== PAGE 35 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-1 
+ 
+ 
+14. Appendices 
+14.1 Nomenclature 
+Variable or Term Units Description 
+Macro N/A A group of instruction blocks (and other macros) used to perform part 
+of an application program. Macros can be saved and reused.  
+Macro Pin/Variable N/A Term specific to Mark VI/VIe ToolBox/ToolboxST architecture.  Refers 
+to signal within a macro definition that needs to be accessed outside 
+the macro.  Reference Chapter 11 of GEH-6403 Toolbox for a Mark 
+VI Turbine Controller or Chapter 3 of GEH-6700 ToolBoxST for a 
+more detailed explanation and examples.
+Module/Program 
+Pin/Variable 
+N/A Term specific to Mark VI/VIe ToolBox/ToolboxST architecture.  Refers 
+to a signal defined in the code available for global use.  The signal 
+name is in the form R1\R2\R3\module_pin_name, where R1\R2\R3 
+was specified when the module was instanced.  Reference Chapter 
+11 of GEH-6403 Toolbox for a Mark VI Turbine Controller or Chapter 
+4 of GEH-6700 ToolBoxST for a more detailed explanation and 
+examples.
+Long Name N/A Text used to describe a signal name and stored as a signal attribute 
+in the control platform.  This is a brief statement/phrase that may use 
+abbreviations and acronyms to develop a statement that provides the 
+user with additional insight as to the significance of the signal value. 
+I/O Point N/A Term to designate a signal that is specific to either an Input or Output 
+circuit.  This term defines the board level interface between the 
+control platform and field devices.  
+Constant N/A Signal used to carry an unchanging value in control software, real-
+time execution.   
+Fixed Constant N/A A constant that may defined with a single value for all variations of the 
+control software implementation or calculated for site specific 
+conditions.  This value is not intended to be manipulated (e.g. unit 
+conversion factors, hard limits/boundaries, etc.) once the software 
+has been configured for a site.  These values are not to be modified 
+to tune the controls. 
+Tunable Constant N/A A constant that is defined for a range that may be modified dependent 
+on the application of the control software as well as for dynamics 
+identified during the commissioning.  The signal value is established 
+in the design phase and communicated with a range of acceptable 
+values for manipulation in the field (e.g. time delays, set points 
+dependent on systems characteristics not fully defined in design, etc.) 
+Virtual Device N/A A signal derived from a function that emulates a field device function 
+and therefore a functional descriptor can be developed from Table 
+5.1.1.  This may be an alarm or switch point based off the result of a 
+comparator looking at an analog value, an indication of an analog 
+value, or other functions as defined in the typical device library of 
+Table 5.1.1. 
+ 
+===== PAGE 36 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-2 
+ 
+14.2 Signal Nomenclature - Abbreviations and Acronyms 
+Table ins
+erted based on extraction of data from existing Device Dictionary data.
+AA - ATOMIZING AIR 
+AAP - ATOMIZING AIR PRESSURE 
+AAT - ATOMIZING AIR COOLER DISCHARGE 
+TEMPERATURE 
+ABS - ABSOLUTE PRIMITIVE 
+AC - AIR EVAP COOLER 
+ACK - ACKNOWLEDGE 
+ACV - ADMISSION CONTROL VALVE 
+AD - AIR DRYER 
+ADD - ADDITION PRIMITIVE 
+ADJ - ADJUST / ADJUSTMENT 
+AEQ - AIR EXTRACTION FLOW 
+AFQ - COMPRESSOR INLET AIRFLOW (WET) 
+AI - ANALOG INPUT 
+ALM - ALARM 
+AM - AMMETER 
+ANN - ANNUNCIATOR 
+AO - ANALOG OUTPUT 
+AP - ADDMISSION PRESSURE 
+ARM - ARMATURE 
+ASSY - ASSEMBLY 
+AUX - AUXILIARY 
+BBN - CALIBRATED VIBRATION LEVEL 
+BOP - BALANCE OF PLANT 
+BOS - OVERSPEED BOLT TRIP ASSEMBLY 
+BPS - BEARING & SEAL OIL PUMP PRESSURE 
+CAP - CONTROL AIR PRESSURE 
+CCP - HYDROGEN PURITY VALUE AT CASING 
+CDP - COMPRESSOR DISCHARGE PRESSURE 
+CDT - COMPRESSOR DISCHARGE TEMPERATURE  
+CFD - LP COOLING FLOW DEMAND 
+CFG - FUEL GAS COMPRESSOR 
+CHR - HOUR COUNTER 
+CIP - COMPRESSOR INLET PRESSURE 
+CKT - CIRCUIT 
+CMO - CARBON MONOXIDE IN EXHAUST FLOW 
+CMP - COMPARE PRIMITIVE 
+CMS - PRED CO TO MEAS CO EXHAUST 
+EMISSIONS RATIO 
+CO - CARBON MONOXIDE 
+CPC - CORRECTED PARAMETER CONTROL / 
+COMBUSTOR CHAMBER PRESSURE 
+CPD - COMPRESSOR DISCHARGE PRESSURE 
+CPR - COMPRESSOR PRESSURE RATIO 
+CRA - STARTING MOTOR STATOR CURRENT 
+CRH - COLD REHEAT 
+CSP - LOAD COMPRESSOR SUCTION PRESSURE 
+CST - GAS COMPRESSOR SUCTION DISCHARGE 
+TEMP 
+CSX - TURBINE AIR INLET FLANGE PRESSURE 
+CT - CURRENT TRANSFORMER 
+CTD - COMPRESSOR DISCHARGE TEMPERATURE  
+CUR - CURRENT 
+CWP - COOLING WATER PRESSURE 
+DAF - GENERATOR FIELD CURRENT 
+DAX - GENERATOR STATOR CURRENT 
+DB - DEADBAND 
+DCS - DISTRIBUTED CONTROL SYSTEM 
+DEP - DIFFERENTIAL EXPANSION PROBE 
+DET - H2 DETECTOR PANEL 
+DEV - DEVIATION 
+DFL - STARTING DIESEL FUEL OIL TANK LEVEL 
+DFX - EXCITER FREQUENCY 
+DGA - GENERATOR CURRENT 
+DGF - GENERATOR FREQUENCY 
+DI - DIGITAL INPUT 
+DNR - DIESEL CONTROLLER SPEED REFERENCE 
+DO - DIGITAL OUTPUT 
+DP - DIFFERENTIAL PRESSURE 
+DPF - GENERATOR POWER FACTOR 
+DPS - TURBINE EXHAUST DUCT PRESSURE DROP 
+DSM - DIGITAL SPEED METER 
+DSP - DIGITAL SETPOINT 
+DTA - TARGET TEMPERATURE 
+DTF - GENERATOR FIELD TEMPERATURE 
+DVF - GENERATOR FIELD VOLTS 
+DW - GENERATOR LOAD 
+DWD - SELECTED DW DROOP 
+DWN - PERCENT NORMALIZED UNIT LOAD 
+DWR - LOAD REFERENCE (%) 
+DWS - LOAD SHARING SPEED REFERENCE 
+DWX - LOAD WATT TRANSDUCER OUTPUT 
+EHS - EXHAUST HOOD WATER SPRAY SUPPLY 
+EPC - EXHAUST PRESSURE CONTROL 
+REFERENCE 
+EPS - EMERGENCY BEARING & SEAL OIL PUMP 
+PRESSURE 
+EPT - HP EXTRACTION PRESSURE 
+EPX - EXHAUST PRESSURE 
+===== PAGE 37 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-2 
+ 
+EQU - EQUAL COMPARE PRIMITIVE 
+EVP - EXHAUST VACUUM PRESSURE 
+EXC - EXCITER CURRENT 
+EXTR - EXTRACTION 
+FAG - GAS CONTROL VALVE SERVO CURRENT 
+FAL - LIQUID FUEL BYPASS VALVE SERVO 
+CURRENT 
+FDG - HI SELECTED FUEL FLOW DIFF PRESS 
+FGA - FUEL GAS ANALYSIS 
+FGF - GAS FUEL DIFFERENTIAL PRESS 
+FGQ - GAS FLOW TO TURBINE 
+FGT - GAS FUEL TEMPERATURE 
+FNG - NATURAL GAS FLOW 
+FPG - INTERVALVE GAS FUEL PRESSURE 
+(SCALED) 
+FPL - LIQUID FUEL PRESSURE (SCALED) 
+FQM - LIQUID FUEL MASS FLOW - #/SEC 
+FQR - LIQ FUEL FLOW REFERENCE ANGLE 
+FQT - TOTAL FUEL FLOW (GAS + LIQ) 
+FSG - GAS CONTROL VALVE LVDT POSITION 
+FSL - LIQUID FUEL LVDT POSITION 
+FSP - FIRST STAGE SHELL PRESSURE 
+FSR - FUEL STROKE REFERENCE 
+FTG - FUEL GAS TEMPERATURE 
+FTH - HEAVY FUEL TEMPERATURE 
+FTL - LIQUID FUEL TEMPERATURE 
+FTQ - FUEL OIL TEMPERATURE 
+FTS - SYNGAS TEMPERATURE 
+FXC - MEDIAN FRACTION OF LIQUID FUEL 
+GAX - MEDIAN VALUE OF STATOR CURRENT 
+GCB - GENERATOR CURRENT B 
+GCR - GENERATOR CURRENT R 
+GCV - GAS CONTROL VALVE 
+GCY - GENERATOR CURRENT Y 
+GFC - GENERATOR FIELD CURRENT 
+GFM - GAS FLOW METER 
+GFP - GENERATOR FIELD TEMPERATURE 
+GFV - GENERATOR FIELD VOLTAGE 
+GIL - GREEN INDICATOR LIGHT 
+GLG - MEGWATT TRANSDUCER 
+GLR - REACTIVE POWER TRANSDUCER 
+GPA - GENERATOR GAS PURITY ANALYZER 
+GPC - GENERATOR POWER FACTOR 
+(CALCULATED) 
+GPG - GENERATOR GAS PRESSURE 
+GPX - GENERATOR POWER FACTOR 
+GST - MAX GENERATOR STATOR TEMPERATURE 
+GT - GAS TURBINE 
+GTV - GENERATOR TRANSFER VOLTAGE 
+GTX - GAS EXHAUST TEMPERATURE CONTROL 
+GXM - GLAND EXHAUSTER BLOWER MOTOR 
+GXO - PACK GLAND EXHAUST PRESSURE 
+HDP - HYDRAULIC PRESSURE 
+HFB - HYDRAULIC FLUID BYPASS 
+HFP - HYDRAULIC FLUID PUMP MOTOR 
+HGP - HOT GAS PATH 
+HHX - GAS ANALYZER INPUT 
+HMI - HUMAN MACHINE INTERFACE 
+HOS - OVERSPEED BOLT TRIP ASSEMBLY 
+HP - HIGH PRESSURE 
+HPP - hpp - NEED TO DEFINE 
+HPS - GAS ANALYZER 
+HPX - GENERATOR H2 PURITY 
+HRP - HOT REHEAT BOWL PRESSURE 
+HTR - HEATER / HEATS FLUID IN RESERVOIR AND 
+SURROUNDINGS 
+HYD - HYDRAULIC FLUID PRESSURE 
+IAL - GENERATOR ARMATURE CURRENT LIMIT 
+IDP - DEW POINT TEMPERATURE 
+IFL - GENERATOR FIELD CURRENT LIMIT 
+IGH - EMISSIONS 
+IGP - igp - NEED TO DEFINE 
+INJ - INJECTION 
+JXD - HIGHEST TO LOWEST EXHAUST TEMP 
+LIQ - LIQUID 
+LNG - LIQUIFIED NATURAL GAS 
+LNK - LINK 
+LP - LOW PRESSURE 
+MAX - MAXIMUM VALUE 
+MCN - COMPRESSOR TORQUE NORMALIZED 
+MED - MEDIAN SELECT PRIMITIVE 
+MIN - MINIMUM VALUE 
+MOV - MOTOR OPERATED VALVE 
+MTS - MAIN TRIP SOLENOID 
+NEG - NEGATIVE / SIGN INVERT PRIMITIVE 
+NGR - GENERATOR NEUTRAL GROUNDING 
+RESISTOR 
+NGT - GENERATOR NEUTRAL GROUNDING 
+TRANSFORMER 
+NHP - NORMALIZED HP TURBINE SPEED 
+NLP - NORMALIZED LP TURBINE SPEED 
+NOX - NOx 
+NQN - N2 INJECTION FLOW 
+NSR - NOX STEAM INJECTION STROKE 
+NXC - REQUIRED N2 INJ TO FUEL RATIO 
+===== PAGE 38 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-3 
+ 
+NXJ - ACTUAL N2 INJ TO FUEL RATIO 
+OCM - OIL CONDITIONER PUMP MOTOR 
+ODM - DEHYDRATOR RECIRCULATION PUMP 
+MOTOR 
+OLG - OIL LEVEL GAUGE 
+ONE - CONSTANT ONE 
+OSV - OIL SOLENOID VALVE 
+OTH - OIL TANK HEATER 
+OUR - OVERSPEED UNLOCK RELAY 
+PBA - PRESSURE DOWNSTREAM OF AFT #2 
+BEARING SEAL 
+PBF - PRESSURE DOWNSTREAM OF FORWARD 
+#2 BEARING SEAL 
+PBI - PRESSURE DOWNSTREAM OF HPP SEAL AT 
+BOTTOM 
+PBM - TURNING GEAR MOTOR/PIGGY BACK 
+MOTOR 
+PBO - PRESSURE UPSTREAM OF HPP SEAL AT 
+BOTTOM 
+PCD - COMPRESSOR DISCHARGE PRESSURE PSI 
+PCT - PERCENT 
+PDP - AMBIENT PRESSURE MINUS SATURATION 
+PRESSURE 
+PEX - TURBINE EXHAUST PRESSURE 
+PI - PRESSURE INDICATOR / GAUGE 
+PLH - LUBE OIL SUPPLY HEADER PRESSURE 
+PLP - PRIMARY LIQ FUEL PURGE PRESS 
+PLS - SECONDARY LIQ FUEL PURGE PRESS 
+PNA - STARTER SPEED ACCELERATION 
+PNR - STARTING STEAM TURBINE SPEED 
+REFERENCE 
+PPT - POTENTIAL POWER TRANSFORMER 
+(EXCITATION) 
+PR - PRESSURE 
+PS - PRESSURE SWITCH 
+PWA - WATER INJECTION PURGE PRESSURE 
+REC - RECORD 
+RF - RADIO FREQUENCY 
+RFI - RADIO FREQUENCY INTERFERENCE 
+ROM - READ ONLY MEMORY 
+RPP - ROTOR POSITION REFERENCE PROBE 
+RR - RAMP RATE 
+SME - SUBJECT MATTER EXPERT 
+ST - STEAM TURBINE 
+TCV - TEMPERATURE CONTROL VALVE 
+TD - TIME DELAY 
+TE - TEMPERATURE ELEMENT 
+TGM - TURNING GEAR MOTOR 
+TI - TEMPERATURE INDICATOR / GAUGE 
+TMV - TIME DELAY 
+TNA - TURBINE ACCELERATION 
+TNH - TURBINE SPEED HP 
+TNR - SPEED CONTROL REFERENCE 
+TPR - TURBINE PRESSURE RATIO - CPD_PSIA/PS 
+(SCALE=32) 
+TSH - COMMON TEMPERATURE ALARM 
+TSP - TORQUE SET POINT 
+TT - TEMPERATURE TRANSDUCER / 
+TRANSMITTER 
+TW - THERMOWELL 
+TWO - POWER FACTOR COMPENSATION 
+TX - EXHAUST TEMPERATURE 
+TXN - TURBINE EXHAUST TEMP NORMALIZED 
+VBM - VACUUM BREAKER MOTOR OPERATED 
+VALVE 
+VGC - FUEL GAS CONTROL VALVE 
+VGN - GAS MANIFOLD TRANSFER VALVE 
+VLS - LIQUID FUEL SPLITTER VALVE 
+VLV - VALVE 
+VXM - VAPOR EXTRACTOR MOTOR 
+WCN - COMPRESSOR MASS FLOW NORMALIZED 
+WPA - ABSOLUTE WATER PRESSURE 
+WQG - STEAM INJECTION REFERENCE FLOW 
+WQP - WATER INJECTION FLOW PICK UP 
+WQR - NOX INJ REQUIRED FLOW RATE 
+WQS - WATER INJECTION FLOW - SECONDARY 
+ZONE 
+WQV - WATER INJECTION VOLUMETRIC FLOW IN 
+GPM (CALCULATED) 
+WSG - WATER INJECTION CONTROL VALVE 
+POSITION 
+WSQ - WATER INJ ACTUAL FLOW MEASURED BY 
+LVDT POSITION 
+WSR - WATER VALVE CONTROL REFERENCE 
+WSV - EXHAUST HOOD WATER SPRAY VALVE 
+XNZ - POWER TRANSFER POWER FACTOR 
+XPH - TURBINE SHAFT KEY PHASOR 
+XPT - HP EXTRACTION PRESSURE 
+ZI - POSITION INDICATION 
+ZIC - POSITION INDICATION CLOSED 
+ZIO - POSITION INDICATION OPENED 
+ZS - POSITION SWITCH 
+ZSC - POSITION SWITCH CLOSED 
+ZSO - POSITION SWITCH OPENED 
+ZT - POSITION TRANSDUCER / TRANSMITTER 
+ZTN - TOTAL TURBINE POWER OUT NORMALIZED 
+===== PAGE 39 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-1 
+ 
+14.3 Advanced Machine Signal Naming Chart (Version as of 20/SEP/05)   
+ 
+Microsoft Visio 
+Drawing  
+ 
+ 
+===== PAGE 40 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-2 
+ 
+14.4 Legacy Signal Naming Convention (Existing Signals)  
+The method used for Heavy Duty Gas and Steam Turbine legacy signals has typically been 
+based on a character string that follows the framework identified in the following references.  
+Figure 14.4.1 is a diagram of a GT cross-section that has been used in the past to explain the 
+signal nomenclature based on the location of the measurement.  Explanations of the signal 
+names shown in the figure are provided in Table 14.4.4. 
+Figure 14.4.1  Legacy Code Signal Name Location Reference 
+CTIM
+CTD
+TTXMCPD
+ 
+First Letter is WHERE: General Location 
+Second WHAT:  Letter/number is Type of measurement 
+Third is Where Specific: More specific location. 
+WHICH one:   Point or number of measurement  
+Notes
+: 
+• The first Letter is “L” for logicals. 
+• K for constant in the third place, for anal og, or first place for timers, or 2nd for 
+logics  "LK63nnn". 
+• Last Character for Time delay On (Pick Up ) uses a “Z”, vs time delay Off (Drop 
+Out) uses “Y”. 
+• Last Character for an Auxili ary Contact uses an “X”. 
+• Third letter is typically “R” for a reference. 
+• There are a few legacy I/O signal naming practices that are followed and listed 
+below with examples: 
+ All signal names are to be in lower-case (Mark VI & Mark Vie) for ease of 
+identification. All discrete I/O signal names start with the letter “l”. 
+ Naming of pressure transmitter (96 device) signals would not use 96 in the 
+signal name, but use the system name and letter ‘p’ for pressure (process 
+parameter) being measured.  For e.g. 96FG-2 would be fpg2a where f= 
+fuel; p = pressure; g=gas; 2a=device number/redundancy   
+ Use of “o” for open and “c” for closed on command energized states.    
+l20pl1c = 1 To CLOSE a normally-open valve.   Reference Table 14.4.3 
+===== PAGE 41 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-3 
+ 
+ Naming of thermocouple and RTD signal s follow the device name with the  
+“-“ removed.  
+ Naming of pressure switch (63 device) signal would start with letter “l” for 
+discrete measurement, then the device name with the “-“ removed and a 
+letter “l” or “h” signifying whether the   
+Examples:  
+Device Type Field Device 
+Tag 
+Signal Long Name Signal Name 
+Pressure Transmitter 96FG-2A Interstage Fuel Gas Press  fpg2a 
+Solenoid 20PL-1 Liquid Fuel Purge Feed Valve Close Command l20pl1c 
+Thermocouple TT-IB-1 Turbine Temperature – Inner Barrel ttib1 
+Pressure Switch 63FL-2 Liquid Fuel Press HI l63fl2h 
+ 
+Reference Table 14.4.3 for more examples of Common Signal Name Convention Usage. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 42 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-4 
+ 
+Table 14.4.1 below is a collection of the system and location codes used in legacy signal 
+names.  There is no clear method to identify which code set has been used.  The three columns 
+represent individual sections outlined in the previous device nomenclature standard.  This table 
+is included for reference in helping to determine the possible meaning of a signal based on prior 
+conventions using the electrical device function code included in Table 5.1.3. 
+Table 14.4.1  System/Location Codes of Legacy Signal Names 
+System Codes Location Codes Location Codes 
+A Atomizing Air A Accessory Base A Main Air Duct Or Piping 
+B Turbine AE Air Extraction C Main Air Compressor 
+T Turbine AX Aux Transformer D Driven Equipment 
+C Cranking B Turbine Compartment E Electrical Equipment (Except 
+Generator/Exciter) 
+D Diesel T Turbine Compartment F Fuel System 
+E Exhaust BD Bus Duct  G Governing Or Control System 
+F Fuel C Main Compressor  I Intercooler 
+F Fire Detection CC Control Center  K Combustion System 
+G Generator CW Cooling Water Skid  L Lube Oil System 
+H Hazardous Gas Detection FS Fuel Se lection  M Miscellaneous Air Extraction 
+H Hydrogen G Generator Compartment  N Inlet Air Flow Nozzle Or Filter 
+H Hydraulic GA Gas Skid  R Regenerator 
+H Heating & Ventilation WW Water Wash Skid  S Station Instrumentation 
+I Inlet IX Isolation Transformer  T Turbine Section Instrumentation 
+P Purge LA Load Auxiliaries  W Heating, Cooling Or Injection Water 
+Systems 
+Q Lube Oil LF Liquid Fuel  X Exhaust Instrumentation 
+S Smoke Detection MC Low Voltage Switchgear    
+T Torque Converter NG Neutral Grounding Cubicle   
+V Vibration NI Nitrogen Injection    
+  TE Gen Term Enclosure    
+ 
+ 
+ 
+ 
+===== PAGE 43 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-5 
+ 
+Table 14.4.2 below is a collection of the codes used in legacy signal names where the IEEE 
+device nomenclature was not used.  This table is included for reference in helping to determine 
+the possible meaning of a signal based on prior conventions. 
+Table 14.4.2  Instrumentation and Device Function Codes of Legacy Signal Names 
+Instrumentation and Device Function Codes 
+A Current AN Nozzle Accumulators PDS Separator 
+B Vibration Amplitude AW Water Accumulators PF Fuel Pumps 
+C Clearances CAN Nozzle Actuators PS Sump Pumps 
+D Differential Pressure ACS Actuator-Steam Control PW Water Pumps 
+E Emission Products ACV Actuator IGV SM Starting Means 
+F Frequency BOS Overspeed Bolt SF Fuel Strainers 
+G Stress (Strain Gauge) CF Fuel Pump Clutch VA Air Operated Valves 
+I Impact Pressure CG Turning Ge ar Clutch VAB Air Bleed Valves 
+L Load, Force, Thrust Or Torque CSA Starting Clutch VC Flow Control Valves 
+M Miscellaneous CA Air Compressors VCK Check Valves 
+N Rotative Speed FD Flow Dividers VGA Gas Valve Assembly 
+P Static Pressure FM Flow Meter VGC Gas Control Valve 
+Q Flow FA Air Filters VH Hydraulically Operated Valves 
+S Status, Angular Or Linear Position FF Fuel Filters VLA Liquid Valve Assembly 
+T Temperature FH Hydraulic Supply F ilters VM Manually Operated Valves 
+V Voltage FW Water Filters VPR Pressure Regulator Valves 
+W Power Watts HX Heat Exchanger s VR Pressure Relief Valves 
+AA Air Accumulators HM Hydraulic Mechanisms VS Stop Valves 
+AF Fuel System Accumulators MG Ga s Metering Orifice VSR Stop/Ratio Valve 
+AH Hydraulic Accumulators PDD Fluid Pressure Da mpener (Snubber) VTR Temperature Regulator Valves 
+ 
+===== PAGE 44 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-6 
+ 
+Table 14.4.3  Examples of Common Signal Name Convention Usage 
+Signal Type Signal Name Long Name (Description) 
+Dead Band LTKOT3DB      LUBE OIL RESERVOIR TEMP LOW - LOW DEADBAND 
+Low Value l63hg1l        HYD TRIP CKT PRESS LOW - GAS FUEL SYSTEM  
+L63AADPLL     AA DELTA PRESS BELOW LOWER LIMIT 
+FPG2MIN       ALLOWABLE P2 PRESS WITH AUX GAS VLV 
+High Value L94LTH        LOAD TUNNEL TEMP HIGH SHUTDOWN 
+L63AADPUL     AA DELTA PRESS ABOVE UPPER LIMIT   
+Max CSKGVMAX      OPEN IGV POSITION 
+Alarm L3MP_ALM      ALMTXT:'MASTER PROTECTIVE START CHECK ETR FAULT'  
+L30AA1PS_ALM  ALMTXT:'UPSTREAM AA HI/LO POSITION FAULT‘ 
+L30LTT        ALMTXT:'HIGH LOAD TUNNEL TEMP - TRIP‘ 
+TRIP  L28FDT        ALMTXT:'LOSS OF FLAME TRIP' 
+Push button L1STOP_CPB  COMMAND PB - STOP TURBINE 
+Close l20pl1c       LIQUID FUEL PURGE FEED VLV SOLENOID OUTPUT 
+l33pl2c       LIQ FUEL PURGE DRAIN VALVE CLOSED 
+Open l20pl2o       LIQUID FUEL PURGE DRAIN VLV SOLENOID OUTPUT 
+l33pl1o       QD2-DTBA-061 LIQUID FUEL SYSTEM PURGE VALVE CLOSED 
+Difference KLTH_DIF  LUBE OIL HEADER TC EXCESSIVE DIFF 
+Out put fprgout      Q  -QTBA-027 STOP/SPEED RATIO VALVE SERVO COMMAND 
+ 
+===== PAGE 45 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-7 
+ 
+Table 14.4.4  Sample of Key Legacy Signal Names 
+Signal Name Long Name (Description) Nomenclature Definition 
+CTIM MAX COMP INLET FLANGE 
+TEMPERATURE 
+Compressor, Temperature, Inlet, Max
+CTD COMPRESSOR DISCHARGE 
+TEMPERATURE 
+Compressor, Temperature, Discharge
+CPD COMPRESSOR DISCHARGE 
+PRESSURE 
+Compressor, Pressure, Discharge
+TTXM EX TEMP MEDIAN CORRECTED BY 
+AVERAGE 
+Turbine, Temperature, Exhaust, Max
+TNH HP TURBINE SPEED Turbine, Speed, High Pressure
+csrgv VIGV REFERENCE ANGLE Compressor, Stroke, Ref, Guide Vane 
+FSRN SPEED CONTROL FUEL STROKE REF Fuel, Stroke, Ref, Speed 
+DWATT GENERATOR WATTS  Driven, Power (watts) 
+fsg1 PM1 GCV POSITION FEEDBACK Fuel, Stroke, Gas, Valve #1 
+l20pl1c LIQUID FUEL PURGE FEED VLV 
+SOLENOID OUTPUT 
+Logic, Solenoid, Purge, Liquid, Valve 1, 
+Close 
+ 
+The material provided in Section 5.1 is leveraged from the documentation previously used as 
+guidance for signal naming.  As such, most existing signal names may be translated via the 
+tables provided in Section 5.1 as well as the list of abbreviations and acronyms provided in 
+Table 14.2.1.  There are exceptions.  This design practice does not include the material to 
+define all variations in the legacy signal names. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 46 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-8 
+ 
+14.5 Signal Naming for Plant Controls Applications 
+Sign
+al names for Plant Controls Applications using a GE DCS are created by using ISA or KKS 
+naming convention as used/defined by the customer.   
+For example, the KKS tagging convention concatenates a series of strings to create signal 
+names.  The signal name 11LBA70CT001XQ01 is made up of 11 (unit/train), LBA70 (location 
+code), CT001 (device type/modifier), and XQ01 (signal modifier).   
+The convention used should be agreed upon and documented early in the job cycle.  When 
+custom signals need to be created by a DCS engineer, the engineer should use the agreed 
+upon convention to ensure consistency.  When ISA tagging is required the following fields 
+shown below in Figure 14.4.5 are to be completed using the guidelines in Table 14.4.5: 
+ 
+Figure 14.4.5   Plant Controls ISA Signal Naming Guide  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 14.4.5   Signal Naming chart for Plant Controls (per ISA) 
+ABCCD Mark VIe Controller Name 
+  
+A=DCS / SIS  
+D DCS 
+S SIS 
+B=Unit  
+0 Common 
+1 Unit 1 
+2 Unit 2 
+CC=Controller  
+ 
+===== PAGE 47 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-9 
+ 
+AB Aux Boiler 
+AG Acid Gas Removal / SRU / TGTU 
+AS ASU 
+CW Cooling Water 
+EB Electrical BOP 
+EX Exciter 
+GF Gasification 
+GT Gas Turbine 
+HR HRSG 
+LC LCI 
+MB Mechanical BOP 
+MC Master Controller 
+ST Steam Turbine 
+WT Water Treatment 
+D=Train  
+0 Common 
+1 Train 1 
+2 Train 2 
+E=Measured Variable per ANSI / ISA- S5.1 
+A Analysis 
+B Burner, Combustion 
+E Voltage 
+F Flow 
+H Hand 
+I Current 
+J Power 
+K Time, time schedule 
+L Level 
+P Pressure, vacuum 
+Q Quantity 
+R Radiation 
+S Speed, frequency 
+===== PAGE 48 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-10 
+ 
+T Temperature 
+U Multivariable 
+V Vibration, mechanical analysis 
+W Weight, force 
+Y Event, state, or presence 
+Z Position, dimension 
+F=Measured Variable 
+Modifier (optional) 
+D Differential 
+F Fraction, Ratio 
+J Scan 
+K Time rate of change 
+M Momentary 
+Q Integrate, totalizer 
+S Safety 
+X X axis 
+Y Y axis 
+Z Z axis 
+G=Readout or Passive 
+Function (optional) 
+A Alarm 
+E Sensor (primary element) 
+G Glass, viewing device 
+I Indication 
+L Light 
+O Orifice, restriction 
+P Point (test connection) 
+R Record 
+U Multifunction 
+W Well 
+  
+H=Output Function (optional) 
+===== PAGE 49 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-11 
+ 
+C Control    
+K Control station 
+S Switch 
+T Transmit 
+U Multifunction 
+V Valve, damper, louver 
+Y Relay, compute, convert 
+Z Driver, actuator 
+I=ISA Tag Modifier (optional) 
+H High 
+L Low 
+O Open 
+C Closed 
+M Middle, intermediate 
+U Multifunction 
+  
+JJ = System Number  
+  
+K = Train  
+0 Common 
+1 Train 1 
+2 Train 2 
+  
+LLL=Loop Number  
+### Loop number from P&ID 
+S## Sequence number 
+  
+M=Alphabetical suffix  (optional) 
+NNNN=Modifier   
+===== PAGE 50 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-12 
+ 
+AUTO Auto "K" shall be first letter of the 
+modifier to indicate a constant 
+ 
+KPG = Proportional gain 
+constant 
+B Bias 
+BQ Bad Quality 
+CLOSE Close 
+CM Command 
+CT Counter 
+CV Control Variable 
+D Disengaged, Denergized 
+DB Deadband 
+DN Down 
+E Engaged, Energized 
+EN Enable 
+ER Error 
+F Fail, Fault 
+G Generic Gain 
+HAND Hand 
+H High 
+HH High High 
+3H High High High  
+I Intermediate  
+L Low  
+LL Low Low  
+3L Low Low Low  
+LOCL Local  
+M Momentary (pulse)  
+MN Minimum Limit  
+MS Manual Select  
+MX Maximum Limit  
+OFF Off  
+ON On  
+OPEN Open  
+PB Push button  
+===== PAGE 51 =====
+CTLDP014 - Signal Naming Convention APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+CTLDP 014          Revision 2          15 December 2010 
+14-13 
+ 
+PERM Permissive  
+PS Preset  
+R Rate  
+REM Remote  
+RS Rate Select  
+RST Reset  
+RUN Run  
+S State  
+SF Scale Factor  
+SHDN Shutdown  
+SS Single Shot  
+STCK Start Check  
+STOP Stop  
+STRT Start  
+T Timer, Test  
+TC Time Constant  
+TP Trip  
+TR In Transit  
+TS Track Switch  
+X Auxiliary  
+Y Inverse  
+Z Time Delayed  
+ZY Inverse/Time Delayed  
+ 
+ 

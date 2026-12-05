@@ -1,0 +1,730 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CDTDP200 
+Validation Laboratory Facility Design 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 2 =====
+CDTDP 200 – Validation Laboratory Facility Design Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CDTDP200       Revision 0       10 August 2009 
+Uncontrolled when printed or transmitted electronically 
+Attributes  
+DP TITLE: V ALIDATION LABORATORY FACILITY DESIGN 
+DP NUMBER: CDTDP200 
+PLANNED/ISSUED DATE: 08/10/2009               REVISION 0 
+HIERARCHY LEVEL: 3 - COMPONENT DP 
+TECHNOLOGY CATEGORY: V ALIDATION TESTING/INSTRUMENTATION 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to EEDI-220 Required.
+DP APPROVALS: 
+APPROVING CE: R AYMOND LAVIGNE                                                 08/10/2009 
+APPROVING FM:  GAYLE GOETZE                                                        08/10/2009 
+CURRENT ORGANIZATIONAL GM:  ALBERT STUCK 
+DP AUTHOR:  TERRY KIMBLE                                                          08/10/2009 
+DP TEAM MEMBERS: W ILLIAM ARMSTRONG, GAYLE GOETZE 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY U OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY U OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY U OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT  COMPONENT & 
+DEVELOPMENT TEST 
+X 
+CONTROLS COE  OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+    O THER  
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+U O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ E NERGY SERVICES - ES 
+HARDWARE 
+ J ENBACHER  
+MATERIALS ENGINEERING U EPE ENGINEERING  WIND ENERGY U 
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ H YBRID POWER GEN. 
+SYSTEMS 
+ 
+ 
+===== PAGE 3 =====
+CDTDP 200 – Validation Laboratory Facility Design Contents 
+Table of Contents 
+Attributes Error! Bookmark not defined. 
+1. DP Scope 1-1 
+2. Design Process Overview 2-1  
+3. Developing Design Requirements and Criteria 3-1  
+4. Design Input 4-1  
+5. Design and Optimization Procedures 5-1  
+6. Design Documents 6-1  
+7. Design Verification, Validation and Risk Assessment 7-1  
+8. Design Process Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 4 =====
+CDTDP 200 – Validation Laboratory Facility Design Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CDTDP200       Revision 0       10 August 2009 
+Uncontrolled when printed or transmitted electronically 
+1. DP Scope 
+Technology Validation Laboratory design activities within GE Energy are as diverse as the GE Energy 
+organization and product line and pose significant design challenges for the engineering team.  Existing 
+facilities are frequently modified to accommodate revised hardware or expand capacity.  New facilities 
+may be built to develop new test capabilities, expand existing capabilities, further globalization, etc.  
+Joint ventures may require new facilities designed in partnership with a 3
+rd party.  Validation Labs that 
+test full size or near full size hardware require process and utility systems that handle high energies, 
+often at extreme conditions, across wide operating ranges. 
+This Design Practice covers the major aspects of facility, process and utility systems design for a 
+Technology Validation Laboratory.  It defines a logical design approach and standards to guide the 
+engineering team in providing a fully capable laboratory facility.  The Design Practice is applicable to 
+the full range of project sizes from small additions to existing facilities all the way up to new facilities 
+constructed on greenfield sites. 
+ 
+===== PAGE 5 =====
+CDTDP 200 – Validation Laboratory Facility Design Concepts 
+2. Design Process Overview 
+Design of a Technology Validation Laboratory is a complex process that will require a multi-disciplinary 
+team of engineers over a period of m onths or years.  Simple modifications to an existing facility may be 
+within the capabilities of the internal engineering staff, but complex modifications and new facilties may 
+also require the services of an outside architectural and engineering (A&E) firm. 
+The design process starts with the identification and full characterization of all hardware to be tested.  It 
+is necessary to identify the full array of test requirements in order to define all process and utility 
+requirements, including static and dynamic mechancal loads, electrical loads, control requirements, etc. 
+During this step, it is also important to determine minimum process requirements as well as maximum.  
+The greater the ratio between minimum and maximum conditions of flow, pressure, temperature, load, 
+etc, the greater the complexity of the test facility. 
+Once requirements are defined, schematic flow di agrams of all process systems will be prepared, as 
+well as the necessary mass and energy balances.  The process schematics are used to create 
+performance specifications for all major pieces of process equipment.   Potential equipment vendors 
+should be identified at this point if possible.  The engineering team must work closely to ensure that all 
+facility requirements are properly understood and incorporated in the design.   
+Approval of process schematics is a milestone in the facility design process.  The design is reviewed 
+with EHS, a preliminary hazard assessment is comp leted and permitting requirements are identified.  A 
+Conceptual Design Review should be held for new or unique processes.  The Tollgate 1 review is held 
+with department management. 
+The approved process schematics are then developed into full process & instrumentation diagrams 
+(P&ID) and full procurement specifications.  For complex or custom designed pieces of equipment, 
+prospective suppliers may also be involved in specification development.  Large or complex equipment 
+can have extremely long lead times, so major pieces of equipment should be sent out for bid as 
+specifications are finalized.  Instrument, valve a nd equipment lists are begun at this stage of the design 
+process. 
+The project schedule is developed as project complexity and equipment lead times are determined.  
+Business and technical risks are defined and contingencies developed as appropriate.  EHS permitting 
+activities commence as required to meet project schedule and as soon as appropriate equipment and 
+operating details are established.   
+The completed P&ID must be reviewed for operability.  The facility controls engineers must review 
+instrumentation and verify that adequate instruments and controls are in place to control the test 
+systems as desired.  At this point, the controls engineers should begin to develop sequences of 
+operation, preliminary control logic specifications and PLC specifications.  Operations must review the 
+drawings to verify that adequate isolation for maintenance and safety has been provided.  A level 2 
+Hazop must be conducted to identify abnormal operating modes and verify that controls are present to 
+identify and mitigate them.  The Preliminary Design Review should be held for new or unique 
+processes.  The Tollgate 2 review is held with department management. 
+After approval of the process design, the engineering team moves forward with full detail design of the 
+facility, including architectural, civil, structural, mechanical, equipment, piping and electrical designs.  
+Procurement of long lead time equipment and materials begins.  The engineering team must work 
+closely during this phase to make certain that the mechanical design accurately reflects the process 
+design and that GE standards and requirements are adhered to.   Modelling activities, such as FEA, 
+CFD, computer simulation, discrete event simulation, etc., are conducted as required during the detail 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 6 =====
+CDTDP 200 – Validation Laboratory Facility Design Concepts 
+design process.  A level 3 Hazop must be conducted to verify that all valves, controls, mechanical 
+safeguards, etc., are actually present in the correct location to mitigate all process deviations.  Control 
+logic required to mitigate process upsets will be defined at this time.  The Detail Design Review should 
+be held for new or unique processes.  The Tollgate 3 review is held with department management. 
+The approved detail design is prepared and released as a construction bid package.  Depending on the 
+scope of the project, the engineering team will select the general or specialty contractors for bidding.  
+Standard bid and construction specifications should be maintained and used as much as possible by 
+the GE engineering team. 
+Once the facility construction bid package has been released, the facility design effort should be 
+essentially complete.  The Tollgate process will continue to guide the construction and commissioning 
+process.  The Tollgate 4 review is conducted when construction is substantially complete but prior to 
+commissioning.  Tollgate 5 occurs after commissioning and is the actual turnover of the new or midified 
+facility to operations for regular use.  
+If working with an A&E, the A&E will typically be selected during the process schematic phase and will 
+be brought into the project to begin detailed proc ess design once process requirements have been 
+defined and the schematics have been created.  The GE engineering team must work closely with the 
+A&E staff throughout the design process to assure that requirements are fully understood by the A&E 
+and that the design is fully understood by GE.  De tail design documents are usually created and 
+maintained by the A&E and approved and released by GE.  At the completion of the project, all design 
+documents should be delivered to GE in an agreed format.  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 7 =====
+CDTDP 200 – Validation Laboratory Facility Design Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CDTDP200       Revision 0       10 August 2009 
+Uncontrolled when printed or transmitted electronically 
+3. Developing Design Requirements and Criteria 
+A successful facility design will only be produced when the appropriate design requirements are set at 
+the beginning of a project.  Studies show that the final cost of a facility is almost completely defined at 
+this phase of the project and that design changes introduced later in the project cost many times their 
+nominal value.  The lead engineer should make every effort to fully define the project in the beginning. 
+A design project will usually be initiated as a result of a Tollgate 0 or other presentation from an end 
+user.  However, except for very small projects, the CTQ’s, PRD’s and other requirements as presented 
+by the end user should never be considered a complete and adequate facility specification.  It is the 
+responsibility of the lead design engineer or process engineer to meet further with the end user, other 
+potential end users, test engineers, etc., to fully explore and understand the testing environment 
+needed. 
+Due to the high cost of facility construction and modifications, it is unlikely that a major facility project 
+will be undertaken to satisfy a single test request.  It is the responsibility of the lead design engineer to 
+combine known and likely future testing requirements into a working design requirements document 
+that can can guide detail design.  For operability, facility systems should be designed with at least 10% 
+margin above and below maximum and minimum operating points. 
+Design requirements should be maintained in a suitable document.  The form of the document should 
+be chosen for convenience and completeness.  Simple designs could be documented in a single page 
+spreadsheet while a complex design might require multiple documents, sketches, or flow sheets.  The 
+design criteria document should be developed and reviewed through frequent meetings and 
+discussions with the appropriate end users. 
+If using an A&E, the design requirements document is  turned over to the A&E along with appropriate 
+scope of work documents as the basis for his quotation.  Once a purchase order is issued for design 
+services, the design requirements document becomes the basis for the detail process and facility 
+design. 
+All designs must comply with the appropriate codes and regulations, including: 
+ OSHA (US Occupational Safety & Health Administration) 
+ US EPA (US Environmental Protection Agency) 
+ State & local environmental agencies 
+ State building & fire codes 
+ Local building & fire codes 
+ ASME Boiler & Pressure Vessel Code (BPVC) 
+ ASME Power Piping Code, B31.1, inside boiler rooms & powerhouses 
+ ASME Process Piping Code, B31.3, outside of boiler rooms & powerhouses 
+ National Electrical Code 
+ NFPA (National Fire Protection Assoc) Codes 
+ Insurance underwriting (FM, GE GAPS, etc) requirements 
+ Foreign national & local codes applicable at the installation location 
+Facilities designed to test full size components at full load often operate near the limits of hardware 
+capabilities.  The cyclic nature of testing, includi ng cycles of pressure, temperature and force, can 
+stress components more severely than extreme industrial applications.  In such situations, code 
+compliance should be considered the minimum acceptable condition.  Operating margins up to 50% 
+beyond the maximum test load may be appropriate for reliability and operability. 
+ 
+===== PAGE 8 =====
+CDTDP 200 – Validation Laboratory Facility Design Inputs 
+4. Design Input 
+It is impossible to define the required inputs for every possible project in advance, but generalizations 
+can be made regarding project types and basic required inputs defined. 
+Process type test systems, such as fuel systems, cooling systems, lubrications systems, etc, can 
+usually be completely specified from the following: 
+ Flow 
+ Temperature 
+ Pressure 
+ Composition 
+ Test Duration 
+Mechanical type test systems, such as load testing, shaker testing, etc., can usually be specified by 
+selecting from the following criteria: 
+ Force 
+ Displacement 
+ Torque 
+ Moment 
+ Velocity 
+ Degrees of Freedom 
+ Frequency 
+ Frequency Distribution 
+ Rate of Change (Force, Frequency, etc) 
+ Test Duration or Load Profile 
+Electrical test systems, such as power converte rs, motors, generators, load distribution, etc., can 
+usually be specified by selecting from the following criteria: 
+ Voltage 
+ Current 
+ Frequency 
+ Power  
+ Torque/Force 
+ Clearances/Gaps 
+ Rate of Change (Force, Frequency, etc) 
+ Test Duration or Load Profile 
+Test requirements definition will generally lead to one or more equipment specifications for test stands, 
+fuel systems, compressors, pumps, cooling towers, ch illers, power distribution, etc.  As a general rule, 
+specifications should be performance oriented when dealing with suppliers with expertise in the 
+equipment being quoted.  For new or unique equipment, or build to print applications, construction 
+details should also be provided to the supplier.  In general, equipment specifications should include the 
+following details: 
+ Mass flow 
+ Energy flow 
+ Volume or mass storage 
+ Physical space constraints 
+ Utility electric supplies available 
+ Utility water supplies available 
+ Utility fuel supplies available 
+ Utility steam supplies available 
+ Utility air supplies available 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 9 =====
+CDTDP 200 – Validation Laboratory Facility Design Inputs 
+Utility requirements such as electricity, cooling water, chiled water, shop air, steam, etc., are defined by 
+combining all process and equipment requirements, taking into account site climate and location. 
+Test facilities will have varying requirements for communications infrastructure depending on site 
+requirements and facility extent.  This will include telephone and internet access, data communications, 
+video monitoring, security access controls, fire/a larm systems, public address/intercom, radio and 
+paging systems.  These requirements should be determined in consultation with site EHS and 
+operations personnel. 
+The end product of any test facility is data and all test facilities will contain varying levels of data 
+collection systems as defined by the Data Systems Engineering team.   Data systems require space, 
+power, HVAC and special cabling within the facility.  Physical space, power, external communications 
+and HVAC requirements will be determined by Data Systems Engineering and those requirements will 
+be provided to the Facility Design Team.  The ac tual data collection hardware and data collection 
+specific cabling are custom designed and built systems that will be supplied and installed by Data 
+System Engineering.  Where it makes sense to use facility design and construction resources to install 
+data collection systems or cabling, Data Systems Engineering will request involvement of the Facility 
+Design & Construction team, provide all necessary design and installation information, and advise of 
+funding available to complete the work.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 10 =====
+CDTDP 200 – Validation Laboratory Facility Design Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CDTDP200       Revision 0       10 August 2009 
+Uncontrolled when printed or transmitted electronically 
+5. Design and Optimization Procedures 
+Unlike manufacturing processes that operate at nominal rates for a given product, test systems must be 
+designed to be controllable within an entire operating envelope.  Proper definition of the maximum and 
+minimum boundaries of the envelope is required.  Boundary definition is the result of in depth 
+discussions between the lead design or process engineer and the end user. 
+The end user is likely concerned with a single test for a single program or campaign and may be able to 
+define the maximum and minimum boundaries for the operating space required by that test.  It is the 
+lead design engineer’s responsibility to recognize t hat other product groups or programs may require 
+similar testing in the future and either expand the facility operating envelope accordingly or provide a 
+scalable design. 
+The engineer should survey, to the extent practical, the entire range of products available in the 
+marketplace and the underlying technology.  This will define ultimate limits on the possible test 
+operating space.  Limits on the actual design test operating space are then defined in consultation with 
+appropriate equipment vendors in order to obtain the maximum operating space at reasonable or 
+justifiable cost.  It is often possible to significantly enhance capabilities at nominal cost in the 
+conceptual design phase of a project. 
+The rangeability of a system, the ratio of it’s maximum to minimum controllable conditions, is of major 
+importance.  The engineer must take into account minimum values for the smallest component and 
+maximum values for the largest to determine rangeability requirements.  System performance must be 
+considered at both ends of the range.  Large control valves may not provide the necessary control at 
+very low flow rates.  Large equipment may exhibit la rge capacity or inertia effects when testing small 
+components.  It may be necessary to install multiple, different sized, equipment in parallel to meet the 
+required rangeability. 
+All operating facilities evolve and change over time.  Capacities increase and decrease, products and 
+materials change.  Where possible, all test facility designs should include features to allow easier 
+expansion or modification. 
+Test systems often involve extremes of temperat ure, pressure and flow.  Piping systems operating 
+above 350F or below –100F should be designed for expansion/contraction and stress analyzed in 
+accordance with the appropriate piping code.  Temperatures below –40F require special attention to 
+material selection because material properties change dramatically at cryogenic temperatures.  Material 
+selections above 1,000F are limited and also require special attention. 
+Typical manufacturing and process systems operate continuously at some normal rate.  Test systems, 
+in contrast, operate intermittently and usually  cycle between the minimum and maximum design 
+conditions.  This stresses components beyond what is considered severe industrial service.  The 
+design engineer must consider the cyclic nature of the operation when designing the facility.  
+Equipment, valves, piping systems, etc., will often oper ate with large temperature gradients.  Transient 
+behavior of the system needs to be considered to me et test requirements for load profiles, etc.  
+Stainless steel piping systems should be considered where rust or scale can plug small orifices in test 
+articles, or where piping systems will be air purged or open to the atmosphere between tests. 
+Normal facility design processes also apply to Validation Laboratories.  Drawings and project 
+documentation must be controlled and revisions documented.  A drawing numbering scheme is 
+required and may be dictated by site or A&E firm standards.  The most prevalent CAD package in use 
+today is AutoCAD from Autodesk.  Most A&E firms and equipment vendors can provide drawings in 
+===== PAGE 11 =====
+CDTDP 200 – Validation Laboratory Facility Design Procedures 
+AutoCAD format without added work or cost.  3D formats such as UG, Catia, SolidWorks, etc., are 
+beginning to appear among equipment suppliers and their prevalence is likely to grow over time. 
+Shop drawings, IOM’s (Installation, Operation and Maintenance Manuals) will be required for all 
+purchased equipment and components such as valves, pumps, fans, switchgear, etc.  This 
+documentation was handled in the past exclusively as paper documents but is available today in 
+electronic format as well.  The most common formats available are AutoCAD for drawings and 
+Microsoft Word, Microsoft Excel or Adobe PDF for other documents.  The engineer should request at 
+least three sets of paper documents or one set of paper  documents plus electronic copies.  One set of 
+documentation should be kept in the engineering file, one set turned provided to the installation 
+contractor and one set turned over to the operating department at the end of the project.  The need for 
+additional copies of documentation should be determined on a project by project basis. 
+Most operating units use some form of computerized maintenance management system with 
+documented preventive maintenance schedules.  The design engineering team can expect to work with 
+the operating department to set up new equipment catalogs, maintenance schedules, operating 
+procedures, etc.  Suppliers may be asked to provide recommended spare parts lists.  Where possible 
+on large purchases, spare parts should be quoted with the original purchase for best pricing.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 12 =====
+CDTDP 200 – Validation Laboratory Facility Design Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CDTDP200       Revision 0       10 August 2009 
+Uncontrolled when printed or transmitted electronically 
+6. Design Documents 
+The Test Facility Design Process results in a facility design document package consisting of, at a 
+minimum: 
+• Procurement Specifications for major pieces of equipment 
+• Process Flow Diagrams, Schematics or P&IDs (Process & Instrumentation Diagrams) 
+• Construction drawings, including Architectural, Civil, Structural, Mechanical, Process, Piping, 
+Electrical and Instrumentation disciplines 
+• Equipment Lists or Schedules, Instrument Lists, Valve Lists and Electrical Schedules 
+• Construction Scopes or Statements of Work 
+• Construction Specifications 
+ 
+In addition to the actual facility design package, supporting documentation generated during the design 
+process includes: 
+• Tollgate reviews 
+• Hazop reviews 
+• Conceptual, Preliminary and Detailed Design Reviews 
+• Environmental Permitting 
+• FM or other insurance underwriting review 
+• Budget quotations for major pieces of equipment 
+===== PAGE 13 =====
+CDTDP 200 – Validation Laboratory Facility Design Validation 
+7. Design Verification, Validation and Risk Assessment 
+It is impossible to inspect quality into a test facility design through routine design and drawing reviews.  
+The engineering design team must dedicate proper attention to detail at every step of the design 
+process starting with the initial contact with the end user or requestor.  Design engineers must discuss 
+the design approach and review each other’s work on a daily basis. 
+The overall design process is monitored through a seri es of Design Reviews, safety reviews, HAZOPS, 
+etc., under the C&DT Tollgate process.  The application of the Tollgate process is facility specific, but 
+the general process consists of the following: 
+Tollgate 0: 
+Request from an end user for a new test capability 
+Tollgate 1: 
+Conceptual design, budget & schedule to implement the requested capability 
+Preliminary Hazard Analysis 
+Conceptual Design Review 
+Tollgate 2: 
+Completed process design for the new facility (P&ID level) 
+Level 2 HAZOP 
+Preliminary Design Review 
+Tollgate 3: 
+Completed detail design for the new facility (construction bid package) 
+Level 3 HAZOP 
+Detailed Design Review 
+Tollgate 4: 
+Construction completion, commissioning plan review 
+Level 4 HAZOP 
+Tollgate 5: 
+Commissioning completion, turnover to operations 
+ 
+   
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 14 =====
+CDTDP 200 – Validation Laboratory Facility Design Checklists 
+8. Design Process Checklist 
+The design engineer should familiarize himself with Sections 2 through 7 of this Design Practice. 
+The site specific Tollgate process should be used to cont rol the actual design progress.  As a guide, or 
+in the absence of site specific Tollgate forms, the following checklist may be used: 
+Tollgate 0 
+  Meeting with Requestor 
+ CTQs and description of test process received 
+Tollgate 1 
+ Conceptual design/process schematic complete 
+ Preliminary budget developed 
+ Milestone schedule completed 
+ EHS review & requirements established 
+ Preliminary Hazard Assessment complete 
+ Conceptual Design Review complete 
+ Review meeting with Requestor & Requestor sign off 
+ Tollgate 1 review complete 
+Tollgate 2 
+ Process design/P&ID drawings complete 
+ Major pieces of equipment specified and budget quotes received 
+ Budget updated 
+ Schedule updated 
+ EHS permitting initiated 
+ EHS review 
+ Hazop completed as required 
+ Preliminary Design Review complete 
+ Tollgate 2 Review complete 
+Tollgate 3 
+ Detail design, construction drawing package complete 
+ Procurement begun for long lead items 
+ Budget updated 
+ Schedule updated 
+ EHS review complete 
+ EHS permitting complete to begin construction 
+ Hazop complete as required 
+ Detail Design Review complete 
+ Funding identified 
+ Tollgate 3 Review complete 
+ Design package issued for bid 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 15 =====
+CDTDP 200 – Validation Laboratory Facility Design Experience 
+9. Experiences and Lessons Learned 
+Experience:  At the PGE Lab in Schenectady, hot process lines experiencing large temperature and 
+pressure cycles were prone to flange leakage when operating near the pressure-temperature rating. 
+Lesson Learned:   GTTL was designed with  maximum operating pressure at 50% to 60% of the 
+allowable flange pressure at the operating temperature. 
+Experience:  GTTL was designed for maximum flow rates through all lines.  Heating large lines at 
+extremely low process flow rates takes an unacceptably long time or is actually impossible. 
+Lesson Learned:  Heat trace and insulate all test lines.  Size multiple lines in similar service, such as 
+turbine combustor fuel legs, for actual flow rates or for a variety of flow ranges. 
+Experience:  GTTL was designed for a location without a utility steam system.  
+Lesson Learned:  A packaged hot oil (heat transfer fluid) system using a non-toxic, mineral oil based 
+fluid was installed as an alternative to a utility steam system.  All valves are globe style, incorporating 
+bellows stem seals to prevent leakage. 
+Experience:  GTTL purchased a propane vaporizer from a vendor whose experience did not 
+encompass the pressures and temperatures required by the application.  The vendor built his standard 
+water bath vaporizer with heavier tubes for higher pressure and filled with oil for higher temperatures.  
+The unit required excessive maintenance and subsequent review of the design by GE found serious 
+operability and safety issues. 
+Lesson Learned:
+  The design of the replacement vaporizer was closely followed by GTTL engineers 
+and the new unit operates without problem.  A similar effort to adapt refrigerated CO2 technology to 
+store refrigerated ethane was also completed without issue and operates without problems. 
+Experience:  GTTL was designed for full load 9H operating conditions.  The designers were unaware 
+of a routine test requirement for 10% overfire.  As a result, GTTL process systems are marginal for 
+testing 9H combustors.process systems are marginal  for testing 9H combustors.process systems are 
+marginal for testing 9H combustors. 
+Lesson Learned:  Designers must thoroughly understand the testing requirements for the facility they 
+are designing.   
+Experience:   STTL installed an LPDT dynamometer on a cantilevered structural steel platform.  
+During test operations, the platform experiences significant vibration that degrades test data. 
+Lesson Learned:   Rotating machinery requires an adequate foundation.  Foundations that were 
+adequate in the past may not be adequate today due to increased load or increased sensitivity of 
+instrumentation.  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 16 =====
+CDTDP 200 – Validation Laboratory Facility Design References 
+10. References 
+Perry’s Chemical Engineers’ Handbook, McGraw-Hill Book Company 
+Marks’ Standard Handbook for Mechanical Engineers, McGraw-Hill Book Company 
+Piping Handbook, Nayyar, McGraw-Hill Book Company 
+Flow Measurement Engineering Handbook, Miller, McGraw-Hill Book Company 
+CDTDP030 Temperature Measurement Design Practice 
+CDTDP040 Non-Dynamic Pressure Measurement Design Practice 
+CDTDP080 Flow Measurement Design Practice 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+10-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 17 =====
+CDTDP 200 – Validation Laboratory Facility Design Contributors 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+   
+   
+   
+   
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 18 =====
+CDTDP 200 – Validation Laboratory Facility Design Revisions 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author / Owner / 
+Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 08/10/2009 Terry Kimble Initial Issue               
+Description: Initial issue of new DP 
+1                   
+ 
+2                   
+ 
+3                   
+ 
+4                   
+ 
+5                   
+ 
+6                   
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 19 =====
+CDTDP 200 – Validation Laboratory Facility Design Recommendations 
+13. Recommendations 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CDTDP200       Revision 0       10 August 2009 
+===== PAGE 20 =====
+CDTDP 200 – Validation Laboratory Facility Design Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+ 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+    
+    
+    
+    
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CDTDP200       Revision 0       10 August 2009 

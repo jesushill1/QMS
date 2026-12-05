@@ -1,0 +1,2766 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+i 
+ 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP221 
+Torque Control Algorithm Development 
+for 
+Permanent Magnet Synchronous Generator 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Torque Control Algorithm Development for PMSG Attributes 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+ii 
+ 
+Attributes 
+DP TITLE: Torque Control Algorithm Development for Permanent Magnet 
+Synchronous Generator 
+DP NUMBER: CTLDP221 
+ORIGINAL ISSUED DATE: 09/27/2011  
+LATEST REVISION 09/27/2011  Revision  0 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY ROADMAP: CONTROLS/OPERABILITY  
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES STL-II N B) TABLE OF CONTENTS STL-II N 
+C) LIST OF FIGURES, TABLES STL-II N 1.0 DP SCOPE STL-II N 
+2.0 DESIGN CONCEPT STL-II N 3.0 REQUIREMENTS STL-II N 
+4.0 INPUTS STL-II N 5.0 PROCEDURES STL-II N 
+6.0 OUTPUTS STL-II N 7.0 VERIFY, VALIDATE, ASSESS RISK STL-II N 
+8.0 CHECKLISTS STL-II N 9.0 EXPERIENCE, LESSONS LEARNED STL-II N 
+10.0 REFERENCES STL-II N 11.0 CONTRIBUTORS STL-II N 
+12.0 REVISION HISTORY STL-II N 13.0 RECOMMENDATIONS STL-II N 
+14.0 APPENDICES STL-II N    
+Compliance to EEDI-230 Required 
+DP Leadership Team: 
+APPROVING CE: Schnetzka, Harold R. 09/27/2011 
+APPROVING FM:  Turner, Robert W. 09/27/2011 
+ORGANIZATIONAL GM:  Garry, Robert S. 
+DP AUTHOR:  Berroteran, Igor 09/27/2011 
+DP COORDINATOR:  Shepard, Mary   09//27/2011  
+DP TEAM MEMBERS: James Nowak, David Smith, Robert Seymour, and Allen Ritter. 
+ 
+RELATED DESIGN PRACTICES:    
+ 
+===== PAGE 3 =====
+Torque Control Algorithm Development for PMSG Attributes 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+iii 
+ 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE U WIND SYSTEMS U 
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE    
+ 
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+ X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Torque Control Algorithm Development for PMSG Contents 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+iv 
+ 
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables v 
+List of Equations vi 
+1. DP Scope 1-1 
+1.1 Scope of DP 1-1 
+1.2 Background of DP 1-1 
+1.3 General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+2.1 Description of a Closed Loop Control System Application 2-1 
+2.1.1 Digital Controller 2-2 
+2.1.2 I/O Instrumentation 2-2 
+2.1.3 Power Bridge 2-4 
+2.1.4 Permanent magnet machine 2-4 
+2.1.5 Primary Feedbacks 2-5 
+2.2 Philosophy of DP to Meet Function 2-5 
+2.3 Why DP is Needed 2-5 
+2.4 Functional Block Diagram 2-5 
+3. Design Requirements and Criteria 3-1 
+4. Design Input 4-1 
+4.1 System Elementary 4-1 
+4.2 Generator technical datasheet 4-1 
+4.3 Electric machine model 4-2 
+5. Design and Optimization Procedures 5-1 
+5.1 Rotating Reference Frame 5-1 
+5.2 Field Orientation 5-2 
+5.3 The Q-D Model 5-3 
+5.4 Control Algorithm 5-5 
+5.4.1 Voltage Drop Across Bridge Filter 5-5 
+5.4.2 Flux Calculation 5-6 
+5.4.3 Flux and Current Commands 5-7 
+5.4.4 Q-D Frame Regulator 5-9 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+===== PAGE 5 =====
+Torque Control Algorithm Development for PMSG Contents 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+v 
+ 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+ 
+List of Figures 
+Figure 1 - Closed Loop Control 2-1 
+Figure 2 - Control software structure 2-2 
+Figure 3 – Instrumentation block diagram 2-3 
+Figure 4 - PWM Power Bridge 2-4 
+Figure 5 - PMSG control diagram 2-6 
+Figure 6 – Electric machine model 4-3 
+Figure 7 - Synchronous Frame 5-2 
+Figure 8 - Flux damping 5-6 
+Figure 9 – Feedforward compensation 5-10 
+Figure 10 – Cross coupling cancelation 5-11 
+Figure 11 – Control class diagram 6-1 
+Figure 12- Back to Back Test Setup 7-1 
+Figure 13- Sinusoidal Generator Voltage and Currents 7-1 
+Figure 14 – Synchronous Frame Quantities 7-1 
+Figure 15 – Step Response 7-3 
+ 
+List of Tables 
+Table 1 – Regulator characteristics 5-10 
+Table 2 – Steady state signals 7-2 
+Table 3 – DP Checklist 8-1 
+Table 4 – DP contributors 11-1 
+Table 5 – DP History 12-1 
+Table 6 - Nomenclature 14-1 
+===== PAGE 6 =====
+Torque Control Algorithm Development for PMSG Contents 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+vi 
+ 
+List of Equations 
+Equation 1  4-3 
+Equation 2  4-3 
+Equation 3  4-4 
+Equation 4  4-4 
+Equation 5  5-3 
+Equation 6  5-3 
+Equation 7  5-3 
+Equation 8  5-3 
+Equation 9  5-4 
+Equation 10  5-4 
+Equation 11  5-4 
+Equation 12  5-4 
+Equation 13  5-4 
+Equation 14  5-5 
+Equation 15  5-5 
+Equation 16  5-6 
+Equation 17  6-6 
+Equation 18  5-6 
+Equation 19  5-7 
+Equation 20  5-7 
+Equation 21  5-7 
+Equation 22  5-7 
+Equation 23  5-8 
+Equation 24  5-8 
+Equation 25  5-8 
+Equation 26  5-8 
+Equation 27  5-8 
+Equation 28  5-8 
+Equation 29  5-9 
+ 
+===== PAGE 7 =====
+Torque Control Algorithm Development for PMSG Scope 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+1-1 
+ 
+1. DP Scope 
+1.1 Scope of DP 
+The design practice documents the activities used to design,  refine, and verify Permanent Magnet 
+Synchronous Generator (PMSG) control algorithms applied to wind turbine frequency conv erters with 
+ratings above 1 MW. Since the programmable controller is ultimately employed to achieve control, 
+heavy emphasis is given to software aspects while hardware details are kept to a minimum. Designs for 
+other power converters applications such as synchronous generator, exciters, static starters, and drives 
+could benefit from using the information captured in this design practice. 
+ 
+1.2 Background of DP 
+This design practice is based on experiences from previous product designs through the C&PE CoE in 
+the field of renewable power generation, which find their origin in control strategies developed for GE 
+Innovation Series Drives. 
+ 
+1.3 General Guidance for Use of DP 
+This design practice should guide the process of power converter firmware development for PMSG , as 
+integral part of NTI and NPI projects. The standardized coding practices and modular organization 
+based on underlying physical system and control strategies, presented here, are aimed to reduce 
+variation in final software products, streamline future development efforts, and facilitate maintenance 
+going forward. 
+ 
+===== PAGE 8 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-1 
+ 
+Digital 
+Controller
+I/O 
+Instrumentation
+PM 
+Machine
+Power 
+Bridge
+Commands
+2. Design Concept 
+2.1 Description of a Closed Loop Control System Application 
+Control systems pertinent to this design practice have four fundamental sub-systems:  
+• Digital controller 
+• Power bridge actuator  
+• Input/output instrumentation  
+• Application plant  
+ 
+The digital controller is the convergence point for the rest of these sub-systems , including what is 
+external to the system. Utilization of sensors inheritably forms a loop in the flow path of signals . If this 
+path is allowed to influence the controller’s behavior, the system is termed ‘closed loop’. The following 
+figure depicts a typical closed loop control system. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1 - Closed Loop Control 
+===== PAGE 9 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-2 
+ 
+2.1.1 Digital Controller 
+The digital controller runs control software, where control algorithms are implemented at different layers 
+of abstraction. A typical control software organization is displayed in the following figure. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2 - Control software structure 
+ 
+The primary directive of a control algorithm is to provide deterministic means for influencing the state of 
+a plant. An algorithm of this kind generally takes the following forms:  
+• Nested regulating loops 
+• Analytical relationships 
+• Strategy defining spaces of controllable and observables signals 
+ 
+2.1.2 I/O Instrumentation 
+A basic I/O instrumentation block diagram is shown in Figure 3. Resistor strings located separately from 
+signal conditioning circuitry  are used to drop bridge voltages to levels compati ble with analog 
+electronics. These attenuator strings are located near the points being sensed. 
+The DC link neutral point is typically the common potential for i nstrumentation boards. All input voltages 
+are treated as single-ended inputs  referenced to neutral. An Isolated power supply is provided for this 
+type of circuit board, the same way it is done for bridge power switches . Data path isolation is obtained 
+by means of fiber -optic link s. Conditioned input voltages are mapped appropriately to the Analog-to-
+===== PAGE 10 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-3 
+ 
+Digital Converters (ADC)  as directed by the matrix  block. Analog-to-Digital conversion is performed 
+locally using Delta-Sigma (∆Σ) converters; these converters have differential inputs that allow 
+processing of single-ended signals directly , to obtain line-to-line or other differential output signals  
+without using addi tional differential amplifiers.  Delta-Sigma circuits output synchronous 1-bit pulse 
+trends that are later sampled by Field-programmable Gate Array (FPGA) logic, multiplexed, and packed 
+onto a bit stream for transition via fiber-optic. 
+Because instrumentation boards are within a few volts of neutral potential, they can be thought of as  
+high-impedance current sources. The  signal-conditioning portion typically consists  of a s ingle-supply 
+Op-amp with rail-to-rail output capability, used in an inverting configuration with a 5V supply. The non-
+inverting input is connected to a half-rail reference voltage, or 2.5V., resulting on output signals that 
+swing around voltage reference.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Figure 3 – Instrumentation block diagram 
+===== PAGE 11 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-4 
+ 
+ 
+Phase
+"C"
+Phase
+"A"
+Phase
+"B""DC Link"
+Voltage
++
+-
+2.1.3 Power Bridge 
+ A power bridge is an actuator in a power conversion system. It consists of a specific arrangement of 
+power switches that allows conversion of electric power, between systems of different voltage and 
+current levels, and between systems of different frequencies. A bridge of these characteristics is often 
+identified as power converter or simply as inverter. Duty cycle adaptation, or modulation, of the power 
+bridge output magnitude is what gives the necessary degrees of freedom to accomplish power 
+conversion between systems of such diverse characteristics. This core process is known as pulse width 
+modulation (PWM). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 4 - PWM Power Bridge 
+ 
+2.1.4 Permanent magnet machine 
+The permanent magnet generator is a type of machine that runs synchronous to the source frequency 
+and has permanent magnets mounted on the rotor to provide excitation. Some applications utilize 
+generators with surface-mounted magnets, which for practical considerations are like a smooth air -gap 
+machines that only develop torque when appropriate flux -linkages interact, and where magnetic circuits 
+are almost symmetrical for all axis of reference. Other generators with inset and buried magnets, on the 
+rotor, are also possible; those types experience saliency or non-uniform magnetic path and develop an 
+additional component of electromagnetic torque called reluctance torque. 
+ 
+One major advantage of the Permanent Magnet Synchronous Generator (PMSG)  is that it allows 
+simpler direct vector control implementation tha n probably any other AC generator. Magnetic circuits of 
+this machine can be analyzed in a reference frame fixed to the permanent magnet axis, which is 
+normally referred as direct-axis. The space angle between the permanent magnet axis and another 
+stationary stator direct-axis  (necessary to transfer magnetic circuits between the two frames ) is just 
+equal to the rotor angle. This is one of the fundamental monitored signals in this control system. 
+===== PAGE 12 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-5 
+ 
+2.1.5 Primary Feedbacks 
+ As implied in previous sections, the perfor mance of the control is strongly affected by the quality of its 
+primary instrumentation. 
+• Current & Voltage 
+ Machine Phase Currents 
+ Machine Line-to-Line Voltages 
+ Bridge DC Bus Voltage 
+• Rotor position and speed 
+ Incremental Shaft Angle Position 
+ 
+2.2 Philosophy of DP to Meet Function 
+The philosophy of this design practice consist on describing a PMSG  model that estimates the machine 
+state variables and control techniques used to influence those same variables, while using other 
+directly measured signals as real -time inputs. It is also recognized that all the data processing 
+necessary for this function is efficiently structured by utilizing an object-oriented high level programming 
+language like C++, which compiles optimized binary code for execution in a real -time operating system, 
+namely QNX. 
+2.3 Why DP is Needed   
+The business has funded development of synchronous machine control algorithms on various products 
+over the course of the last decade. The knowledge, practices and experience needed to develop these 
+controls is not well documented. The object of this design practice is to capture this information to 
+ensure a continuity of technical expertise for future designs efforts. 
+2.4 Functional Block Diagram 
+A block diagram of the PMSG  control explained in this design practice is shown in Figure 5 . The 
+diagram identifies command signals, feedback loops, regulators, flux estimator, and reference frame 
+transformation. This type of control scheme is known in the technical literature as direct vector torque 
+control because direct measurement of electrical and mechanical signals takes place, and because 
+magnitude and phase (vector) of state variables are manipulated to obtained torque control. 
+===== PAGE 13 =====
+Torque Control Algorithm Development for PMSG Concepts 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+2-6 
+ 
+Feedback 
+Acquisition 
+& Offset 
+Nulling
+Ia
+Ib
+Ic
+Vab
+Vbc
+Vdc
+Θr Angular 
+Speed & 
+Angle 
+Calculations
+Transformation 
+to Reference 
+FrameVabFbk
+VbcFbk
+IaFbk
+IbFbk
+IcFbk
+Voltage Drop 
+Across Bridge 
+Filter
+VqFbk
+VdFbk
+IqFbk
+IdFbk
+ Stator   
+Linkage Flux 
+Calculation
+ωelec
+VqGen
+VdGen
+IqFbk
+IdFbk
+FlxqFbk
+FlxdFbk
+Stator
+Current and Flux 
+Command 
+Calculation
+TrqCmd
+VstatorLim
+IstatorLim
+θelec
+FlxdCmd
+D-axis flux 
+regulator
+IqCmd
+Q-axis current 
+regulatorIqFbk
+VqBrgCmd
+D-axis current 
+regulator
+VdBrgCmd
+VqBrgFfd
+VdBrgFfd
+Bridge 
+Feedforward 
+Voltage 
+Calculation
+FlxdModel
+FlxqModel
+VqFbk
+VdFbk
+Bridge
+Voltage 
+Regulator
+UqCmd
+UdCmd
+Transformation 
+to 3-phase 
+Static 
+Reference
+θelec
+PhA PWM
+PhB PWM
+PhC PWM
+Permanent
+Magnet
+Generator
+Θr
+Ia
+Ib
+Ic
+Voltage
+Source
+Inverter
+Vab
+Vbc
+Vdc
+PhA
+PWM
+PhB
+PWM
+PhC
+PWM
+Filter
+IdCmd
+IdFbk
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5 - PMSG control diagram 
+===== PAGE 14 =====
+Torque Control Algorithm Development for PMSG Requirements 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+3-1 
+ 
+3. Design Requirements and Criteria 
+Requirements and criteria for the design of a PMSG control system are found in two high level 
+documents: Converter Software Requirements Specification, and Software Development Guide. These 
+documents are purposely mentioned in a generic way because their full names could include other 
+modifiers based on application power level, converter topology, control hardware, and generator type.  
+These placeholders for requirements are created and actively maintained through the course of NTI  
+and NPI project cycles. 
+ 
+Software Requirements Specification addresses all aspects of the application specific code running in 
+the power converter controller, including the PMSG control. This document flows down from the 
+Converter Technical specification and other documents that hold requirements for topics like 
+instrumentation, grid connection, and communications. 
+ 
+Software Development Guide contains all coding standards, naming conventions, organizational 
+criteria, programming development tools, basis for interpretations, collaboration practices, and code 
+documentation. All PMSG controls must be compliant with this document. 
+The following are locations in Team Foundation Server for specific documents pertaining to PMSG  
+control: 
+• $/PlatformSoftware/Embedded/Notebooks/MarkStat/Tab03 Project Administration/Work 
+Instructions/ MarkStat Software Development Guide.doc 
+• $/PlatformSoftware/Embedded/Notebooks/WindMV/Tab02 Requirements / WindMV Software 
+Requirements.doc 
+Initial design requirements have the following form: 
+• Controller firmware shall provide functionality to control the generator electrical torque in 
+response to a torque command received from a higher-level controller. 
+• Regulators and limiters shall control the magnitude of the generator electrical torque ov er a 
+range of mechanical speed. 
+Refined performance requirements could be stated as follows: 
+• The controller shall provide a torque response time of 20 m s, measured from the receipt of the 
+torque command. This response can be verified with the power converter's estimate of 
+generator torque, compensated for feedback delays. 
+• Software shall provide functionality to control the generator electrical torque to accuracy no 
+worse than 2% of rated torque, up to a maximum generator frequency of 120 Hz. 
+• The torque controller provides  a diagnostic alarm , indicating that the torque feedback is not 
+tracking the torque command from turbine controller.  
+• The maximum torque peak on the generator shaft must be less than 43200 Nm. 
+ 
+===== PAGE 15 =====
+Torque Control Algorithm Development for PMSG Inputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+4-1 
+ 
+4. Design Input 
+4.1 System Elementary  
+Perhaps the most pervasive source of input for a PMSG control system is the product main system 
+elementary. This master circuit schematic  shows all conductors, electrical devices, and connection 
+points throughout the product. It is elaborated by systems engineers, in collaboration with other design 
+engineers that have expertise in areas including power electronics, thermal management, circuit 
+boards, mechanical assemblies, and software. 
+System elementary  schematics are stored i n the AutoCAD server in native CAD format, w hich is a 
+binary file with .DWG  extension. Users who do not have AutoCAD can access a web-based interface 
+tool, link given below, to obtain copies of the schematics in portable document format (PDF): 
+http://varoai02psge.psamer.ps.ge.com:8080/DrawingArchive/jsp/drawing/drawing_main.jsp  
+Examples of aspects important to PMSG control, readily obtained form system elementary schematics, 
+are: available feedbacks, electrical system ratings, generator ratings, power bridge inductive filters, 
+disconnecting devices, higher level control and interface, number of phases, and  number of  
+conductors per phases. 
+4.2 Generator technical datasheet 
+In order to avoid ambiguity between different generator manufacturer’s data sheets, a minimum number 
+of technical parameters describing the PMSG have been deemed essential to the control configuration. 
+Controller software uses those initial values to derive quantities that ultimately form part of the control 
+implementation. Expressions governing those derivations are called parameter rules  if they produce 
+other configurable parameter s. Following is a list of all essential machine parameters, together with a 
+short explanation of what they mean: 
+GenRs          Stator resistance given in Ohms 
+GenPolePairs         Number of magnetic pole pairs in the stator 
+GenCurRat         Rated rms stator phase current given in Amps 
+GenVoltRat         Rated rms stator line to line voltage given in Volts 
+GenVoltNoLoad      Rms stator line to line voltage with no current and rated speed given in Volts 
+GenPowerRat         Rated active power at generator terminals given in Watts 
+GenRtrSpdRat        Rated mechanical speed given in rpm 
+GenOvrSpdThrsh   Mechanical over-speed threshold given in rpm 
+GenRtrSpdMax       Absolute maximum mechanical speed given in rpm 
+GenXd          Per unit stator direct axis reactance  
+GenXq          Per unit stator quadrature axis reactance 
+===== PAGE 16 =====
+Torque Control Algorithm Development for PMSG Inputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+4-2 
+ 
+Following are derived quantities that are used later in this document: 
+ωrat Rated electrical angular frequency given in Rad/Sec; obtained from 
+GenPolePairs and GenRtrSpdRat 
+Lbase Base stator inductance given in Henrys; obtained from GenVoltRat, 
+GenCurRat, and Wrat 
+Ls  Stator leakage inductance (given in Henrys ) is usually between 5% to 10% 
+of the direct axis inductance. The normal practice is to make it equal to 10%. 
+Lmd Direct axis magnetizing inductance given in Henrys ; obtained from  Lbase, 
+Ls, and GenXd 
+Lmq Quadrature axis magnetizing inductance given in Henrys; obtained from 
+Lbase, Ls, and GenXq 
+Lm Stator magnetizing inductance given in Henrys; typicaly considered two third 
+of Lmd 
+Ld Direct axis self-inductance given in Henrys; obtained from Lbase, and 
+GenXd 
+Lq Quadrature axis self-inductance given in Henrys; obtained from Lbase, and 
+GenXq 
+FlxPmd Constant flux established by rotor magnets given in Webers; obtained from 
+GenVoltNoLoad and ωrat 
+PwrAirGap Air-gap power given in Watts ; is e stimated empirically in the lab or by 
+considering efficiency and core losses. It is proportional to GenPowerRat. 
+TrqRat Rated mechanical torque given in Newton meters; obtained from PwrAirGap  
+and GenRtrSpdRat 
+It is important to note that damper windings have been omitted since rotor magnets are poor 
+conductors and stray currents flowing in nonmagnetic structural materials are negligible. Consequently, 
+there is no distinction between subtransient, transient, and synchronous inductances.  
+4.3 Electric machine model 
+The Permanent Magnet generator model is obtained by usi ng common assumptions found in technical 
+literature, such as: symmetrical stator windings, linear magnetic circuits, no magnetic losses, and 
+sinusoidally distributed windings. Figure 6  presents an elemental one pole-pair machine model based 
+on its physical  variables, and introduces the concept of an axis in line with the magnet polar direction 
+and another axis in line with the interpolar direction. The axes constitute a rotating orthogonal 
+coordinate system where the controller implements its regulating loops. All stator currents are function 
+of a certain electric angle 
+θelec, which in this case coincides with rotor angular displacement respect to 
+phase-A axial orientation. Currents entering the machine are considered positive; therefor power and 
+torque are negative when acting as generator. 
+===== PAGE 17 =====
+Torque Control Algorithm Development for PMSG Inputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+4-3 
+ 
+GenRs
+GenRs
+GenRs
+Ls+Lm
+Ls+Lm
+Ls+Lm
+Ia
+Ib
+Ic
++
++
++
+VaGen
+VbGen
+VcGen
+N
+S
+Interpolar Axis
+Polar Axis
+Axis A
+Axis C
+Axis B
+X
+As
+As’
+X
+Cs
+Cs’
+X
+Bs
+Bs’
+θelec
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 6 – Electric machine model 
+ 
+The following are Instantaneous voltage and flux linkage equations: 
+ Equation 1 
+
+
+
+
+
+
+
+
+
+
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=
+
+
+
+
+
+
+
+
+
+
+Flxc
+Flxb
+Flxa
+dt
+d
+Ic
+Ib
+Ia
+GenRs00
+0GenRs0
+00GenRs
+VcGen
+VbGen
+VaGen
+  
+ 
+Equation 2  
+
+
+
+
+
+
+
+
+
+
++
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++−−
+−+−
+−−+
+=
+
+
+
+
+
+
+
+
+
+
+π)elecsin(
+π)-elecsin(
+elecsin 
+FlxPmd 
+Ic
+Ib
+Ia
+LmLsLmLm
+LmLmLsLm
+LmLmLmLs
+Flxc
+Flxb
+Flxa
+3
+2
+3
+2
+2
+1
+2
+1
+2
+1
+2
+1
+2
+1
+2
+1
+θ
+θ
+θ
+   
+===== PAGE 18 =====
+Torque Control Algorithm Development for PMSG Inputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+4-4 
+ 
+Since the directive of the present control is torque regulation, it is of vital importance to derive an 
+electromagnetic torque expression. Torque can be calculated in many different ways by considering an 
+appropriate combination of currents, fluxes, or voltages. In the following expression, currents and other 
+already described quantities have been chosen to formulate instantaneous electromagnetic torque: 
+Equation 3 
+}
+{
+][
+]
+[
+θelecsin  Ic)(Ib2
+3θelec cos Ic)Ib(IaFlxPmd                                    
+elec2 cos 2IaIc)2IaIbIb(Ia2
+3                                                             
+elec2sin  2IbIc)IaIcIaIbIcIb(Ia3
+Lmq)-(Lmdirs)(GenPolePaTrq
+2
+1
+2
+1
+22
+2
+2
+12
+2
+12
+θ
+θ
+−+−−+
++−+
++−−−−=
+ 
+Although Equation 3 is not directly used in the realization of the generator control, it greatly helps to 
+understand the origi n of the electromagnetic torque that is developed. First, there is the saliency or 
+reluctance torque that can be seeing as the result of inductance differences along polar and interpolar 
+paths. This component is expected to be consistently small for p ermanent magnet machines having 
+almost equal Lmd and Lmq. Second, there is the excitation torque proportional to the constant magnet 
+flux. 
+Finally and in favor of completeness a familiar expression for instantaneous electric power is given: 
+Equation 4 
+Ic VcGenIbVbGen Ia VaGenPwrGen ⋅+⋅+⋅=
+===== PAGE 19 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-1 
+ 
+5. Design and Optimization Procedures 
+The various coupled magnetic circuits constituting a Permanent Magnet machine were described by a 
+set of non-linear equations. Direct utilization in the time-domain of such expressions imposes an 
+analytical burden that is commonly lessened by transferring those equations to the set of coordinates 
+that rotates with the moving coils of the machine.  This new geometrical system  then becomes the 
+reference frame. 
+5.1 Rotating Reference Frame 
+An advantage of referencing native machine quantities to a synchronous frame is that AC fundamental 
+frequency appears as DC level in the reference frame, which allows the usage of simple first-order low -
+pass filters as main signal processing artifice. Of significant important is also the fact that transformed 
+quantities can be reversed to its original system, where ultimately  controlling actions have to be 
+exerted. 
+The reference frame used on PMSG identifies its axes as direct (D), quadrature (Q), and zero (0). The 
+D-axis is the excitation axis . It is aligned with the magnetic axis of the rotating magnet, which is 
+equivalent to excitation coils of other types of machines. Currents impressed on the D-axis typically 
+produce magnetic flux , which directly affects stator voltages  while staying somewhat decoupled from 
+torque production. The Q-axis is the torque-producing axis because it holds the current component that 
+strongly interacts with stator flux linkages to produce electric torque. Additionally, real power is readily 
+linked to torque by means of angular speed,  thus the association of the Q-axis with real power 
+generation. 
+The 0-axis comes about through a pure arithmetic relationship that is independent of the relative 
+rotation between the original machine system and the new reference frame. Geometrically speaking, 0-
+axis is still orthogonal to D and Q axes and defines the spatial location of a plane where D and Q 
+quantities are restricted to exist. This apparent complication of having 0-axis does not need to be 
+considered because the machine stator has only three phases with no returning neutral conductor, 
+which results on null 0-axis current. 
+===== PAGE 20 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-2 
+ 
+The described frame is called Q -D for the rest of this document, and counter -clock rotation is  
+associated with positive sequence behavior and positive angles. Figure 7 gives a graphical 
+representation of a static 3 -phase spatial system and the 2-phase Q -D rotating coordinate system, 
+related by the same time-changing displacement angle. Such arrangement of axes is the one employed 
+on PMSG controls. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 7 - Synchronous Frame 
+ 
+5.2 Field Orientation 
+Field Orientation consists of  developing dynamic knowledge of a spatial representation of a flux in the 
+machine, and orienting the Q -D reference frame with it. This condition can also be seen  as the perfect 
+alignment of the D -axis with a chosen machine flux, that being rotor permanent magnet flux for the 
+present case.  In mathematical terms, the D-axis component of the selected flux and its time derivatives 
+are forced to zero, such that the D -axis component represents the total flux magnitude under no load 
+conditions. 
+Direct measurement of machine terminal quantities and incremental shaft angle position is the 
+preferred method to obtain the necessary inputs for a flux vector model, as perceived from the 
+reference frame of choice. Experience has demonstrated that this method provides excellent 
+performance across the entire operating speed range of the machine. 
++ Axis A
++ Axis C
++ Axis B
++ Axis D
++ Axis Q
+θelec
+θelec
+fb
+π/3 θelec+
+π)cos(θf)cos(θff 3
+2
+b3
+π
+b
+b
+Q elecelec −=+−=
+π)sin(θf-)sin(θff 3
+2
+b3
+π
+b
+b
+D elecelec −=+=
+fa
+fc
++ Axis AB
+θ(0)ωθ dtelecelec +⋅= ∫
+0θ(0) =
+===== PAGE 21 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-3 
+ 
+5.3 The Q-D Model 
+Transformation of machine variables to the Q -D frame is obtained by projecting them  onto the frame, 
+always using the angle between the Q-axis a nd any of the static axes for such projection. As an 
+example, the previous Figure 7 depicts the projection of a phase-B quantity. It is important to notice that 
+the positive-side axes delimit the upper -right quadrant. This  is not the typical arrangement shown in 
+technical literature, where this same space is located in the lower -right quadrant. Forward and reverse 
+transformations are expressed in matrix form as follows: 
+ Equation 5 
+  
+ 
+Equation 6 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++−+
+−
+−
+=
+
+
+
+
+
+
+
+
+
+
+D
+Q
+3
+2
+3
+2
+3
+2
+3
+2
+f
+f
+π)elecsin(π)elec( cos
+π)-elec(sin π)-elec( cos
+elecsin elec cos
+fc
+fb
+fa
+θθ
+θθ
+θθ
+   
+Equations 5 and 6 are applied to currents and voltages equally throughout the control implementation, 
+and are termed demodulation and rotation respectively. Trigonometric identities are used to expand 
+angle arithmetic in Sin ( ) and Cos( ) arguments, so only single-angle expressions appear in 
+transformation matrixes. In this way, 0-to-2π angle curtailing is performed only once before actually 
+calculating matrix elements. These transformations are also needed for line-to-line quantities , since 
+voltages are sampled in such fashion.  
+The previous Figure 7 also displays how line-to-line static axes are obtained from vector subtraction of 
+corresponding A-B-C axes. The new static balanced system lags its predecessor by 30 degrees. Same 
+as before, projection of the static line-to-line system onto rotating Q -D frame always using the 
+displacement respect to Q -axis, and simplifying trigonometric formulas for addition and subtraction of 
+angles, gives the new set of transformation matrixes that follows: 
+Equation 7 
+  
+ 
+Equation 8 
+   
+ 
+Since fCA is a linear combination of the other two quantities, it was omitted in equations 7 and 8; this 
+derives from the fact that fAB+ fBC+ fCA must be zero. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
++−−−
++=
+
+
+
+fc
+fb
+fa
+π)elecsin(π)-elecsin(elecsin 
+π)eleccos(π)-eleccos(elec cos
+3
+2
+f
+f
+3
+2
+3
+2
+3
+2
+3
+2
+D
+Q
+θθθ
+θθθ
+
+
+
+
+
+
+
+
+
+
+
+
+−−
++
+=
+
+
+
+BC
+AB
+3
+1
+3
+1
+3
+2
+3
+1
+3
+1
+3
+2
+D
+Q
+f
+f
+elecsin elec coselecsin 
+elecsin elec coselec cos
+f
+f
+θθθ
+θθθ
+
+
+
+
+
+
+
+
+
+ −−−=
+
+
+
+D
+Q2
+3
+2
+3
+2
+3
+2
+3
+BC
+AB
+f
+f
+elecsin  3elecsin  3
+elecsin elec coselecsin elec cos
+f
+f
+θθ
+θθθθ
+===== PAGE 22 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-4 
+ 
+Now that rotor Q-D transformation has been defined and after some matrix manipulation, equations 1 
+through 4 can be written in terms of the new variables: 
+Equation 9 
+ 
+ 
+Equation 10 
+      
+   
+The same reason expressed before still substantiates the need for electromagnetic torque calculation. 
+Equation 11 
+   
+ 
+Substituting Equation 10 into Equation 11 yields:  
+Equation 12 
+  
+ 
+This last expression clearly shows the nature of direct vector torque control  applied to a PMSG . If 
+saliency torque is considered quasi-steady (small Id changes and similar Ld and Lq values) then all it is 
+left to control is quadrature current. By conveniently placing a reference frame on the rotor, stator 
+current can be interpreted as a vector, with an orthogonal spatial component that rapidly response to 
+torque command changes . On the other hand, Id  can be controlled as a function of Iq  to selectively 
+produce additive torque, when saliency is considerable. 
+Instantaneous electric power is also subject of the Q-D transformation. In this case the transformation is 
+said to be power variant, because the product of currents and voltages require an extra correction 
+factor to come up equal to those obtained through machine quantities. 
+Equation 13 
+( )IdVdGenIqVqGen2
+3PwrGen ⋅+⋅
+
+
+
+=    
+ 
+
+
+
++
+
+
+
+
+
+
+=
+
+
+
+FlxPmd
+0
+Id
+Iq
+Ld0
+0Lq
+Flxd
+Flxq
+
+
+
+
+
+
+
+
+−+
+
+
+
+
+
+
+
+
+−
+
+
+=
+
+
+
+Flxd
+Flxq
+0elec
+elec0
+Id
+Iq
+GenRs0
+0GenRs
+VdGen
+VqGen
+Flxd
+Flxq
+dt
+d
+ω
+ω
+( ) ( )IqFlxdIdFlxqrsGenPolePai2
+3Trq ⋅−⋅⋅
+
+
+
+=
+( ) ( )( )IqFlxPmdIdIqLd-LqrsGenPolePai2
+3Trq ⋅−⋅⋅
+
+
+
+=
+===== PAGE 23 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-5 
+ 
+5.4 Control Algorithm 
+A control algorithm takes the form of a series of software instructions loaded in the controller. Software 
+runs synchronous to the internal controller’s clock , layered in different levels of loop priorities . Bridge 
+PWM profile is scheduled with a fixed chopping frequency  that is half the highest priority rate. These 
+repetitive time-slots are also termed PWM frames. 
+The control algorithm is typically broken into several major components, as presented in Figure 5 .  The 
+processing begins w ith feedback acquisition and demodulation into the rotating reference frame, i.e. 
+converts A-B-C to Q -D quantities.  The bulk of the control algorithm is then accomplished within the 
+synchronous reference frame.  By doing so, the regulator’s base-band is c ontinually centered at the 
+fundamental frequency of the machine. 
+The outputs of the synchronous algorithm define a voltage command vector, which is transformed back 
+to A-B-C in the form of a modulation command set that is later applied to the power bridge. Signal flow 
+and latencies of the resultant structure, are important to consider throughout the design of regulating  
+loops. An averaged feedback is usually modeled as a delay of one-half loop time delay, the calculation 
+latency is usually one sampling peri od, and the zero-order hold of the applied output results in another 
+one-half loop time delay . Thus, the total latency in the control might turn out to be two full loop times.  
+This time tends to be a dominant limitation in the performance envelope. Ignoring this delay will cause 
+subtle problems as operating frequency increases, for example, regulators losing their authority over 
+the plant. 
+In general, increasing the frame rate of the controller improves opportunities for higher torque regulator 
+bandwidth, and higher fundamental frequencies . Factors limiting the frame rate tend include CPU 
+capabilities, bridge thermal performance, and machine issues associated with higher PWM frequencies. 
+5.4.1 Voltage Drop Across Bridge Filter 
+Once machine feedbacks are transformed to Q -D form, voltages at generator terminals are computed. 
+The inductive filter previously displayed in Figure 5  exhibits a voltage difference that affects further 
+calculation of machine fluxes. Therefore it needs to be accounted for and added to the voltage output of 
+the power bridge, as follows: 
+Equation 14 
+IdelecLIqRdt
+dIqLVqFbkVqGen ωFilterFilterFilter ⋅+−−=   
+ 
+Equation 15 
+    
+ 
+IqelecLIdRdt
+dIdLVdFbkVdGen ωFilterFilterFilter ⋅−−−=
+===== PAGE 24 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-6 
+ 
+Dynamic Flux 
+Melding
+BasedVoltagedt
+dFlxdFbk
+−
+BasedCurrentdt
+dFlxdFbk
+−
+∫
+D-axis damping
+ωelec
++
+-
+FlxdFbk
+5.4.2 Flux Calculation 
+Stator flux linkage calculation is a very important step in achieving torque control, because regulator’s 
+performance and their commands depend on it. There are two ways of calculating flux, given by 
+Equations 9 and 10. Both expressions are actually used and their results are melded based on the 
+electric angular frequency ( ωelec), to com e up with flux feedback values. Consider the following 
+formulas for Q axis: 
+Equation 16 
+ 
+ 
+Equation 17 
+   
+ 
+Where ωmeld is a constant frequency that determines the bandwidth of the transient melding and 
+FlxqFbkZ1 is the last available flux value. Now the two rates of change can be combined by a dynamic 
+melding ratio (from zero to unity) and then integrated to obtain a Q axis flux feedback. The melding ratio 
+is said to be dynamic because it changes with ωelec, at very low frequency (less than 15% rated) the 
+Current-Based rate of change is used, and for higher frequencies more Voltage-Based rate of change 
+gets to be integrated. This approach can be justified because generator voltage is more influenced by 
+air-gap flux magnitude at low frequency, and therefore current, while under fast rotation the actual 
+speed magnitude is usually the larger multiplying factor when inducing terminal voltage. Equation 18 
+summarizes the scheme: 
+Equation 18 
+  
+ 
+Direct axis flux feedback is calculated almost the same way; the deviation is introduced in the form of 
+extra damping proportional to 
+ωelec. The amount of damping is a filtered version of any transient 
+change seen in the calculated flux times the angular frequency. The value is then negatively fed back to 
+the integrated flux. A representation is displayed in Figure 8. This additional damping is not added in Q 
+axis because a relative fast torque response is still desired. 
+ 
+ 
+ 
+ 
+Figure 8 – Flux damping 
+ 
+FlxdelecIqGenRsVqGendt
+dFlxq ω
+BasedVoltage
+⋅+⋅−=
+−
+( ) meldωZ1
+Based-Current
+FlxqFbkIqLqdt
+dFlxq ⋅−⋅=
+( ) ( )
+∫ 
+
+
+
+
+
+⋅−+⋅=
+−−
+dtdt
+dFlxq  FmeldRatio1dt
+dFlxq  FmeldRatioFlxqFbk
+BasedVoltageBasedCurrent
+===== PAGE 25 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-7 
+ 
+5.4.3 Flux and Current Commands 
+So far, only the state of the generator has been described by means of direct and indirect quantities. 
+Another piece of information necessary to close the control loop is a set of commands that are 
+expected to drive the generator to a future state.  The control diagram of Figure 5  shows an external 
+torque command (TrqCmd), usually generated at a higher control layer, and two operating constrains 
+(VstatorLim and IstatorLim) imposed by the specific application or system where the generator must 
+function. Logic determining these control directives can be as complicated as necessary; however, all 
+the control algorithm needs are boundaries and the state where it is heading.  Since the same level of 
+torque can be achieved through different flux linkage magnitudes, as long as mentioned constraints are 
+met, a degree of freedom in the direction of optimal flux selection is normally exercised by  the torque 
+control algorithm. 
+Maximum torque per amps (MTPA) is the flux selection paradigm commonly used in the PMSG control; 
+although a simpler fixed flux  linkage level approach is also possible.  As previously shown in Equation 
+12, each current component contributes in different proportion to torque production.  In a slightly 
+different point of view, MTPA can also be seen as  achieving minimum copper loss by improving the 
+power factor . In any case, the target is that torque production happens with minimum current 
+magnitude. For uniform gap machines, wher e Lq=Ld, the optimal D -axis current is zero. In salient pole 
+machines, it is possible to utilize the reluctance torque component to achieve MTPA; for that reason, D-
+axis current must be controlled simultaneously with Q-axis current.  
+Consider the following optimization problem with two constrains and two objective functions: 
+Equation 19 
+Constrains          f(Iq)I          f(Iq)Id ==  
+Equation 20 
+( ) ( )( ) ( ) ( ) Objectives          IqIdI          IqFlxPmdIdIqLdLqrsGenPolePai2
+3Trq 22 +=⋅−⋅−⋅
+
+
+
+=  
+A mapping between Q and D currents is obtaining by applying the first derivative test to objective 
+functions: 
+Equation 21 
+( ) ( ) 0FlxPmddIq
+dIdIqIdLdLqirsGenPolesPa2
+3
+dIq
+dTrq =
+
+
+
+
+ −
+
+
+
+
+ +⋅−
+
+
+
+=
+ 
+Equation 22 
+( ) ( )
+0
+IqId
+dIq
+dIdIdIq
+dIq
+Id
+22
+=
++
+
+
+
+
+
+ +
+=  
+===== PAGE 26 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-8 
+ 
+Equation 22 is factored into an expression for the D-axis current derivative, and later substituted in 
+Equation 21 to obtain a quadratic expression. Solving for the roots of the quadratic equation gives two 
+real solutions; the minimum of the two values is the optimal D-axis current. 
+Equation 23 
+Id
+Iq
+dIq
+dId −=
+ 
+Equation 24 
+( ) ( ) ( )
+( )LdLq2
+IqLdLq4FlxPmdFlxPmdId
+222
+−⋅
+−+±=  
+Q-axis current command is not supplied directly to the control, thus Equation 24 is modified to express 
+Iq as a function of Id and replaced in the torque objective function. The res ult of this manipulation is 
+Equation 25: 
+Equation 25 
+( ) ( )( ) ( ) ( )( )IdLdLq
+FlxPmdIdFlxPmd-IdLdLqirsGenPolesPa2
+3Trq
+2
+−−−
+
+
+
+=  
+If Lq and Ld are very similar in value, a further simplification for Equation 25 is possible: 
+Equation 26 
+( ) ( )( )IdLdLq
+FlxPmdFlxPmdirsGenPolesPa2
+3Trq −−⋅
+
+
+
+−≈
+ 
+Equation 27 
+( )
+( )
+FlxPmd
+LdLq
+FlxPmdirsGenPolesPa2
+3
+TrqId
+2
+−⋅
+
+
+
+
+
+
+
+
+
+
+
+
+⋅
+
+
+
+
+−=  
+Notice that Id is a negative value when Lq is larger than Ld, like is usually the case; this means optimal 
+stator D -axis operation normally weakens the total direct magnetic field as gener ator torque is 
+increased. Following the D axis current command determination, based on TrqCmd and previous 
+deductions, the same torque objective equation is modified to give the Q axis current command as 
+shown below: 
+Equation 28 
+( )( )FlxPmdIdCmdLdLq
+TrqCmdirs)(GenPolePaIqCmd 3
+2
+−−
+⋅=  
+===== PAGE 27 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-9 
+ 
+These command quantities are subject to conditioning and truncation before they can flow to other 
+parts of the algorithm, in case they surpass the constraining value of IstatorLim. 
+Regulating linkage flux to a predetermined value is  accomplished by a flux regulator that needs to have 
+a proper command signal. Since Q flux is mostly driven by an external torque request, overall flux 
+regulation is performed in the D axis. The following expression calculates the D axis flux command: 
+Equation 29 
+( ) ( )
+2
+Z1
+22
+Z1
+2
+Z1 IqCmdLqIqCmdIdCmdGenRstFlxSetPoinFlxdCmd ⋅−++=   
+Where IdCmdZ1 and IqCmdZ1 are the last available current commands  and FlxSetPoint is a conditioned 
+quantity that respect the limit imposed by V statorLim. It is important to notice that Equation 2 9 also 
+implies that a new IdCmd is obtained once the flux regulator processes its command; the new IdCmd is 
+used instead of the one given by Equations  25 and 27, if maximum torque per amps is not the 
+operating mode. This situation is previously displayed in  Figure 5. Additionally, Equation 29  is always 
+used to clamp IdCmd  obtained from Equations  25 and 27, so field weakening or constant power 
+operation is obtained when the power converter cannot provide enough voltage for counter acting 
+generator’s back electromagnetic force. 
+5.4.4 Q-D Frame Regulator 
+Current is the main controlled variable because many of the stator dynamics are reduced by doing so, 
+in other words, the system appear s to the regulators like an equivalent lower order system which 
+makes the regulating loops less complex. Figure 5 shows the inner current loop of the overall controller 
+consisting of three regulators in cascade: D axis flux regulator, Q -D current regulators, and Q -D stator 
+voltage regulators. Although these regulators exert action on different quantities, the common goal is to 
+maintain phase currents at the commanded level.  
+The type of regulator used in Permanent Magnet generator control is Proportional Integral (PI) series 
+compensation sometimes in conjunction with Feedforward compensation. Implementation of PI series 
+compensation in Q-D synchronous frame offer s the advantage of zero  steady-state error because Q-D 
+quantities are DC; any other reference frame requires sinusoidal commands that do not result on 
+steady-state zero error , because of the frequency dependence of PI regulators. Another benefit of PI 
+synchronous regulators is the non-existence of frequency dependent cross coupling between Q and D 
+axes; this cross coupling is again present in any other reference frame introducing the possibility of 
+strong resonance in the PI regulator response. 
+Feedforward compensation might be seen as a type of open loop control that provides a rough estimate 
+of the regulator output, the rest of the required output adjustment is then contributed by PI series 
+compensation. This approach makes the system more robust against parameter inaccuracies and 
+variation. Figure 9 displays a block diagram of this regulator arrangement. 
+ 
+ 
+ 
+ 
+===== PAGE 28 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-10 
+ 
++
+-
+KI
++
++ +
++
+Feedforward 
+Compensation
+Plant
+PI Compensation
+fCmd
+Q-D
+fFbk
+Q-D
+KP
+∫
+Compensation
+Feedforward PI
+Gains / Expression
+X X
+KI= 5/Ld                        [1/Henry.sec]
+KP = 0
+IdFfd = (FlxdCmd/Ld)
+D-axis Flux 
+Regulator
+X KI= (Ld+LFilter)208658  [Ohm/sec]
+KP = (Ld+LFilter)646      [Ohm]
+D-axis Current 
+Regulator
+X KI= (Lq+LFilter)208658  [Ohm/sec]
+KP = (Lq+LFilter)646      [Ohm]
+Q-axis Current 
+Regulator
+X X
+KI= 0.25/∆Task1           [1/sec]
+KP = 0
+VdFfd = VdCmd+ωelec(Lq+LFilter)IqMeld
+IqMeld= (IqMelFact)IqCmd+(1-IqMeldFact)IqFbk
+D-axis Voltage 
+Regulator
+X X
+KI= 0.25/∆Task1           [1/sec]
+KP = 0
+VqFfd = VqCmd+ωelec(Ld+LFilter)IdMeld
+IdMeld= (IdMelFact)IdCmd+(1-IdMeldFact)IdFbk
+Q-axis Voltage 
+Regulator
+ 
+ 
+ 
+ 
+ 
+Figure 9 – Feedforward compensation 
+Since feed forward compensation provides the majority of regulator’s output, fast transient response is 
+not required and therefore reduced gains are acceptable.  These smaller feed forward gains translate 
+into systems that are less sensitive to random errors and noise , therefore improving overall 
+performance. 
+The flux regulator is only used when the controller maintains a fixed flux set point.  Otherwise, it is 
+bypassed with a current command directly derived from torque command using Equations 25 and 27  
+(previously shown). Current regulators use current commands calculated in previous sections  and 
+feedbacks to form an error signal. They later compute the necessary bridge voltage change to eliminate 
+the error. Current regulator outputs  (voltages) in combination with the estimated bridge voltage (feed 
+forward compensation) from flux calculations and feedbacks, are used to form a bridge voltage error 
+that is indispensable for calculating final bridge voltage adjustments.  This scheme might be seen as 
+having a closed loop feedforward version; because current commands melded with feedbacks are the 
+bases for feedforward compensation. 
+Table 1 – Regulator characteristics 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 1 summarizes type of compensation and initial gain settings for each of the regulators discussed 
+so far. Symbol ∆Task1 represents the highest priority rate of code execution in the controller. 
+===== PAGE 29 =====
+Torque Control Algorithm Development for PMSG Procedures 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+5-11 
+ 
++
+- 
+
+
+
+
+ + SR
+L
+F ilter
+F ilter1
+1
+ωelec
+ωelec
+PI 1/RFilter
+Filter
+Filter
+R
+L
++
+-
+IdCmd
+Id
+Delay
+IdFbk
+Melding
+Filter
+Filter
+R
+L
+ωelec
+Filter
+Filter
+R
+L
++
+Feedforward
++
++
+
+
+
+
+
+ + SR
+L
+F ilter
+F ilter1
+1
+PI 1/RFilter
++
+-
+IqCmd
+Iq
+IqFbk
+ωelec
+Filter
+Filter
+R
+L
+Feedforward
+Delay
+-
+Melding
+The melding of command and feedback currents mentioned before is necessary to reduce the extra 
+frequency dependent cross couplin g introduced by Equations 9, 10, 14 and 15.  This coupling creates 
+opportunity for undesired oscillation s. In this case, feed forward compensation cancels out coupling 
+coming from the neighboring axis. Unfortunately, feedback quantities alone cannot provide all the 
+necessary decoupling because of the inherent delay introduced by sampling hardware and sensors . 
+Therefore, the melding of calculated command with feedbacks is used to obtain better decoupling. 
+Figure 10 displays a graphical representation of this phenomenon considering only the inductive filter. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 10 – Cross coupling cancelation 
+ 
+ 
+ 
+===== PAGE 30 =====
+Torque Control Algorithm Development for PMSG Outputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+6-1 
+ 
+cPll
+(1)
+  PllAngFbk
+  PllVmag
+  PllWelec
+  PllProven
+cEncoder
+(2)
+TachValue
+MrkValue
+TachPlsStat 
+EnbTachBadDiag
+EnbTachLossDiag
+SysTmSec 
+EncSpdFbk
+EncSpdFbkT3
+EncTachPosn
+Gen
+Instr
+cPmTrqControl
+(3)VstatorLim
+IstatorLim
+V(dq)Fbk
+VdcFbk
+I(dq)Fbk
+Welec
+TrqCmd
+RegEnbReqT1
+RegEnbReq
+ZSpdSyncReq
+CbClsStat
+PmtI(dq)Cmd0
+PmtV(dq)FfCmd
+PmtRegEnbStatLocal
+Keypad
+Gen
+Seq
+Gen
+Seq
+Sync
+Task
+  Vx(y)Fbk
+  InnrRegEnb
+  GenRunning
+  
+  FltDiagEnb
+VoltLimitT2
+GenCurRat
+cPmRegulator
+(4)
+G_I(dq)Cmd0
+G_V(dq)FfCmd
+G_I(dq)Fbk
+G_V(dq)Fbk
+G_VdcFbk
+G_AngElecFbk2SinCos
+G_WelecT3
+G_InnrRegEnb
+G_USqrFil
+G_U(dq)Cmd
+Gen
+Seq
+SyncReq
+SyncStat
+Gen
+Instr
+T1<-T2 SyncTachZero
+AngErr
+Sync
+Task
+SyncAct
+WelecT2
+Vab(bc)Fbk
+Gen
+Modulator
+PhA PWM
+PhB PWM
+PhC PWM
+Ia
+Ib
+Ic
+Vab
+Vbc
+Vdc
+Θr
+6. Design Output 
+The final output of this design effort is a working permanent magnet generator control software.  The 
+term software encompasses controller source code and documentation. Series of executable program 
+lines make up the source code, which can be organized in many diverse ways. Documentation explains 
+the levels of organization that may have been adopted, and the functionality that resides in the source 
+code.  
+Well-organized and documented programs promote code understanding, which is a major factor in 
+providing effective maintenance and enabling successful  leverage in the future. Data flow and clear 
+interfaces are also a n integral part of the underlying code organization. The scope of the data and the 
+capability of the code to access it , define hierarchic structures that should be coherent with the control 
+function. All of these aspects are plausible when using a high-lev el object oriented programming 
+language like C++, which compiles to binary files suitable for running in real-time operating systems. 
+Following object (class) diagram depicts a permanent magnet generator design obtained from the 
+procedures contained in this document and compliant with criteria described in Section 3. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 11 – Control class diagram 
+ 
+ 
+ 
+===== PAGE 31 =====
+Torque Control Algorithm Development for PMSG Outputs 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+6-2 
+ 
+Each solid box in Figure 11 corresponds to a C++ class with a defined series of read-only inputs, and a 
+list of outputs made visible to other objects. Everything else inside the box is private to the class and no 
+other code has access to it. Cl ass cPmTrqControl encapsulates all operations related to flux 
+calculation, flux regulation, voltage drop across filter, current commands, and voltage feed forward. A 
+fairly large amount of code is also dedicated to data conditioning in the form of filtering, clamping, 
+delaying, and preconditioning.  
+The second major class is cPmRegulator, which covers all current and voltage regulators . it runs after 
+cPmTrqControl outputs command quantities.  The cEncoder and cPll classes provide the necessary 
+information for the reference frame to be oriented with the permanent magnet axis. The actual 
+orientation is orchestrated by Gen Seq,  and occurs when Sync Task is called. Back and forth 
+transformation between A-B-C and Q-D is accomplished in Gen Instr, using the angular location of the 
+reference frame. Translation of voltage regulator outputs into gating patter ns is accomplished in the 
+Gen Mo dulator. The r est of the code corresponds to the creation of voltage and current constrains, 
+driven primarily from application details, and transmission  of external torque command.  The c ontrol 
+loop is finally closed through the power bridge and instrumentation hardware. 
+From the information management point of view, classes are made of five types of files:  
+• Class definition ASCII file with extension .h  
+• Class code ASCII file with extension .cpp  
+• Parameter repository ASCII file with extension .inc  
+• Publishing definition file held in a binary spread-sheet archive  
+• Graphical documentation of the code saved in a binary file 
+ 
+===== PAGE 32 =====
+Torque Control Algorithm Development for PMSG Validation 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+7-1 
+ 
+Transformer
+And Grid Reactor
+Generator Power Converter
+L504
+Cable
+Filter LLine L
+       Cable 
+Auxiliary Loads
+Cable
+Grid disconnect
+Cable Mechanical Shaft
+T501
+Capacitive 
+Filter
+Prime 
+Mover 
+Motor
+Prime Mover
+Power Converter       Cable 
+Grid
+4160VAC VSIAFE PMS
+Generator
+Dc Link
+Cable
+PMS 
+Generator 
+Controller
+Operator 
+Interface
+Ia
+200 Amp
+-200 Amp
+2000 Volt
+-2000 Volt
+Vab
+Ic
+200 Amp
+-200 Amp
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+  
+7. Design Verification, Validation and Risk Assessment 
+A test setup consisting of a Voltage Source Inverter (VSI) with Active Front End (AFE), P ermanent 
+Magnet Synchronous Generator, and Prime Mover motor and drive, is the preferred validation platform 
+for the control software at power levels above 1 MW. Figure 12 displays such arrangement. Connecting 
+arrows represent active power flow during norm al operation.  Generator control software operation is 
+evaluated by closing a stable power flow loop that only requires an influx of steady state losses  from 
+the grid. Once operation conditions of interest are reached, disturbances of different nature can be 
+introduced at system level, and proper generator control software response can be verified. Risk of 
+malfunctioning can be assessed and retired by including this test platform in the control software  
+development cycle. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 12- Back to Back Test Setup 
+ 
+Test results for a 2.9 MW PMG are displayed in the following figures. Quantities as a function of time, in 
+static machine reference and synchronous rotating frame, can be observed during power bridge startup 
+with a steady mechanical speed of 1500 rpm and a 17528 Nm torque command. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 13 – Sinusoidal Generator Voltage and Currents 
+ 
+ 
+===== PAGE 33 =====
+Torque Control Algorithm Development for PMSG Validation 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+7-2 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+VdGen
+200 Volt
+-200 Volt
+VqGen
+-900 Volt
+-1200 Volt
+Iq
+200 Amp
+-200 Amp
+Id
+200 Amp
+-200 Amp
+FlxdFbk
+1.8 Weber
+1.5  Weber
+FlxqFbk
+0.4 Weber
+-0.4  Weber
+Signal Steady State 
+Value
+VqGen -971.6 Volt
+VdGen 575.8 Volt
+Iq 1793.0 Amp
+Id -136.3 Amp
+FlxqFbk 0.917 Weber
+FlxdFbk 1.557 Weber
+Trq -17528.0 Nw.m
+PwrGen -2729.2 KWatt
+ωelec 628.2 rad/sec
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 2 displays steady state values for the same operating conditions previously describ ed. B y 
+examining this table, a leading power factor  of 0.89 is derived (angle between voltage and current) as 
+well as a power angle of 0.535 rad (angle between voltage and Q-axis). 
+Table 2 – Steady state signals 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 14 – Synchronous Frame Quantities 
+===== PAGE 34 =====
+Torque Control Algorithm Development for PMSG Validation 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+7-3 
+ 
+VdGen
+VqGen
+FlxdFbk
+FlxqFbk
+Iq
+Id
+ 
+Figure 15 shows the response to a step of -360 A rms in the D -axis. Current disturbance subsides in 
+about 11.4 ms. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 15 – Step Response 
+ 
+===== PAGE 35 =====
+Torque Control Algorithm Development for PMSG Checklists 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+8-1 
+ 
+8. Design Practice Checklist 
+Table 3 – DP Checklist 
+DP Number:    CTLDP221 
+Design Review Title: 
+Design Review Number: 
+Completed by: 
+Date: 
+No. 
+Question 
+All questions must be written so that 
+the correct answer is Yes 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews 
+C = CDR 
+P = PDR 
+ D = DDR 
+V = DVR 
+If other, list review 
+type 
+Comply? 
+Put an X in the 
+appropriate box Explain 
+(if No or NA) 
+Yes No NA 
+1 
+Have all design requirements 
+and pertinent coding criteria 
+flown-down to software level? 
+3 C     
+2 Do all design inputs and 
+proper documentation exist? 
+4 C & P     
+3 
+Has control PMSG design 
+procedure been followed and 
+corresponding output was 
+obtained? 
+5 C & P     
+4 
+Has output of this process 
+been documented and 
+progressively subjected to 
+source control? 
+6 P & D     
+5 
+Has control PMSG design 
+been validated in a proper 
+test setup where risks were 
+understood and mitigated? 
+7 D & V     
+6 
+Has new expertise, 
+developed during design 
+cycle, been considered for 
+retention in the form of 
+updated Lessons Learned in 
+present DP?   
+9 C, P, D, & V     
+ 
+===== PAGE 36 =====
+Torque Control Algorithm Development for PMSG Experience 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+9-1 
+ 
+9. Experiences and Lessons Learned 
+- Properly planning any code refactoring greatly enables effective collaboration within members of 
+a geographically disperse team. Object encapsulation or classification using C++ object 
+oriented, well thought input and output structures, coherent definition of programmatic entitie s 
+(parameters, variables, and diagnostics), and early available graphical documentation makes 
+possible the development of a fully functional generator control in a very short term. 
+- Correct time alignment of feedback and command quantities is absolute neces sary for proper 
+control performance, especially when approaching top operating speeds. Feedback acquisition 
+and bridge gating must follow a rigorous delay model that needs to be clearly defined and 
+understood, so it does not degrade regulating loops. 
+- Never leave regulators running freely in an open loop fashion, and then expect their outputs to 
+be usable when operation conditions change. Always precondition regulator’s states if they are 
+not actively compensating the plant. 
+- Code reusability supported by obj ect inheritance,  and functionality replication supported by 
+object instantiation, are concepts that if used early in the development cycle can allow fast code 
+adaptations to changing needs of a laboratory setup. 
+- Control functionality must always be implemented gradually and buil t upon previous ly proven 
+code. Once a set of compiled and linked files are available, a desktop simulator should be used 
+as extensively as practicality allows. Subsequently, code can be moved to a test facility with real 
+hardware, where operating conditions can be safely constrained and controlled at all time.  
+- Even though this document provides certain numbers for regulator gains, there is no guarantee 
+of proper operation until the design is tested under real conditions, and with intended 
+equipment. The final solution is usually a combination of test experience and sound technical 
+understanding. 
+ 
+===== PAGE 37 =====
+Torque Control Algorithm Development for PMSG References 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+10-1 
+ 
+10. References 
+R. D. Lorenz, D. B. Lawson, Performance of Feedforward Current Regulators for Field-Oriented 
+Induction Machine Controllers. IEEE Transactions on Industrial Applications. 
+P. Vas, Vector Control of AC Machines, 1990: Oxford University Press. 
+P. C. Krause, O. Wasynczuk, S. D. Sudhoff, Analysis of Electric Machinery, 1995: IEEE Press. 
+D. W. Novotny, T. A. Lipo, Vector Control and Dynamics of AC Drives, 1996: Oxford University Press. 
+P. M. Anderson, A. A. Fouad, Power System Control and Stability, 1997: IEEE Press. 
+R. A. Seymour, Introduction to AC Induction Motor Control, GEC&I Edison Engineering Development 
+Program, 2004. 
+C. Pan, S. Sue, A linear maximum torque per ampere control for IPMSM drives over full -speed range, 
+2005: IEEE Transactions on Energy Conversion. 
+M. Shepard, NATC Signal Processing and Reconstruction, C&PE Center Of Excellence Salem, GE 
+Energy, 2006. 
+T. Halkosaari, S. M. Muyeen, Wind Power, 2010: InTech. 
+D. Basic, Optimal Nm per Amp Control, C&PE Center Of Excellence Munich, GE Energy, 2011.  
+ 
+===== PAGE 38 =====
+Torque Control Algorithm Development for PMSG Contributors 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+11-1 
+ 
+11. Contributors 
+Table 4 – DP contributors 
+Contributor Organization Contribution 
+David Smith GE Energy Dissertator, consultant, and mentor 
+James Nowak GE Energy Dissertator, consultant, and mentor 
+Robert Seymour GE Energy Coordinator and referenced publication 
+Allen Ritter GE Energy Reviewer 
+Mark Shepard GE Energy Referenced publication 
+Eugene Kea GE Energy Testing 
+Mathieu  Giroux GE Energy Coding and testing 
+Swen Wahl GE Global Research Coding and testing 
+Duro Basic GE Energy Testing and referenced publication 
+Huimin Li GE Energy Coding and testing 
+Dragan Stamenkovic GE Energy Coding and testing 
+   
+ 
+===== PAGE 39 =====
+Torque Control Algorithm Development for PMSG Revisions 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+12-1 
+ 
+12. Revision History 
+Table 5 – DP History 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 09/27/2011 Igor Berroteran                
+Description: initial issuance 
+1                  
+Description:  
+ 
+2                  
+Description: 
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+ 
+ 
+===== PAGE 40 =====
+Torque Control Algorithm Development for PMSG Recommendations 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+13-1 
+ 
+13. Recommendations 
+- Determine what operating conditions can cause the misalignment of the reference frame, and 
+actions that can be taken to prevent or mitigate the condition. 
+- Model the effect of temperature and current on generator parameters and account for those 
+variations in the control algorithm. 
+- Include design considerations regarding magnetic saturation in permanent Magnet generators: 
+Is it desired or undesirable? How is the control performance affected? 
+- Explain how  negative sequence regulators work and integrate them in the torque control  
+implementation. 
+- Expand design procedures with practices regarding digital implementation of PI regulators and 
+signal filtering. 
+- Develop content in connection to generator protections that directly depend on quantities that 
+are kept under control (voltage, current, flux, and torque). 
+- Inclusion of torque pull-out limit. 
+- Explain treatment given to subtransient phenomena in case generator has damping coils. 
+- Show how modification to code structures and to its org anization, can result on refactoring 
+opportunities that drive down software complexity. 
+- Include improved requirement formulations that are based on quantitative CTQs. 
+- Include a mapping between checklist table in section 8 and explicit requirements, to ensure tight 
+follow up of this DP. 
+- Add a description of test criteria for performance verification and overall regression testing. 
+- Utilize time domain simulation tools in the early testing of code functionalities. 
+- Utilize linear frequency response analysis of regulators and generator  for preliminary tuning of 
+the system response. 
+ 
+===== PAGE 41 =====
+Torque Control Algorithm Development for PMSG Appendices 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+14-1 
+ 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Table 6 - Nomenclature 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+GenRs  Ohms Generator stator resistance 
+GenPolePairs   Generator pair of poles 
+ωelec  Rad/Sec Electric angular speed 
+θelec  Rad Electric angle 
+Ls  Henrys Generator stator leakage inductance 
+Lm  Henrys Generator stator magnetizing inductance 
+Lmq(d)  Henrys Quadrature (direct) axis magnetizing inductance 
+Lq(d)  Henrys Quadrature (direct) axis self-inductance 
+LFilter  Henrys Filter inductance 
+RFilter  Ohms Filter resistance 
+FlxPmd  Webers Constant flux established by rotor magnets 
+Axis A(BC)   Magnetic axis of physical phase A (phases B and C) 
+Axis Q(D)   Quadrature (direct) magnetic axis 
+Va(bc)Gen  Volts Generator terminal voltage phase A (phases B and C) 
+Vq(d)Gen  Volts Quadrature (direct) generator terminal voltage 
+Vq(d)Fbk  Volts Quadrature (direct) generator feedback voltage 
+Vq(d)Ffd  Volts Quadrature (direct) generator feedforward voltage 
+Ia(bc)  Apms Generator currrent phase A (phases B and C) 
+Iq(d)  Apms Quadrature (direct) generator phase current 
+Iq(d)Cmd  Apms Quadrature (direct) generator command current 
+Iq(d)Meld  Apms Quadrature (direct) generator meld current 
+Flxa(bc)  Webers Generator flux linkage phase A (phases B and C) 
+Flxq(d)  Webers Quadrature (direct) generator flux linkage 
+Fq(d)Fbk  Webers Quadrature (direct) generator flux linkage feedback 
+FmeldRatio   Ratio for flux melding 
+Trq  Newton*Meters Generator electromagnetic torque 
+TrqCmd  Newton*Meters Generator electromagnetic torque command 
+PwrGen  Watts Generator electric power 
+===== PAGE 42 =====
+Torque Control Algorithm Development for PMSG Appendices 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP221          Revision 0          27 September 2011 
+14-2 
+ 
+ 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+fa(bc)   Any function of time impressed on axis A (axes B and C) 
+fQ(D)   Any function of time impressed on quadrature (direct) axis 
+fAB(BC)   Any function of time impressed on AB (BC) axis 
+KI(P)   Regulator integral (proportional) gain 
+ 

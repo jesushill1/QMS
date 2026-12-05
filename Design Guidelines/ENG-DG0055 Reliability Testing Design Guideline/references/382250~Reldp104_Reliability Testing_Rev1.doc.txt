@@ -1,0 +1,1189 @@
+
+
+GE Power & water DESIGN PRACTICE
+
+
+
+
+
+
+
+
+
+
+
+                                  RELDP104
+
+
+                             Reliability Testing
+
+
+
+
+                                 Attributes
+
+|DP Title:                          |Reliability Testing                            |
+|DP Number:                         |RELDP104                                       |
+|Original Issued Date:              |12/01/2010                                     |
+|Latest Revision                    |10/29/2013                    Revision 1       |
+|Hierarchy Level:                   |2 - System/Subsystem level                     |
+|Technology Roadmap:                |Safety/Reliability                             |
+|                                                                                   |
+|Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N): |
+|Chapter Title           |STL   |Export |Chapter Title                |STL   |Export |
+|A) Attributes           |II    |N      |B) Table of Contents         |II    |N      |
+|C) List of Figures,     |II    |N      |1.0 DP Scope                 |II    |N      |
+|Tables                  |      |       |                             |      |       |
+|2.0 Design Concept      |II    |N      |3.0 Requirements             |II    |N      |
+|4.0 Inputs              |II    |N      |5.0 Procedures               |II    |N      |
+|6.0 Outputs             |II    |N      |7.0 Verify, Validate, Assess |II    |N      |
+|                        |      |       |Risk                         |      |       |
+|8.0 Checklists          |II    |N      |9.0 Experience, Lessons      |II    |N      |
+|                        |      |       |Learned                      |      |       |
+|10.0 References         |II    |N      |11.0 Contributors            |II    |N      |
+|12.0 Revision History   |II    |N      |13.0 Recommendations         |II    |N      |
+|14.0 Appendices         |II    |N      |                             |      |       |
+|Compliance to EEDI-220 Required                                                    |
+|DP Leadership Team:                                                                |
+|Approving CE:                         |Meng-Ling Hsiao 11/06/2013                  |
+|Approving FM:                         |Benjamin Lagrange 11/06/2013                |
+|Organizational GM:                    |Steven Hartman                              |
+|DP Author:                            |Bradford Foulkes 11/06/2013                 |
+|DP coordinator:                       |Bradford Foulkes  11/06/2013                |
+|DP Team Members:                      |John Korsedal                               |
+|                                                                                   |
+|Related Design Practices:             |SYSDP108 Failure Modes and Effects Analysis |
+
+
+|DP Applicability (Owning Organization  = X, Potential User = U)                    |
+|GE Business            |X    |GE BUSINESS          |X   |GE BUSINESS         |X    |
+|                       |OR   |                     |OR  |                    |OR   |
+|                       |U    |                     |U   |                    |U    |
+|AERO ENERGY PACKAGING  |U    |AERODYNAMICS         |U   |COMPONENT &         |U    |
+|                       |     |ENGINEERING          |    |DEVELOPMENT TESTING |     |
+|                       |     |                     |    |OPERATIONS          |     |
+|CONTROLS COE           |U    |EPE ENGINEERING      |U   |GAS TURBINE         |U    |
+|                       |     |                     |    |TECHNOLOGY          |     |
+|GASIFICATION & IGCC    |U    |JENBACHER            |U   |MATERIALS           |U    |
+|TECHNOLOGY             |     |                     |    |ENGINEERING         |     |
+|PLANT AND ACCESSORIES  |U    |PPSD (PPE)           |U   |LIFE CYCLE          |X    |
+|SYSTEM DESIGN          |     |                     |    |RELIABILITY         |     |
+|STEAM TURBINE &        |U    |RENEWABLES           |U   |THERMAL SYSTEMS     |U    |
+|GENERATOR ENGINEERING  |     |ENGINEERING          |    |                    |     |
+|REPAIR TECHNOLOGY      |U    |POWER ISLAND         |U   |                    |     |
+|                       |     |ENGINEERING          |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+
+
+|Tollgate Association                                                              |
+|           |Pre TG 3  |TG 3    |TG 4    |TG 5   |TG 6     |Post TG 6   |Other     |
+|           |X         |X       |X       |X      |X        |X           |X         |
+|Corresponding Formal Review            |Product Risk and Requirements Reviews  |
+|?Mechanical Shock (Operating and/or    |?Temperature Extremes                  |
+|Shipping)                              |?Temperature Cycling                   |
+|?Sinusoidal Vibration                  |?Thermal Shock                         |
+|?Random Vibration                      |?Relative Humidity                     |
+|?Temperature Extremes                  |?Vibration - Sine Sweep                |
+|?Temperature Cycling                   |?Random Vibration                      |
+|?Thermal Shock                         |?Mechanical Shock, Operating           |
+|?Pressure                              |?Mechanical Shock, Shipping            |
+|?Pressure Cycling                      |?Electromagnetic Compatibility         |
+|?Contaminants                          |?Electrostatic Discharge               |
+|?Corrosion                             |?AC High Potential                     |
+|?Flammability                          |?DC High Potential                     |
+|?Smoke Emission                        |?Transients                            |
+|                                       |?Reverse Voltage Protection            |
+|                                       |?Water Spray and Rain                  |
+|                                       |?Ice/Freezing Rain                     |
+|                                       |?Salt Fog                              |
+|                                       |?Contaminants                          |
+|                                       |?Sand and Dust                         |
+|                                       |?Sunlight                              |
+|                                       |?Altitude                              |
+
+
+             Table 5.1.1-1 Typical Environmental Test Stressors
+
+
+1 Highly Accelerated Life Test - HALT
+
+
+The purpose of HALT is to identify design weaknesses and manufacturing
+defects by applying increasing levels of the test loads (i.e. vibration,
+thermal, electrical, chemical) to the product in order to precipitate
+failures.  Once a failure is detected, a root cause analysis should be
+undertaken.  Engineering judgment is used to determine if the failure is
+plausible based on the expected field use conditions.  If plausible, a
+corrective action is applied to eliminate the failure mechanism, thereby
+improving the overall product reliability.  The product is then repaired
+and the test-to-failure process is restarted until no further plausible
+design improvements can be realized.
+
+
+HALT identifies upper and lower operating limits and upper and lower
+destructive limits of a product for each type of test loading.  Starting
+levels are generally based upon the component manufacturers published
+design data +/- 10%.  The operating and destructive Limits may be used to
+define future test load conditions (such as for HASS/HASA).
+
+
+Because the failures precipitated during the test(s) are of an overstress
+nature and are inherently independent of time, HALT does not provide life
+estimates.  To determine the product's useful life, an Accelerated Life
+Test (ALT) should be performed.
+
+
+The ability of HALT testing to initiate failures is directly related to the
+understanding or prediction of the drivers and stressors, and the test
+design to maximize testing value with regard to those drivers.  If a
+failure mode is temperature driven, but the only HALT stressor is
+vibration, the test will not be effective at identifying the failure mode.
+A failure mode driven by conditions observed in startup may not be
+identified if the testing is developed based on steady state conditions and
+stressors.
+
+
+For additional information regarding HALT for Electronics applications, see
+CTLDP206 (13).
+
+
+1 HALT Framework Determination
+
+
+A HALT test may address one stressor or several.  If more than one stressor
+will be evaluated in a single test, a Design of Experiments approach should
+be utilized.  Following are the steps for determination of the HALT test
+parameters for each test:
+
+       . Identify the type of stresses to apply based on the environmental
+         and/or application conditions (temperature, vibration, electrical
+         and mechanical stress, etc.) that may result in premature failure
+         due to exceeding the strength of the component.
+       . Define functional test to be completed at each stress step level;
+         Define/Design failure detection system to continuously monitor the
+         proper operation of the component/system during the HALT test.
+       . Determine the number of actuations/excitations of the component at
+         each stress step.  Numbers of actuations/excitations should be of
+         a sample size sufficient to assure repeatability of the results.
+       . Create the HALT step stress test framework by identifying -
+         o Stress starting levels based upon the component manufacturers
+           published design data.  As a guideline, for upper design limits
+           use the manufacturers upper design limit minus a 10% margin.
+           For lower limits, use the manufacturers lower design limit plus
+           a 10% margin.
+         o Step size interval based upon the resolution required and the
+           time available for testing.
+         o Step dwell time based upon the functional test definition and
+           time required for actuation/excitation and load stabilization.
+
+2 HALT Sequence
+
+
+The test stressors (environmental, electrical, mechanical and operational)
+are selected based upon technical risks identified by design analysis. The
+following are typical HALT tests for thermal and vibration loading.
+Additional details and explanations of each can be found in Appendix 14.1.
+
+    . Dry Run Test
+    . Cold Step Stress Test
+    . Hot Step Stress Test
+    . Vibration Step Stress Test
+    . Thermal Cycling Step Stress Test
+    . Combined Environment Step Stress Test
+
+The following steps are to be followed for each sample:
+
+    . Reduce chamber load to the predetermined starting condition (20oC
+      suggested, no vibration).  When the unit reaches stabilization, begin
+      exercising the unit.
+
+    . Step the chamber load in accordance with the predetermined step
+      interval; when the unit reaches stabilization begin exercising the
+      unit.
+
+    . Repeat load step and dwell until a failure is detected; record load
+      conditions and the failure mode.
+
+    . Step back to the previous load step to see if normal operation is
+      resumed.
+
+    . If the unit recovers, the operating limit has been determined.
+
+    . If it does not recover, the destructive limit has been determined
+      (there is no margin between the operating and destructive limits)
+
+    . Attempt to determine the destructive limits by continuing to step the
+      load by the previously determined step interval.
+
+    . Once the limits are reached, a root cause analysis is required to
+      determine the cause of the failure.
+
+    . If the root cause is determined to require corrective action, the
+      action should be developed and implemented before returning the unit
+      to test.
+
+    . The corrective action should be tested to and beyond the previous
+      operating and/or destructive limits to verify the effectiveness and
+      potential improvements.
+
+    . Based upon the test stress level reached, the test should be concluded
+      or continued to higher stress levels.
+
+
+2 Reliability Demonstration Test - RDT
+
+
+The purpose of the Reliability Demonstration Test (RDT) is to demonstrate
+the quantitative failure rate of a product.  This is accomplished by
+operational testing of a population of units for a period of time with a
+maximum allowable number of failures.  This can be used to demonstrate
+constant and non-constant failure rate distributions.  This test is similar
+to RGT, but does not introduce design changes for failures that may occur.
+This procedure is best applied before production release, but in many cases
+the test is run using fielded product as the test samples in order to
+minimize test cost.
+
+
+Operational data on the units to be evaluated is collected.  This includes
+all operating hours (optionally, starts and trips), all failures of the
+items under test, and any unique operating conditions that may have been
+encountered.  The parameters for the failure distribution of the part to be
+demonstrated are identified, and the confidence level (CL) is selected.
+The confidence level defines the probability of a set of test parts passing
+the test have a true reliability better than or equal to the predicted
+reliability.  The recommended confidence level is two-sided, ( 90%.
+ReliaSoft Weibull++( contains a simple computation tool to complete this
+analysis.
+
+
+The computed values for the parameters are then compared to the expected
+values to determine whether the target reliability was demonstrated or if
+follow-up corrective actions or additional data is required.
+
+
+For a complete Reliability Demonstration Test procedure see MIL-HDBK-781
+(10) or MIL-HDBK-338 (14).
+
+
+1 Approaches to Reliability Demonstration Testing
+
+
+There are six approaches to Demonstration Testing, summarized in Table
+5.2.1-1 and described below:
+
+
+                                    [pic]
+
+
+           Table 5.2.1-1 Applications of Different Methods of RDT
+
+    . Success Run Testing - In Success Run Testing, the test is run to
+      'success'.  Samples must be run at a specified load for a specified
+      amount of time in order to demonstrate reliability with the chosen
+      confidence.  Tools are available to determine the number of samples
+      and/or time required for the test to meet the demonstration.
+
+    . Chi-Square Based Field Test - The Chi-Square Based Field test utilizes
+      chi-square methodology to determine sample sizes based on test time,
+      confidence, failure rate to be demonstrated, and acceptable number of
+      failures.  A constant failure rate is assumed.  Unit time and sample
+      size are determined for the test.
+
+    . Weibull with Test Time Compression - When load/wear events do not
+      occur continuously, a test may be developed that exercises the load
+      condition almost continuously, thereby compressing the test time.
+      Multiple samples are tested at service level conditions.  The
+      suspensions and times to failure are converted to uncompressed
+      equivalent service times and reliability predictions are made based on
+      Weibull analysis.
+
+    . Weibull with Load Acceleration - When the life stress relationship for
+      a particular failure mechanism is very well understood, a test may be
+      developed which exercises this load or environmental parameter at an
+      overload condition.  Using the life stress relationship, the
+      suspensions and times to failure are converted to equivalent service
+      times and reliability predictions are made based on Weibull analysis.
+
+    . Probability Ratio Sequential Test (PRST) - The PRST develops a field
+      test for demonstrating failure rate or MTBF with confidence.  It
+      provides graphical representation of test status during test and
+      provides direction whether to stop the test (pass or fail) or continue
+      testing.  Nominal and confidence-based calculations can be made at any
+      point in time.  PRST is recommended for most "constant failure rate"
+      based field tests.
+
+    . Accelerated Life Testing (ALT) - Accelerated life testing utilizes
+      higher stress levels in order to predict product reliability based on
+      developed or established relationships.  Additional information is
+      provided in Section 5.2.2.
+
+
+2 Accelerated Life Test - ALT
+
+
+The purpose of an Accelerated Life Test (ALT) is often to determine the
+useful life of a product exposed to the intended application environment.
+The loading conditions (thermal cycling, vibration, humidity cycling/soak,
+electrical power cycling, etc.) are selected to accelerate the critical
+failure mechanisms identified.  Unlike HALT, where the failures are time-
+independent, the failures for ALT are time-dependent.  Life models are
+utilized to correlate the product test and application load conditions to
+the failure site(s) and local stress conditions based on test sample
+geometry, boundary conditions, and material properties.  These local stress
+conditions can then be related to damage based on the identified failure
+mechanisms and material properties.  The acceleration factor (AF) for each
+failure mechanism is determined from the ratio of the test-to-application
+life model results.  Utilizing the test failure results and the AF yields a
+life estimate for the application environment for each failure mechanism.
+
+
+In order for an ALT to be considered a demonstration test, the design must
+be stable over the duration of the test and the life - stress relationship
+must be known or be developed in order to convert the test results into a
+life prediction or confirmation of minimum product life expectancy.  If
+these conditions are not met, the ALT may be run as a Reliability Growth
+Test, rather than a Reliability Demonstration Test.
+
+
+The results obtained from the ALT are the ranked failure mechanisms,
+representative life model(s), failure mechanism specific AF(s), and
+estimated life statistical distribution(s) for each application stress.
+
+
+For demonstration purposes, ALT requires significantly more test time,
+samples, and runs than HALT and is therefore a more time- and cost-
+consuming method.  Both methods yield the operating limits and weakest
+links; however ALT may also provide information about the life expectation
+in field conditions.  This life information can be used to evaluate design
+changes, warranty issues, and life cycle costs.  This test technique is
+best applied before production release.
+
+
+ReliaSoft ALTA( may be used to facilitate test design and provide
+calculation and plotting capability for analyzing Accelerated Life Test
+results.  Many textbook references are available for Accelerated Life
+Testing (15, 16, 17).
+
+
+1 Life Models / ALTA (Accelerated Life Test Analysis)
+
+
+In order to correlate test results to an application life prediction, a
+relationship between the test and application time and stresses must be
+utilized.  If this correlation isn't known, it must be developed as part of
+the testing.  Reliasoft ALTA facilitates the prediction of product
+reliability through development of a life stress model that transforms test
+data under accelerated conditions to an equivalent life distribution under
+normal usage conditions (Figure 5.2.2.1-1).
+
+
+                                    [pic]
+
+               Figure 5.2.2.1-1 Accelerated Life Test Analysis
+
+
+Life stress models include:
+
+
+The Arrhenius Reaction Rate Model is derived from the Arrhenius reaction
+rate equation and is the most common model for constant temperature burn-
+in.  The magnitude of the temperature is expected to have a direct affect
+on the speed of defect precipitation and yields a result called the
+acceleration factor.
+
+
+The Inverse Power Law is commonly used for non-thermal accelerated
+stresses.
+
+
+The Eyring Relationship is similar to the Arrhenius relationship and was
+formulated from quantum mechanics principles.  It is most often used when
+thermal stress (temperature) is the acceleration variable.  It is also
+often used for stress variables other than temperature, such as humidity.
+
+
+The Generalized Eyring Relationship is used when temperature and a second
+non-thermal stress (e.g. voltage) are the accelerated stresses of a test
+and their interaction is also of interest.  The Temperature-Humidity  model
+is derived from the generalized Eyring Equations.
+
+
+General Log-Linear Model is used when more than two accelerated stresses
+are considered - when a test involves multiple accelerating stresses or
+requires the inclusion of an engineering variable.
+
+
+The Proportional Hazards Model is used when more than two accelerated
+stresses are involved and is used to to estimate the effects of different
+covariates influencing the times-to-failure of a system.
+
+
+The Cumulative Damage Model uses a time-varying stress application to
+assure failures quickly.  The step-stress model and the related ramp-stress
+model are typical cases.
+
+
+Life models are created to relate the test loads to the application load
+profiles in order to produce a useful life estimate.  The model is used to
+determine the acceleration factor, defined as the ratio of the test time or
+cycles to the equivalent application load profiles for a particular load
+condition and failure mechanism.  The model should be based on the physics
+of the critical failure mechanisms identified, and include parameter
+variables for geometry, material, and loads.  This enables the user to
+predict a life correlation for changes in design and load. The inputs
+needed to support the modeling and test development include, but are not
+limited to:
+
+    . Material properties
+    . Device Under Test (DUT) geometry
+    . Application environment loads and profile
+    . Specified Life Requirement
+
+2 ALT Execution
+
+
+Understanding of the application failure mechanisms is critical to the
+success of an ALT; the failure introduced by the testing must be
+representative of failures that will be observed in the field.  In order to
+avoid introducing over-stress failures, the limits for the test must be set
+carefully to accelerate the appropriate failure mechanisms.  In many cases,
+the ALT parameters may be within the specification limits.  However, if the
+failure mechanisms are well understood and the proposed test limits are
+known to induce representative failures, test limits may be outside of
+specification limits.
+
+
+Conduct the accelerated life test under the critical load conditions
+defined in the model.  The first test should be conducted at the highest
+load conditions.  Subsequent tests may be performed at reduced load
+conditions to validate the model(s). The number of tests should be defined
+by the uncertainty of the acceleration factor transfer function and
+magnitude of extrapolation to the application environment operating
+conditions.  All failures and performance degradation should be analyzed
+for root cause and failure mechanism.  The resulting test failure
+distributions are used to calibrate the life model(s) for each failure
+mechanism.  The number of samples tested should be selected based upon DUT
+cost, test time, equipment limitations, and statistical distribution
+confidence requirements.  The time to failure data should be grouped by
+individual failure mechanisms.
+
+
+3 Test Analysis
+
+
+Verify that the failure mechanism(s) observed are captured by the life
+model(s); if unexpected failure mechanisms are present, expert judgment is
+required to determine if these failure mechanisms are valid for the
+application environment.  If deemed viable, the life model(s) should be
+updated to account for these additional failure mechanism(s).
+
+
+Utilizing the test failure distribution and corresponding acceleration
+factors for each failure mechanism, compute the predicted life using the
+life model(s). Figure 5.2.2.3-1 illustrates this process for a single
+failure mechanism.
+
+                                    [pic]
+
+
+      Figure 5.2.2.3-1  Application Environment Life Estimate Based On
+  Experimentally Calibrated Model Acceleration Factors For A Single Failure
+                                 Mechanism.
+
+
+When analyzing multiple failure mechanisms, it is important to remember
+that the failures that occur first or most frequently in the test
+environment may not be first to fail in the field - the acceleration
+factors for each failure mechanism must be considered in life predictions.
+If the acceleration factors are not well understood, the test should be
+conducted at multiple load points to improve confidence in the life model.
+In the example illustrated in Figure 5.2.2.3-2, two failure mechanisms are
+shown which "crossover", demonstrating the importance of understanding the
+acceleration factors for the individual failure mechanisms.
+
+
+A tool such as ALTA( from ReliaSoft may be used to perform this life
+prediction.  The selection of the load-to-time model should be based on the
+models for each failure mechanism.
+
+                                    [pic]
+
+
+ Figure 5.2.2.3-2 Shifting of Critical Failure Mechanisms (FM) Between Test
+               and Application Environment Loading Conditions.
+
+
+3 Production Reliability Acceptance Testing - PRAT
+
+
+Reliability testing provides a great deal of information regarding the
+failure modes of a product.  The probability of many of these failure modes
+may increase due to materials or equipment variation in the manufacturing
+process.  In order to monitor and minimize the likelihood of these
+variations impacting the field reliability performance of the product,
+Production Reliability Acceptance Testing may be utilized.  Test limits may
+be representative of application conditions, known as Environmental Stress
+Screening, or accelerated.  Highly Accelerated Stress Screens (HASS) and
+Highly Accelerated Stress Audits (HASA) apply known stressors at
+accelerated levels in order to induce infant mortality failures and gain
+confidence in the quality of the product prior to shipment to the customer.
+ The test conditions are usually based on data from the HALT test
+(operating and destructive limits).  The stressors may be environmental,
+electrical, or mechanical, and are applied at levels which will precipitate
+failures in weak product without significantly impacting life of the
+products to be shipped.  The screening test is applied to 100% of
+production product, while the audit test is performed on a sample basis.
+With the application of failure detection, root cause analysis, and
+corrective action, the product reliability is maintained by elimination of
+new failure modes as a result of supplier component quality problems,
+assembly process and tooling defects, and material quality issues.  It is
+important to note that HASS/HASA will not generally detect wear-out
+mechanisms.  The design engineer develops the overall HASS/HASA test plan
+and conditions for implementation by the manufacturer.  PRAT fall-out
+should be reported to the Supplier Quality Engineer and/or responsible
+Engineering organization and reviewed at regular interviews for indicators
+of a shift in production or supplier quality concerns.
+
+
+
+4 Design Output
+
+
+The output of the Reliability Testing process is ongoing improvement or
+validation of product reliability.  The Reliability Test Plan, status, and
+results are reviewed as part of the appropriate Technical Reviews.  The
+test plan may be reviewed as early as the Product Requirements or
+Conceptual Design Review, and are included in later reviews as appropriate
+based on new information or relevant changes.  Data obtained from
+reliability testing should also be utilized to update the product or system
+FMEA in order to allow accurate risk assessments as the project progresses.
+ Test procedures, parameters, test reports, and data shall be stored in
+accordance with EEDP 4.2.4.2 (18).
+
+
+1 The Reliability Test Plan
+
+
+As part of the Design for Reliability Plan, a plan should be identified for
+the required reliability testing based on project needs and risk.  The
+testing plan should be identified early in a development effort, and be
+updated regularly based on additional design information, field failure
+data, and the FMEA.  Planning should include resources for prediction and
+data analysis, as well as the actual testing.  It is not necessary for each
+project to complete each type of reliability test - the benefits of the
+particular test should be weighed against the program requirements, test
+limitations, and cost.  In addition to the technical reliability risk, it
+is important to consider the projected volume of the product when
+evaluating the project risk and developing the final testing plan.
+
+
+The Reliability Test Plan should take into consideration the appropriate
+level for testing to be completed - some component level confidence should
+be obtained prior to initiation of subsystem or system level testing
+whenever possible, but some component tests may not be necessary (based on
+risk) if a system level test achieves the same purpose.  An overall
+understanding of the Reliability Test Plan for the S/S/C will allow better
+trade-offs of development resources.  The test plan should be provided to
+the Chief Consulting Engineer for review and approval as part of the
+overall DFR Plan.  This test plan should include details on the test
+parameters, schedule, and cost estimates.  The test plan should include a
+description of the sample sizes and design levels, timing, and procedures
+and control parameters for each test.
+
+Reliability test requirements for purchased items should be identified in
+the functional specification as part of Supplier DFR (19).
+
+High-level guidance regarding test planning and execution can be found in
+GEEQMS 7.3.6, Design and Development Validation (20).  Additional detail is
+provided in EEDI-320, Test and Learn Process for Design Validation (21).
+
+
+2 Test Procedure Documentation
+
+
+After approval of the test plan, detailed test procedures should be
+developed.  Each test procedure should contain the following:
+
+      . List of required equipment and personnel to operate and monitor the
+        device under test (DUT) and generate test conditions.
+
+      . Detailed description of the DUT design.
+
+      . Detailed description of the required test set-up, including all
+        instrumentation.
+
+         o Photographs and/or sketches of test units, equipment, and
+           configurations.
+         o Equipment required
+      . Detailed description of boundary conditions and fixturing.
+
+      . Detailed description of data collection and DUT monitoring - data
+        and frequency
+
+      . DUT pre-test checks that need to be performed.
+
+      . DUT inspection requirements.
+
+      . Detailed steps to be performed during test execution.
+
+      . Test apparatus operation procedure.
+
+      . Test loads and profiles.
+
+      . Definition of failure for the DUT.
+
+      . Identification of failure modes under test.
+
+      . Forms or other material required for documenting the test results
+        during test execution.
+
+      . Scheduled duration.
+
+      . Data analysis required
+
+
+If an outside test company is used, the responsible engineer should work
+closely with them in developing the test procedure.
+
+
+3 Test Reporting
+
+
+General test reporting is discussed in EEDI-320, Test and Learn Process for
+Design Validation.  In general, the type of information relevant for
+reliability testing is consistent with other types of testing.  However,
+some additional information may be needed depending on the type and purpose
+of the reliability test.
+
+
+1 Growth and Demonstration Test Reporting
+
+
+Upon completion of each test, the analysis should be completed and the
+report finalized.  This report shall be stored in accordance with EEDP
+4.2.4.2.  The applicable FMEA(s) should be updated as needed. Details of
+the results should also be recorded in the appropriate scorecard(s) and/or
+checklist(s) as needed.
+
+
+In addition to standard validation test report information, test reports
+for Reliability Growth and Demonstration testing should contain the
+following:
+
+    . Reference to the test procedure used.
+    . Any anomalies observed during the test.
+    . Documentation of any changes made to the referenced test procedure.
+    . Detailed documentation of the test units, operating conditions, and
+      operating time.
+    . Test prediction and comparison to test results
+    . Documentation of the test results may include the following (depending
+      on the type and purpose of the test):
+         o Final correlation models and life predictions. (Demonstration)
+         o Operating limits. (HALT)
+         o List of prioritized failure mechanisms. (ALT)
+         o Failure analysis and corrective actions taken. (Growth)
+         o Detailed descriptions of any failures or non-compliances.
+           (Growth)
+    . List of risks identified.
+         o May include non-critical failures that were observed, changes
+           made to test conditions, additional observations of DUT or
+           associated equipment that could be of concern, test deficiencies
+           observed, etc.
+    . Recommendations
+         o May include recommended actions to reduce observed risks,
+           recommended design changes to eliminate failures observed,
+           additional testing requirements, additional vendor qualification
+           requirements, etc.
+
+2 PRAT Outputs
+
+
+Test analysis for PRAT testing should be completed on an ongoing basis.
+Trend charts may be used to identify test performance as an indication of
+overall production acceptability.  Data reporting should be agreed as part
+of the testing plan.  This data shall be stored in accordance with EEDP
+4.2.4.2.
+
+
+Test documentation should contain the following:
+
+    . Reference to the test procedure used
+    . Detailed documentation of the test set-up including:
+         o Photographs and/or sketches of test units, equipment, and
+           configurations.
+         o Detailed equipment information:
+               . Model Numbers.
+               . Serial Numbers.
+               . Calibration Dates.
+    . Sampling information
+         o Percentage and frequency, criteria
+         o Relevant lot/shift/line identification (information necessary to
+           trace the source of a problem)
+         o Part numbers of tested components
+    . Trending data
+    . Resolution of causes identified for any failures or change in fall-out
+      rates
+
+Design Verification, Validation and Risk Assessment
+
+
+Reliability testing is the validation of product reliability that occurs
+throughout the design process, as well as once the product has reached the
+field.   With all testing, discrepancies between the test results and field
+observations are possible, and are often due to incorrect assumptions or
+uncontrolled noise factors.
+
+
+To obtain the maximum benefit from reliability testing over time, the test
+results should be compared to the field observations on an ongoing basis.
+When the field performance varies significantly from the expected results,
+the difference should be investigated to determine whether the product or
+the application has diverged from the tested system.  Noise factors that
+are found to cause differences in reliability performance should be
+incorporated into future testing to allow better understanding of product
+reliability during development.
+
+Design Practice Checklist
+
+
+The checklist below should be included in reviews of the DFR program,
+including Technical Reviews (as applicable).
+
+|DP Number:                                |RELDP104                    |
+|Design Review Title:                                                    |
+|Design Review Number:                     |Rxxxxxx                     |
+|Completed by:                                                           |
+
+
+|No.|Question                |DP        |Applicabi|Comply?     |Explain   |
+|   |All questions must be   |Paragraph |lity     |Put an X in |(if no or |
+|   |written so that the     |Reference |C = CDR  |the         |NA)       |
+|   |correct answer is Yes.  |          |P = PDR  |appropriate |          |
+|   |                        |          |D = DDR  |box         |          |
+|   |                        |          |V = DVR  |            |          |
+|   |                        |          |If other,|            |          |
+|   |                        |          |list     |            |          |
+|   |                        |          |review   |            |          |
+|   |                        |          |type     |            |          |
+|   |                        |          |         |Yes|No |NA |          |
+|1  |Are objectives of any   |3         |C, P, D  |   |   |   |          |
+|   |reliability testing     |          |         |   |   |   |          |
+|   |clearly identified?     |          |         |   |   |   |          |
+|2  |For the identified RAM  |3, 6.1    |C, P, D  |   |   |   |          |
+|   |risks, will the proposed|          |         |   |   |   |          |
+|   |test plan meet these    |          |         |   |   |   |          |
+|   |objectives?             |          |         |   |   |   |          |
+|3  |Was a cost/benefit      |5.1, 6.1, |C, P, D  |   |   |   |          |
+|   |analysis used to        |6.2       |         |   |   |   |          |
+|   |generate the testing    |          |         |   |   |   |          |
+|   |plan?                   |          |         |   |   |   |          |
+|4  |Are all necessary inputs|4         |C, P, D  |   |   |   |          |
+|   |for the test planning   |          |         |   |   |   |          |
+|   |available (dependent on |          |         |   |   |   |          |
+|   |test type/purpose)?     |          |         |   |   |   |          |
+|5  |For Reliability Growth  |5.1       |All      |   |   |   |          |
+|   |Testing ONLY:  Has the  |          |         |   |   |   |          |
+|   |method for testing,     |          |         |   |   |   |          |
+|   |analyzing, and fixing   |          |         |   |   |   |          |
+|   |issues been identified? |          |         |   |   |   |          |
+|6  |For HALT ONLY:  Have    |5.1.2     |All      |   |   |   |          |
+|   |critical aging and      |          |         |   |   |   |          |
+|   |stress factors been     |          |         |   |   |   |          |
+|   |identified from the     |          |         |   |   |   |          |
+|   |various operating       |          |         |   |   |   |          |
+|   |conditions to include   |          |         |   |   |   |          |
+|   |cycle and operating     |          |         |   |   |   |          |
+|   |time-based failure modes|          |         |   |   |   |          |
+|   |as appropriate?         |          |         |   |   |   |          |
+|7  |For Reliability         |5.2       |All      |   |   |   |          |
+|   |Demonstration Testing   |          |         |   |   |   |          |
+|   |ONLY:   Have confidence |          |         |   |   |   |          |
+|   |levels and methods to   |          |         |   |   |   |          |
+|   |achieve them been       |          |         |   |   |   |          |
+|   |identified?             |          |         |   |   |   |          |
+|8  |For ALT ONLY (as RDT):  |5.2.2     |All      |   |   |   |          |
+|   |Is the life-stress      |          |         |   |   |   |          |
+|   |relationship quantified |          |         |   |   |   |          |
+|   |for demonstration       |          |         |   |   |   |          |
+|   |purposes?               |          |         |   |   |   |          |
+|9  |For Product Reliability |5.3       |D, V     |   |   |   |          |
+|   |Acceptance Testing      |          |         |   |   |   |          |
+|   |ONLY:  Has an acceptable|          |         |   |   |   |          |
+|   |degradation level been  |          |         |   |   |   |          |
+|   |determined, and does the|          |         |   |   |   |          |
+|   |test design prevent     |          |         |   |   |   |          |
+|   |excessive degradation?  |          |         |   |   |   |          |
+|10 |For HASS/HASA ONLY:     |5.3       |D, V     |   |   |   |          |
+|   |Are the operating limits|          |         |   |   |   |          |
+|   |known, and are test     |          |         |   |   |   |          |
+|   |limits acceptable based |          |         |   |   |   |          |
+|   |on these limits?        |          |         |   |   |   |          |
+|11 |Has the test plan been  |6.1       |C, P, D  |   |   |   |          |
+|   |reviewed and agreed by  |          |         |   |   |   |          |
+|   |program management, the |          |         |   |   |   |          |
+|   |design team, and the    |          |         |   |   |   |          |
+|   |CCE?                    |          |         |   |   |   |          |
+|12 |Have the outputs and    |6.3       |All      |   |   |   |          |
+|   |reporting plan been     |          |         |   |   |   |          |
+|   |agreed (appropriate to  |          |         |   |   |   |          |
+|   |the type of testing)?   |          |         |   |   |   |          |
+
+Experiences and Lessons Learned
+
+
+
+
+
+Lessons learned will be added in a later revision.
+
+References
+
+
+   1. EEDI-180    Design For Reliability Instructions
+
+
+   2. SYSDP-108   Failure Modes and Effects Analysis Guidelines
+
+
+   3. RELDP-004   Product Reliability Growth Models and Corrective Actions
+      Effectiveness
+
+
+   4. IEC 60068-1 & 2  Environmental Testing
+
+
+   5. MIL-STD-810F     DOD Test Method Standard for Environmental
+      Engineering Considerations and Laboratory Tests
+
+   6. IEC 61000-6-5    Electromagnetic Compatibility (EMC); Generic
+      Standards - Immunity for power station and substation environments
+
+   7. IEC 61000-4-1    Electromagnetic Compatibility (EMC); Testing and
+      measurement techniques overview
+
+
+   8. MIL-STD-1635     Original Draft Issued Feb 3th 1978; Reliability
+      Growth Testing
+
+
+   9. MIL-HDBK-189     Original Draft Issued Feb 13th 1981; Reliability
+      Growth Management
+
+
+  10. MIL-HDBK-781A    Handbook for Reliability Test Methods, Plans, and
+      Environments for Engineering, Development, Qualification and
+      Production
+
+
+  11. MIL-HDBK-344A    Environmental Stress Screening of Electronic
+      Equipment
+
+
+  12. AECTP 100 - 500  Allied Environmental Conditions and Test Publication
+
+
+  13. CTLDP-206   HALT for Electronic Assemblies
+
+
+  14. MIL-HDBK-338     Electronic Reliability Design Handbook
+
+
+  15.  Accelerated Testing, Wayne Nelson, Wiley, 2004.  ISBN-10: 0471697362
+
+
+  16. Meeker, W. Q., and Hahn, G. J. (1985) How to Plan Accelerated Life
+      Tests: Some Practical Guidelines, Volume 10 of the ASQ Basic
+      References in Quality Control: Statistics Techniques.  Available from
+      the American Society for Quality, 310 W. Wisconsin Ave., Milwaukee, WI
+      53203.
+
+
+  17. Accelerated Life Testing, Chapters 18 through 21 of Statistical
+      Methods for Reliability Data, William Q. Meeker and Luis A. Escobar,
+      Wiley, 1998.  ISBN-10: 0471143286
+
+
+  18. EEDP 4.2.4.2     Design Record Control
+
+
+  19. GE Energy Drawing 385A4295 Supplier Design For Reliability Procedure
+
+
+  20. GEEQMS 7.3.6     Design and Development Validation
+
+
+  21. EEDI-320    Test and Learn Process for Design Validation
+
+
+Websites:
+
+
+   A. Reliasoft Tools
+      http://supportcentral.ge.com/products/sup_products.asp?prod_id=70197
+
+
+   B. Reliability Practitioner Program
+      http://supportcentral.ge.com/products/sup_products.asp?prod_id=83986
+
+Contributors
+
+
+
+
+|Contributor        |Organization       |Contribution                          |
+|Valerie Booden     |GE Energy, EED     |Co-Author                             |
+|                   |Quality / CEO      |                                      |
+|Ron Wiederhold     |GE Energy, EED CEO |Approver                              |
+|                   |/ Systems          |                                      |
+|                   |Reliability        |                                      |
+|Felix Harjanto     |GE Energy - Wind   |Team Member, Reliability Growth       |
+|Bill Wunderlin     |GE Energy - Wind   |Reviewer                              |
+|Wenzhen Yan        |GE Energy, EED CEO |Reviewer                              |
+|                   |/ Systems          |                                      |
+|                   |Reliability        |                                      |
+|Pablo Acevedo      |GE Energy, EED CEO |Reviewer                              |
+|                   |/ Systems          |                                      |
+|                   |Reliability        |                                      |
+|Scott Sealing      |GE Energy, EED CEO |Reviewer                              |
+|                   |/ Systems          |                                      |
+|                   |Reliability        |                                      |
+|Tim Collins        |GE Energy, EED CEO |Reviewer                              |
+|Meng-Ling Hsiao    |GE Energy, EED CEO |Approver                              |
+|Brad Foulkes       |Thermal Life Cycle |Rev 1 Author                          |
+|                   |Reliability        |                                      |
+|John Korsedal      |Thermal Life Cycle |Rev 1 Team                            |
+|                   |Reliability        |                                      |
+|Meng-Ling Hsiao    |GE P&W CEO         |Rev 1 Approver                        |
+
+
+
+
+
+
+Revision History
+
+
+1 Revision History for Template and Content Guide
+
+|Revisio|Date    |Author / Owner /|Trigger         |Sections Changed          |
+|n      |        |Leader          |                |                          |
+|                                                                             |
+|1                                                                            |
+|2                                                                            |
+|3                                                                            |
+|4                                                                            |
+|5                                                                            |
+|6                                                                            |
+
+
+
+
+
+
+
+Recommendations
+
+
+As internal expertise is expanded and additional information becomes
+available, future revisions of this DP should include the following:
+
+
+    . Discussion of analysis considerations and techniques.
+
+
+    . Further development of the "practices" for various types of
+      applications.
+
+
+    . Additional detail regarding the various approaches to Reliability
+      Demonstration Testing.
+
+
+    . Inclusion of lessons learned.
+
+
+
+
+
+
+Appendices
+
+
+1 HALT Test Profile Examples
+
+
+1 Dry Run Test
+
+
+Perform the following steps as a guide just prior to starting the HALT
+test.
+
+    . Set up the functional test outside the chamber and complete at least
+      one run through the Test Procedure
+
+    . Correct any problems
+
+    . Generate thermal mapping for DUT
+
+    . Identify hot spots and measure temperature rises
+
+    . Select thermocouple locations to be logged during HALT
+
+    . Set up test inside the chamber
+
+    . Perform functional testing of the unit to ensure proper operation
+
+    . Conduct vibration transmissibility tests to characterize applied
+      vibration levels during the test
+
+
+2 Cold Step Stress Test
+
+
+An example of the loading profile and events are shown in Figure 14.1.2-1.
+
+    . Starting temperature and step intervals should be determined for the
+      test based on application requirements and test design considerations.
+
+    . Defines the Lower Destructive Limit (LDL).
+
+    .  Defines the Lower Operating Limit (LOL).
+
+                                    [pic]
+
+
+               Figure 14.1.2-1 Example Cold Step Test Profile.
+
+
+
+
+3 Hot Step Stress Test
+
+
+An example of the loading profile and events are shown in Figure 14.1.3-1.
+
+    . Starting temperature and step intervals should be determined for the
+      test based on application requirements and test design considerations.
+
+
+
+    . Defines the Upper Destructive Limit (UDL).
+
+    .  Defines the Upper Operating Limit (UOL).
+
+
+
+                                    [pic]
+
+
+               Figure 14.1.3-1 Example Hot Step Test Profile.
+
+
+
+
+4 Vibration Step Stress Test
+
+
+An example of the loading profile and events are shown in Figure 14.1.4-1.
+ This test is typically performed at room temperature.
+
+    . Starting vibration level and step intervals should be determined for
+      the test based on application requirements and test design
+      considerations.
+
+    . Defines the Upper Destructive Limit (UDL).
+
+    .  Defines the Upper Operating Limit (UOL).
+
+                                    [pic]
+
+
+             Figure 14.1.4-1 Example Vibration Step Test Profile
+
+
+
+
+5 Thermal Cycling Step Stress Test
+
+
+The following steps should be applied when performing the thermal cycling
+step stress test.  An example of the loading profile and events are shown
+in Figure 14.1.5-1.
+
+    . Ramp temperature between the upper and lower operating limits as
+      quickly as possible, but satisfying the HALT test design criteria.
+
+    . Dwell at each level long enough to complete the functional test after
+      reaching equilibrium.
+
+    . Repeat until a failure is detected.
+
+    . Record cycles to failure and describe the failure mode.
+
+    . Once a failure is precipitated a root cause analysis is required to
+      determine the cause of the failure.
+
+    . If the root cause is determined to require corrective action then one
+      should be developed and implemented.
+
+    . The corrective action should be tested to verify its effectiveness.
+
+    . Based upon the number of cycles reached the test should be concluded
+      or continued (25 cycles typically).
+
+    . Repeat for predetermined number of samples.
+
+                                    [pic]
+
+
+          Figure 14.1.5-1 Example Thermal Cycling Step Test Profile
+
+
+
+
+6 Combined Environment Step Stress Test
+
+
+The following steps should be applied when performing the combined
+environment step stress test.  An example of the loading profile and events
+are shown in Figure 14.1.6-1.
+
+    . Step vibration levels while cycling temperature once within the
+      operating limits.
+
+    . Return test articles to room temperature.
+
+    . Inspect units for manufacturing and design failures and identify any
+      failure modes.
+
+    . Continue increasing vibration level while thermal cycling.
+
+    . Repeat this cycle until a failure is detected; record cycle,
+      temperature, and vibration levels.
+
+    . Describe the failure mode.
+
+    . Once a failure is precipitated a root cause analysis is required to
+      determine the cause of the failure.
+
+    . If the root cause is determined to require corrective action then one
+      should be developed and implemented.
+
+    . The corrective action should be tested to verify its effectiveness.
+
+    . Based upon the number of cycles reached the test should be concluded
+      or continued.
+
+                                    [pic]
+
+
+          Figure 14.1.6-1 Example Combined Environment Test Profile
+
+
+[pic]
+

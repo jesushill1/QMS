@@ -1,0 +1,3543 @@
+
+===== PAGE 1 =====
+GE ENERGY       DESIGN PRACTICE 
+ 
+g 
+ 
+ 
+CTLDP 002 
+   
+Controls Software Development Process 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+gGEE 
+Engineering 
+ 
+===== PAGE 2 =====
+Controls Software Development Process Attributes 
+Attributes  
+DP TITLE: CONTROLS SOFTWARE DEVELOPMENT PROCESS 
+DP NUMBER: CTLDP 002 
+PLANNED/ISSUED DATE: 10/02/2006  
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: JOSEPH LAW 
+APPROVING FM:  ERIC BUTTERFIELD 
+CURRENT ORGANIZATIONAL GM:  JAMES MAUGHAN 
+DP AUTHOR:  ROBERT ARNOLD 
+DP TEAM MEMBERS:  
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY U OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ OIL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ OIL & GAS CONMEC  AERO ENERGY PACKAGING U 
+GASIFICATION & IGCC 
+TECHNOLOGY 
+U EPE ENGINEERING U JENBACHER  
+MATERIALS ENGINEERING    WIND ENERGY U 
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+ii
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 3 =====
+Controls Software Development Process Attributes 
+ U ENERGY SERVICES - ES 
+HARDWARE 
+U OTHER  
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+   X  X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+  X X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+ Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+iii
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 4 =====
+Controls Software Development Process Contents 
+Table of Contents 
+Attributes Error! Bookmark not defined. 
+List of Figures v 
+List of Tables v 
+List of Equations v 
+1. Scope 1-1 
+2. Design Concept 2-1 
+3. Design Requirements and Criteria 3-1 
+3.1 Design Constraints 3-2 
+3.2 References to Applicable Codes & Standards 3-2 
+4. Design Input 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 Conceptual Design  Initial Definition of the Controls Strategy 5-1 
+5.2 Preliminary Design - Completion of the Controls Strategy Plan 5-5 
+5.3 Detailed Design - Execution of the Controls Strategy 5-7 
+5.4 Design Validation  Confirmation of the Controls Solution 5-10 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+14.2 Example Schedules 14-3 
+14.2.1 Minimum Schedule Content Example 14-3 
+14.2.2 High Level Milestone Summary 14-4 
+14.2.3 Detailed Schedule Components and Milestone Summary 14-5 
+14.3 Example Mission Fit 14-6 
+14.4 Functional Block Diagrams 14-9 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+iv
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 5 =====
+Controls Software Development Process Contents 
+List of Figures 
+Figure 1.1 - Controls Software Development Process Overview 1-2 
+Figure 1.2 - Controls Software Development Process Overview  eNPP Tollgate 
+Representation 1-3 
+Figure 4.1  Leveraged Code and Software Handoff 4-2 
+Figure 5.1.1  Conceptual Design Phase 5-2 
+Figure 5.2.1  Preliminary Design Phase 5-6 
+Figure 5.3.1  Detailed Design Phase 5-9 
+Figure 5.4.1 Design Validation Phase through NPI TG 6 Activities, Simulation Validation 5-11 
+Figure 5.4.2  Design Validation Phase Post NPI TG 6 Activities, Field Validation 5-13 
+Figure 6.1 - Control Software Development Process Deliverables 6-6 
+Figure 9.1 - Controls Application Code Lessons Learned Process 9-2 
+Figure 14.1 Conceptual Block Diagram  Software Structure (Control Option/Applications 
+Narrative) 14-9 
+Figure 14.2 - Conceptual Block Diagram  Software Structure (MKVI Example of 
+Module/Task Definition) 14-10 
+Figure 14.3 - Preliminary Block Diagram  Discrete Logic Sequence Example 14-11 
+Figure 14.4  Detailed Design Software Structure (MKVI Example of Module/Task 
+Definition) 14-12 
+Figure 14.5 - Detailed Block Diagram  Discrete Logic Sequence Example 14-13 
+Figure 14.6- Detailed Block Diagram  Analog Control Loop Example 14-14 
+ 
+List of Tables 
+Table 6.1  Control Software Design Review Deliverables 6-1 
+Table 6.2  Control Software Development Process Deliverables 6-7 
+ 
+List of Equations 
+Error! No table of figures entries found. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+v
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 6 =====
+Controls Software Development Process Scope 
+1. Scope 
+This Design Practice (DP) describes the process utilized to develop controls application code (software) 
+in GE Energy.  It supp lements the applicable Energy Quality Manuals with more detailed information 
+specific to Controls Engineering.  The process defined in  this DP establishes th e minimu m set of 
+process steps, tools an d deliverables expected  for any Ne w Product I ntroduction (NPI), Requisition or 
+other effort that results in developing a revision to existing or entirely n ew set of c ontrols application 
+code.  The scale of effort (per program) will drive the Control Engineer to evaluate structure and level of 
+detail within  the design  practice st eps to build  and communicate a d efensible co ntrols strate gy.  A 
+defensible controls strategy based on an under standing of the system operational targets, boundaries 
+and failure modes is re quired prior  to the tran slation of t he requirements to softw are.  This d esign 
+practice provides the structure to build and communicate the control strategy from concept through field 
+validation.  
+This DP pro vides the highest level of direction towards the developme nt of controls applicatio n code.  
+The majority of controls software developmen t will follow hardware changes.  I n those cases it is 
+important to coordinate  the design  development with the b roader engineering tea m assigned  to the 
+program.  Controls platf orm hardware development (i.e. Turbine Controller hardware, DCS, PLCs etc.)  
+is not includ ed in the scope of this DP.  Key in terfaces for the Controls Engineer will exist with the  
+Control Platform group in Salem, component design groups such  a s combustion, rotor, b uckets, 
+condenser, HRSG/boiler and the Plant & Accessory Systems Engineering (PASE) team.  Knowledge of 
+the component design processes such as what is defined in ACCDP00 1, Accessory Systems Design 
+and Develop ment Proc esses, is required to leverage the hardware design de velopment tools, 
+documentation.    Similar guidance may exist fo r other component design groups and will be n oted in 
+the reference section of this document as they are identified.  Control engineers should gain proficiency 
+in using tools such as eDP, eDRB and other web-based portals to locate and access the references 
+available.  Software-only development tasks ma y be solely dependent on the contr ol engineering team 
+for input and definition.  This DP provides the direction for the software development effort regardless of 
+the source of inputs.  
+The development process within this document is dependent on, and coordinates information through 
+the NPI process with ot her Control & Power El ectronics CoE DPs in the sy stem.  Ty pical interaction 
+exists between this DP and other broad application DPs such as: 
+• CTLDP003  Control Application Software Coding  
+• CTLDP004  Turbine Control Software Validation 
+• CTLDP014  Signal Naming Convention 
+• CTLDP016  Control Requirements Process 
+This process is structur ed around t he creation or modification of a Con trols Design Standard.  This is 
+the primary means of  controls do cumentation th rough th e use of various design inputs, including:  
+Product Specificat ions, Design Memos, Systems/Control Requiremen ts, System Design Standards,  
+Top Level Summary Diagrams, Pegasus, and/ or Design P ractices.  T he list of inputs to the  controls 
+design will vary depen dent on the components/system that is to be controlled.  What is important to 
+note, is that the Controls Design St andard (CDS) provides the narrative that acco mpanies the controls 
+application code to communicate the design implementation.  The CDS is the record of how t he design 
+is to be carried out in future requisitions and leverage scenarios of t he control software produced 
+through the software d evelopment effort.  All  other documentation created throughout the design  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+1-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 7 =====
+Controls Software Development Process Scope 
+process shall be documented in an e-Design Record Book (eDRB) entry.  The  relationships bet ween 
+these information sources can be seen in Figures 1.1 and 1.2. 
+Figure 1.1 - Controls Software Development Process Overview 
+Product 
+Specification
+(Draft through 
+Completion)
+DM Part I Entries DM Part II Entries
+eDP Roadmaps  
+Design Practices
+Existing Controls 
+Design Standards
+Controls 
+Requirements 
+Specification 
+(CTLDP016)
+Controls Software 
+Development 
+Process 
+(CTLDP002)
+Requirements defined 
+during development 
+process reflected in 
+updates to 
+Controls Requirements 
+Specification (CRS)
+Controls input 
+requests may 
+influence the content 
+of Domain Team DM 
+entries
+Lessons Learned 
+reflected in new or 
+updated Design 
+Practices
+Internal Controls Communication 
+(Below the Dotted Blue Line of Figure 6.1)
+$ Design Reviews (PG-120) 
+$ Functional Block Diagrams
+$ Mission Fit
+$ FMEA
+$ Test Plans & Results
+$ Simulation & Model Requirements
+$ uOSM Plan
+$ Lessons Learned
+OTR End Products
+(Above the Dotted Blue Line of Figure 6.1)
+$ Validated CRS (Numeric Rev) 
+$ Validated CDS (Numeric Rev)
+$ Validated Control Software (EPIC and 
+Non-EPIC Control Code)
+Internal Customer Feedback
+(Above the Dotted Blue Line of Figure 6.1)
+$ Alpha-Revs of Controls 
+Requirements Specification (CRS) 
+$ Alpha-Revs of Controls Design 
+Standard (CDS)
+InputsOutputs
+ 
+Figure 1.1 is a simplifie d depiction of the flow of inputs thr ough the typical output s that are d eveloped 
+through this design pra ctice.  Figu re 1.2 atte mpts to relate the timing of the inputs and software 
+development activities within an e NPP Tollgate structure .  The pro gression is that desig n detail 
+increases as the tollgat es occur (in to the page).  The colors are reference to the specific tollg ate and 
+boxes that are shown indicate processes that occur during a tollgate phase. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+1-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 8 =====
+Controls Software Development Process Scope 
+Figure 1.1 - Controls Software Development Process Overview  eNPP Tollgate Representation 
+TG3
+TG5
+Control Software 
+Generation
+(CTLDP002)
+The Execution
+Control Strategy 
+Development
+(CTLDP002)
+The Planning
+Control Software 
+Testing & Revision
+(CTLDP002)
+The Validation
+TG5
+TG1
+Product 
+Specification
+TG3
+ASR
+HazOp
+Prelim Hazard 
+Assessment  
+PHA
+(PG-170)
+TG2
+Reliability Study/
+Design For 
+Reliability - DFR
+(PG-180)
+TG3
+Part II Entries
+Part I Entries
+Design Memos
+(GTQP-528 & 
+GTQP-546)
+TG2
+Controls 
+Requirements
+(CTLDP016)
+eDP Library of 
+Existing DPs
+Documentum 
+Library of Existing 
+CDS
+eDRB Library of 
+Existing CRS & 
+Support 
+Documentation
+Revised/New DPs 
+for Lessons 
+Learned & New 
+Technologies
+eDRB Library of 
+New/Revised 
+CRS & Support 
+Documentation
+Work processes external to Controls & Power Electronics CoE Design Practices 
+that feed the Controls Requirements Specification
+Controls Requirements 
+Specifications feed the Controls 
+Software Development Process
+PG-120 & 
+eNPP Tollgates 
+define the milestones
+for the deliverables
+Documentum 
+Library of Newly 
+Created/Revised 
+CDS
+New/Revised 
+Controls 
+Application Code
+eDRB Library of 
+Design 
+Documentation 
+Development
+eNPP Toll Gates 2  8
+PG-120 CDR through DVR-Field
+eNPP Toll Gates 3  7
+PG-120 CDR through DVR-Field
+Reference Figure 6.1
+for details of Controls 
+Deliverables by Design 
+Review and eNPP Tollgate
+  
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+1-3
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 9 =====
+Controls Software Development Process Scope 
+The inputs shown as existing on the eDP Roadmap in Figures 1.1 and 1.2 are reference to all available 
+DPs at the time of design execution.  DPs that pr ovide specific de sign philosophies incorpor ated in  
+application code are lo wer-tier documentation that shall b e reference d in develo pment of control  
+software (such as CTLDP009, Gas Purge Control or CTLDP021, Tuning & Control of Hydraulic Valves).  
+These lower-tier DPs may suggest additional to ols and methods not defined in this process.  Exclusion 
+of methods detailed in other DPs from this document shall not be int erpreted as means to omit the  
+prescribed steps from th e development process.   Any perceived conflict s between DPs shall be  noted 
+and brought to the att ention of th e Controls and Power Electronics Chief Engineer through the 
+communication defined in PG-120, Design Review Process, and Section 6 of this document. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+1-4
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 10 =====
+Controls Software Development Process Concepts 
+2. Design Concept 
+The software development process is about defining the plan for development of the controls 
+application code.  The plan is to consist of the tasks and documentation that precipitate an 
+understanding of the process system requirements.  Translation of the control system requirements to a 
+software solution results in validated code to be handed off to the fulfillment integration team for future 
+implementation through requisitions.  Overall, this process is not unique to software from a controls 
+engineering standpoint.  The methods and documentation defined in this DP are aimed at producing a 
+control strategy.  Implementation in software is the chosen output.  
+ 
+Development of the Control Systems Application Code: 
+Defined as the functio nal implementation of the system monitoring, control and protection  
+requirements through a control hardware platform progra mming interface.  The process is 
+defined as the execution of the phases listed below:  
+ 
+Define System CTQs (Requirements) 
+Controlled Revision
+of Software
+Freeze Design 
+Requirements
+Develop Design 
+Requirements Application  frame, combustor, etc. 
+Performance targets 
+Operational boundaries and modes 
+Multiple-platform solutions  
+Plan the design (Conceptual Design) 
+Primary and Secondary Control Strategies 
+Evolution of Design - e xisting solutions to leverage and evolve into new 
+code to meet program CTQs 
+Revolutionize  new technologies required to meet program CTQs 
+Fill in the gaps (Preliminary Design) 
+Conflicting requirements resolved 
+Enabling technology put in place 
+Design free ze is to solidify the main control strategy and define th e 
+control inputs and outputs.  Actual values may be left to Detailed Design. 
+Execute the plan (Detailed Design) 
+Realize the  program CTQs in controls application code (typically a 
+platform specific solution). 
+Simulation Test of the design (Sim Validation) 
+Software-only testing used to verif y that the CTQs ha ve been realized 
+prior to implementation with the component hardware. 
+Field Test of the design (Field Validation) 
+Integrated software and hardware t o verify that the CTQs have been  
+realized.  May include a stage test prior to field commissioning. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+2-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 11 =====
+Controls Software Development Process Concepts 
+It is the intent of this design practice to conso lidate the multiple processes; tools, documents, and  
+methodologies utilized i n controls development while integrating Six Si gma methodologies to provide  
+process standardization and robust  control solutions.  The  principal C TQs for the controls ap plication 
+code and documentation include accurate, timely, complete, validated, and consistent.  
+As noted in Section 1, this DP pro vides the mi nimum set of methods and deliverables require d of all 
+controls software development.  The process is laid out to show the information flow within the controls 
+engineering group from conceptual development through the field validation and feedback of Lessons 
+Learned.  An individual program may require additional met hods and documentation dependent on the 
+scale of eff ort, complexity of design and groups external to controls that provide design in put.  The  
+controls en gineering te am is to ut ilize all re sources avai lable in  the se efforts.   Expansion of the 
+methods within this DP would includ e areas of Design for Six Sigma (DFSS) tools, additional software 
+application tools such as MathCAD, Minitab or other solutions not mentioned.   
+The Controls Software Development Process t racks to the schedule of development identified  in both 
+the Engine ering Desig n Review Procedure ( PG-120) and the NPI Tollgates.  The progre ssion of 
+Conceptual, Preliminary, Detailed and Validation ar e the frame of reference when describ ing the 
+sequence of development.  The NPI Tollgate references are inserted as a matter of assumption that the 
+majority of software development will be related to NPI programs.  Similar to ACCDP0 01, the 
+Engineering Design Review Process is referen ced for definition of the NPI efforts and establishing the 
+set of deliverables expected by the Chief Engineers office.  PG-120 is t he guidance and structu re for 
+the design sequence that is further detailed in this design practice. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+2-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 12 =====
+Controls Software Development Process Requirements 
+3. Design Requirements and Criteria 
+The controls design is dependent on the formal definition  of the system and its con figuration.  Prior to 
+the development of the controls, th e system co mponents and functio nality requirements need to be  
+defined.  Th e system limitations an d functional requirements should be  initially defined in the Product 
+Specification.  The program initiated to build th e NPI produ ct will develop a Product Specificati on and 
+further cascade the definition of items Critical to Quality (CTQs) through documentation such as Design 
+Memos, de sign drawin gs and oth er formal and informal documentation.  The r ole of the controls 
+engineer on  the progra m is to consolidate the  information  required to  build  the controls app lication 
+within the Controls Requirements Specificat ion (CRS, reference CTLDP016).  The CRS documents the 
+Controls group understanding of the system CTQs, the reason they are CTQ, and the specific tolerance 
+limits.  The CRS is the charter defined for the controls engineer to implement the system functionality in 
+application code.  Each  program may develop t he Product Specificatio n at a differ ent pace of content 
+and detail.  The controls engineer will need to  identify the control strategy development inputs ( CTQs) 
+in the CRS as needed  information when the required level of detail is not provided up fron t in the 
+Product Specification. 
+The process defined wit hin this document utilizes the information obtained through the CRS d ocument 
+to develop a control solution.  The C RS is one o f the three formal deliverables required of the controls 
+group in an NPI program.  The other two are the application code in a platform-specific form along with  
+a Controls Design Standard.  The Controls Design Standard is the narrative to the application code that 
+is used to implement t he control solution in future requisition activit ies beyond the NPI  launch.  
+Therefore, it is required that all information requested in the Controls Design Standard is included  
+unless dete rmined to b e not applicable.  Non-applicabi lity will be decided upon and finalized  in the 
+engineering design review following the completion of the applicable design phase. 
+The deliverable of most interest to  those outside the controls function  is the actu al software.  This  
+portion of the controls p roduct has t he most me asurable success criteria of the three (CRS, CDS and 
+application code).  The CTQs for ap plication code shall be incorporated  in the planning and execution  
+of application code development to ensure successful  implementation of the system and both internal 
+and external customer CTQs. 
+System CTQs: 
+Safety - Boundaries/Limits/Methods observed so that personnel safety is ensured. 
+Protection - Boundaries/Limits/Methods observed so that equipment protection is ensured. 
+Performance - Performance criteria is met/enabled as a result of the control application code. 
+Internal Customer (Application/Requisitions) CTQs: 
+Consistent Structure (High Level in support of CTLDP003)   
+• AS FEW control options as possible 
+o The fingers or hooks  for the sp ecific functions will be integrated i nto the cor e 
+sequencing which will require th e potential pins to be identified a nd essentia lly 
+inactive when they are  part of an option.  This shall in clude the potential for end  
+customer-specific logic inputs and outputs. 
+o NO Control options belo w the task lev el if at all possible.  T asks shall represent the 
+control options (predefined in the development of the software requirements).   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+3-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 13 =====
+Controls Software Development Process Requirements 
+o Integrated sequencing  Use task level additions to add functions not  considered 
+core as opposed to control options embedded in core tasks and macros. 
+External Customers (Site Commissioning, Services and Owner/Operators): 
+Operability  application code enables monitoring, control and protection of the system.  Code and the 
+interfaces with the HMI must promote an in tuitive layout to fit the functions required for operation of the 
+facility components. 
+Consistency  look and feel of the control solution relates to the overall fit of the equipment control 
+solution.  A n integrated  control sol ution shall have a consistent appr oach that supports ope rability 
+(screen functionality).  A Common L ook and Feel is define d as the nomenclature and graphical (HMI ) 
+solutions are common across the plant.  Structure and format of customer interfaces require a common 
+strategy in place coming out of the Preliminary Design Review (PDR). 
+3.1 Design Constraints 
+Platform  for a given target cont rol platform, sy stem limitations may arise such  as I/O capacity, 
+memory, controller scan rate, network interface capability or other parameter that will impact th e extent 
+to which co ntrols appl ication code may be de veloped.  In most cases a softwa re solution  will be  
+required to accommodate a system constraint 
+Implementation Complexity  often, particularly  for software modifications to oper ating equip ment, a  
+simple solution is preferred to a more elegant on e.  This preference may be given even at the sa crifice 
+of overall performance.  This is of ten the case  when a platform constraint limits th e software solution  
+set. 
+Cost  with the capabilities of a  given control p latform, application code does not  add to the material 
+cost (software is free, ignoring the engineering required).  The softwa re development must consider 
+the components required to provide the I/O and ensure that the benefit of additional I/O to supplement  
+a control algorithm is sufficient to justify the end product cost.  Material costs su ch as sensors and 
+actuators may be examined in the interest of lower product costs.  Software development must include 
+cost as a constraint in the overall control strategy. 
+3.2 References to Applicable Codes & Standards 
+There are no applicable industry codes and standards referenced within this DP.  Commercial contracts 
+with specific clients or industries su ch as aviation and nuclear power may make  reference to such  
+documentation and these inputs sha ll be incorporated into the overall control applica tion code solution.  
+Examples of these codes and standards are the Code o f Federal Regulations ( CFR) and Military 
+Specification (MIL).  Any standards referenced as applicable in development of customer-specific 
+software solutions are to be noted i n the application sectio n of the code documentation and potential 
+conflicts between this DP and a co de or standard are to be resolved with the Controls and Power 
+Electronics Chief Engineer involvement. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+3-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 14 =====
+Controls Software Development Process Inputs 
+4. Design Input 
+This controls application code process is in itiated by two general means.  The first is a new product o r 
+technology introduction  (NPI/NTI),  which is communicate d through a product specificat ion, design 
+memo (DM) or applicable NPI/NTI to llgate step output.  The second bein g a modification to an existing  
+design a s communicated through  a design standard change requ est (TCSCR), design  change 
+instruction (DCI), field modification request (FMR) or customer/requisition requirements.  Whatever the 
+trigger for d evelopment, each process phase  is to be executed with t he final de sign issued by the  
+responsible Controls Engineering team in the form of a Controls Design Standard(s). 
+The input of the controls design is controlled through the Control Requirements Sp ecification ((CRS) 
+reference CTLDP016).  The CRS is used to org anize the multiple inputs that the controls team will use 
+to build the application  code definition.  Syst ems Design Standards, Design Memos, To p Level  
+Summary Diagrams, email, or me eting minutes are all potential so urces for in puts to the control 
+application code development process depict ed in F igure 1.1.  All design  inf ormation shall be 
+documented in the CRS for inclusion in the f inal softwar e solution.  The development of control  
+requirements is integral to, and occurs in parallel to the execution of this design practice. 
+The CRS shall form th e basis for  validation of the app lication code.  T he CRS should meet th e basic 
+criteria listed below in order to ma ke it a docu ment that provides a basis for valid ating the co de and 
+ensuring the CTQs are met: 
+• All requirements in the CRS must be validated (see Section 5.4) 
+• All CRS requirements must tie to a System CTQ (prod spec, DM, DCI, etc) 
+• All CRS requirements must be verifiable by test, inspection or analysis. 
+• The CRS must consider responses to component failures, operational errors and s/w logic 
+failures.  (Reference Section 5.2, Preliminary Design development of an FMEA) 
+It is the responsibility of the control engineer to construct the CRS su ch that all parties owning the 
+source infor mation are identified  and held to  provide the details re quired to f acilitate the  set of 
+requirements.  Through out the pro cess, an  in dividual req uirement may improve in resolut ion as the 
+overall program de velops.  This evolution of detail shall b e tracked in the CRS a nd defined as a risk 
+item until the required information is complete.  This shall n ot be cause for the controls development to  
+hold off until information is complete.  The controls engineering team may be required to proceed at risk 
+and should  manage th e development accord ingly.  The l evel of risk and potent ial impacts will be 
+understood through the  CRS documentation.  Attachments to the CRS may be p rovided where the 
+communication of the requirement or risk is bett er stated in a structure other than what Section II of the 
+CRS provides.  Exampl es of attach ments to the CRS include inputs su ch as the T op Level Su mmary 
+Diagrams, P&IDs, FMEAs, Missio n Fit summaries, Bl ock Diagrams, tabular def inition of a  control  
+schedule and Test Plan s.  There  is no restriction on what may be considered an  input to the  process.  
+The requirement is that all inputs are to be documented through the CRS fo rm as defined i n 
+CTLDP016. 
+Previous designs and associated defects shall be considered as input to the design.  This is an attempt 
+to reduce rework in the design by highlighting pr eviously completed designs or issu es that ma y have 
+been completed or uncovered.  Pre vious designs should be available in the Controls Design Standard 
+archive or within an e-Design Record Book volume.  Additionally undocumented designs that may have  
+occurred in the field could be u ncovered by speaking with  I&FS or Product Service.  Defect s may be 
+found in the Power Answer Center (PAC) case database, Service Notice database, T rip database, TILs 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+4-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 15 =====
+Controls Software Development Process Inputs 
+Hot Lists or others.  Previous designs includ e the use of existing code to be leveraged in the 
+development process.  Leveraged code is to be identified thr ough the requirements process and  pulled 
+from a controlled source.  Figure 4.1 illustrat es the interface of this DP with a system of software 
+configuration management.  The software handoff identif ied as part of CTLDP002 in Figure 4.1  is part 
+of the process output defined in Section 6 of this document. 
+Figure 4.1  Leveraged Code and Software Handoff 
+Unique Site 
+or Fleet as 
+Source
+Software 
+Development 
+Trigger
+Software Configuration 
+Management Process:
+Source Safe - EPIC, 
+Software Vault and 
+TCSCR Work Flows
+Design Effort 
+(Concept through 
+Detailed Design)
+Design Validation
+Software Handoff
+Retrieve Site-
+Specific Code 
+Standard 
+Software 
+Product Library
+Site-Specific
+Leverage Code
+Fleet Source
+For 
+Leverage Code
+CTLDP002
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+4-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 16 =====
+Controls Software Development Process Procedures 
+5. Design and Optimization Procedures 
+The responsibility of the Controls Engineer per the cont ext of this DP, is to execute the set of  design 
+methods and tools defined by this document towards building the final solution o f a platform specific, 
+application code set.  This is de livered through development of an understand ing of the syste m 
+parameters (CTQs) and implementation in  platform  software tools.  The C ontrols Eng ineer is 
+responsible for the defensible control strategy and validated control solution resulting from execution of 
+the plan.  Section 1 of the CRS shall be initiate d to start any software development program.  This form 
+is represent ed as bein g part of a n NPI Tollgate 2 delive rable in the  overall soft ware development  
+process an d CTLDP01 6.  The inte nt of this timing is to get the controls team involved as e arly as  
+possible in t he control system de velopment and  establish t he direction at the start.  In DFSS terms, 
+Section 1 of the CRS is the charter for the development of controls software and is a prerequisite to the 
+conceptual design phase.  The Controls Engine er must fully engage the other Domain Teams to define 
+the control strategy. 
+It is beneficial to reference Figure 6. 1 of this do cument to have a high-level definition of the expected  
+deliverables and timing of the control strategy development.  Figure 6.1 is geared towards an NPI effort 
+with references to the eNPP Tollg ate structure.  The Control Engineer shall follow the identical 
+sequence w here softwa re development is per formed outside the NPI  environme nt and restr ict the  
+milestone references t o the PG-1 20 notation of Design Reviews.  As with oth er design practices,  
+exceptions to the proce ss may be taken given the consensus of the C ontrols and Power Electronics 
+Chief Engineer. 
+5.1 Conceptual Design  Initial Definition of the Controls Strategy 
+This phase lays out the scope and schedule f or the design based on the customer(s) expectations.  
+This step highlights the need for the clear  definition of the system design and the applicable  
+requirements.  Product  Specifications and system  level documents such as To p Level Su mmary 
+Diagram, P&ID or other system definitions such as a T210 (System Narrative) provide this direction.  
+The base d ocuments can then be referenced in the Controls Require ments Specification and Design 
+Standard sections as the list of supporting documentation.  Orderi ng drawings or specifications,  
+elementaries, schematics, or other documents, including the e-Design Record Book entry, may also be  
+referenced here.  
+Conceptual Design is where the CTQs are identified.  As such, utilization of tools such as the  Quality 
+Functional Deployment or the CTQ flow down may be hel pful in defin ing the executable list of  CTQs 
+relevant to t he controls strategy.  T hese tools s hould be a continuation  of flow fro m the program CT Q 
+definition in the product specification.  Control syst em aspects to conside r when defining requirements 
+should answer what is to be Moni tored, Controlled and Protected.  This establishes the primary and  
+secondary controls.   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 17 =====
+Controls Software Development Process Procedures 
+Figure 5.1.1  Conceptual Design Phase  
+CR S 
+Se ctions 1 & 2
+Conceptual
+Identify the 
+Interface 
+Compon ents with 
+the C ontrols 
+So ftware
+Identify ctrl re qs:
+Componen t Line-
+ups, Alarms, 
+Runb acks , Trips
+Iden tify the points 
+of validation for 
+Modul e, 
+Simulation, Stage 
+and F ield T esting
+Conceptual 
+Tes t Plan
+Concept ual M odel 
+Requi rements 
+Define the M ode s 
+of O peration
+Concep tual 
+Mission Fit
+P&ID, TLSD, S LD, 
+Mo tor Schema tic, 
+or other System 
+De fining Do c
+Define th e 
+interaction 
+between  
+compone nts an d 
+syst ems
+Iterative
+ Design Loop
+Discr ete 
+Take -off
+Discr ete 
+Take- offs
+Conceptual 
+Block Diagr am s
+Start
+(Note 1 )
+NO TES
+1.  E ntry into the C onc ept ual  Design P hase 
+is pr edi cated on a  co mpletion of  TG  2 with a 
+draft Produc t Spec  av ailabl e and  Section I of  
+the CRS drafte d to  communicate the 
+expec ted di rection an d del iverabl es from  the 
+controls engi neer ing t eam .
+Outputs del ivered for 
+Conc ept ual  Design Review  (PG-120)
+Referenc e Fi gur e 6.1   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 18 =====
+Controls Software Development Process Procedures 
+The control strategy mu st include required accu racy (How Close), speed of response (How F ast) and 
+what the response is to be given a set of input conditions (What to Do). 
+• System Functionality (Mission definition, modes and transfers) 
+• Operational Boundaries (Targets, Spec Limits and Barriers) 
+• Equipment Protection & Personnel Safety - PG-170 
+• System/Component Faults  CTLDP017, CTLDP028 
+• System/Component Reliability & Protection  CTLDP027, ACCDP002, PG-180 
+• Control System Process Capability  CTLDP023 
+• System Monitoring/Control Interface (HMI, Historian, EGD & uOSM)  CTLDP013, CTLDP031 
+• Control Platform Requirements/Limitations 
+• Comprehensive Test Plan  Simulation through Field Validation  CTLDP004, CTLDP006 
+• Controls Model and Simulation Requirements  CTLDP101 
+• Schedule and Resources  PG-115 
+The schedu le is a p lanning tool fo r determining resource needs and potential risk areas.  T his is 
+accomplished by identifying the design milestones and execution sequence of deliverables to meet or 
+exceed the customer(s) requirements.  Th is should be captured in Section 1 of  a CRS as a list where  
+minimal coordination of schedule components is required and use of a Gantt chart (or similar tool) for 
+reference throughout the development process in more co mplicated efforts.  This tool selectio n and 
+development shall be part of the in itial program defin ition established during the kickoff activities and  
+maintained throughout as a communication of risk.  The seve rity of schedule risk is a component of the 
+deliverable at each of t he engineering design r eviews that feed the NPI Tollgate pr ocess.  Ref erence 
+Appendix 14.2 for templates and  examples of scheduling  Best Practices.  Th e level of deta il within 
+Section I of the CRS will continue to improve as the design progresses (expect revisions). 
+Given a system definition (even if it is an estimate of  what is expected in the final design), CTQs f or the 
+performance, limitation s of the system and a sense of  t he design sequence schedule, a control 
+engineer h as the basis for developing the control stra tegy.  The control strategy requires the  
+development of a story line.  A Be st Practice for this is the Mission Fit.  The System Mission Fit is a 
+structure that provides an iterative discussion t owards development of the system design details.  The  
+work is in filling in the structure.  Reference the Iterative Design Loop highlighted i n Figure 5.1.1 that 
+shows the relative progression of detail within the base documents.   
+The Mission Fit is a  template that  can be in itiated by an in dividual and utilized a s a catalyst f or group 
+discussion.  The benefits in holding the discussion around the structure of a Mission Fit are realized in a 
+defensible control strategy.  The s ystem stakeholders should be involved in this CDR phase activity t o 
+identify potentially conflicting requirements and the resultant strategy.  A Mission Fit should contain the 
+following: 
+• Clear definit ion of the operational modes considered in t he design of the syste m.  The  
+defined modes are readily transportable to an FMEA structure for evaluation of potential 
+failures within the mode and will tend to develop the secondary controls. 
+• Initial defini tion of prerequisites f or parameters internal  to the system that lead to 
+coordination of support  system interface requirements (subsystem interaction).  Specific 
+control requirements such as definit ions for alar m, actions such as runback/shutdow n and 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-3
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 19 =====
+Controls Software Development Process Procedures 
+trip philoso phies.  Process/opera tional inter dependencies among components and 
+auxiliaries show up in this discussion.  
+• Concise details of sequences within a mode and ability to describe hidden modes.  Hidden 
+modes are areas of operation that may be ove rlooked in design where the transitio n points 
+are assume d to be  und erstood by all involved and yet, ar e not fu lly sketched fo r actual 
+implementation.   
+The Mission Fit template is the outlin e form for a detailed system summa ry document (reference Table 
+6.1 for the t emplate).  This is the ba sis and p arallel to port ions of the CRS and CDS sections that the  
+control engineer is requ ired to deliver to communicate sy stem function.  It is an initial descript ion of an 
+integrated control solution that may be applied at all levels of the desig n.  Definit ion of a Mission Fit 
+works at an overall plant level (startup, operation, shutdown and fault conditions) as well as down to an 
+individual component level such a s descr iption of the single, fuel ga s control valve that will operate  
+through various combustion modes and provide the throttle d supply of natural gas for a given set of 
+nozzles ( startup, operation, shutdown and fault conditions) .  The Mission Fit structu re promotes the 
+details required to understand syste m functionality at all levels of comp onent definition by all syste m 
+stakeholders. 
+The software development may be captured in  a single document or in a series of  Mission Fits.  The 
+coordination of the  documentation is left to  the user to det ermine the st ructure required to fa cilitate a 
+complete understanding of the system functionality and resulting control application code requirements.  
+The program schedule and determination of the leading co mponents in the design should be consulted  
+to determine where to start in the Mission Fit effort.  Generally, the highest-level definition should be 
+established followed by more detailed system co mponent/system design.  A typical sequen ce is t o 
+understand the plant mi ssion and  fl ow down to t he major components, auxiliary systems and then 
+specific devices.  This is not intended to be a  single-pass development.  Understanding of the design in 
+the suggest ed sequence ma y force iterations of the initial plant def inition base d on definit ion o f 
+component limitations.  The Top-Down workflow will promot e an understanding of t he high level CTQs 
+and aid in maintaining the desired direction as the detaile d design de velops.  As a basis; Off , Start,  
+Operation and Shutdown, should be considered as the modes to be defined in the Mission Fit template.  
+More specific operation al modes such as fuel transfers, cold/warm/hot starts, lo ad reject, speed  
+transients, faults, runba cks and  trip s should  be  worked int o the docu ment as the system definition 
+develops.  Reference Appendix 14.3 for a brief overview of the template application. 
+Understanding the expected operation, a softwa re strategy can be sketched.  Figure  5.1.1 denotes this 
+understanding as Discrete Take-offs from the Iterative Design elements.  The timing of the take-off is at 
+the discretion of the co ntrol engineer.  The decision is base d on confid ence in the  level of det ail and 
+pressure to meet schedule mileston e expectations.  In conceptual strategy definition the software plan 
+is the first stroke at co mmunicating the plan for leveraging existing control application solutio ns and 
+identification of the scope that req uires new software.  A way to  document this i s a block diagram.   
+Software can be define d by the structure that will be fill ed in with the details developed in later design 
+phases.  Figure 14.4.2 is an example of the suggested form for the conceptual block diagrams. 
+Conceptual block diagra ms shall convey the plan to meet the CTQs li sted in Section 3 of this DP as  
+well as any  program/project specif ic CTQs tha t speak to t he structure  of the ap plication code.  This 
+initial block definition is to communicate the sco pe boundary interfaces (fingers) of t he software.  The  
+software structure shall be communicated at a high level definition (Module, Task and Macro in terms of 
+an M6B strategy for example). 
+Given the scope, sched ule and re sources requ ired for the  control ap plication co de development, a 
+conceptual test plan sha ll be identif ied.  This te st plan will be included as milestones in the schedule, 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-4
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 20 =====
+Controls Software Development Process Procedures 
+identification of resources for perfo rming the tests and a greement on scope of  validation.  At the  
+conceptual definition this will be incomplete.  The purpose is to promote the discu ssion and all ow the 
+various contributors ti me to eva luate the plan and address th e unknowns.  Availability of  
+model/simulation support, test stand and field re sources are the main items of concern at this p oint in 
+the design.  The unknowns become the actionable items to complete in the preliminary design phase. 
+The model and simulation requirements identified in the conceptual test plan shall be uniquely identified 
+in a communication to t hat support  group.  Co nfirmation of existing models or t he need to de velop 
+additional supporting models is the desired output.  The Simulation Tools Libraries & Support web page 
+provides a Workflow Form for the purpose of either modifying an existing or creation of a  new model.  
+The Workflow is identified as the Model Work Request. 
+5.2 Preliminary Design - Completion of the Controls Strategy Plan 
+Preliminary Design is where the plan to me et the CTQs is defined .  There is no actual software 
+produced in  this design  phase.  Preliminary design advances the conceptual by filling in the gaps.  
+Gaps in conceptual plan include items such as identification and definition of  Hidden Modes, a  
+completed system component and  instrument ation defin ition, identif ication of the  need for tr ansfer 
+functions or the integration of previ ously isolated system de signs to develop a common look, f eel and 
+strategy.  The Preliminary Design is document ed through continuation of the documents initiated in the 
+Conceptual Design phase.  Figure 5.2.1 represents the progression. 
+Significant development steps in t he Preliminary Design phase are t he FMEA a nd Function al Block 
+Diagrams (FBDs).  The FMEA should take the modes identified in the Mission Fit and apply the FMEA 
+template to identify both the existing and required control act ions for every case.  FMEAs may take on 
+an ever-increasing level of detail.  The simplest FMEAs esta blish component level failures.  Evaluation 
+of component failure defines the  required fault detection, redundancies in instrumentation and 
+application code strategy to reduce the level of risk to  personnel and equipment given a component  
+failure.  This should le verage historical effort s to capture component information such as potential  
+modes of failure and de tection rate s.  There may also be a component level DP available such as  
+ACCDP123, Valve Selection, that contain data for reference in evaluating component failure.  The effort 
+in the component design is fore casting pote ntial effe cts of the individual component failur e and to  
+define a feasible mitig ation plan.  A feasible mitigation plan is a balance of b oth technical and 
+commercially available resources.  The controls engineer should approach the FMEA with a  mistake-
+proofing attitude.  The RPN is a met hod of ranking order of failure modes in order to focus on th e high-
+risk items.  Unless there is a limiting resource, all risks are to be addressed with a mitigation plan.  This 
+may be a controls so lution or poten tially a syst em modification to eliminate the pot ential failure mode 
+altogether. 
+FMEAs should also be leveraged to evaluate potential application code failures.  This docu ment has 
+not provided the definit ion of poten tial software failures, but rather asked the question.  The controls 
+engineer shall identify what limits exist within the code sequencing, signal resolution or other  software 
+attributes that could po tentially impact the sa fe and predicted execution of code.  As examples of this 
+level of detail are developed, this DP shall be revised to bette r illustrate this point.  The control engineer 
+must consider failure modes within the software beyond the typical component failure modes expressed 
+in most FMEAs. 
+Functional Block Diagrams (FBDs) are a meth od of illustra ting the sequencing and  planned execution  
+of the contr ols.  These  are shorthand documents that allow develop ment of the control str ategy to  
+progress independent of a specific control platform.  There are several industry templates to  reference 
+in producing an FBD.  SAMA diagrams and Logics are typical descriptions of the deliverables.  As with  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-5
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 21 =====
+Controls Software Development Process Procedures 
+Figure 5.2.1  Preliminary Design Phase 
+Conceptual CRS 
+Sections 1 & 2
+Conceptual 
+Test Plan
+Conceptual Model 
+Requirements 
+Conceptual 
+Mission Fit
+Conceptual 
+Block Diagrams
+Component Level 
+FMEA 
+Development
+Sys Lvl FMEA with 
+Existing & Reqd 
+Ctrl  Actions 
+Identified
+Software 
+Modes of 
+Failure
+Software Level 
+FMEA 
+Development
+Yes
+Sftwr Lvl FMEA 
+with Existing & 
+Reqd Ctrl  Actions 
+Identified
+Define the modes 
+to be examined in 
+Software Module/
+Task/Macro 
+Testing
+Preliminary 
+Test Plan
+No
+Define Software 
+Content with 
+Analog and Digital
+Functional Block 
+Diagrams
+No
+Preliminary 
+Block Diagrams  
+Functional Block 
+Diagrams (FBD)
+Resolve 
+Information Needs 
+Identified in 
+Conceptual Design
+Incorporate 
+Results of FMEA 
+Development (Ctrl 
+Actions become 
+Requirements)
+Reference 
+Preliminary 
+Documentation 
+(FBD, Test Plan, 
+Mission Fit)
+CRS
+Section 1 & 2 
+Preliminary
+Identify Conflicting 
+Requirements & 
+Schedule Risks
+CDS
+(Preliminary 
+Sections)
+Initiate Draft of 
+CDS to complete 
+Sections Defined 
+by Preliminary 
+Design
+Evaluate Model 
+and Simulation 
+Plan for Revision
+Preliminary Model 
+Requirements 
+Outputs delivered for 
+Preliminary Design Review (PG-120)
+Reference Figure 6.1  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-6
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 22 =====
+Controls Software Development Process Procedures 
+most design documents the user is responsible for the level of detail portrayed in an FBD.  It may range 
+from a simple logic se quence with Boolean math symb ology to a highly complex narrative of a n 
+integrated control sche me such as boiler dru m level control, fuel scheduling or plant maste r.  Fina l 
+drafts of FBDs should convey enough detail su ch that an end user (with control pla tform programming 
+ability) will have the information required to implement  a control platfo rm specific set of code.   The  
+FBDs communicate the bulk of the code functionality.  Figure 14.4.3 is an example of the suggested  
+form for the preliminary block diagrams. 
+FBDs develop as the design details are understood and la yout the method for detailed implementation.  
+The Conceptual Design block diagram sets the structure that the Prelimi nary Design details fill in with a 
+representation of a functional control strategy.  The control engineer may not possess the mathematical 
+model in Preliminary Design.  The  knowledge that the tran sfer function is required  is the Preliminary 
+Design deliverable.  Representatio n of the a ssociated inputs and outputs sho uld be defined in  
+Preliminary Design with the actual t ransfer function set as a Detailed Design deliverable.  Monitoring,  
+control and protection strategies shall be identif ied in the F BD.  Range  and set point information ma y 
+not be defin ed, but the  need for th at information shall be highlighted by the defin ition of  the control 
+strategy in an FBD and highlighted as an informational need in the CRS.  The CRS content should be 
+frozen at th e end of th e Preliminary Design Phase.  A de sign freeze  is to so lidify the main control  
+strategy and define the  control inputs and out puts.  It  is e xpected that minor setp oints and schedules 
+may be held open as the details of the component and operational design are further detailed. 
+With the Preliminary Design taking shape, a preliminary test plan should be laid out.  This leverages the 
+initial draft established in Conceptual Design and sets the expected scope of module testing and further 
+evaluates the projected simulation model requirements.  Module testin g is focused on specific sections 
+of applicatio n code t o evaluate co nnectivity and logic.  A template established for this pur pose is  
+included in Table 6.1 of this document.  A module test consists of the identificat ion of the inputs to b e 
+controlled and dependent outputs that will be observed to evaluate the code section.  The permutations 
+of the inputs are identified in the template with the expected (predicted) o utputs established prior to the 
+actual test  being perfor med.  This is the expected conten t in a Preliminary Test Plan.  The  actual 
+module testing does not take place until the Detailed Desig n Phase.  The test plan  is establish ed to 
+coordinate the results of the FMEA with the FBDs and review the completeness of each. 
+• General Comment about Module Testing:  Module Testing is typically an open-loop test that 
+checks for discrete sections of logi c and code connectivit y.  By contrast the next level of 
+simulation testing provi des the closed-loop ope rability testing.  For Module testing , a model 
+is not necessarily required as it is for simulation tests. 
+The simulat ion model requirements shall be evaluated with the Preliminary Test Plan in  hand.  
+Communication of the preliminary expectations for simulation testing shall be made available to the  
+simulation and modeling team as part of the Preliminary Design deliverable set.  No changes to current 
+model resources, if accurate, is an acceptable statement.  The need is to communicate what resources 
+will be required as early as possible. 
+5.3 Detailed Design - Execution of the Controls Strategy 
+Detailed Design is where the plan to meet the  CTQs is e xecuted and realized in a control platform 
+specific solution.  This is when the control softw are is initially drafted based on the Preliminary Design 
+phase deliverables.  Le verage-code (existing, p reviously va lidated app lication code) may be used to 
+seed implementation of the new design as identified in th e previous phases of de sign.  The so urce of 
+the seed code shall be documented and referenced in the Controls Design Standard application notes 
+to aid in integration of the code being developed with downstream requisition applicat ions.  References 
+to seed code may include existing Controls Design Standa rds, Design  Practices scoped for specific 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-7
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 23 =====
+Controls Software Development Process Procedures 
+code functions or a controlled set of code such as an EPIC release.  Detailed design translates the plan 
+established in the Preliminary design.  It is the  execution of the plan and should be tracked as such.  
+Variation from the plan, be it technical implementation, schedule issues or resources shall be identified  
+Detailed Design should  be initiated following closure of the Preliminary Design Re view (PDR) action  
+items or gaps identified that provide the platform for filling in the details of the controls strategy.  Details 
+consist o f set point values, establishing the calculat ions f or constant s within tra nsfer functions or 
+creating signal names for new signals.  In terms of a block diagram, detailed design does not  include 
+addition of blocks, but rather defini tion of the attributes fo r the functio ns identif ied in the Preli minary 
+Design process (refer ence Figur es 14.4.4 and 14.4.5).  Detailed Design begins with t he act of 
+completing the FBDs.  FBDs feed the completio n of the FMEA.  The FMEA define s the specifics of the 
+control actions not readily apparent i n the first draft of the control strateg y.  All components feed a final 
+assumptions review that will lock down the requirements of the control strategy.  This assumptions  
+review is potentially an informal review or may be part of th e formal PDR.  In either  case, coordination 
+of the information with the CRS (CTLDP016) shall result in a documented design freeze. 
+Detailed Design continu es following  the Design Assumptions Review with the actual coding in th e 
+control plat form toolset.   Validation  methods identified in Section 7 o f this do cument and potential 
+coordination with CTLDP004 (not issued at this time) processes are to be applie d to the code set 
+established in this ph ase.  The Detailed Design validation is in th e form of module testing that 
+establishes whether the code blocks have bee n connecte d such that expected outputs are in fact 
+produced given a  set of known inputs.  The module testing may scope various levels of codin g from 
+simple rung s of ladder logic to co mplex macros within  a  task,  entire  tasks or  e ven modules.  The  
+definition of  module te sting scope  will have been def ined as part of the PDR set of deliverables 
+(Preliminary Test Plan).   
+The results of the module test are f ed forward into the design package .  If the expected result s are 
+obtained as actuals, th e code set  is ready to proceed with the Detailed Design Review.   Any 
+unexpected results must be addre ssed and  r esolved in the support  documentation and code as 
+required. 
+Detailed Design Review consists of the presentation of  the actual code structure, conte nt and  
+functionality.  Code  functionality shall be illustrat ed through the docume ntation of the module te sting.  
+This may include log ic state templates, time lines, or other materials that benefit the communication of 
+the successful implementation of the controls strategy at the module test level. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-8
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 24 =====
+Controls Software Development Process Procedures 
+Figure 5.3.1  Detailed Design Phase 
+CRS 
+Sections 1 & 2
+Preliminary 
+Preliminary 
+Test Plan
+Preliminary 
+Model 
+Requirements 
+Preliminary 
+Software  & 
+Component 
+FMEAs
+Preliminary 
+Block Diagrams
+CDS 
+(Preliminary 
+Sections)
+Detailed Design of 
+the Functional 
+Block Diagrams
+Platform Specific 
+Application Code 
+Development
+Finalize 
+Simulation Plan
+Simulation 
+Test Plan
+Finalize FMEAs 
+based on 
+Simulation Plan 
+Input
+Detailed 
+Software & 
+Component 
+FMEAs
+Review/Revise 
+Model Defintion to 
+match Simulation 
+Test Plan 
+Requirements
+Detailed
+ Model 
+Requirements 
+CRS 
+Sections 1 & 2
+Detailed
+(Design Freeze) 
+Continue Draft of 
+CDS to complete 
+Sections Defined 
+by Detailed Design
+Perform Module/
+Task/Macro 
+Testing
+Test Plan  
+with Results 
+Incorporated
+Revise Code and 
+FBDs per 
+Test Results
+Assumptions 
+Review
+CDS 
+(Detailed
+Sections) 
+Detailed 
+Block Diagrams
+Control Software 
+(Module Tested)
+Outputs delivered for 
+Detailed Design Review (PG-120)
+Reference Figure 6.1   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-9
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 25 =====
+Controls Software Development Process Procedures 
+5.4 Design Validation  Confirmation of the Controls Solution 
+Design Validation is where the initial draft o f application code is test ed with respect to the  overall 
+performance and integration with t he system as a whole.  This is when the control software is put  
+through simulation, stage and fie ld-testing.  There are two f ormal design reviews st aggered within this 
+phase.  The first is a review of the re sults of simulation and or stage testing.  The second is a review of  
+the actual field commissioning and testing.  The expectations for a given program are to be coordinated 
+in the Conceptual, Preliminary a nd Detailed Design phases in the  form of Model and Simulation  
+Requirements as well a s the actual Test Plan.  The Test Plan will evolve from the Module test through 
+Field Test as a comprehensive validation plan with the results of each phase documented as outlined in 
+Sections 6 and 7 of this document. 
+Figure 5.4.1 shows the expected va lidation path from Detailed Design Phase through the Simulation  
+Validation Review.  T his portion of the validation ties in to the eNPP Tollgate activities leading to  
+Tollgate 6 ( Production & Design Validation Ph ase).  Products of this effort inclu de revisions to any 
+affected documentation resulting fro m the simulation test re sults (FMEA, FBDs, Mo del Requirements, 
+the CRS or CDS), de velopment of the detaile d Field Test Plan and the Universal On Site Monitor 
+(uOSM) Plan. 
+In most cases the Fie ld Test Plan is a subset of the Simulation Test Plan based o n a need to validate 
+code performance on actual hardware with site  conditions.  If the engine is to be te sted on a test stand 
+prior to shipment to t he field, CTLDP006 s hall be referenced for details of the expectations for 
+developing a test stand procedure.  Stage Test Controls Plan (not represented in Figure 5.4.1) may be  
+an additional point of val idation.  A stage test plan shall be coordinated through the same methods as 
+established for the simulation and  field test  pla ns as requir ed to ensur e that the  system CT Qs are  
+proven. 
+The uOSM provides the detailed list  of signals t o be monitored remotely fro m the s ite.  This data set  
+provides the window to collect information about the engine  for future reference.  The uOSM plan is a 
+coordination document used to tabulate the sig nals of inter est from a Controls and Power Ele ctronics 
+CoE perspective (nothing more than  the list of signals requir ed for monitoring and confirmation that the 
+data will be available on the control platform for the uOSM to poll).  Thi s plan will be fed into the uOSM 
+Deployment Process in order to complete the uOSM Deployment Workflow maintained by the CTS IM 
+Systems &  RTS Ser vices group.  In cases where the plan is a modification  to an existing site 
+installation, the list of existing uOSM data shall be consulted to avoid duplication of signals and triggers. 
+The Simulation DVR is held to review the resu lts of  this p hase and coordinate th e plan for  the field  
+activities.   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-10
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 26 =====
+Controls Software Development Process Procedures 
+Figure 5.4.1 Design Validation Phase through NPI TG 6 Activities, Simulation Validation 
+Field Test Plan  
+Perform 
+Simulation Testing
+Set up Model and 
+Simulation 
+Equipment 
+Conceptually 
+Validated 
+Model
+Simulation 
+Test Plan
+Detailed 
+Software & 
+Component 
+FMEAs
+CRS 
+Sections 1 & 2
+(Detailed Design 
+Freeze) 
+CDS 
+(Detailed
+Sections) 
+Detailed 
+Block Diagrams
+Control Software 
+(Module Tested)
+Resolve any DDR 
+Action Items and 
+Document
+Simulation 
+Test Plan
+Detailed 
+Software & 
+Component 
+FMEAs
+CRS 
+Sections 1 & 2
+Detailed
+(Design Freeze) 
+CDS 
+(Detailed
+Sections) 
+Detailed 
+Block Diagrams
+Control Software 
+(Module Tested)
+Resolve 
+Simulation Test 
+Findings and 
+modify Sim Test 
+for Field Test Plan
+OSM Plan
+Conceptually 
+Validated 
+FMEAs
+CRS 
+Sections 1 & 2
+(Conceptually  
+Validated) 
+Control Software
+(Alpha Rev  
+Simulation Tested, 
+Field Ready)
+CDS 
+(Commisioning
+Sections) 
+Establish SCR 
+Process Owners 
+for Code Changes
+Resolve Test 
+Findings.  Modify 
+all affected code 
+and  
+documentation 
+Engine Test Stand 
+(CDTLDP006) 
+and/or 
+Control Platform 
+Stage Testing
+Outputs delivered for 
+Simulation Validation Review (PG-120)
+Reference Figure 6.1
+As Applicable.  
+Additional Validation Review 
+requirements to be determined 
+with the Chief Engineers Office
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-11
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 27 =====
+Controls Software Development Process Procedures 
+On site validation occurs as part of the eNPP Tollgate 7 activities (Post Shipment Test and Monitoring).  
+The Controls engineering role is to execute the Controls Field Test Plan and support other groups as 
+required to meet the overall field test plan.  The results of the testing will be analyzed and used to 
+finalize validation of the controls application code.  Any modifications made as a result of the field 
+testing process shall be documented through the SCR work flow and reflected in the appropriate 
+controls deliverables as shown in Figure 5.4.2. 
+The Field Test DVR is held to communicate the results of the test and establish an approved code set 
+for requisition activities.  The Field Test Plan shall be evaluated for commissioning activities to be 
+required in future installations and documented as such in the EPIC Field Test Plan.  The ultimate 
+deliverable of this phase is the approved code set.  The code is to be accompanied by the formal 
+issuance of the CDS (previously alpha revs throughout the code development) and finalized versions of 
+the CRS and supporting documentation.  Reference Section 6 of this document for details of the 
+documentation criteria. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-12
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 28 =====
+Controls Software Development Process Procedures 
+Figure 5.4.2  Design Validation Phase Post NPI TG 6 Activities, Field Validation 
+Resolve Test 
+Findings and 
+modify code and 
+documentation
+Field Test Plan  
+with Results 
+Incorporated
+Field Validated 
+Model
+Revised FMEA for 
+Lessons Learned
+CRS 
+Sections 1 & 2
+Detailed
+(Field Validated) 
+Control Software 
+(Field Validated)
+CDS Rev 0
+(Validation
+Sections) 
+Site Testing 
+Modify Field Test 
+for Future 
+Requisition Site 
+Commissioning 
+Tasks
+Establish 
+Retention Plan for 
+Model Use on 
+Future 
+Requisitions
+EPIC Field 
+Test Plan  
+EPIC - based
+Model
+Field Test Plan  Conceptually 
+Validated 
+Model
+OSM Plan
+CRS 
+Sections 1 & 2
+(Conceptually  
+Validated) 
+Control Software
+(Alpha Rev  
+Simulation Tested, 
+Field Ready)
+CDS 
+(Commisioning
+Sections) 
+Outputs delivered for 
+Field Validation Review (PG-120)
+Reference Figure 6.1   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+5-13
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 29 =====
+Controls Software Development Process Outputs 
+6. Design Output 
+The Controls Software Develop ment Process output is an iterative stream o f information.  The  
+development of application code  is staged  to communicate design intent, implementati on and  
+validation.  The milestones defined  in PG-120, aligned with  the eNPP Tollgate structure, establish the  
+communications that require documented outputs from this d esign practice.  Table 6.1 below has been 
+established based on text excerpts f rom PG-120 Rev 1.4 to aid in communicating th e expected design 
+review content.  This is the basis for the do cumentation defined as the output  of this pro cess.  
+Reference Figure 6.1 for  a graphical relationship  of the process delivera bles to the PG-120 and eNPP 
+Tollgate processes. 
+To correct the control requisitions between revisions of the control design standard additional tools can 
+be used such as DCIs, hot lists and TILs.  The hot list collects the changes necessary to be done after 
+PAC case r esolutions, trip analysis.  All these changes are documented in DSCRs.  The che cking of 
+the hot list items is mandatory during requisition process and Red Flag Review (RFR) audits. 
+Table 6.1  Control Software Design Review Deliverables 
+Review Classification and  
+PG-120 Definition of Expectations 
+CTLDP002 Revisited - Software 
+Guidance Templates 
+Controls Design Review  
+(Informal - Peer Review)  
+Informal design reviews are conducted on an 
+as needed basis between the design 
+engineer(s) and their respective technical 
+leaders and functional managers.  Informal 
+reviews may also take the form of peer 
+reviews to facilitate the sharing of lessons 
+learned and to act as a method of error 
+detection during the design effort.  The Chief 
+Engineer's Office may also be consulted on 
+an informal basis to establish that the design 
+activity is proceeding in a technically 
+acceptable manner.  There are no formal 
+requirements for the content, procedures or 
+documentation of informal reviews; however, 
+the design team will need these reviews to 
+adequately prepare for a Formal Design 
+Review with the Chief Engineer's Office.  
+Documentation of informal reviews should be 
+consistent with the review objectives and 
+content and specific requirements may be 
+established by lower level quality documents.  
+The objective of the an informal review is to 
+ensure that any obvious technical errors or 
+problems are identified and resolved by the 
+cognizant design organization prior to 
+initiating the substantial effort required to 
+prepare and execute a Formal Design 
+Review. 
+• Agenda set based on next Formal 
+Design Review (i.e. CDR, PDR, DDR 
+or DVR) and Controls Lead discretion 
+• Content to include overview of 
+program scope  Reference Section I 
+of Controls Requirements Specification 
+(CRS) 
+• Discussion of Risk and Potential 
+Conflicting Requirements 
+• Can be used to define level of detail 
+and issues to be covered in Formal 
+Review that follows 
+ 
+CTLDP016   
+CRS Template 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 30 =====
+Controls Software Development Process Outputs 
+Review Classification and  
+PG-120 Definition of Expectations 
+CTLDP002 Revisited - Software 
+Guidance Templates 
+Controls Design Review  
+(Formal - Chief's Review) - may be a 
+Coordinated Controls, PASE, Combustion, 
+Compressor, Operability Design Review (or 
+some combination 
+ 
+Formal Design Reviews are held with 
+representatives of the Chief Engineer's Office 
+and are a forum to review, critique and 
+communicate design results and ensure 
+design output meets Critical-to-Quality (CTQ) 
+characteristic requirements including 
+functional, operational, regulatory and safety 
+requirements.  Design reviews are also 
+intended to establish that the design 
+complies with the applicable design 
+practices.  Reviews can focus on an 
+individual component or cover an entire 
+system.  Formal Design Reviews will fall into 
+one of the categories described in sections 
+2.4.1 through 2.4.5.  Formal reviews are 
+called out in the overall project schedule and 
+are required to complete closure of each 
+phase (tollgate) of the design effort.  Table I 
+describes the connections between the 
+tollgates, design reviews and establishment 
+of CTQ requirements.  The required number 
+and type of reviews should be established by 
+mutual agreement of the program leader, 
+engineering leader and the Chief Engineers 
+Office and be consistent with the overall 
+scope of the project. 
+All formal design reviews to include as a 
+minimum Controls Requirements 
+Specification, Section I details: 
+• Address all fields in CRS Section I 
+• Definition of relevant DPs to Controls 
+Design scope with a formal list of the 
+exceptions taken to the DP Checklists 
+(Section 8 of each DP).  NPI Tollgate 
+and/or Engineering Design Review 
+define DP Checklists.  Each exception 
+shall include the rationale for the 
+departure from the DP. 
+• Identification of Risk: 
+o Potential Conflicting 
+Requirements 
+o Open 
+requirements/information 
+needs 
+o Schedule / Budget 
+ 
+ 
+"CDR - CTLDP002 
+Template.ppt"
+A Conceptual Design Review assesses the 
+technical feasibility of design concepts and 
+evaluates how the system/sub-
+system/component performance CTQ 
+requirements will be met with the proposed 
+design technology or with the technology that 
+is projected to be available in the time period 
+of the proposed program.  Basic design 
+assumptions should also be reviewed and 
+any changes from previous reviews should 
+be explained.  Conceptual Reviews are 
+typically aligned with Tollgate 3 of a seven-
+step NPI Process.   
+Agenda to include discussion of: 
+• Conceptual Block Diagram  At 
+highest level, a nonPlatform-specific 
+representation of Module/Task Block 
+definition of I/O and Signals to be 
+passed 
+• Mission Fit Document  High Level 
+definition of the transient and steady 
+state operation points with key 
+identifiers of each operational 
+phase/mode 
+• Existing technology (application code) 
+to be leveraged 
+• Known gaps in the leverageble 
+technology  application code to be 
+developed 
+• Conceptual Test plan  
+o How will the new product be 
+validated 
+o Has a site been selected 
+o Simulation requirements 
+ 
+CTLDP016   
+CRS Template 
+ 
+"Mission Fit 
+Template.doc"
+ 
+Simulation Mdl 
+Requirements  
+Model Request 
+Workflow Link 
+ 
+CDS Template 
+and Instructions 
+Link  
+ 
+"CDR - CTLDP002 
+Template.ppt"
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 31 =====
+Controls Software Development Process Outputs 
+Review Classification and  
+PG-120 Definition of Expectations 
+CTLDP002 Revisited - Software 
+Guidance Templates 
+A Preliminary Design Review provides an 
+intermediate assessment of the chosen 
+system/sub-system/component design 
+concept showing how the product 
+requirements are being addressed and, in 
+some cases, may be used to risk release 
+long lead hardware to Manufacturing.  
+Results of optimization and trade-off studies 
+should be presented.  The review will confirm 
+that the chosen design incorporates proven 
+features and past lessons learned where 
+possible and that system/sub-
+system/component feature and process level 
+CTQ and design practice requirements are 
+established and achievable.  This is also the 
+opportunity to review the detailed design 
+approach and assess any planned deviations 
+from accepted practices.  Multiple 
+Preliminary Design Reviews may be 
+scheduled on a project and are typically 
+carried out during Tollgate 4 of a seven-step 
+NPI Process.   
+Agenda to include discussion of: 
+• Preliminary Block Diagram  a 
+nonPlatform-specific representation of 
+sequencing.  Ready to be coded in 
+Detailed Design Phase 
+• FMEA with Defined Control Actions  
+leverage Mission Fit Document from 
+Conceptual Design to identify Risk 
+items. 
+• Existing technology (application code) 
+to be leveraged 
+• Known gaps in the leverageble 
+technology 
+• Preliminary Test plan  
+o Module  
+o Has a site been selected 
+o Simulation and Model 
+requirements 
+ 
+PG-180, FMEA 
+Template 
+ 
+"Module Test - 
+CTLDP002 Template.
+ 
+"PDR - CTLDP002 
+Template.ppt"
+A Detailed Design Review evaluates the 
+specific system/sub-system/component 
+design, technical analysis, specifications and 
+dimensions and confirms adherence to the 
+design practices and procedures or provides 
+the justification for the deviation from the 
+standard practice.  Component reviews will 
+evaluate the final design relative to the 
+established component performance, 
+process, and feature level CTQs and provide 
+an assessment of the impact of any deviation 
+from the targets.  System reviews will focus 
+on the capability of the design to meet overall 
+system and sub-system CTQs.  The review 
+will be conducted prior to the release of final 
+detailed hardware drawings to 
+Manufacturing.  There may be multiple 
+Detailed Design Reviews within a program to 
+covered phased design releases.  One 
+example of this would be a review to release 
+long lead casting drawings followed later by a 
+review to release detailed machining 
+drawings.  Detailed Design Reviews typically 
+occur during Tollgate 5 of a seven-step NPI 
+Process.   
+Agenda to include discussion of: 
+• Detailed Block Dia gram  a  
+nonPlatform-specific rep resentation of 
+sequencing coded in Deta iled Design 
+Phase 
+• Detailed FM EA identify Risk items 
+that have no t been mitigated throu gh 
+current design and validation. 
+• Simulation Test plan  
+o Scope 
+o Detailed Model Requirements 
+o Schedule  
+ 
+"Sim Test Plan - 
+CTLDP002 Template.
+ 
+ (Module Test 
+form is sufficient 
+for Discrete 
+Logic Test 
+Definition) 
+ 
+"DDR - CTLDP002 
+Template.ppt"
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-3
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 32 =====
+Controls Software Development Process Outputs 
+Review Classification and  
+PG-120 Definition of Expectations 
+CTLDP002 Revisited - Software 
+Guidance Templates 
+A Design Validation Review is held after 
+completion of system/sub-system/component 
+or unit prototype testing and typically prior to 
+commercial operation of the first production 
+hardware.  Test results are reviewed and 
+compared with design expectations (system, 
+subsystem and component CTQ 
+requirements).  Issues that could adversely 
+affect product performance or safety must be 
+identified and potential remedies proposed.  
+Validation Reviews may also be held after a 
+number of units have entered service as a 
+means of assessing product quality trends.  
+Validation Reviews typically occur during 
+Tollgate 6 or 7 of a seven-step NPI Process.  
+Simulation Validation Agenda to include 
+discussion of: 
+• Conceptually Validated Block Diagram 
+ a nonPlatform-specific 
+representation of sequencing coded in 
+Detailed Design Phase and revised 
+through the SCR process. 
+• Conceptually Validated FMEA identify 
+Risk items that have not been 
+mitigated through current design and 
+validation. 
+• Field Test plan  
+o Scope 
+o Equipment and Personnel 
+requirements 
+o Schedule  
+o Site Issues/Risks relative to 
+Controls Field Test 
+• uOSM Plan 
+ 
+Field Validation Agenda to include 
+discussion of: 
+• Field Validated Block Diagram  a 
+nonPlatform-specific representation of 
+sequencing coded in Detailed Design 
+Phase and revised through the SCR 
+process. 
+• Field Validated FMEA identify Risk 
+items that have not been mitigated 
+through current design and validation. 
+• Future Requisitions Test plan  
+o Scope 
+o Equipment and Personnel 
+requirements 
+o Schedule  
+o Site Issues/Risks relative to 
+Controls Commissioning 
+• uOSM Plan  note any revisions 
+ 
+XXX  Need 
+Template for 
+uOSM Plan 
+ 
+"Field Test Plan - 
+CTLDP002 Template.
+ 
+"DVR Sim - CTLDP00
+Template.ppt"
+XXX  Need 
+Template for 
+Future 
+Requisitions 
+Test Plan 
+ 
+"DVR Field - 
+CTLDP002 Template.
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-4
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 33 =====
+Controls Software Development Process Outputs 
+Review Classification and  
+PG-120 Definition of Expectations 
+CTLDP002 Revisited - Software 
+Guidance Templates 
+Program Tollgate Review  
+(Formal - Program Management Review) 
+Program Reviews are held periodically 
+throughout major projects to evaluate the 
+program status relative to the stated 
+objectives.  The reviews are held with the 
+program Leadership Team and focus on 
+cost, schedule, technical risks and CTQ 
+trade-offs.  Program Reviews will define 
+program direction and identify issues that 
+must be elevated to the Senior Leadership 
+Team at the Tollgate Reviews.  Program 
+reviews may be either formal or informal and 
+the Program Manager will define 
+documentation requirements consistent with 
+the intent of the review.  Tollgate Reviews 
+are held at the end of a specific design phase 
+as defined by the relevant NPI development 
+process (see Section 2.1) and should 
+represent a program level assessment of the 
+design progress and the status of remaining 
+risks and abatement plans.  This review is 
+held with projects Senior Leadership Team, 
+which includes appropriate Engineering, 
+Marketing, Manufacturing, and Services 
+representation to make business level 
+decisions up to and including program 
+cancellation.   
+All formal Program Tollgate reviews to 
+include as a minimum Controls 
+Requirements Specification, Section I 
+details: 
+• Address all fields in CRS Section I 
+• Definition of relevant DPs to Controls 
+Design scope with a formal list of the 
+exceptions taken to the DP Checklists 
+(Section 8 of each DP).  NPI Tollgate 
+and/or Engineering Design Review 
+define DP Checklists.  Each exception 
+shall include the rationale for the 
+departure from the DP. 
+• Identification of Risk: 
+o Potential Conflicting 
+Requirements 
+o Open 
+requirements/information 
+needs 
+o Schedule / Budget 
+ 
+None 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-5
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 34 =====
+Controls Software Development Process Outputs 
+Figure 6.1 - Control Software Development Process Deliverables 
+CDS
+(Validation 
+Sections)
+Control Software
+(Field Validated)
+CRS
+Sections 1 & 2
+(Field Validated)
+NPI 
+TG 8
+CDS
+(Revised for 
+Lessons Learned)
+CRS
+Sections 1 & 2
+(Revised for 
+Lessons Learned)
+CDS
+(Commisioning 
+Sections)
+Control Software
+(Alpha Rev  
+Simulation Tested, 
+Field Ready)
+CRS
+Sections 1 & 2
+(Conceptually 
+Validated)
+CDS
+(Detailed 
+Sections)
+Control Software
+(Module Tested)
+CRS
+Sections 1 & 2
+(Detailed Design 
+Freeze)
+CDS
+(Preliminary 
+Sections)
+CRS
+Sections 1 & 2
+Preliminary
+CRS
+Sections 1 & 2
+Conceptual
+CRS
+Section 1
+Revised 
+Software FMEA for 
+Lessons Learned
+Revised 
+Block Diagrams for 
+Lessons Learned
+Lessons Learned
+Fleet Validated 
+Model 
+Field Test Results 
+& Future Reqs 
+Test Plan
+Future 
+Requisitions/EPIC
+Model 
+Lessons Learned
+Revised 
+Software FMEA for 
+Lessons Learned
+Revised 
+Block Diagrams for 
+Lessons Learned
+Conceptually 
+Validated 
+Model 
+Conceptually 
+Validated 
+Block Diagrams
+Conceptually 
+Validated 
+Software FMEA
+Field 
+Test Plan
+OSM Plan
+Controls 
+Group DDR
+Detailed 
+Model 
+Requirements
+Detailed 
+Block Diagrams
+Detailed 
+Software FMEA
+Simulation 
+Test Plan
+Preliminary 
+Model 
+Requirements
+Preliminary 
+Block Diagrams
+Preliminary 
+Software FMEA
+Module/Task/
+Macro Test Plan
+Controls 
+Group CDR
+Conceptual 
+Test Plan
+Conceptual 
+Model 
+Requirements
+Conceptual 
+Block Diagrams
+Conceptual 
+Mission Fit
+Controls 
+Group PDR
+Controls 
+Group SIM DVR
+Controls 
+Group Field DVR
+Controls 
+TG 7 to 8
+NPI 
+TG 7
+NPI 
+TG 6
+NPI 
+TG 5
+NPI 
+TG 4
+NPI 
+TG 3
+NPI 
+TG 2
+  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-6
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 35 =====
+Controls Software Development Process Outputs 
+Table 6.2  Control Software Development Process Deliverables 
+Deliverable/Output Documentation Method 
+DP Reference 
+Section 
+Controls Requirements Specification (CRS)  
+Reference CTLDP016 
+eDRB Article content per Design Review 4.0, 5.1, 5.2, 
+5.3, 5.4 
+Controls Design Standard (CDS) eDRB Article per Design Review for Drafts, 
+Documentum Tool (TCSCR Process for Issuance) 
+for Field DVR Issuance (Rev 0 and future 
+revisions) - http://library.ps.ge.com/controls 
+5.1, 5.2, 5.3, 
+5.4 
+Controls Software (Alpha Rev  Field Ready 
+& Rev 0  Issued for Requisition) 
+Source Safe  Product Vault.  Reference Figure 
+4.1.  Software to be bundled dependent on control 
+platform tools (Unit1, M6B, TRE, TCW) and 
+coordinated with Fulfillment team. 
+4.0, 5.4 
+Functional Block Diagrams (FBDs) eDRB Article content per Design Review as they 
+are developed.  Shall be integrated as part of CDS. 
+5.1, 5.2, 5.3, 
+5.4 
+Mission Fit eDRB Article content per Design Review as it is 
+developed.  Shall be integrated as part of FMEA 
+and CDS. 
+5.1 
+Test Plans (Conceptual, Module, 
+Simulation, Field & Future Requisitions) 
+eDRB Article content per Design Review as it is 
+developed.  Content (not the actual document) 
+shall be integrated as part of CDS. 
+5.1, 5.2, 5.3, 
+5.4 
+Failure Modes and Effects Analysis 
+(FMEA) 
+eDRB Article content per Design Review as it is 
+developed.  Content (not the actual document) 
+shall be integrated as part of CDS.  Reference PG-
+180 for document template. 
+5.2, 5.3, 5.4 
+Universal On Site Monitoring (uOSM) 
+Plan 
+eDRB Article content per Design Review as it is 
+developed.  Content (not the actual document) 
+shall be integrated as part of the uOSM 
+Deployment online workflow maintained by the 
+CTS IM Systems & RTS Services group. 
+5.4 
+Simulation Model Requirements Simulation Model Requirements  Model Request 
+Workflow Link 
+5.1, 5.2, 5.3, 
+5.4 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+6-7
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 36 =====
+Controls Software Development Process Validation 
+7. Design Verification, Validation and Risk Assessment 
+The validation of the co ntrols design is defined in section 5.4 of this DP.  Additionally, the devel opment 
+of the Controls Design Standard content is verified at each design review to ensure the accura cy and 
+completeness of the co ntrols strategy.  The repeated validation of the controls solu tion comes with the  
+implementation of the controls in each requisition t hat leverages the in itial development.  In th e event 
+an issue arises that wa s not accou nted for, or a change w as made but not captur ed in the or iginal 
+controls development, a revision is to be made  following t his same DP process.  This needs to be  
+initiated thr ough the Controls Design Standard C hange Process utilizing a Turbine Control Software  
+Change Request (TCSCR) workflow form. 
+The validation tests d efined throughout this process are outlined below with high-level definition of the  
+expectations at each phase. 
+• Module Tests - Module tests are co nducted to vali date the operation of specific code  modules.  
+They do not  consider in teraction with other cod e modules - they test w hat is in th e black box.  
+These are usually the first type of testing don e on newly developed code and a re done via  
+desktop toolset (eTCSS/Toolbox ST) and may involve simulation within a model environment. 
+• Integrated Module Testing (Simulation) - These tests are conducted to validate the interface of a 
+code module with the r est of th e software applicatio n in w hich it  will r eside (for  e xample, an  
+.m6b or .tcw).  This is analogous to testing the ins and outs of the bla ck box when tied to other  
+black boxes.  This is do ne via deskt op simulation so module testing is often done at the same  
+time. 
+• System Integration Testing (Stage Testing) - T his testing validates the simultaneous operation 
+of software products that comprise the controls software package - application code and product 
+code (m6b/tcw, HMI, eTCSS).  This testing must be done o n actual I/O  panels to  fully include 
+the product  code in th e testing.  The turbine  and devices are modeled with a d ry rig.  This 
+testing is called Factory Acceptance Testing (FAT) when done as part of a customer delivery. 
+• Factory Test Stand - T hese tests exercise the application  and produ ct software with an I/ O 
+panel and actual devices prior to the field installation.  The extent of the devices can vary.  It can 
+be used to gather data to develop or validate design logic. 
+• Field Testin g - This is the most re alistic testin g.  It uses the complete system o n an actua l 
+installed hardware and components.  It can be used to gather data to develop or validate design  
+logic or it can be used to validate the proper implementation of proven code changes.  
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+7-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 37 =====
+Controls Software Development Process Checklists 
+8. Design Practice Checklist 
+The checklist below is a partial view of the embedded Excel file.  This checklist defines the required 
+components of the software development review checklist in coordination with the PG-120 Engineering 
+Design Review milestones. 
+Controls Application Code
+Company Proprietary Information. This document contains 
+proprietary information and may not be used or disclosed to 
+others, except with the written permission of the GE Company.
+Elements of Review
+Conceptual Design 
+Review
+Preliminary Design 
+Review 
+Desgin Assumptions 
+Review
+Detailed Design 
+Review 
+Design Simulation 
+Validation Review
+Design Field 
+Validation Review
+1 Review set-up & Execution (eDR)
+a Establish Review Team, Chairperson E E E E E E
+b Establish Date/Time/Place/Equip E E E E E E
+c Minute Taker Identified E E E EEE
+d Review Team, Chairperson Attendance E E E E E E
+e Statement of Review Objectives E E E EEE
+f Introduce Design/Mfg Team, Key Suppliers E E E E E E
+g Review Agenda and Timing E E E EEE
+h Charge # (TIM), eDR Review ID & eNPP Program Number E E E E E E
+2 Requirements Overview/Summary
+a Program Goals/Objectives EE E O O O
+b CTQ's(Prod Spec & DM Part 1 Requirements,other Requiremnts),including RAM, Codes,Cost,Life E E E O O O
+c Applicable DPs/Design Tools/Methods(validation status of tools/methods) E E E E E E
+d Design Goals and Constraints P E E EEE
+e Interface Information Required /Generated - Open Requirements P E E E O O
+f Control/Operability Requirements A E E O O O
+g Schedule Requirements EE E E E ~
+h Customer Specific Requirements(Codes, etc) E E E E O O
+i Export Control & Strategic Technology Requirements P E E E O O
+3 Key Inputs & Assumptions
+a QFD & CTQ Flow Down (PQS Input) A P E E O O
+b Steady State and Transient Operating Conditions A P E E O O
+c Sources of Variation (Fuel, Tolerances, Operating conditions, deterioration) AP E E O O
+d Applicable Lessons Learned A P E EEE
+e Benchmarking to Industry A PE O O
+4 Previous Reviews & Prior Action Items
+a List Prior and Planned Reviews (All Types) E E E E E O
+b Prior DR & Special Purpose Review Action Items & Status E E E E E E
+5 Design Overview
+a System Function/Design Requirements Document/PQS P E E O O O
+b Design/Development Approach/DOE's-DFSS/Selection Criteria for Final Configuration A P E O O O
+c Cross-Section/Drawings/Functional Specs P E E O O O
+d Common Features to Prior Designs/Design Standards A P E O O O
+e Unique Features A P E EEE
+f New Materials/Hardware Required, if any A P E E O E
+g Component failure modes and damage mechanisms identified A P E E O O
+h Validation of degradation modes with fleet data A P E O O E
+i Identify Enabling Technologies PE E O ~ ~
+j Special Installation Requirements A P E E E E
+k Maintenance Requirements AP E O ~ ~
+l Mistake Proofing A P E EEE
+m Key Interfaces P E E EEE
+n Control/Operability Strategy AP E E O O
+Review Type
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+8-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 38 =====
+Controls Software Development Process Experience 
+9. Experiences and Lessons Learned 
+Lessons Learned have been incorp orated in the body of this document.   If future Lessons Learned are 
+triggers for revision of this document they shall be noted in this sect ion as referenced in Sectio n 13.  
+This DP ha s estab lished a proce ss that levera ges the  TCSCR workflow in order  to cap ture future 
+Lessons Learned that impact controls software.  This process is defined in Figure 9.1.  The result of the 
+process is a system of review and trigger for revision to any of the DPs impacted by a change in turbine 
+control software. 
+The following Lesson L earned is documented here response to a Red Action Item recorded as eAIT  
+A0064866. 
+CTLDP002 Lessons Learned:  A field event occurred at  Baglan Bay during TEPCO Yellow 
+Plume mitigation DLN testing on Ju ly 16, 2006 where a tee immediately downstrea m of the P4  
+gas control valve ruptured as a result of ignitio n in the fuel gas piping .  No perso nnel were  
+injured during the event. 
+While performing manual adjustment of the DLN fuel split schedules in a new DLN mode the P4 
+purge circuit cycled on-->off-->on during the ramp, prior to r eaching there steady state values.    
+The test was performed at higher th an planned splits leading to winding the B5 GCV fully open.  
+Later the sit e attempted a transfer t o another n ew DLN mo de, but during the transfer the P4  
+purge limit switch faile d to ind icate closed an d t he purge  system faulted in  it f ail safe  state  
+leaving the P4 purge unpurged for 2 minutes and 38 seconds.  The P4 purge was reinitiate d 
+after when the new mode transfer test was aborted .  About 6 minutes after the diffusion transfer 
+occurred elevated temperatures in  the P4 line  were obser ved and sh ortly thereafter the unit  
+tripped.  A large hole was found burned through the P4 line. 
+While investigating the root cause of the hardware damage, a software anomaly was discovered 
+that caused  the P4 pur ge comman d to drop o ut momenta rily each time the DLN splits wer e 
+bumped.   It was also determined that the behavior seen during the unit t est was also present in 
+controls simulation, h owever, this was not  identified  during conceptual valid ation test ing 
+primarily because the condition did not result in  an alarm o r operability issue (load  spike, Tfire  
+swing, or ot her).  This issue highlig hts the importance of comprehensive system level testing  
+and rigorous test plann ing.  Comp rehensive system testing should b e geared at identifying 
+uncharacteristic behavio r of the system being modi fied as well as an cillary syste ms that are  
+affected.  All anomalies should be exa mined comparing the expected results to simulation 
+results. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+9-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 39 =====
+Controls Software Development Process Experience 
+Figure 9.1 - Controls Application Code Lessons Learned Process 
+Controls 
+Application Code 
+Lesson Learned 
+(LL) developed 
+Sources Include:
+Design Reviews,
+Field Tests,
+Site Commissioning 
+and RCAs
+Initiate Turbine 
+Control Software 
+Change Request 
+(TCSCR) Work 
+Flow
+LL 
+Associated 
+With Existing 
+DP Topic
+Indicate all DP 
+relevant to the LL 
+in the TCSCR 
+Work Flow DP 
+field 
+Indicate DP Not 
+Available relevant 
+to the LL in the 
+TCSCR Work Flow 
+DP field 
+Approve 
+Assessment
+DP Rev or 
+New Request 
+Reqd
+Start
+End
+Yes
+Modify DP 
+Assessment for 
+TCSCR Workflow
+NoYes
+No
+Utilize TCSCR 
+Workflow to inform 
+DP Coordinator of 
+need for DP Rev 
+and/or Creation
+Yes
+Initiate DP 
+Process in eDP 
+based on either 
+Revision to 
+Existing DP or 
+Creation of New 
+DP
+Author DP based 
+on either Revision 
+to Existing DP or 
+Creation of New 
+DP
+Controls Lead Engineer
+Controls COE 
+DP Coordinator
+Controls COE Chief Engineer
+Author CDS  
+Revision 
+DP
+Revision 
+already in 
+progress
+No
+Published DP List:
+List to be updated in 
+TCSCR Work Flow 
+Pick List quarterly.
+eDP Query Criteria:
+Owning Eng Org = Controls COE
+Issued (URL Exists) = Yes No
+Facilitate 
+Coordination of LL 
+between existing 
+DP Team and LL 
+Lead Ctls Eng
+Yes
+Provide DP Team 
+with input to 
+Capture LL
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+9-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 40 =====
+Controls Software Development Process References 
+10. References 
+All documents referenced in the body of the Design Practice are listed in the reference section below. 
+1. ACCDP001, Accessory Systems Design and Development Processes, GE  
+2. ACCDP002, Design for Reliability Guidelines for Systems Design & Accessories, GE 
+3. ACCDP123, Valve Selection Design Practice, GE 
+4. ACCDP234, Accessories Field Validation Test Planning, GE 
+5. CTLDP003, Control Application Software Coding, GE 
+6. CTLDP004, Turbine Control Software Validation, GE (not published as of 07AUG06) 
+7. CTLDP006, Factory NPI Test Process, GE 
+8. CTLDP009, Gas Purge Control, GE 
+9. CTLDP013, HMI Screen Development, GE (not published as of 07AUG06) 
+10. CTLDP014, Signal Naming Convention, GE 
+11. CTLDP016, Control Requirements Process, GE 
+12. CTLDP017, Digital Sensor Fault Detection, GE  
+13. CTLDP021, Tuning & Control of Hydraulic Valves, GE 
+14. CTLDP023, Control Sensor Process Capability, GE (not published as of 07AUG06) 
+15. CTLDP027, Control Architecture for Reliability, GE (not published as of 07AUG06) 
+16. CTLDP028, Analog Sensor Fault Detection, GE (not published as of 07AUG06) 
+17. CTLDP031, EGD Networks, GE (not published as of 07AUG06) 
+18. CTLDP101, Controls IDOV Simulation Model Development, GE 
+19. PG-115, Design and Development Planning, GE 
+20. PG-120, Design Review Procedure, GE 
+21. PG-170, PGT Product Safety Process, GE 
+22. PG-180, Design for Reliability Procedure, GE 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+10-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 41 =====
+Controls Software Development Process Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+A.M. Phillips EP - Controls Contributor/Reviewer 
+C.A. Solacolu EPE - Controls Contributor/Reviewer 
+F.W. Block  EP - Controls Contributor/Reviewer 
+J. Lefin EPE - Controls Contributor/Reviewer 
+J.C. Thatcher Controls Technology NPI Contributor/Reviewer 
+M.J. Alexander  PASE  Contributor/Reviewer 
+M.S. Keating EP - Controls Contributor/Reviewer 
+P. Thomas EPE - Controls Contributor/Reviewer 
+R.J. Iasillo ATO Contributor/Reviewer 
+R.S. Chhatwal EP - Controls Contributor/Reviewer 
+S.W. Backman Controls Technology NPI Contributor/Reviewer 
+S.M. Schaberg Controls Technology NPI Contributor 
+S.W. Szepek Controls Technology NPI Contributor 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+11-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 42 =====
+Controls Software Development Process Revisions 
+12. Revision History 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 8/23/2002 Ryan Whitsel DP Roadmap               
+Description: Origin al Issue 
+1 10/04/2004 Ryan Whitsel ISO revision               
+Description: Update to latest template 
+2 10/02/2006 Rob Arnold Process Mapping X X X X X X X X X X X X X X
+Description: Update to latest template, revised content to map process to eNPP Tollgates, established 
+minimum design content approach as opposed to previous designation of max-case DFSS design 
+development 
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+7                  
+Description:  
+8                  
+Description:  
+9                  
+Description:  
+10                  
+Description:  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+12-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 43 =====
+Controls Software Development Process Recommendations 
+13. Recommendations 
+Future revisions of this design practice should consider the following items: 
+• Functional Block Diagram standard format, content guidelines and software symbol libraries.   
+• Lessons Le arned that would impa ct the process describ ed in this document shall be 
+captured and referenced in the DP revision request process of eDP.  Section 9 of this 
+document shall be updated to document expe rience and/ or Lessons Learned should they 
+prove that the current version requires revision. 
+• HMI Development  Th e process for modification of existing or generation of entirely ne w 
+screens has not been d efined in this document.  It is not clear at this time as to where this 
+process should be defined and who  owns each of the deve lopment phases for HMI screen  
+development.  Referen ce CTLDP013  HMI Screen Developm ent (i n development) and  
+consider potential revision to CTLDP002 as required to supplement the HMI process. 
+• Consolidation of EP and EPE tools and processes within the software development process 
+needs to take place.  The reference to a Hot List is one example of methods that m ay not be 
+shared among the organizations that perform the same service of software development. 
+• The simulation model process is not well documented.  It is not clear ho w requirements for 
+models and simulation hardware are to be communicated or how validation of models  
+occurs.  T his DP makes reference  to commu nication bet ween the software development 
+process and the simulation and model team.  Th is reference is identified in the  deliverables 
+associated with the model requirements and validation status.  This DP does not provide the 
+method or templates for doing this. 
+• Table 6.1 has placeholders for document templates to be developed for: 
+o uOSM Plan  A temp late shou ld be refere nced for communicating the Co ntrols 
+Engineering input to the uOSM. 
+o Future Requisitions Test Plan  A template should be developed to d ocument the test 
+procedure to be followed in implementations of  validated d esigns.  This may be part o f 
+the scope covered in CTLDP004 (to be developed). 
+• The Controls Design Standard Template is bein g revamped.  This is in process and will go 
+out for a bro ader review (EPE, GCS, O&G) within the next t wo weeks.  This was initiated as 
+a separate item that ends up being the structure of a significant output of this DP.  A revision 
+to this DP may be required dependent on the resulting CDS template. 
+• The methods for documenting software changes beyond the CDS are not defined in this DP.  
+There are gaps/inconsistencies in how software changes are docume nted depending on 
+whether it is an NPI d evelopment with fulfil lment involved (or not), a CM&U activity, PAC 
+Case or TIL .  This scope should b e defined in  Section 6 of CTLDP0 02 to coordinate th e 
+process out puts such a s those defined within the Controls COE TIL I nformation Support 
+Central website (link here). 
+o The list of Software Change Methods include the following for consideration in this effort: 
+! NPI (Pre-COD) Output currently defined in th is DP with coordination thr ough the 
+Controls Fulfillment Group for final customer deliverables. 
+! NPI (Post-COD) Output varies.  This is a  CM&U-like activity that typically ends 
+up documented throug h a Field Modification  Request (FMR) and re view by the  
+Change Control Board for approval. 
+! CM&U (ord er placed on existing equipment) A010 processed to  include  
+documentation of code  and HMI modification  in addition  t o the typica l control 
+constant and I/O definition. 
+! PAC Case (no order) Output varies in documentation and process. 
+! TIL  New p rocess includes a formal letter to the customer directing them to the 
+CM&U process. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+13-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 44 =====
+Controls Software Development Process Recommendations 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+13-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 45 =====
+Controls Software Development Process Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Variable or Term Units 
+Acronym 
+Description 
+Controls Design 
+Standard 
+CDS Document defining the standard of a particular controls design 
+for the Advanced Order (AO) or max case typically limited to a 
+particular system or functionality. 
+Controls Requirements 
+Specification  
+CRS Document(s) defining a system design requirements and 
+subsequent control system requirements based upon system 
+CTQsCTQs and operability/ functionality 
+Critical to Quality CTQ(s) Items that define the success criteria of a design and are 
+generally defined as performance targets and operating 
+boundaries in the design process.  CTQs are defined with a 
+specific perspective.  External Customer CTQs may not align 
+with internal process CTQs.  Assessment of the priority of 
+implementation must be included in the evaluation of potentially 
+conflicting CTQs as part of the design requirements process. 
+Enhanced 
+Performance 
+Integrated Code 
+EPIC Configuration controlled application code.  Reference the 
+Controls Fulfillment Integration Support Central web site for 
+additional information.   
+Hot List N/A List of validated changes applied between consecutive revisions 
+of the CDS.  The Hot List generates a CDS change request. 
+Primary Control N/A Control strategies employed for the monitoring, control and 
+protection based on first level operating modes.  The primary 
+control is the default mode of control. 
+Red Flag Review  RFR Software validation process put in place with Energy Services 
+before the first firing of the GT 
+SAMA Diagram N/A SAMA Diagrams are a common way to represent control logic 
+that includes continuous, binary logic, and sequential functions. 
+Scientific Apparatus 
+Manufacturer 
+Association 
+SAMA Scientific Apparatus Manufacturer Association.  An organization 
+of companies which produce control equipment sensors, etc.  
+See also SAMA Diagrams. 
+Secondary Control N/A Control strategies put in place to operate/protect the equipment 
+and personnel in the presence of a failure that would change the 
+primary control mode.  The code flow between the primary and 
+secondary control shall be a seamless transition such that upon 
+a failure and/or recovery the control transfer is enabled.   
+Top Level Summary 
+Diagram  
+TLSD High-level schematic representing critical components within a 
+system.  Similar to a piping and instrumentation diagram (P&ID). 
+Turbine Configuration 
+Workspace 
+TCW File designation for the control platform interface Toolbox ST 
+output.  Similar to the Unit1 directory that is produced in 
+development of Mark V control application code.  The TCW file 
+extension is a group of XML files produced to capture the control 
+application code and platform configuration software. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-1
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 46 =====
+Controls Software Development Process Appendices 
+Variable or Term Units 
+Acronym 
+Description 
+Turbine Control 
+Software Change 
+Request 
+TCSCR Established work flow workflow process to document the request 
+for, and subsequent disposition of approval or disapproval, of 
+modification to existing turbine control software.  The Controls 
+CoE maintains this process. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-2
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 47 =====
+Controls Software Development Process Appendices 
+14.2 Example Schedules 
+14.2.1 Minimum Schedule Content Example 
+Activity Deliverables Completion 
+Date 
+Program Kick off  (Controls 
+Scope) CRS Section I XX/MON/YR 
+CDR 
+Reference Figure 6.1 of CTLDP002   
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+TG3 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+PDR 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+TG4 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+DDR 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+TG5 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+DVR-SIM 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+TG6 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+DVR-Field 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+TG7 
+Reference Figure 6.1 of CTLDP002  
+No Exceptions taken (or list exceptions) 
+XX/MON/YR 
+   
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-3
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 48 =====
+Controls Software Development Process Appendices 
+14.2.2 High Level Milestone Summary 
+The figure b elow is a go od example of a milestone summa ry with enou gh detail to highlight schedule 
+issues and risks given the notes provided.  Details of tasks and deliver ables would need to be  defined 
+in supporting notes or in some other portrayal of detail for a complete schedule definition. 
+Program Timeline
+A S O N D J F M A M JJ A S O N D J F M A M JJ A S O N D J F M A M JJ A S O N D J F M A M JJ A S O N D 
+Program 
+Submittals
+D
+C
+D
+ 
+H
+F
+E
+D
+C
+D
+I
+N
+P
+U
+T
+C
+O
+L
+A
+C
+O
+L
+A
+F
+D
+A
+D
+C
+Generator 
+Milestones
+T
+G
+2
+T
+G
+2
+C
+D
+R
+T
+G
+3
+P
+D
+R
+T
+G
+4
+D
+D
+R
+T
+G
+5
+ST Design 
+Milestones
+T
+G
+2
+T
+G
+2
+C
+D
+R
+T
+G
+3
+P
+D
+R
+T
+G
+4
+F
+S
+L
+O
+T
+G
+5 
+A
+D
+D
+R
+T
+G
+5 
+B
+2005 20092006 2007 2008
+DCD (Design 
+Control 
+Document).  
+Initial submittal 
+to the NRC Aug 
+'05.
+HFE (Human 
+Factors 
+Engineering) 
+submittal due Jun 
+'06.  Schedule 
+relief anticipated, 
+but no official 
+communication.
+DCD (Design 
+Control 
+Document) 
+locked.  Final
+submittal to the 
+NRC Feb '07
+COLA (Combined Operating 
+License Application). 
+(1) GE ST-G input to GE-EN 
+May '07. 
+(2) GE-EN input to Dominion 
+Jun '07.  
+(3) Dominion submittal to NRC  
+(North Anna Site) Oct '07.
+  - COLA input (Customer Drawings, etc.) to GE Nuclear needed May '07 to support COLA submittals (Plant Design input). 
+  - Schedule disconnect, as it is expected to take 3-4 months after ST and GEN PDRs for Customer Drawings to be issued.
+2010+
+- COL (Combined Operating License) awarded Aug 
+'11
+- FSC (First Structural Concrete) Aug '11.
+- ST ship (TG6) targeted for Jun '12.
+- First roll ST Aug 2014. Commisioning complete Feb 
+'15.
+FDA (Final Design 
+Approval) in Dec '08.
+DC (Design Certification) 
+in Dec '09.
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-4
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 49 =====
+Controls Software Development Process Appendices 
+14.2.3 Detailed Schedule Components and Milestone Summary 
+As the complexity of a program increases (coordination of resources and scope of the control system), 
+a more detailed schedule should be considered t o understand resource loading, critical path items and 
+where float exists.  Tools such as MS Project may be used to produce and manage schedules such as 
+this.  Reference PG-115 for a set of scheduling definitions when preparing a detailed schedule such as 
+this example. 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-5
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 50 =====
+Controls Software Development Process Appendices 
+14.3 Example Mission Fit  
+Mission Fit - Explained
+Mode required
+Protections 
+required
+Parameters, 
+Measurements, 
+Signals required 
+Mode Defined
+By process 
+status
+ 
+ 
+What are Missions:  
+• Missions in  simplest te rms are How to get from Point A to Point B, considering:  Label the 
+Mission 
+o What is the System and what state is it in 
+o What has to be ready to transfer from the initial state to the final state. 
+o What other things will the system state change affect through transition. 
+o What happens as the system transitions through or along the path. 
+o What defines the final state (how to know the system is there)   
+ 
+• They are a method of explaining ho w thing work to other groups, not limited to just engineering.  As 
+such they provide a Defensible St rategy in C DR to expla in that a system has been looked at in 
+enough depth to avoid showstoppers.  They are the living documents, which are used during t he 
+detailed design phase.  
+ 
+Missions: 
+Missions can flow down  from Plant level to System level,  to subsystem,  to compon ent level. W here a 
+mission can stand alone, it is best to order (or re-arrange) them into a logical seq uence of events (flow 
+chart), as they are building blocks.  They do not replace FMEAs but are used with FMEA information to 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-6
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 51 =====
+Controls Software Development Process Appendices 
+determine what direct ion or option al paths exist (to other po ints C, D, or  E instea d of B).  Missions 
+help with the thought process to d etermine the steps (fro m basic to detailed) to  follow in getting a  
+system or piece of equipment to the desired normal performing condition (steady state).  As drill down  
+takes place greater and greater detail is filled in.  The usefulness of missions should be extended to all 
+operational options, the backup modes and fau lt conditions.  They act as a workin g document for the  
+different teams to talk through steps and equipment, as well as how they may affect other systems.   
+ 
+INPUTS:       When doing conceptual design, many things are preliminary 
+Hardware:   
+ Top Level summary diagrams 
+ Schematics (preliminary)  
+ P&ID (preliminary) 
+ Requirements Document (preliminary)  
+ 
+OUTPUTS: 
+Process flow Charts 
+Mission statements, the group of many mission documents.  
+Implementation Requirements Document.  
+ 
+  
+HIGH LEVEL:  
+• Normal On (stop to start to running) 
+• Normal alternative operation    
+o Fuel switching,   
+o Power augmentation. 
+o Island mode - on/off   
+• Normal Off (running to stop) 
+• Emergency Non-normal 
+o Trips 
+o Forced shutdowns 
+o Switching to backups.  
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-7
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 52 =====
+Controls Software Development Process Appendices 
+Missions  Standard list to apply to all units  
+ 
+Plant level 
+ Fuel selection.  
+    On:   
+ Pre-start. 
+ Startup     
+ Loading   Breaker closed  GT 
+ Loading   ST (breaker close if 2 shaft).  
+ Fuel transfer  
+  Primary to Secondary    
+  Secondary to Primary 
+   Off: 
+ Shutdown  
+ Forced Cool down. 
+   Non-normal/emergency: 
+ Load Rejection  
+ Step to Spinning Reserve.  
+ Trip 
+ 
+GT 
+ Offline Water Wash 
+    On:   
+Pre-start. 
+ Startup  - Purge, Ignition, warm-up, Accelerate, Sync.  
+ Loading.  Breaker closed  GT 
+ Loading unit:   
+  Combustor Mode changes 
+  Water injection On/Off 
+  Steam Power Aug On/Off.   
+ Fuel transfer  
+  Primary to Secondary    
+  Secondary to Primary  
+ On-line Water Wash 
+   Off: 
+ Unloading unit  
+  Combustor Mode changes.  
+ Shutdown  - Breaker open, decelerate, flame out, coast down, On turning gear.  
+ Forced Cool down. 
+   Non-normal/emergency:   
+Load Rejection 
+ Step to Spinning Reserve.  
+ Trip 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-8
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 53 =====
+Controls Software Development Process Appendices 
+14.4 Functional Block Diagrams 
+Figure 14.1 Conceptual Block Diagram  Software Structure (Control Option/Applications 
+Narrative) 
+Hydrocarbon Dew Point Protection  Control Options
+Customer 
+Signal
+Definition
+OTR
+Ambient FG 
+Temperature
+Fuel Gas 
+Hydrocarbon DP 
+Protection 
+HC DP Measurement
+Note: Decisions are based 
+on Owner Input during OTR 
+process and drive Options 
+in Pegasus
+PDP > BP No
+Yes
+KFTG_HCBP°F-25BPDew Point Break Point
+7FA+e Constants
+KFTG_HCBP°F-25BPDew Point Break Point
+7FA+e Constants
+Note: Control defaults to 
+MDP-only Protection 
+controls given HDP <= BP
+Note: The Control 
+Software is identical for 
+either HC DP Protection 
+scheme.  If the Ambient 
+FG Temperature is 
+provide in place of an 
+actual HC DP 
+measurement, the gas is 
+assumed to be 
+saturated to facilitate 
+protection.    
+PDP = HC DP Value 
+(°F) established in 
+Pegasus for the 
+given site fuel 
+supply conditions
+Fuel Gas 
+Moisture DP 
+Protection 
+(Always Active)
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-9
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 54 =====
+Controls Software Development Process Appendices 
+Figure 14.2 - Conceptual Block Diagram  Software Structure (MKVI Example of Module/Task 
+Definition) 
+FTG
+L84TG
+(Dual Fuel only)
+L83DWMIN
+L14HS
+EXTMP.ExTmpCrvSel (L83AM)
+SPDLD.SpdLdRnbk (L70L)
+Dewpoint Task Inputs/Outputs
+SD.SdSeq (L94AX)
+TRIP.TRIP (L4T)
+Runback
+Shutdown
+Gas Fuel Temperature Below Moisture Dewpoint Limit
+Gas Fuel Temperature Moisture Dewpoint Runback
+Gas Fuel Temperature Moisture Dewpoint Shutdown
+Gas Fuel Temp Below Hydrocarbon Dewpoint Limit
+Gas Fuel Temperature Hydrocarbon Dewpoint Runback
+Gas Fuel Temperature Hydrocarbon Dewpoint Shutdown
+Gas Fuel Temperature Hydrocarbon Dewpoint Trip
+Liquids in Gas Fuel Supply Trip
+Loss of Hydrocarbon Dewpoint Protection 
+Customer 
+Signals
+Mk VI 
+Signals
+GasDewPoint
+Task
+HDP_CUST
+or
+FTG_CUST
+CUST_LIQ
+Trip
+Alarms
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-10
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 55 =====
+Controls Software Development Process Appendices 
+Figure 14.3 - Preliminary Block Diagram  Discrete Logic Sequence Example 
+100% Gas Fuel
++ TD
+MSA ALARM
+FTG < MD+MSS
+MSS Runback Alarm
+SHUTDOWN
+BEGIN
+YES
+YES
+MSS
+Timer = 30 sec
+RUNBACK
+Load ≤ Min Load
+Increment
+MSS Timer
+NO
+NO
+Reset
+MSS Timer
+YES
+YES
+NO
+NO
+Note: 100% Gas Fuel TD is only 
+employed for Dual Fuel machines
+Moisture Dew Point Protection
+MSS Shutdown Alarm
+TNH > 95%
+YES
+END
+NO
+END
+L14HS
+NO
+FTG < MD+MSA
+YES
+Note: Once set, this block 
+has a +XXX°F Hystersis to 
+reset 
+Note: Once set, this 
+block has a +XXX°F 
+Hystersis to reset 
+L83DWMIN
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-11
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 56 =====
+Controls Software Development Process Appendices 
+Figure 14.4  Detailed Design Software Structure (MKVI Example of Module/Task Definition) 
+FTG
+L84TGSP_Z
+(Dual Fuel only)
+L83DWMINZ
+L14HS
+L70LFTG_DP
+L94FTG_DP
+(L83AM) - Auto/Man Load Xfer
+(L70L) - Auto Load Rate
+GasDewPoint Module Inputs/Outputs
+(L94AX)  Normal Shutdown
+(L4T)  Protective Status Trip
+Runback
+Shutdown
+L4FTG_DP
+L26FTG_MSA  Gas Fuel Temperature Below Moisture Dewpoint Limit
+L70LFTG_MS_A  Gas Fuel Temperature Moisture Dewpoint Runback
+L94FTG_MSS_A  Gas Fuel Temperature Moisture Dewpoint Shutdown
+L71CUST_A  Liquids in Gas Fuel Supply Trip
+Customer 
+Signals
+Mk VI 
+Signals
+MDP 
+Task
+L71CUST_HH
+Trip
+Alarms
+* L83DWMIN is created in Design Std BK2_MIN
+L26FTG_HSA  Gas Fuel Temp Below Hydrocarbon Dewpoint Limit
+L70LFTG_HS_A  Gas Fuel Temperature Hydrocarbon Dewpoint Runback
+L94FTG_HSS_A  Gas Fuel Temperature Hydrocarbon Dewpoint Shutdown
+L26FTG_HST_A  Gas Fuel Temperature Hydrocarbon Dewpoint Trip
+L86HDP_A  Loss of Hydrocarbon Dewpoint Protection 
+Customer 
+Signals
+Mk VI 
+Signals
+HCDP 
+Task
+HCD_CUST
+Alarms
+Runback / Shutdown & Trip Logic Signals
+L70LFTG_HS  Gas Fuel Temperature Hydrocarbon Dewpoint Runback
+L94LFTG_HS  Gas Fuel Temperature Hydrocarbon Dewpoint Shutdown
+L26LFTG_HSTZ  Gas Fuel Temp Below Hydrocarbon Dewpt Trip Limit TD
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-12
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 57 =====
+Controls Software Development Process Appendices 
+ 
+Figure 14.5 - Detailed Block Diagram  Discrete Logic Sequence Example 
+100% 
+Gas Fuel +
+Alarm TD
+MSA ALARM
+FTG < MD+MSS
+MSS Runback Alarm
+SHUTDOWN
+BEGIN
+YES
+YES
+FTG = Temp @ FG1
+MSS
+Timer = 30 sec
+RUNBACK
+Load ≤
+Spinning
+Reserve
+Increment
+MSS Timer
+NO
+NO
+Reset
+MSS Timer
+Initial Conditions
+MSS Timer = 0
+Runback = False
+YES
+Moisture SH Shutdown Level
+Moisture SH Alarm Level
+Moisture Dew Point
+7FA+e Constants
+KFTGMS_S
+KFTGMS_A
+KFTG_DP
+MSS
+MSA
+MD
+∆°F18
+∆°F14
+°F23
+Moisture SH Shutdown Level
+Moisture SH Alarm Level
+Moisture Dew Point
+7FA+e Constants
+KFTGMS_S
+KFTGMS_A
+KFTG_DP
+MSS
+MSA
+MD
+∆°F18
+∆°F14
+°F23
+YES
+NO
+NO
+Note: 100% Gas Fuel TD is only 
+employed for Dual Fuel machines
+Moisture Dew Point Protection
+MSS Shutdown Alarm
+TNH > 95%
+YES
+END
+NO
+END
+L14HS
+L26FTG_MSA
+L70LFTG_MS_A
+NO
+FTG < MD+MSA
+YES
+L84TGSA_Z
+Note: Once set, this block 
+has a +2°F Hystersis to reset 
+Note: Once set, this 
+block has a +5°F 
+Hystersis to reset 
+L83DWMINZ
+L94FTG_MSS_A
+L26FTG_MS1
+L26FTG_MS2
+L70LFTG_DP
+L94LFTG_DP
+100% 
+Gas Fuel +
+Prot TD
+YES
+NO
+L84TGSP_Z
+ 
+ 
+L3AJEN
+L83ASREN
+L20CJ2X
+L4AJ PWR AUG 
+MASTER PERM
+L83AJ_WU
+L86AJ
+L52ONLINE
+L83ASREN
+L4
+L84TG
+LCSREN
+L83ASRON
+L26TTRS4
+L3CTWMQMN
+L86CTDB
+PWR AUG
+ ENABLE
+Pwr Aug
+Sys LO
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-13
+CTLDP002       Revision 2       02 October 2006 
+===== PAGE 58 =====
+Controls Software Development Process Appendices 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of 
+GE. 
+14-14
+CTLDP002       Revision 2       02 October 2006 
+Figure 14.6- Detailed Block Diagram  Analog Control Loop Example 
+PID
+3-D Lookup
+OLL MAP
+CXLIM6BCSGV
+TNHCOR
+CPR
+CPRLIM
+IBH
+Green = IBH Floor Logic
+Blue = CPR ERR Logic
+PID
+CPR
+3-D Lookup
+Cm/U MAP
+CX6BP868
+CSGV
+TNHCOR
+CPRLIMN MAX 
+A
+CSRPR
+CSRPRS17
+B
+C
+D
+PID
+CQBH
+CSRBHFX
+CSRBHF
+INTERPINTERP
+CSGV
+INTERPINTERP
+CSGV
+M
+b
+Mx + b
+xATID
+BHFGM
+BHFGB
+CSRDLNX
+(DLN Trndwn
+IBH Reqmnt)
+CSRIH
+(0-100%)
+To valve
+ 

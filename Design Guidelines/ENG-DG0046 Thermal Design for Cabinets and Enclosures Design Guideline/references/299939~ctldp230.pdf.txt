@@ -1,0 +1,3025 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 230 
+Thermal Design for Cabinets and Enclosures 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 2 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  
+Attributes 
+DP TITLE: Thermal Design for Cabinets and Enclosures 
+DP NUMBER: CTLDP 230
+ORIGINAL ISSUED DATE: 05/28/2010
+LATEST REVISION 05/28/2010                    Revision 0
+HIERARCHY LEVEL: 2 – SubSystem DP
+TECHNOLOGY ROADMAP: Controls/Operability
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT
+A) ATTRIBUTES II N B) T ABLE OF CONTENTS II N
+C) L IST OF FIGURES, TABLES II N 1.0 S COPE II N
+2.0 C ONCEPT II N 3.0 R EQUIREMENTS II N
+4.0 I NPUTS II N 5.0 P ROCEDURES II N
+6.0 O UTPUTS II N 7.0 V ERIFY, VALIDATE, ASSESS RISK II N
+8.0 C HECKLISTS II N 9.0 E XPERIENCE, LESSONS LEARNED II N
+10.0 R EFERENCES II N 11.0 C ONTRIBUTORS II N
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N
+14.0 APPENDICES II N
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Fred Boettner 05/28/2010
+APPROVING FM:  Chuck Von Beck 05/28/2010
+ORGANIZATIONAL GM:  Robert Garry  
+DP AUTHOR:  Drew Miller 05/28/2010
+DP COORDINATOR:  Christopher (Chris) Finan 05/28/2010
+DP TEAM MEMBERS: Paul (Steve) Pate Brian Lindholm
+Christopher (Chris) Moore  
+ 
+RELATED DESIGN PRACTICES: CTLDP202, CTLDP208, CTLDP218, WTDP102 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+ii 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 3 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iii 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+DP Applicability (Owning Organization  = X, Potential User = U)
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X
+OR 
+U 
+GE BUSINESS  
+X
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY U CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY U GASIFICATION & IGCC 
+TECHNOLOGY U GENERATOR AND ELECTRICAL 
+COE U 
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING OIL & GAS STEAM TURBINE
+JENBACHER  OIL & GAS CONMEC OIL & GAS RC COMPRESSORS
+OIL & GAS CC COMPRESSORS U OIL & GAS PII OIL & GAS GAS TURBINE U
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE PPSD (PPE) 
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM DESIGN U REPAIR TECHNOLOGY  
+SOLAR U WIND ENERGY U WIND SYSTEMS 
+STEAM TURBINE TECHNOLOGY U THERMAL SYSTEMS OTHER 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG  3 TG  4T G  5T G  6P OST TG 6 O THER
+X X X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+ 
+ 
+===== PAGE 4 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+Table of Contents 
+Attributes ii 
+List of Figures vii 
+List of Tables vii 
+List of Equations vii 
+1. DP Scope 1 
+1.1 What This DP Covers 1  
+1.2 History and Background of DP 1  
+1.2.1 Experience Base for DP 1  
+1.2.2 Difficulties Experienced in the Past 2  
+1.3 General Guidance for Use of DP 3  
+1.3.1 Thermal and Power Electronics Engineer Responsibilities 3  
+1.3.2 Testing, Analysis, and Computer Simulation 3  
+1.3.3 Related Design Practices 4  
+1.4 Probabilistic Methods 4  
+2. Design Concept 5  
+2.1 General Function of Application 5  
+2.2 Philosophy and Functionality of DP 5  
+2.3 Reason for Existence of DP 5  
+2.3.1 Problematic Analysis Techniques 5  
+2.4 Simple Validation Schematic and Overview 6  
+2.4.1 Account for all Heat sources 6  
+2.4.2 Determine Thermal Limits on all Critical Components 7  
+2.4.3 Enclosure Conceptual Design 8  
+2.4.4 Analyze Design to Predict Thermal Performance 8  
+2.4.5 Test Prototype to Verify Thermal Performance 8  
+3. Design Requirements and Criteria 8  
+3.1 Cabinet and Enclosure System CTQs 8  
+3.1.1 Primary CTQs 9 
+3.1.2 Secondary CTQs 10  
+4. Design Inputs 11 
+4.1 Operational Input Requirements 11  
+4.2 Define Variation Estimates for Monte Carlo Analysis (OPTIONAL) 12  
+4.2.1 Internal Sources of Actual Variation 12  
+4.2.2 External Sources of Actual Variation 12  
+4.2.3 Sources of Uncertainty 13  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iv 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 5 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+5. Design and Optimization Procedures 14 
+5.1 Overview of Thermal Analysis Terminology 14  
+5.2 Basic Assumption Guidelines 14  
+5.3 Specific Design and Evaluation Process 15  
+5.3.1 High-Level Conceptual Design 15  
+5.3.2 Traditional Hand Calculations and Current Software Tools 15  
+5.3.3 CFD Analysis: Uses, Guidelines, and Limitations 19  
+5.3.4 Thermal Lab Test Data 19  
+5.3.5 Comparison of Hand Calculations, Thermal Lab Testing, and CFD Modeling to 
+Verify Thermal Performance 20  
+5.3.6 Refinement of Thermal Analysis Tools, Hand Calculations, and 3D Model 21  
+5.4 Responsibilities of Thermal Design Engineer 21  
+5.5 Practical Considerations 22  
+5.5.1 Sun Loading 22 
+5.5.2 Product Instrumentation Options 22  
+5.5.3 Louvers and Filters 23  
+5.5.4 Fans 23 
+5.5.5 Recommendations of Component Layout 25  
+5.5.6 Thermoelectric Cooling and Heat Pipes 25  
+5.5.7 Ambient Environment Effects 26  
+6. Design Outputs 27 
+6.1 Specific Design Outputs 27  
+6.2 Enclosure Drawing Requirements 27  
+6.3 Assembly Drawings 28  
+6.4 Bills-of-Material 28 
+6.5 Design Records and Part Qualification Records 28  
+7. Design Verification, Validation and Risk Assessment 29 
+7.1 Performing Validation Testing 29  
+7.1.1 Test Instrumentation 29  
+7.1.2 Rescaling Thermal Performance Results 30  
+7.1.3 Utilizing Test Results 30  
+7.2 Risk Assessment 31 
+7.2.1 Possible Failure Modes 31  
+7.2.2 Safety Considerations 31  
+8. Design Practice Checklist 33 
+8.1 Tollgate 2:  Identify Product Options 33  
+8.2 Tollgate 3:  Conceptual Design 33  
+8.3 Tollgate 4:  Preliminary Design 34  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+v 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 6 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+8.4 Tollgate 5:  Detailed Design 35  
+8.5 Tollgate 6:  Production and Factory Test 36  
+9. Experiences and Lessons Learned 37 
+9.1 Case Study:  Mark* VIe Cabinet Temperature Study 37  
+9.2 Case Study: Re-Packaged I/O Thermal Validation 38  
+9.3 Case Study:  Temperature-Related Mark VIe I/O pack field issues 39  
+9.4 Case Study: Mark VIe Distributed I/O Environmental Testing 39  
+9.5 Case Study:  IGCC Control Cabinet and Distributed I/O Junction Box Thermal 
+Validation 40 
+9.6 EX2100e Regulator Thermal Testing 41  
+9.7 Lessons Learned from Case Studies- Summary 42  
+9.7.1 Analysis and Thermal Tools use Assumptions and need Validation 42  
+9.7.2 Account for All Sources of Heat Dissipation 42  
+9.7.3 Real Validation Results are BEST, TRUE indication of Thermal Performance 42  
+9.7.4 Customer Environmental Requirements should be input into Cabinet Design 42  
+9.7.5 Other Lessons Learned 43  
+10. References 44 
+10.1 GE Energy ISO Documents 44  
+10.1.1 Electro-Mechanical Development (CPE 7.3-5 EM) 44  
+10.1.2 C&PE CoE Development Process (CPE 7.3-1 DEV) 44  
+10.2 GE Energy Design Practices 44  
+10.2.1 CTLDP202: Mark VIe Mechanical Design 44  
+10.2.2 CTLDP204:  Power Electronics Grounding Practices 44  
+10.2.3 CTLDP208:  Air-Cooling Systems for Power Electronics 44  
+10.2.4 CTLDP211:  IGBT Thermal Design 44  
+10.2.5 CTLDP212:  Thyristor-Based Power Converter Design 44  
+10.2.6 CTLDP218: Liquid-Cooling Systems for Power Electronics 45  
+10.2.7 WTDP102:  Frequency Converter for Wind 45  
+10.3 Other References 45 
+10.3.1 Global Research Center (GRC) Technical Documents 45  
+10.3.2 My Workplace (MWP) Documents 45  
+11. Contributors 46 
+12. Revision History 47 
+12.1 Revision History for Template and Content Guide 47  
+13. Recommendations 48 
+13.1 Future Improvements to DP 48  
+14. Appendices 50 
+14.1 Nomenclature / Keywords 50  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vi 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 7 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ vii 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+ 
+List of Figures 
+Figure 1:  Cabinet and Enclosure Thermal Design Validation Process 6  
+ 
+List of Tables 
+Table 1:  Required Inputs for Natural Convection Problems 15  
+Table 2:  List of Cabinet and Enclosure Safety Considerations 32  
+Table 3:  Engineering Checklist for Tollgate 2 (For Product Requirement 
+Documentation(PRD)) 33  
+Table 4:  Engineering Checklist for Tollgate 3 (For Conceptual Design Review (CDR)) 33  
+Table 5:  Engineering Checklist for Tollgate 4 (For Preliminary Design Review (PDR), or 
+DDR if no PDR is scheduled) 34  
+Table 6:  Engineering Checklist for Tollgate 5 (For Detailed Design Review (DDR)) 35  
+Table 7:  Engineering Checklist for Tollgate 6 36  
+ 
+List of Equations 
+Equation 1:  Temperature Rise due to Conduction Heat Transfer 9  
+Equation 2:  Temperature Rise due to Convection Heat Transfer 9  
+Equation 3:  Temperature Rise as a Function of Thermal Resistance 9  
+Equation 4:  Examples of Thermal Resistance Calculations 10  
+Equation 5:  Two Thermal Resistances in Parallel 10  
+Equation 6:  Temperature Rise due to Convection Heat Transfer 16  
+Equation 7:  Temperature Rise as a Function of Thermal Resistance 16  
+Equation 8: Thermal Resistance Calculations, Conduction and Convection 17  
+Equation 9:  Thermal Resistances in Parallel Calculations 17  
+Equation 10:  Average, Local Convection Coefficient 17  
+Equation 11:  Total Heat Dissipation into Air by Convection 17  
+Equation 12:  Total Heat Dissipation into Air via Blackbody Radiation 17  
+Equation 13:  Mass flow rate through a cross section per unit time 18  
+Equation 14:  Total heat Transfer by fluid of mass flow rate 18  
+Equation 15:  Temperature Correction Formula 30  
+Equation 16:  Component Ambient Temperature Rating 31  
+ 
+===== PAGE 8 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Scope 
+1. DP Scope 
+1.1 What This DP Covers 
+This Design Practice is a guide to the thermal design, analysis, and validation practices and guidelines 
+for cabinets and enclosures presently used in the Controls and Power Electronics Center of Excellence 
+(C&PE COE) Products.  This practice will be applicable to all cabinets and enclosures designed C&PE 
+COE, and addresses mechanical design guidelines, validation and data analysis performed, and the 
+establishment of a data collection for past Lessons-Learned, validation testing, practices, and tools. 
+ 
+This Design Practice focuses on documenting the cabinet thermal practices currently performed, the 
+data-acquisition and testing currently performed, and establishing a foundational set of guidelines and 
+structure for thermal design of cabinets and enclosures based on these current practices. 
+This Design Practice provides guidance for the thermal design of C&PE COE cabinets, with several 
+major types discussed: Control cabinets using Mark VIe control and I/O technology and enclosures 
+containing electronic power conversion equipment (often using separate water-cooled or forced-air 
+cooled components which are outlined in separate, respective design practices).  This DP is to be used 
+as a practical baseline of the current design practices and used by hardware design engineering for 
+cabinet thermal design. It is NOT meant to cover every aspect of thermal design but to help outline 
+current methods and to aid in creating a path to more comprehensive thermal cabinet and enclosure 
+design. 
+1.2 History and Background of DP 
+The reason for this design practice is that planned thermal design methods and historical processes for 
+control and power electronics have not been comprehensively outlined, with past experiences, lessons 
+learned, and internal expertise not organized together into a concise record.  Field issues have 
+occurred due to excess heat present in control cabinets and power conversion cabinets, leading to 
+availability issues and to a customer perception of excess internal cabinet heat and elevated 
+component temperatures.  Mark VIe cabinet temperatures had driven certain customers to feel the 
+need to operate with I/O cabinet doors open, and RCAs were initiated to define the product root causes 
+and analyze potential failed Mark VIe Components (see RCA 18628 and RCA 20088).  This has lead to 
+questions and discussion regarding a potential reduction in component life and operation due to internal 
+cabinet operating temperatures, and the identification of a dedicated design practice for enclosures 
+heating and ventilation, which will yield an improved design understanding and outline of analysis tools.   
+1.2.1 Experience Base for DP 
+The working experience and knowledge base for this DP is comprehensive, if not previously 
+centralized.  Mark VIe control cabinet thermal validation testing has been performed on both indoor and 
+outdoor cabinets, as well as comprehensive testing performed during validation of thermal capability of 
+selected DCS cabinet designs for design validation and RCA analyses.  Thermal systems engineering 
+(using existing power calculation and thermal CFD tools) experience, Fleet support thermal design 
+experience, field support issue resolution, and extended testing during internal factory acceptance tests 
+provide a foundation for this DP with respect to control cabinet design, as well as an existing framework 
+of design margins and test plans.  Working knowledge and test data for expected versus validated 
+thermal performance provides the basis of this DP with regard to the thermal design of power 
+conversion enclosures. 
+ 
+Specific Case studies involve the following: 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 9 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Scope 
+• EX2100e Regulator product:  The thermal performance of this small power conversion product 
+was formally evaluated under several different cooling scenarios. 
+• Mark VIe Cabinet Temperature Study: The thermal performance of a Mark VIe I/O cabinet was 
+tested in a thermal chamber at different ambient temperatures with different door configurations 
+used, while I/O Pack temperatures are recorded. 
+• Repackaged I/O Thermal Validation:  The thermal performance of Mark VIe I/O modules with 
+and without packaging covers was performed, using a heavily instrumented SED3 I/O cabinet 
+and various configurations of power to I/O packs. 
+• Temperature-Related I/O Pack Issues:  Several studies were performed to address field issues 
+and customer concerns regarding elevated I/O Pack temperatures and Pack restarts are 
+elevated temperatures. 
+• Mark VIe Distributed I/O environmental testing:  Several differing configurations of variously-
+loaded enclosures were tested to determine the affect of panel loading, enclosure heat shield 
+effectiveness, and enclosure color on internal component temperatures. 
+• IGCC Junction box and Control Cabinet Thermal Testing:  Thermal testing was performed on a 
+forced-convection junction box and natural-convection Mark VIe control cabinet to validate that 
+cabinets will meet designed environmental requirements. 
+ 
+ 
+ 
+1.2.2 Difficulties Experienced in the Past 
+Cabinet thermal design difficulties arise in several areas.  One difficulty is in estimating the performance 
+of a cabinet or enclosure concept before a formal prototype has been built and tested in the lab.  
+Another difficulty is insufficient thermal analysis tools and models that are readily available.  These 
+difficulties can lead to temperature-related component issues due to component operation outside 
+designed thermal tolerances that can cause operability problems in the field.  This design practice was 
+also written with the hope of enabling mechanical designers to get it right “the first time” when designing 
+cabinets and enclosures. 
+Other difficulties or issues experienced in past:  
+• Mark* VIe system provides a great deal of flex ibility for component (heat sources) configurations 
+(consisting of controllers and control signal power, I/O pack, power supplies, DACAs, relays, 
+and Ethernet switches) internal to each cabinet, combined with different enclosure geometry, 
+volume, and environmental application, producing different thermal profiles and ventilation 
+requirements. 
+• Difficultly with using existing CFD tools, Excel-based tools, and assembly models at the 
+cabinet/enclosure level to provide detailed, accurate data when compared to real-world 
+validation testing, providing an approximate evaluation of thermal performance 
+• Ambiguity of certain design details when using vendor thermal performance tools (Hoffman 
+Thermal management tool and Rittal Therm enclosure tool) in conjunction with the proven Mark 
+VIe control power calculation data. 
+• Past test data showing that different I/O packs and Mark VIe assemblies generate different 
+thermal load, dictating terminal board location that provides strategic planning for enclosure 
+heat convection and dissipation. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 10 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Scope 
+• Difficulty modeling filters and louvers due to ambiguous information (percent open, or “void” 
+area for filters, and complex geometry of certain filters in combination with louvers) and complex 
+airflow due to geometry.  From a maintenance (and a potential long-term environmental) 
+perspective, it is also arguable that filtered enclosures should be modeled as a sealed cabinet, 
+treating the filters as blocked. 
+• Difficulty in determining the environmental conditions that each form of heat transfer is effective 
+and viable as a thermal solution concept to meet project and customer requirements (when 
+natural convection, forced convection with fans and/or heat exchangers, and active cooling with  
+air condition are most effective). 
+• Inconsistent usage or practices in field environment that do not fit design operational 
+environment (i.e., air conditioning in PEECC being less effective with door kept open during 
+commissioning or maintenance at local operator station, or room air conditioning turned off 
+during winter months for comfort reasons). 
+• Loss of rating in power converters due to  insufficient cooling of local conditions. 
+• Difficulty prediction of “local ambient” conditions (i.e., temperatures and convection coefficients) 
+at various point within the cabinet, to facilitate component-level thermal analysis. 
+• Respective to Mark VIe controls hardware, the Mark VIe Control power calculation spreadsheet 
+only recently included the calculations and data required for cabinet heating.  This tool was 
+originally created for use to determine 28V power supply load calculator, and had been used as 
+part of the method to determine power dissipated in the enclosure.  Until recently, many 
+electrical loads and heat sources would be ignored prior to the addition of the dedicated 
+"Cabinet Heating" calculations. 
+1.3 General Guidance for Use of DP 
+1.3.1 Thermal and Power Electronics Engineer Responsibilities 
+In order to successfully design for thermal performance for cabinets and enclosures, the primary 
+thermal engineer (usually a mechanical engineer) must work closely with the Panel Design Engineer 
+(responsible for panel layout and design per CTLDP 202) for control cabinets projects, or with the 
+power electronics engineer (usually an electrical engineer) on power conversion projects.  The power 
+electronics engineer can best estimate the amount of heat that will be produced by the various 
+components in the power devices and associated systems, and the thermal engineer can best estimate 
+how well the enclosure will keep the temperatures of these components under control.   
+1.3.2 Testing, Analysis, and Computer Simulation 
+When designing an enclosure for thermal performance, a number of analysis and simulation techniques 
+can be employed.  Such tools can include Excel calculations based on classical heat transfer 
+correlations (such as those found in Heat Transfer textbooks by Incropera and DeWitt, and Fluid 
+Mechanics by Cengel, et al), CFD packages such as ANSYS CFX, CFdesign, FloTHERM, Fluent, finite 
+element packages such as ANSYS, and other web-based tools.  The purpose of these analyses and 
+simulations is to be able to estimate the performance of the system before a prototype is actually built.  
+Concept trade-offs can be evaluated before starting the long cycles of material procurement, prototype 
+assembly, and laboratory test, saving significant amounts of time. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 11 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Scope 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+For the evaluation and rating of the final product, physical test results should be used, not simulation 
+results.  Thermal simulations involving natural convection will often differ from physical test results by 
+up to 30%. However, it is important to note that simulations can usually be “tuned” to match lab results 
+very closely, allowing it to be used for predicting behavior at other conditions.  This is very important 
+when lab environment and test conditions cannot be set up to match real conditions in the field. 
+1.3.3 Related Design Practices 
+As this thermal design practice encompasses cabinets and enclosures designed by the C&PE COE, 
+the following design practices are related: 
+• CTLDP 202 Mark VIe Mechanical Design Practice 
+• CTLDP 208 Air-Cooling Systems for Power Electronics 
+• CTLDP 218 Liquid Cooling Systems for Power Electronics 
+• WTDP 102 Frequency Converter for Wind 
+1.4 Probabilistic Methods 
+The need for a probabilistic analysis is project dependent, and should be determined based on the 
+number and degree of uncertainty of values used in calculations.  The thermal design process with 
+regard to probabilistic methods should be repeatable for each respective cabinet and enclosure design 
+configuration, even in the presence of substantial manufacturing variation. 
+In the early stages of a project, there is uncertainty present in certain values used in calculations made 
+during the thermal design of at the cabinet-level.  This can include uncertainty in the total heat 
+dissipated in the cabinet (as the Mark VIe control power calculation tool is designed to provide the 
+mean result, not necessarily worst-case scenario), uncertainty in the airflow characteristics of the 
+system, uncertainty in the convection coefficients used in finite element models, among others.  If the 
+thermal engineer can quantify the uncertainty in the modeling parameters by assigning them probability 
+distributions, then a Monte Carlo analysis can be performed to determine the uncertainty in the overall 
+performance of the system.  An uncertainty analysis can provide the measure of risk in at the beginning 
+of the program, as well as provide direction for further analysis.  If an uncertainty analysis is performed, 
+the assistance of an experienced quality engineer familiar with Six Sigma and the Crystal Ball tool will 
+be a great benefit.  Note that CTLDP 208 and CTLDP218 both discuss Monte Carlo uncertainty 
+analysis in detail, and is mentioned in this DP.
+===== PAGE 12 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+2. Design Concept 
+2.1 General Function of Application 
+As per section 1.1, the intent of accurate and effective thermal cabinet and enclosure design is to 
+maintain the internal components within established operational temperature margins, allowing full for 
+full operational capability, while meeting internal and external customer requirements.  For Mark VIe 
+control systems, the primary source of heat are power supplies, control racks and packs, and power 
+distribution modules, while I/O packs and other devices also generate considerable heat.  In power 
+conversion cabinets, the primary source of heat are the main power devices (thyristors, SCRs, diodes), 
+while resistors, capacitors, and reactors/inductors also generate heat.  The direct cooling of these 
+power devices is out of the scope of this DP, and is covered in CTLDP 208 and CLTDP 218.  The 
+thermal energy generated by the internal components of each enclosure must be managed for reliable 
+operation and to maximize component life expectancy. 
+2.2 Philosophy and Functionality of DP 
+This design practice will not describe in complete detail each step that need to be performed to design 
+each cabinet and enclosure for thermal performance.  There are simply too many possible variations of 
+internal cabinet layout, geometry, and application, and describing each possible configuration is not 
+viable in a design practice.  Therefore, this design practice instead covers the thermal design, analysis, 
+and validation practices currently used for enclosure-level thermal design, leveraging past experience 
+and lessons learned from product development and validation. 
+2.3 Reason for Existence of DP 
+This design practice was written to familiarize the thermal engineer with aspects and guidelines of 
+designing a cabinet for power electronics enclosures or control systems.  Past testing and field issues 
+have generally resulted from one or many of the subjects discussed in this design practice. This design 
+practice was also written to provide thermal engineers with a better understanding of the tools, past 
+experiences, equations, and validation tools and that are currently at our disposal, as well as provide 
+overriding information regarding the thermal design and analysis process currently used. 
+2.3.1 Problematic Analysis Techniques 
+The overriding difficulty of designing an industrial enclosure for controls and power electronics is that 
+there are many types of heat transfer occurring internal to the enclosure, each requiring different 
+analysis techniques. Natural (free or buoyant) convection, forced convection (externally imposed, air 
+cooling), and combination of forced and free convection cause accurate and repeatable analysis to be 
+particularly difficult with existing thermal design tools at the control cabinet or enclosure level.  Multiple 
+concentrated heat sources (such as I/O packs, resistors, power supplies, as well as natural convection 
+heat sinks), fans and filters have proven very difficult to effectively model using CFD analysis in 
+combination at an enclosure level due to the complexity of the model.  From past CFD analysis versus 
+thermal testing results, CFD results often tended to underestimate thermal performance of the 
+enclosure, as determining airflow gradients in a cabinet with many concentrated heat sources and 
+mixed convection has proven difficult.  Often thermal loads (such as the number of closed contacts 
+required wetting power, powered relay outputs, minimal resistance in field wiring) are estimated for 
+worst-case scenario to account for extra margin for Mark VIe Cabinet Heating calculations.  Textbook 
+analysis in combination with complex CFD simulation often initially yields a very rough approximation of 
+complete enclosure performance and thermal dissipation, depending on the complexity of the system. 
+This design practice should be a helpful guide for outlining and clarifying these problematic techniques. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 13 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+ 
+2.4 Simple Validation Schematic and Overview 
+A very simple outline of the current control cabinet thermal design process is shown in Figure 1. 
+Thermal Analysis 
+performed using 
+traditional hand 
+calculations and 
+software tools
+3D modeling with CFD 
+analysis provides steady-
+state predictions of 
+temperature gradients and 
+flow vectors, when 
+technically feasible
+CFD Analysis/
+Hand 
+Calculations/test 
+data comparison
+Is detailed 
+thermal CFD 
+modeling 
+practical?
+Thermal Lab Testing  
+provides test data to 
+validate enclosure 
+thermal capability
+NO
+YES
+Refine 3D Model 
+with lessons learned 
+to improve thermal 
+performance
+Refine Thermal 
+analysis hand 
+calculations,  
+calculations and 
+software tools, as 
+needed 
+Internal watts 
+dissipation and 
+component 
+temperature 
+requirements 
+provided
+High-Level Design 
+Conceptual model 
+and product 
+layout created
+Lab Test Data 
+confirms analysis 
+and validates 
+components within 
+thermal limits?
+NO
+Customer 
+Requirements
+Reviewed
+Project
+ReviewYES
+ 
+Figure 1:  Cabinet and Enclosure Thermal Design Validation Process 
+The detailed design inputs to the above process are thoroughly outlined in Section 4.0 Design Inputs.  
+This process can be outlined in the following steps. 
+2.4.1 Account for all Heat sources 
+Accounting for all heat loads is performed primarily by the controls and/or power electronics engineer, 
+but the thermal engineer is often very active in this process. Sources of heat inside a control cabinet 
+can include signal electronics power supplies, contact inputs and contact wetting power supply, 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+6 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 14 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+controllers and controller racks, I/O packs, relay fuse boards, DACAs, and power distribution.  Sources 
+of heat inside a power converter can include  transistor losses (switching and conduction), thyristor 
+losses (reverse recovery and conduction), diode losses (reverse recovery and conduction), ordinary 
+resistive heating (most often in resistors, fuses, shunts, and bus lines), “skin effect” heating, and 
+inductive heating.  The component-level cooling of several of these sources is outlined in CTLDP 208 
+and 218, depending on the application.  Power Requirement and Heat source information for Mark VIe 
+controls hardware is well-documented, and is readily available in the Mark VIe Control Power 
+Calculation tool, detailed later in this document.  This information can be used to determine a solid 
+estimate of the total power supply watts and expected heat dissipation in the Mark VIe control cabinet.  
+All heat sources should be evaluated as part of the thermal analysis, though some may be discarded 
+from the analysis if they prove small enough, just as other sources may be uncovered. 
+2.4.2 Determine Thermal Limits on all Critical Components 
+Determining thermal limits is also performed primarily by the power electronics engineer or controls 
+specification, but the thermal engineer often has critical input as well. Most Mark VIe I/O Pack are 
+designed to properly operate providing that the internal board temperature do not exceed 85°C, with 
+inlet air temperatures with a hard limit of 65°C.  The remaining control system components individual 
+maximum temperature for the ambient air around the device are provided in respective GE 
+documentation. For the main power devices (transistors, thyristors, and diodes), the limiting 
+temperature is the peak temperature of the internal junction of the device itself. For most silicon-based 
+semiconductor devices, this junction temperature limits are somewhere in the 115°C to 150°C range. 
+Resistors can often run much hotter. For all of these devices, though, the exact device specifications 
+should be consulted to determine the actual temperature limit. 
+For Mark VIe control cabinet thermal design, the operational temperature ranges for the cabinet (as a 
+whole) and each control and power supply component are provided in the respective GEH 
+documentation.  Controller, IONet switch, and component typical heat dissipation values are also 
+provided and should be used as design limits during cabinet layout and cabinet configuration.  As with 
+power conversion cabinets, the internal enclosure temperature should be maintained at levels less than 
+the stated maximum limit presented in the respective documentation and as referenced in CTLDP 202 
+Mark VIe Mechanical Design practice in order to maximize component life and meet customer needs. 
+Again, it should be noted that these power and control component thermal limits are not the desired 
+operating point. Instead, they define the upper limit of what the devices should experience under the 
+worst-case operating scenario, which may be an aggregate of several worst-case conditions (such as 
+maximum outside ambient, maximum size application, maximum number of relay outputs operated, 
+maximum load on power distribution, maximum I/O loading, etc.) combined together simultaneously. In 
+the real world, these worst-case conditions will almost never been seen together at the same time, 
+which means that the cabinet will be typically operating in a cooler state. 
+Also, if certain components are likely to experience significant thermal cycling during the life of the 
+product, then the power electronics, mechanical engineer, or controls engineer may wish to establish 
+temperature limits even lower than the spec limit to avoid damage due to thermal fatigue. This is more 
+of a problem on products with large duty cycle variations, such as general-purpose drives or wind 
+converters. For products that run in more of a steady-state manner (such as the exciter that drives the 
+field on a base-load generator or a Mark VIe control system running in a PEECC at steady-state), 
+running closer to the spec limits may be more acceptable. The details of performing such a component 
+fatigue, failure analysis, and long term-reliability are beyond the scope of this design practice. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 15 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+2.4.3 Enclosure Conceptual Design 
+Once heat sources and critical component internal limits have been determined per above, the possible 
+enclosure designs should be considered for the set application. There are many cabinet concepts to be 
+considered, using natural convection only to dissipate heat (for situations where the use of fans are 
+discouraged), dissipation of heat using an enclosure with forced convection.  With both of these 
+enclosure heat dissipation concepts, louver and filter placement, shape, filter material type are options 
+that should be considered.  With each of these design possibilities, there are many variable features 
+and attributes, and several of these are examined later in the design practice. 
+2.4.4 Analyze Design to Predict Thermal Performance 
+For each of the cabinet or enclosure applications, a thermal analysis should be performed to estimate 
+the performance of the system. Specifically, the peak temperatures of the critical components at normal 
+(or peak) operating conditions (providing for worst case scenario, with relays energized, analog outputs 
+powered, etc.) must be estimated.  The power supply loading calculations should be performed in order 
+to determine the cabinet Watts value.  If a vendor-supplied enclosure is being utilized, the specific 
+enclosure heat dissipation should be determined using the respective vendor thermal tool.  If this 
+enclosure thermal dissipation value IS NOT greater than the power calculation Watts value, then a 
+detailed thermal evaluation of heat cabinet is definitely required.  
+There are numerous tools that can be used to estimate peak temperatures in a controls enclosure or 
+power conversion system. Some are relatively simple hand calculations, while others are spreadsheet-
+based for ease of automation. Finite element (FE) simulation tools (such as ANSYS) are often used, as 
+are computation fluid dynamics (CFD) simulations (such as CFdesign, CFX, FloTHERM, and Fluent). 
+2.4.5 Test Prototype to Verify Thermal Performance 
+Once a viable concept has been selected and analyzed, a prototype should be built.  If possible, it 
+should be operated with heat loads coming from the internal devices as expected in the final production 
+unit.  If the project is in earlier stages, it may be necessary to use dummy loads of some variety.  Very 
+primitive dummy-load testing can be accomplished with resistors, jumpers, and logic forcing.  For Mark 
+VIe cabinet thermal performance analysis, the Mark VIe Cabinet Thermal Test Plan should be used to 
+validate thermal capability and determine acceptable maximum operating outside air temperature. 
+Using the cabinet or enclosure prototype, testing should be performed to validate the thermal 
+performance of the system.  The results obtained with a validation test plan will typically not match 
+those found in the analysis/simulation work. Any source of the discrepancy should be identified, with 
+the testing being an iterative process. Once all obvious discrepancies have been resolved, the model 
+should be tuned to match the experimental results as closely as possible. This will allow the model to 
+be used as a predictive tool in the future. 
+3. Design Requirements and Criteria 
+3.1 Cabinet and Enclosure System CTQs 
+There are numerous CTQs (critical-to-quality parameters) that should be considered when designing an 
+enclosure for a power converter or controls system. Some of them are primary and must be considered 
+in basically every thermal analysis that is performed.  There are even more CTQs that are secondary 
+(in terms of the calculations and analysis), but are still critical to the overall success of the program.  
+Examples of both are given in Sections 3.1.1 and 3.1.2. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 16 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9 
+CTLDP 230          Revision 0          28 May 2010 
+3.1.1 Primary CTQs 
+The most important CTQ of any thermal analysis at the enclosure-level is the maximum potential 
+temperature of the critical internal components.  If a device is allowed to operate in an environment 
+outside of its specified functional range, it will decrease equipment life, eventually alarm or fail, 
+potentially resulting in a failure of the overall system.  The specification limits on peak temperature vary 
+greatly depending on the type of device that is being used, and are characterized by the device 
+manufacturer.  Several of the Mark VIe controls-related components have a hard upper limit between 
+65°C and 85°C, and should be maintained below this margin to maximize life expectancy and reliability.  
+The exact temperature limit is usually determined by the manufacturer (GE or otherwise) of the actual 
+component, and it is the responsibility of the thermal design engineer to identify these values and use 
+throughout the design process. 
+Two sub-CTQs that feed into max device operating temperature are local air temperature and local 
+convection coefficient (sometimes called “film coefficient”).  These define the “local ambient” for the 
+device.  Once these two numbers have been determined for the device in question, then a device-level 
+analysis is performed to determine the peak operating temperature of the device. 
+Another sub-CTQ that feed directly into maximum device operating temperature is the concept of 
+thermal resistance (Rth), often called thermal impedance.  Most heat transfer analysts are used to 
+working with basic heat transfer equations that look like Equation 1 and Equation 2 for conduction and 
+convection heat transfer, respectively: 
+Equation 1:  Temperature Rise due to Conduction Heat Transfer 
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+== Δ
+area section - Cross
+ty conductivi  Thermal
+lengthconductor  Thermal     where
+A
+k
+L
+kA
+qLT
+= load Heat q
+ 
+Equation 2:  Temperature Rise due to Convection Heat Transfer 
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=
+= Δ
+area fer Heat trans
+t coefficien  Film
+load Heat 
+     where
+A
+h
+q
+hA
+qT  
+When designing enclosures for controls electronics and power electronics designs, an alternate 
+notation is often used.  The basic equation used for all temperature change situations is provided in 
+Equation 3.  Thermal resistance values can be computed using equations such as those found in 
+Equation 4.  Thermal resistance has units of °C/watt. 
+Equation 3:  Temperature Rise as a Function of Thermal Resistance 
+⎢⎣
+⎡
+=
+== Δ Resistance  Thermal
+load Heat      where
+th
+th
+R
+qqR T  
+===== PAGE 17 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+10 
+CTLDP 230          Revision 0          28 May 2010 
+Equation 4:  Examples of Thermal Resistance Calculations 
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+===
+area section - Cross
+ty conductivi  Thermal
+lengthconductor  Thermal   where , convectionfor  1or    ; conductionfor    
+A
+k
+L
+hARkA
+LR
+thth
+= t coefficien  convectionh
+ 
+The advantage of using thermal resistance values is that it allows for available electrical analytical tools 
+to be used.  To find the overall heat transfer rate of thermal resistances in parallel, the “electrical” 
+calculation of Equation 5 would be performed.  This is equivalent to finding the voltage rise of a total 
+current passing through two "resistors" in parallel. 
+Equation 5:  Two Thermal Resistances in Parallel 
+⎢
+⎣
+⎡
+=⎟⎠
+⎞⎜⎝
+⎛ +
+== Δ res.   therm.convection      where
+11
+1
+,
+,
+,,
+,
+convectionth
+conductionth
+convectionthconductionth
+overall th R
+RR
+qqR T = res.   therm.conductionR
+ 
+[Note:  When making electrical analogs of a thermal system, voltage (unit: volt) corresponds to 
+temperature (unit: °C), current (unit: amp) corresponds to heat flow (unit: watt), electrical resistance 
+(unit: ohm) corresponds to thermal resistance (unit: °C/watt), and capacitance (unit: farad) corresponds 
+to thermal mass (unit: °C/joule).] 
+Most often, small thermal resistances are preferable to large thermal resistances.  Picking spec limits 
+for R
+th should be done in coordination with the power electronics engineer or panel design engineer, 
+where applicable.  The system performance must be keep critical components under their spec limits 
+under even aggregated worst-case conditions (as discussed in 2.4.2).  This means that actual 
+operating temperatures under more normal operating conditions will typically be well under the spec 
+limits. 
+These above equations are applicable at both the component- and cabinet-level thermal design, and 
+are fundamental in meeting the primary CTQ. 
+3.1.2 Secondary CTQs 
+Other CTQs which must be considered (but are not fully described in this design practice) include the 
+following: 
+• Total cost of the cabinet or enclosure.  Will it be inexpensive enough for the system to be 
+manufactured or purchased profitably in the quantity required? 
+• Reliability of the enclosure-specific components 
+• Total cabinet or enclosure size.  Will it fit within the defined installation area of the external room 
+or final location, or interfere with internal components (Ethernet bend radius, door handles and 
+E-stops, etc.)? 
+• Total heat load imposed on external climate control systems external to the scope of the 
+enclosure design (other possible external environmental conditions that can reduce thermal 
+performance, for example) 
+===== PAGE 18 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+• Ultimate heat rejection to identified external locations 
+• Added maintenance schedule and costs related to the cabinet or enclosure 
+• Shipping requirements and storage requirements 
+• Expected life of devices inside case 
+• Acoustic noise (caused by fans, filters elements, louvers, etc.) 
+• Sourcing concerns.  Can parts be ordered quickly and easily from multiple vendors? 
+• Manufacturing and reparability concerns.  Can the system be assembled and repaired quickly 
+and reliably? 
+There are even more secondary CTQs that could be described, but this list is not intended to be all-
+inclusive.  These items are shown to provide a foundation that helps the thermal design engineer 
+consider all aspects of the design problems necessary for the success of his particular program. 
+4. Design Inputs 
+4.1 Operational Input Requirements 
+As mentioned in Section 2.4.1, the first step that the thermal engineer must perform is determining all of 
+the heat sources that are present in the system.  It is also necessary to determine the maximum 
+allowable temperature for the various components in the system, as described in Section 2.4.2 and 
+shown in the process map.  These two categories on design inputs are fundamental to the design and 
+analysis process.  Internal and external customer requirements should be reviewed and evaluated prior 
+to high-level conceptual design creation, to account for specific environmental requirements.  
+The thermal engineer must take into account the location to where the heat from the cabinet or 
+enclosure is dissipated (define the thermal reservoir to which the heat is being dispersed and determine 
+physical attributes (air properties, altitude, temperature, humidity)). If thermal load is successfully 
+removed from the enclosure and is still trapped inside a control room or PEECC where the enclosure is 
+stored, then the system will eventually overheat and fail. Some examples of design inputs include: 
+• Specific code requirements (Seismic Zone rating, Ingress Protection (IP) rating, NEMA rating, 
+etc.) 
+• Location and expected thermal load values of internal critical and non-critical components, heat 
+sources. Mark VIe I/O terminal board layout specific to each Mark VIe panel to fit application for 
+control (i.e., 4800mm Dual Fuel 7FA Gas Turbine control cabinet, Gas Only 7EA Gas Turbine 
+control cabinet, DCS distributed I/O cabinet, outdoor I/O junction box, etc.) 
+• Allowable mechanical dimensions, and enclosure access (Front and rear access?  Front access 
+only?) 
+• Environmental Definition of cabinet location (ambient temperature range, humidity range, air 
+quality, planned operation) 
+• Predicted component loading, power device l oading, I/O loading and spare I/O (Mark VIe 
+controls, for use when simulating load on the panel) 
+• Color of enclosure (customer requirement?) 
+• Wire size and dimensions for customer connection to I/O terminal boards and power devices 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+11 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 19 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+• Input voltage source requirements, both type and redundancy (115VAC, 125VDC, a 
+combination of both, others?) 
+4.2 Define Variation Estimates for Monte Carlo Analysis (OPTIONAL) 
+As mentioned above in section 1.4, the need for a probabilistic analysis is project dependent, and 
+should be determined based on the number and degree of uncertainty of values used in calculations.   
+Probabilistic analysis can be performed in two different methods when evaluating a cabinet enclosure 
+system.  The first approach is to determine what sources of variation are present in the system, and to 
+determine how these sources of variation will impact the thermal performance of the system.  Due to 
+the highly-configurable architecture of Mark VIe controls platform, the sources of thermal variation can 
+be large.  External sources of variation typically can drive much larger variations in system 
+performance, but these are often very difficult to characterize and are typically treated as fixed in design 
+specifications. 
+The second type of probabilistic analysis that can performed is an uncertainty analysis.  In this type of 
+analysis, the analyst will treat poorly defined system parameters as sources of variation.  In reality, 
+these numbers will typically be fixed or will have minimal variation, but during the early phases of a 
+design it can be helpful to treat them as randomly varying parameters.  This will help the analyst 
+determine the consequences of poor parameter estimation and will help determine where more effort at 
+parameter estimation is required. 
+4.2.1 Internal Sources of Actual Variation 
+There are a number of known input requirements to the mechanical design process of a cabinet or 
+enclosure for the project to be successful.  Actual sources of different  system performance variation 
+driven by internal project requirements include the following: 
+• Fan performance variations, such as small variations in airfoil shape and motor characteristics.  
+These have minimal performance impact and generally are not worth considering. 
+• Load-sharing variations.  If electrical current is run in parallel through multiple electrical paths, 
+then it is possible that current will not be shared equally everywhere.  This sort of variation is 
+prevalent in Mark VIe component design, where some boards have load sharing and separate 
+TMR (Triple Modular Redundant) loads, and has a significant impact on cabinet heating.  This 
+should be taken into account in the Mark VIe power supply study.   
+• Parallel flow path variations.  If forced airflows are conducted through multiple parallel paths, 
+then it is possible that flow will not be shared equally.  This sort of variation can have a 
+significant impact and should always be considered. 
+• Power supply and power device variations (from different manufacturers and variation of same 
+component/manufacturer over time), causing varying amounts of heat generation 
+• Field device loading for Mark VIe controls I/O.  Analog output 4-20 mA signals levels, number of 
+contact inputs picked up, and number of relays energized has a large affect on power 
+dissipation, and should be identified as an internal source of variation. 
+4.2.2 External Sources of Actual Variation 
+• Air temperature variation. Required to perform at stated worst-case air temperatures, but 
+obviously fluctuations occur.  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 20 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures  Inputs 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 13 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+• Altitude.  High-altitude air is less dense and will provide less cooling capability.  This can have a 
+moderate impact on system performance but is generally fixed at a specific worst-case condition 
+in design specifications. Product requirements should state a simultaneous condition of ambient 
+temperature and altitude, since temperatures tend to drop as altitude increases. 
+• Load variations.  Units running below rated load will produce less heat than when running at 
+rated load, and are required to perform at stated worst case loading. 
+• Source supply variation.  Electrical power to controls and power conversion enclosures can 
+vary, causing fan speeds, power supply, and component loading to fluctuate. 
+4.2.3 Sources of Uncertainty 
+• Internal “hot-spotting” inside modules and localized (such as I/O Packs and diode chips inside a 
+larger module) in enclosure.  Heat generation inside control and power conversion cabinets are 
+often not uniform and must be studied in depth to determine the degree of localization.  Cabinet 
+layout of terminal boards in a column have a strong affect on the internal temperature gradient 
+of a control cabinet, shown through past study. 
+• Convection (film) coefficients.  In the early par t of a design analysis, estimated convection (or 
+film) coefficients must be applied to cabinet surfaces for simulation purposes.  These 
+coefficients are usually estimated from traditional heat transfer correlations or from 
+computational fluid dynamics (CFD) simulations.  These estimates will usually differ from reality 
+by some unknown amount. 
+• Heat generation in main power devices and controls components.  Estimating the total heat 
+generation of a power device or signal electronics can be difficult for even the most experienced 
+of power electronics engineers.  Variables such as switching frequency, current crowding, stray 
+inductance/capacitance, and other phenomenon can affect heat generation. 
+• The Mark VIe control power calculation spreadsheet is designed to provide a mean result for 
+power dissipation.  The worst case value for 28V power is a larger value, and is temperature 
+dependent.  With this stated, the worst-case is often at -30 deg C, which is a situation where 
+component watt dissipation would be a welcomed method for cabinet heating. 
+• Heating of conductors.  Due to skin effects and stray magnetic fields, electrical current will often 
+flow unevenly through conductors in larger power converters, resulting in extra heat generation.  
+For these reasons, estimating the amount of additional heat generation from conductors internal 
+to controls and power electronics cabinet is difficult. 
+• Total airflow and air path.  The total amount of air flowing through enclosure will be defined by 
+the operating characteristics of the fan (i.e., the classic fan curve) when forced convection is 
+used, plus the flow restriction characteristics of the system.  The flow restriction characteristics 
+typically can only be roughly estimated by CFD analysis.  Please note that CTLDP 208 focuses 
+on Air-Cooling systems in greater detail. 
+• Percent open, or “void” area in polyester (or other material) filter elements. 
+• Irregular operating conditions and equipment usage in field due to insufficiently trained 
+operators or issues of human origin.
+===== PAGE 21 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+5. Design and Optimization Procedures 
+5.1 Overview of Thermal Analysis Terminology  
+• Thermal losses:  Heat generation in an electrical device, measured in units of watts.  [The term 
+“losses” comes from an efficiency-minded standpoint.  For example, if a 600W Mark VIe power 
+supply is said to be 82.5% efficient, 105.3 Watts will be dissipated as heat internal to the 
+cabinet.  These residual losses must accounted for and managed with enclosure design.] 
+• Thermal resistance or impedance:  A measure of how much temperatures will rise when heat is 
+forced through one or more components, measured in units of °C/W. 
+• Thermal conductance:  The reciprocal of thermal resistance.  Has units of W/°C. 
+• Normalized thermal resistance or conductance:  Thermal resistance or conductance on a per-
+area basis, using in units of °C·m2/W or W/°C·m2, respectively. 
+• Convection (or Film) coefficient:  A measure of the ability of a fluid (typically air) to remove heat 
+from a surface, using units of W/°C·m2. 
+• Radiation heat transfer: The transfer of heat between two or more objects by blackbody 
+radiation. 
+• Natural or Free Convection:  Major mode of heat transfer where heat is transported by bulk 
+motion of currents in fluid (air for this case) by expansion and conventional buoyancy forces, 
+often the most difficult to model 
+• Forced Convection: Major mode of heat transfer where fluid motion is generated by an external 
+source, such as a fan or pump. 
+• Local Ambient: A description of the air conditions immediately adjacent to a heat-generating 
+device.  Typically air temperature and convection coefficient. 
+• Conduction: Transfer of thermal energy due to a temperature gradient between media 
+ 
+5.2 Basic Assumption Guidelines 
+  There are several basic assumptions made regarding the existing hardware that is used in conjunction 
+with the designed enclosure. 
+• Assumptions made regarding Mark VIe components:  Mark VIe components have been certified 
+compliant for respected technical requirements, with documentation maintained and readily 
+available by Agency Approval Coordinator.  Mark VIe cabinet components will not require re-
+qualification for each respective enclosure design. 
+• Assumption regarding total heat load:  When no specific thermal loads (with regard to I/O, load 
+sharing and redundancy, etc.) are available for components internal to cabinet, the maximum 
+(or “worst case”) amount of heat load generated should be used. 
+• Assumption regarding bulk temperature: When making traditional hand calculations, bulk 
+temperatures of overall average temperature will be assumed given that the respective heat 
+load is also uniformly distributed.  This assumption can be very dangerous to make, and should 
+be applied with sound judgment. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 22 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+5.3 Specific Design and Evaluation Process 
+5.3.1   High-Level Conceptual Design 
+Once the customer requirements have been received and reviewed, high-level design concepts 
+can be discussed with regard to the required enclosure functionality.  Cabinet and enclosure 
+size, location, environmental concerns, power sources and supply requirements, customer 
+specific I/O loading, terminal board type/number/requirements, NEMA/Seismic considerations, 
+and fan requirements should be considered.  Max allowable temperature for controls hardware, 
+power devices, and associated internal components should be provided, as these values will 
+drive the enclosure thermal performance. 
+5.3.2 Traditional Hand Calculations and Current Software Tools 
+Prior to starting preliminary calculations, it is necessary to acquire the necessary, fundamental 
+system inputs required for thermal design work. 
+Table 1:  Required Inputs for Natural Convection Problems 
+1. Maximum ambient Air temperature outside of the cabinet.  When performing the 
+thermal design effort, the maximum ambient temperature should be used in order to 
+make certain that the enclosure and critical internal components operate under all 
+specified conditions.  Maximum enclosure operating temperatures for Mark VIe controls 
+cabinets and power conversion enclosures vary per application, but typically have a 
+maximum air temperature in the range of 40°C to 60°C.   
+2. Maximum heat load dissipated internal to the cabinet.  For Mark VIe controls and I/O 
+cabinets, the latest revision Mark VIe Control Power Calculation Spreadsheet is the 
+primary means to acquire total 28VDC power supply loading and total cabinet watts 
+dissipated in each cabinet.  The latest version of this spreadsheet can be found in the 
+Design Tools folder of the Mechanical NPI projects directory.  The correct quantities of 
+controller cards, terminal boards, I/O packs, and IONet Ethernet switches are required 
+input to this tool.  Much of the control component efficiency data has been measured 
+through power usage lab studies, with some of the information vendor-provided.  This 
+tool is extremely helpful and effective in determining the specific sources of thermal load 
+for each controls-related component in the specific controls cabinet, with thermal 
+dissipation values itemized for signal electronics, 28V power supply, contact input, 
+wetting power, relay board fuse monitoring feedback for the quantities in the designed 
+cabinet.  Overall, the values of this tool have proven to consistently be within 10% of 
+actual cabinet watt used value, as measured through past testing (with spreadsheet 
+results equal to or higher than actual dissipation). Please note that this spreadsheet 
+should be used for EACH cabinet in the line-up, whether it is a free-standing cabinet, or 
+a multiple-cabinet lineup, and compared to the spreadsheet results when calculated for  
+entire lineup.  The cabin geometry and neighboring cabinet surface effect is not taken 
+into account.  For other cabinets and enclosures, the respective sources of heat should 
+be identified, with correct steady-state and max-case thermal loading per component 
+provided.  When an exact watts-dissipated value cannot be determined, the maximum 
+amount of potential thermal loading should be assumed and used throughout the 
+thermal design process.      
+3. Maximum acceptable temperatures of each internal component (surface 
+temperatures and ambient air temperatures, when required).  As C&PE controls and 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+15 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 23 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+power device systems contain active electronics with heat-sensitive components, it is of 
+the utmost importance to not exceed the allowable maximum component temperatures.  
+It is recommended to design the enclosure such that the steady-state environment is 
+maintained at a temperature less than the maximum rating, as past experience has 
+shown that system reliability (Mean Time Between Failure) varies inversely with 
+operational temperature.  The device manufacturer (GE or other) specification sheet 
+must be provided or obtained to determine the operational temperature range. The 
+specification may also contain cycling protection information, or other operational 
+requirements (such as minimum volumetric air flow around component), which should 
+also be taken into account by the thermal design engineer. 
+4. Thermal resistances and Dimensions of internal components.  Each device internal 
+to the cabinet will have at least two thermal resistances associated with it: (1) the 
+”junction-to-case” resistance, which is the internal thermal resistance from heat source to 
+the mounting surface (a semiconductor junction to case, for example), and (2) the “case-
+to-air” resistance.  There will be other thermal resistances when there are other contact 
+points, such as when heat sinks are used.  The device manufacturer (GE or other) 
+specification sheet typically provides internal resistance values, and should be using 
+if/when hand-calculations are used.  If a resistance value is not readily available, thermal 
+resistances should be calculated when a contact resistance is present.   
+5. Dimensions and Airflow Characteristics of the Enclosure.  The overall dimensions of 
+the enclosure need to be defined, as do the airflow characteristics of the enclosure.  
+Specifically, is the case sealed?  Or does it have air holes that allow for air circulation 
+caused by natural convection?  Or does it have a fan that forces air to circulate through 
+the case?  For cases that allow air to pass through the case, the amount of flow 
+restriction (or fan characteristics) must be quantified.  
+The following equations are often used through the design process: 
+• Temperature Rise (Convection Heat Transfer) 
+Equation 6:  Temperature Rise due to Convection Heat Transfer 
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=
+= Δ
+area fer Heat trans
+t coefficien  Film  Convection
+load Heat 
+     where
+A
+h
+q
+hA
+qT  
+• Temperature Rise (Thermal Resistance) 
+Equation 7:  Temperature Rise as a Function of Thermal Resistance 
+⎢⎣
+⎡
+=
+== Δ Resistance  Thermal
+load Heat      where
+th
+th
+R
+qqR T  
+• Thermal Resistance Calculations 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+16 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 24 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+17 
+CTLDP 230          Revision 0          28 May 2010 
+Equation 8: Thermal Resistance Calculations, Conduction and Convection 
+hARkAR thth or     == 1l  
+• Thermal Resistances in Parallel 
+Equation 9:  Thermal Resistances in Parallel Calculations 
+⎢
+⎣
+⎡
+=⎟⎠
+⎞⎜⎝
+⎛ +
+== Δ res.   therm.convection  
+res.   therm.conduction    where
+11
+1
+,
+,
+,,
+,
+convectionth
+conductionth
+convectionthconductionth
+overall th R
+R
+RR
+qqR T =
+ 
+• Convection (film) coefficient calculation, overall equation 
+Equation 10:  Average, Local Convection Coefficient 
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+= Δ
+= Δ
+=
+Δ
+Δ=
+area   surface fer heat trans
+area  g surroundin  and  surfacebetween  difference  re  temperatu
+lost heat 
+t coefficienfer heat trans  convection
+    where
+A
+T
+Q
+h
+T A
+Qh
+ 
+• Total heat dissipation via convection 
+Equation 11:  Total Heat Dissipation into Air by Convection 
+()
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+= Δ
+=
+=
+=
+Δ =
+area  g surroundin  and  surfacebetween  difference  eTemperatur
+area  surface fer Heat trans
+t coefficien  Film
+load Heat 
+   where
+T
+A
+h
+q
+T hA q
+surface  
+• Total heat dissipation via Blackbody radiation 
+Equation 12:  Total Heat Dissipation into Air via Blackbody Radiation 
+()
+()
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=
+⋅×=
+=
+− =
+Kelvins in  gs,surroundin  of  e temperatur
+Kelvins in  heatsink,  of  re  temperatu
+heatsink  of  area  surface  facing - outward
+K  W/m 10 5.67constant  Boltzmann - Stefan  
+emissivity  
+    where
+sin
+4 28 -
+4 4
+sin
+surr
+k
+surr k
+T
+T
+A
+ε
+T T A q
+σ
+εσ  
+• Mass flow rate through a cross section per unit time 
+===== PAGE 25 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+18 
+CTLDP 230          Revision 0          28 May 2010 
+Equation 13:  Mass flow rate through a cross section per unit time 
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=
+=
+=
+direction  flow   to normal  area  sectional - Cross
+A   to normal  fluid  of Velocity Mean 
+ fluid  of density 
+unit timeper  rate  flow  mass
+   where
+A
+V
+m
+VA m
+ρρ
+&
+&  
+ 
+• Total heat transferred by fluid of mass flow rate 
+Equation 14:  Total heat Transfer by fluid of mass flow rate 
+⎢
+⎢
+⎢
+⎣
+⎡
+= Δ
+=Δ =
+fluid  of  rise  eTemperaturT
+fluid  of heat  Specific  
+unit timeper  rate  flow  mass
+   where Tpp C
+m
+C m Q
+&
+&
+=
+ 
+Packaged software tools that are currently used, with descriptions and limitations: 
+• The Mark VIe Control Power Calculation spreadsheet, for calculating a firm total cabinet 
+heat dissipation, in watts.  This tool is outlined in Table 1, above.  Per the enclosure 
+thermal design process map shown in Figure 1, this tool will be refined and revised as 
+more thermal data is acquired. 
+• Vendor-supplied cabinet thermal dissipation tools. These tools consist of the latest 
+version the Rittal Therm program, and the Hoffman Thermal Management Selection 
+Software.  These programs should be used to determine the thermal dissipation 
+capabilities of the available respective Rittal and Hoffman enclosures, and used to 
+estimate the thermal dissipation capabilities for systems of similar geometry, heat load, 
+and application.  NOTE: There are several assumptions made using these useful tools.  
+The total load (in Watts) is calculated using the internal load as an input (available from 
+the Mark VIe Control Power Calculation spreadsheet, discussed above), assuming that 
+the enclosure is sealed (with no ambient air passing into the cabinet with no fans 
+running).  The assumption is also made that all components internal to the cabinet are 
+operating at full power for roughly uniform heat loading, or operating at a predetermined 
+position in the cabinet per user input.  There are also assumptions made regarding 
+enclosure mounting and geometry for valid heat transfer.  The tool-calculated value for 
+temperature without climate control is assumed to be MAXIMUM Ambient temperature in 
+the enclosure (NOT assumed as AVERAGE ambient value), yet it is not explicitly stated 
+in either tool (no temperature gradient information is provided).  From past experience, 
+the Rittal and Hoffman thermal enclosure tools generally provide similar results when the 
+same panel geometry, cabinet specifics, and environmental values (within 10% for 
+internal temperature and total heat loss), but these should be checked using the values 
+from the Mark VIe Power Calc sheet and lab results.  Overall, while both tools are 
+effective at providing an estimated value for total heat loss and internal temperature 
+without cooling, neither manufacturer guarantees the calculations of the tool for cabinet 
+design.  
+===== PAGE 26 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+5.3.3 CFD Analysis: Uses, Guidelines, and Limitations 
+Computational Fluid Dynamics is an invaluable engineering tool use to analyze both air flow and to 
+perform in-depth temperature analysis in localized sections of the enclosure or at localized component 
+locations.  Several different commercial tools are currently available, such as ANSYS CFX, CFdesign, 
+FloTHERM, Icepak, and Fluent, among others.  When using CFD for air flow analysis, flow paths, local 
+velocities, and “dead” spots can be determined.  These tools should be used to determine the 
+component-specific volumetric flow rate (CFM specification) at specific ambient temperatures to 
+represent different operating points for different fan curves.  Models used for CFM should be designed 
+for ease of meshing with part geometry simplified and only applicable parts included, per engineering 
+judgment.  Past experience has shown that it is often very time-consuming to simplify and de-feature 
+the pre-existing, detailed assembly model that is to be used imported into the CFD tool and meshed for 
+airflow and temperature simulations.  In many cases, it may be more efficient to re-create the parts of 
+the assembly for the purpose of easy import to and meshing in the CFD tool.  The degree of " de-
+featurization" is model-, simulation- and software suite-dependent, and should be determined per 
+thermal engineering judgment. 
+For the purpose of filter element modeling in air flow analysis, it is often advantageous to replace filter 
+element material with a perforated medium of given percent open area and hole spacing, as there is 
+often no resistance curve or differential pressure data available from filter vendors.  For the purpose of 
+fan modeling, it is often advantageous to replace fan geometry with a simplified, idealized pressure 
+surface.  Many CFD software suites, such as CFdesign, have filter/perforated media and fan simulation 
+features (with available fan-curve data as input) that can be used, and should be implemented when 
+available. 
+Depending on the degree of difficult in determining specific thermal design aspects, an in-depth 
+comprehensive CFD analysis may or may not be needed, when a practical solution can be acquired 
+and checked through verifying hand calculations and with packaged software tool and lab results.  
+Often, using the existing available tools, CFD analysis proves to be impractical (due to time) for detailed 
+cabinet-level thermal analysis when using a mix of natural and forced convection.  Free convection is 
+difficult to model for several reasons.  The amount of airflow varies with the amount of watts dissipated, 
+which also affects the convection coefficients, which concurrently affect component temperature rise.  
+This yields to a non-linear relationship between temperature rise and heat load.  Mark VIe control 
+cabinets tend to rely on natural convection (with fan usage actively discouraged due to component 
+reliability concerns), with many internal controls components creating localized heat sites, as well as 
+the variable requirements to use enclosure internal and external geometric dimension of varying sizes 
+which drastically affect heat flow. Control cabinet components tend to contain highly-variable layouts, 
+compounded with complex part geometries that have proven difficult to simplify and yield reliable, 
+cabinet-level thermal model results.  Mark VIe packs and respective terminal board generate different 
+heat loads, and create different temperature gradients when aligned in the same vertical column.  All of 
+these issues compound the difficulty of CFD thermal analysis. Past modeling results often tend to 
+typically over-estimate temperature rises or provide unrealistic, incorrect results (often not comparable 
+to results from different panel layouts and cabinet sizes).   
+5.3.4 Thermal Lab Test Data 
+Once the enclosure design has been proven as a viable concept that meets thermal requirements as 
+well as other customer-specified needs, a preliminary test unit or prototype should be built to prove that 
+the actual performance and modeling performance estimates are valid.   
+When the enclosure is intended for a Mark VIe controls cabinet, the latest version of the MARK* VIe 
+Cabinet Thermal Test plan document should be used for validating thermal capability.  This test plan 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+19 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 27 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+provides excellent direction on the methods, tools, testing configuration, data collection, and calculation 
+of maximum, acceptable operating outside air temperature.  This testing is designed to be performed at 
+ambient temperatures (no external, ambient heat loading required).  Temperature data is collected 
+using several temperature recording devices (thermocouples) located at specific locations outside of 
+the enclosure measuring ambient temperature, ambient controller temperature, ambient network switch 
+temperature, and ambient power supply data, with one data point captured at least once every 5 
+minutes. Each respective I/O Pack temperature is to be recorded using the Trender in ToolboxST.  
+Data collection should be performed for at least 4 hours to achieve steady-state temperatures.  This 
+temperature data will be used to calculate I/O pack, Network Switch, controller, and Power supply 
+ambient ratings.  Per the test plan, if the air around the device is lower than the rated temperature, the 
+specific device is considered to be with acceptable operation margin.  The overall panel ambient rating 
+will be the minimum of the calculated values for the I/O pack, Network Switch, controller, and Power 
+supply values.  Note that this test is designed to be possible to be performed in the field and in the 
+factory.  There has been past Mark VIe temperature testing involving comprehensive I/O loading and 
+ambient cabinet heating to specified temperatures in the operational range, and with lessons learned 
+from these experiences implemented in this procedure. 
+When the cabinet is intended for an application for enclosure of power device and related-systems, 
+heat run test data should be gathered on the test equipment.  Ambient temperature and surface 
+temperature limits for each component should be compared to heat run temperature averages, which 
+are rescaled to defined worst-case outside ambient air (i.e., if the worst-case outside ambient 
+temperature is 40°C, and the lab test occurred at ambient of 27°C, then all of the temperature data 
+should have 13°C added to emulate the worst-case ambient operational conditions).  In order to 
+simulate loading, the power conversion equipment should be connected to a separate supply to 
+approximate external load as close to field conditions as possible.  As precise, external loads can be 
+difficult to simulate in the lab environment, the lab results may need to be rescale to account for this 
+difference.  The use of dummy loading, instrumentation options, and validation testing for power 
+conversion components and enclosures is defined in-depth in the CTLDP 208 Air-Cooled Systems for 
+Power Electronics and CTLDP 218 Liquid-Cooled Systems for Power Electronics. 
+5.3.5 Comparison of Hand Calculations, Thermal Lab Testing, and CFD Modeling to Verify 
+Thermal Performance 
+Due to simplifications and assumptions made when performing CFD modeling and other variations 
+(such as internal geometry obstructions not recognized, heat sources are underestimated or missed, 
+thermal resistances are incorrect, convection coefficients are under- or over-optimistic, etc.), lab test 
+results, CFD results, and associated tools and hand-calculations should be thoroughly reviewed and 
+compared.  For Mark VIe control panels, the total system cabinet dissipation value calculated using the 
+Mark VIe Control Power Calculation spreadsheet should be compared to the enclosure-specific total 
+watt heat loss value calculated using the manufacturer-specific thermal management tools (the Rittal- 
+and Hoffman-specific enclosure tools are mentioned in section 5.3.2 under Packaged software tools).  
+The two values for dissipated internal Load should be similar (within 10-15%), and the internal 
+temperature without cooling should be below the minimum ambient rating of the internal control 
+components, as defined from section 9.0 of the MARK* VIe Thermal Test data gathered during lab 
+testing.  The differences should be documented, investigated, and thoroughly accounted for with more 
+in-depth thermal lab testing, refined mechanical design and CFD modeling, where technically feasible.  
+Per CTLDP 202, Mark VIe cabinets should be subjected to ambient temperatures of –30 to +40°C, with 
+internal component ambient temperatures using the product specification as the hard operational limit.  
+Ultimately, the Mark VIe control cabinet and/or power conversion enclosure should be compliant with 
+these specifications and with the customer, site-specific environmental requirements.   
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+20 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 28 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+5.3.6 Refinement of Thermal Analysis Tools, Hand Calculations, and 3D Model 
+Throughout the enclosure design process, the design concepts, tools, and processes used should be 
+continuously refined and fed back for continuous improvement.  The output of the comparison between 
+test results, CFD analysis, and expected, calculated operation should be focused back to improving not 
+only the specific enclosure design but automated tools design and engineering process paths.  Are the 
+local component ambient temperatures the expected value? Are the “hot spots” located in the expected 
+locations with the components of known, high thermal dissipation?  If filters and fans are used, is the 
+circulation path as shown through lab experience similar as would be expected from CFD modeling, 
+and is the system cooling the expected components to the expected values with the expected flow 
+requirements?  Are there thermal-specific functional elements present that are inhibiting usability of the 
+cabinet for installation or component replacement?  If louvers and filter elements are used, are the 
+pressure drops and air flow behavior as expected?  If the enclosure is a Mark VIe controls cabinet, are 
+the known, higher-load components located in the bottom of the cabinet, with cooler-running, lower-
+thermal load components placed in the upper regions of the internal temperature gradient, and can the 
+component layout be re-arranged for improved thermal margin?  Can the test methodology be 
+improved?  Is the test data formatted for easy formatting, repeatability, and archiving? Was CFD 
+simulation practical and effective?  Are the CFD tools the limiting factor in practical, forward-thinking 
+cabinet design, or is a larger grouping of test data needed to refine the model?  These questions are 
+just a few subjects that will guide iterative refinement of both the existing thermal concept, and the 
+thermal cabinet design process going forward. 
+5.4 Responsibilities of Thermal Design Engineer 
+The thermal design engineer is responsible for the following: 
+• Gathering necessary customer (both internal and external) design requirements specific to 
+the Mark VIe cabinet or enclosure. 
+• Using reviewed customer requirements to develop high-level enclosure design, 
+incorporating required internal components in initial layout 
+• Accounting for all sources of thermal dissipation inside the controls cabinet or enclosure 
+(working with the power electronics engineer as well as existing design tools and past 
+data) 
+• Performing traditional hand-calculations and using automated tools to refine mechanical 
+design with power electronics engineer and/or controls engineer, working to confirm that 
+known component temperature margins are met 
+• Performing more comprehensive CFD analysis  (when technically feasible, taking cycle 
+time and detail required into account), to predict temperature gradients, flow vectors, and 
+determine model refinement 
+• Leading enclosure thermal test setup, data collection, and creation of test report 
+• Analyzing lab test data, and comparing to expected results and values from hand 
+calculations, CFD modeling, and past experience 
+• Using data comparison to refine the specific enclosure design through refining the 3D 
+model, hand calculations, and existing packaged tools (iterative process) 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+21 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 29 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+• Validate that the cabinet design meets customer (internal and external) design input 
+requirements are met 
+• Archiving test data and report in repository for continuous improvement and future 
+reference 
+5.5 Practical Considerations 
+While Sections 5.2 through 5.4 discuss important elements required to design and validate an 
+enclosure, there are other practical concerns to consider.   
+5.5.1 Sun Loading 
+If the planned enclosure (whether Mark VIe distributed I/O or power electronics enclosure) is 
+planned for potential usage in an outdoor environment, the enclosure will most likely be subject 
+to solar generated heat flux (often called “sun loading”).  In instances where solar radiation will 
+be absorbed by the equipment, the internal will most likely operate at higher temperatures than 
+they would when tested in an ambient, indoor lab environment.  Heat fluxes from solar radiation 
+vary relatively widely (depending on altitude and solar exposure).  Past experience has shown 
+that when the part of or the entire cabinet is exposed to solar radiation, the average overall 
+internal ambient temperature will rise accordingly.  This effect can be minimized by providing the 
+enclosure with an exterior of light paint exterior or of polished metal.  Past experience and 
+external study has also shown that peak incident solar radiation values do not vary that strongly 
+per location worldwide, yet time average radiation values do vary widely, with the actual cabinet 
+heating due to time of day, absorption coefficient (enclosure color), and angle of incidence on 
+cabinet surface.  While in-depth solar heat loading study is out of the scope of this design 
+practice, this is a very practical concern and should be considered on a project-by-project basis. 
+5.5.2 Product Instrumentation Options 
+There are three basic types of instrumentation used in thermal testing and validation of control 
+cabinets and power conversion enclosures:  temperature measurement instruments, electrical 
+measurement instruments, and I/O Pack internal temperature sensors imbedded in the process 
+board common to Mark VIe I/O Ethernet packs.  Not all of these will be necessary in enclosure 
+validation, but the thermal engineer should knowledgeable of the test instrumentation that is 
+available. 
+For temperature measurement instrumentation, the most common devices are the 
+thermocouple, the thermistor (temperature-sensitive resistor), and the fiber-optic temperature 
+probe.  Thermocouples are the most common and least expensive, but they are fairly sensitive 
+to electromagnetic interference and often perform poorly within the electrically “noisy” confines 
+of a power converter.  Thermocouples are typically used in the Mark VIe Cabinet Thermal Test 
+Plan.  Thermistors are less sensitive to EMI, and fiber-optic temperature sensors (the most 
+expensive) are completely immune.  As a general rule, temperature sensors should be placed 
+as close to the heat source as possible, or as directed in the Mark VIe Cabinet Thermal Test 
+Plan.  Thermocouples and thermistors are typically accurate within 1°C, while fiber-optics are 
+accurate within 2°C. 
+For electrical measurements, the most common devices are the voltmeter, the ammeter, and 
+the oscilloscope.  With accurate voltage and current measurements, it is possible to determine 
+the amount of power being dissipated within a given enclosure, or to determine the amount of 
+power being consumed by a fan or other respective component.  This power usage and 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+22 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 30 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+dissipation information can be used to feedback updates and improvements to the Mark VIe 
+power calculation spreadsheet.  For cabinets fed from AC power sources the actual watts into 
+the cabinet must be measured as opposed to volts * amps = VA without regard to power factor. 
+For I/O Pack internal temperature sensors, the specific pack temperature value can typically be 
+found in the ToolboxST controller configuration of the respective I/O pack, in the Variables tab, 
+with name “IOPackTmpr_x” (where "x" is R, S, or T depending on the redundancy and the 
+configuration).  Each I/O pack temperature will have a respective Connected Variable name 
+defined in the “Connected Variable” column, which can be added to and recorded over a heat 
+run using the Trender feature in ToolboxST.  The location of the I/O pack internal in the cabinet 
+should be matched to the cabinet layout drawing in order to better identify the relative position of 
+each I/O pack after the data has been collected.  The data captured in the Trend can be saved 
+as a comma-separated file (*.csv format), and used as outlined in the Mark VIe Thermal Test 
+plan.   
+5.5.3 Louvers and Filters 
+For Mark VIe Controls system cabinetry and enclosures, Design Practice CTLDP 202 provides 
+direction on the customer, environmental requirements that drive the implementation of louvered 
+doors, filters, and fans for Mark VIe control cabinets, yet does not dictate the exact louver and 
+filter sizes and CFM requirements.  Per the cabinet designer, the filter and louver combination 
+most applicable to the specific project should be door-mounted. Currently, filters should only be 
+used in forced convection configurations with louvers and door-mounted fans are used or when 
+IP54 rating is required, while filters are omitted when only louvered doors are implemented 
+(without fans) for ambient temperatures less than 40 degrees C.  CFD analysis for Louvers and 
+Filter has proven difficult, and has been provided in instances when specifically requested by 
+the customer.  CFD analysis has proven difficult with only louvers (or louvers with filters) due to 
+additional air circulation required through angled louver slats and filter element (of ambiguous 
+percent open, or “void” filter area), which is not captured in a simple differential pressure versus 
+air flow through filters/louvers.           
+5.5.4 Fans 
+In certain situations when internal enclosure temperature drive the need for more airflow than 
+provided by free-buoyancy natural convection, cooling fans will need to be implemented in the 
+design.  Design practice CTLDP 208 provides the required background necessary when 
+evaluating cooling fans for power electronics system components, and is not covered in this DP.  
+Design practice CTLDP 202 provides the direction for when there is a need for fans due to 
+customer environmental requirements, yet does not dictate the fan size and CFM requirements 
+for Mark VIe controls cabinets, and should be dictated by availability and selection per the 
+enclosure designer. 
+When selecting fans for enclosure-level cooling, there are many criteria that should be 
+evaluated and compared.  These criteria include fan curve data, fan cost, fan mounting 
+requirements, fan temperature operability requirements, fan power requirements, and fan noise 
+levels, to name a few. 
+• Fan Curves: Fan curves are the characteristic operating curve that display the 
+correlation between static pressure (y-axis, typically in Pa, inches water, or psi units) and 
+air flow (x-axis, typically in cubic feet per minute or cubic meters per minute), and are 
+typically provided by the fan manufacturer or fan vendor (such as Newark) in the fan-
+specific datasheet, often at different voltages for the fan.  Maximum free delivery (often 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+23 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 31 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+called the "zero-pressure flow rating," at rightmost part of the curve) pressure rating and 
+shutoff point (often called the "no-flow pressure rating," at leftmost part of the curve) are 
+often stated as well, and can be used to immediately gauge or bound the fan usage. 
+• Fan Operation: Fan operation in certain parts of the fan curve should be avoided. 
+Operating near the upper end of pressure and in the low flow (in left section of fan curve) 
+region can be a disadvantage, as a smaller fan can be used with same output pressure 
+but in optimal range.  Similarly, operation in the low pressure-high flow region of the fan 
+curve (in right section of the fan curve) should be avoided, as this indicates that there is 
+little flow restriction and that a low-pressure fan of similar maximum free delivery can be 
+used instead.  Fan operation should be avoided in and around the "elbow" of the fan 
+curve (section where the curve dips and rises- may or may not be significant in size or 
+present), where  aerodynamic resonance occurs.  Unstable fan operation will most likely 
+occur (exhibiting rapid oscillations) if operating in this region, which is unacceptable 
+during extended operation.  Actual fan operation is dependent on the amount of airflow 
+restriction, and is determined by finding where fan pack pressure curve (often called the 
+designed or system curve) and provided manufacturer fan curve intersect.  Please take 
+note of any vendor or manufacturing comments regarding the respective fan curve or 
+actual fan operation, and if there is a corresponding finger guard (usually very small 
+airflow restriction, sometimes stated in product data sheet), inlet ring, and/or required 
+ducting that may affect fan performance. 
+• Fan Dimensions: Fan dimensions and mounting requirements are a major determination 
+in fan selection for enclosure level cooling.  Axial fans, centrifugal blowers, and impellers 
+each have different airflow delivery, flow/pressure operational capabilities, and mounting 
+arrangements depending on the application.  Mounting hardware should be arranged for 
+easy access with tools necessary for removal in the event that the fan unit needs to be 
+replaced, allowing for both tool access and handling. Internal and external power wiring 
+should be routed for minimal distress on wiring (using enclosure-mounted grommets 
+and/or strain reliefs where wiring passes through internal/external enclosure walls, if 
+necessary) and for minimal airflow restriction.  If the fan is located on air inlet side of flow 
+path, more ducting maybe required, but the fans tend to be less vulnerable to hotter exit 
+air than fans mounted on the outlet side (which tend to require less ducting, but are more 
+vulnerable to hotter exit air). 
+• Fan Costs: Fan Costs are highly depending on the size, type, and quantity of fans 
+required and ordered, with lower costs obviously being desired. Fan features, Fan 
+redundancy (backdraft ducting), motor protection systems (current cut-out, etc.), and 
+regulatory requirements (such as RoHS) should also be considered as they will affect 
+both cost and design. 
+• Fan Power Requirements: Fan power source requirements are a major input in fan 
+selection, with smaller application fans rated for 5V, 12V, 24V, or 48V DC power, with 
+midsize fans often single-phase AC source requirements, 115VAC or 230VAC.  Larger 
+3-phase AC fans will most likely require dedicated motor starters (electromechanically-
+operated contacts that start/stop the connected motor load).  Note that fan power is not 
+typically taken from the same source as control power used for controls-related 
+components.  In these cases, an auxiliary power source is needed at site, and should be 
+shown as Customer Provided Power on the wiring schematics and elementary drawings.  
+• Fan Noise: Fan noise may not be an explicitly stated product requirement, but should be 
+taken into account. Noise ratings (in dBA) are listed with fan data sheets, and can be 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+24 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 32 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+• Fan Thermal Requirements: Fan operating thermal range is also typically listed with fan 
+data sheets, and should not limit the entire enclosure panel rating.  The upper limit of the 
+fan thermal rating should be equal to or greater than the maximum required system 
+ambient rating.  If the fan is an outlet fan ("pulling" or discharging air out of enclosure) 
+tend to run closer to the upper temperature limit.  
+• Fan Protection: As mentioned above, fan blade protection (finger guards) maybe be 
+required depending on the location, mounting, and enclosure rating, and should be 
+included in the fan selection process. 
+5.5.5 Recommendations of Component Layout 
+ Where possible, the mechanical design engineer should use the following recommendations 
+when locating internal components: 
+• Place components of known high heat dissipation in upper section of enclosure, where 
+possible.  When implementing this recommendation, the heat generated by the hotter 
+components will be less likely to heat other neighboring components as heated ambient 
+air rises through column, as the other components will not be located in hot air column. 
+• Place components that are known to operate with less thermal margin (i.e., respective 
+local ambient is closer to maximum allowable ambient temperatures, relative to other 
+components) in lower section of enclosure. 
+• Place components (such as network switches , controllers, exposed controls electronics) 
+in vertical orientation to minimize the surface area that is directly exposed to heated air 
+from below. 
+• Use staggered vertical columns of 4" and 7" cards in Mark VIe controls and distributed 
+I/O enclosures. This will reduce the effect of heated air generated by I/O card-mounted 
+components in lower positions on those in upper positions, maximizing thermal margin of 
+I/O packs mounted on cards. 
+• Always mount free convection heat sinks in vertical orientation so that air between heat 
+sink fins rises naturally, with the resulting motion increasing heat transfer between air 
+and fins and improving thermal performance. 
+Please note that each of the above layout recommendations cannot always be implemented in 
+conjunction with each other. Each recommendation should be prioritized and implemented using 
+best engineering judgment based on project applicability. 
+5.5.6 Thermoelectric Cooling and Heat Pipes 
+Thermoelectric cooling and heat pipe should be considered as special requirements, and 
+applied on a project-by-project basis.  Both heat pipes and thermoelectric cooling systems 
+should be considered when the enclosure heat loads are concentrated, on fully-sealed 
+enclosures, or in situations where energy consumption (particularly with regard to thermoelectric 
+cooling system) are less of a concern.  From past experience, thermoelectric based cooling 
+systems have tended to be relatively large, poor in efficiency, and high in cost, while heat pipe- 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+25 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 33 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+based cooling systems are simple and relatively inexpensive, yet require internal ambient 
+temperature to be higher than external temperature.  Both thermoelectric cooling and heat-pipe 
+air to air heat exchanger designs use the advantage of having the fans (redundant, or 
+internal/external) being the only moving parts of the system.  In past heatpipe and 
+thermoelectric enclosure cooling systems, a comprehensive FEA model has not been 
+implemented. 
+5.5.7 Ambient Environment Effects 
+Ambient Temperature Maximum:  Mark VIe controls and power conversion designs include 
+power rating and ambient temperature range.  Power converter rating formula is Watts_Loss = 
+(Tpower_device – Tambient) / Rth.  Watts loss is directly related to power converter rating.  If the 
+ambient temperature is higher than expected, than the rating must be reduced or the thermal 
+resistance must be reduced.  Many power conversion enclosures are rated for 0 to 40°C while 
+power converters for alternate energy applications are often rated for a wider temperature 
+range. Mark VIe enclosures are rated for -30°C to 40°C in convection cooled cabinets.  If 
+validation testing is performed at lower temperatures, thermal margin is needed to account for 
+operation at rated ambient temperatures. 
+Ambient Temperature Minimum:  Mark VIe controls  and power converters design specifications 
+include power rating and ambient temperature range.  Controls and Power conversion 
+components typically have a minimum temperature specification.  If the system must start from 
+a temperature colder than the minimum temperature of the components, a warm up sequence is 
+required.  If the system contains liquid cooling, the coolant must not freeze and damage 
+converter components.  Typically, a coolant consisting of distilled water and propylene glycol or 
+ethylene glycol based antifreeze is used if power converters are exposed to low ambient 
+temperatures. 
+Altitude:  As the altitude increases, the air density decreases.  Power converter rating formula is 
+Watts_Loss = (T
+power_device – Tambient) / Rth.  Watts Loss is directly related to power converter 
+rating.  As the air density decreases the thermal resistance increases.  At higher altitudes, the 
+rating must be reduced or the thermal resistance must be reduced.  One method of reducing 
+thermal resistance is to increase air flow.  Typical power converters are rated for 0 to 1000 
+meters.  If validation testing is performed at lower altitudes, thermal margin is needed to account 
+for operation at rated altitude. 
+Ice, Condensing Humidity, Debris, Chemicals:  Often Mark VIe Controls cabinets and power 
+conversion enclosures are applied in environmentally-unprotected rooms.  In these situations, 
+the enclosure must protect the components.  The specifications that a design engineer would 
+utilize in this regard might be one of the following:  
+o NEMA 250 
+o UL 50/50E 
+o CSA 94/94.2 
+o IEC 60529 
+o IEC 60721-3-3 
+  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+26 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 34 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+6. Design Outputs 
+Ultimately, the primary design output will be a validated cabinet or enclosure design for a specific Mark 
+VIe control system or a specific power conversion system that meets or exceeds the reviewed 
+customer requirements and respective component thermal requirements.  With this said, improved 
+design knowledge, test data gathered, and lessons learned that are gained through completion of the 
+enclosure thermal design and validation process for each project are to be documented and fed back 
+into the process for continuous design process improvement.  This includes providing feedback 
+regarding analysis tool usage (i.e., CFD analysis techniques that provided practical design data, 
+expected or unexpected observations during testing, indicating a design margin, and other lessons 
+learned) and possible tool improvements (i.e., Is the CFD tool that we are using effective as another for 
+the analysis performed?  What assumptions are made in current tools and software?  Are the hand 
+calculations and Excel-based tools applicable?).  Test plans and reports, calculated and simulated 
+thermal values are all outputs from the process to be developed and used going forward. 
+6.1 Specific Design Outputs 
+There are several specific outputs of the cabinet and enclosure thermal design process, including the 
+following: 
+• Calculated Watts dissipated (internal thermal loading value) and maximum average enclosure 
+temperatures, which, for Mark VIe, are output from the Mark VIe control power calculation 
+spreadsheet for cabinet heating, thermal hand-calculations, and automated software tools (such 
+as the vendor-supplied thermal tools from Hoffman and Rittal).    
+• Computational Fluid Dynamics analysis for identify ing flow paths, local air velocities, volumetric 
+flow rates, and potential “dead” spots in control cabinet or enclosure, when technically viable.  
+As noted in section 5.3.3, it is not currently practical or feasible to perform CFD analysis to 
+address every design concern with the tools currently used.  When applicable, CFD analysis 
+should be a design output that is compared to test data and hand calculations for improved 
+design understanding and tool usage going forward. 
+• Mark VIe Control cabinet project-specific lab validation test reports, and/or prototype power 
+conversion enclosure lab test validation reports, including ToolboxST files, Trender data, 
+internal pack temperatures, and other acquired data, as applicable to the specific thermal 
+validation testing performed 
+• Identification of the components with the lowest thermal margin, and acceptable maximum 
+ambient air temperature (per Mark VIe Cabinet Thermal Test Plan for Controls hardware) 
+• Documentation and retention of best practices, lessons learned, proven techniques from lab 
+testing, tool usage techniques, and thermal data comparison to be stored in the defined 
+repository for future enhancements  
+6.2 Enclosure Drawing Requirements 
+Cabinet and enclosure provided by GE Energy C&PE COE have parts (both outsourced and internal), 
+necessitating differing requirements. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+27 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 35 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 28 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+Part drawings for fans typically include overall dimensions, detailed mounting dimensions, electrical 
+power requirements, and flow vs. pressure requirements.  A complete fan curve should be specified, 
+but if the flow characteristics of the system are already known, then it is generally sufficient to specify a 
+target flow/pressure combination.  Associated part drawings for filters and louvers should include 
+overall dimensions and mounting dimensions. 
+Specific cabinet and enclosure customer outline drawings include overall dimensions, IP/NEMA rating 
+(depending on indoor/outdoor use), sheet metal material, enclosure color, seismic requirements, 
+mechanical clearances, door cut details for filters, louvers, and fans, among other specifics.  Special 
+notes should be created for air intake and outlet locations and associated clearances.  For power 
+conversion enclosures, the outline drawing should include an estimated total heat dissipated to allow 
+for suitable heat rejection in final location.  Per CTLDP 202, for Mark VIe cabinets, the outline drawing 
+is created by the Panel Design engineer and maintained in the Autocad vault at 
+(http://varoai01psge.psamer.ps.ge.com:8080/DrawingArchive/jsp/drawing/drawing_main.jsp
+).   
+Part drawing for GE Energy C&PE cabinets and enclosures can be acquired from and maintained in 
+MyWorkplace (http://myworkplace.consind.ge.com/). 
+ 
+6.3 Assembly Drawings 
+When applicable, the detailed assembly instructions used in the factory are typically maintained on the 
+ProductView server (http://varoadv03psge/eds/), in MyWorkplace, or in other official GE repository.   
+6.4 Bills-of-Material 
+Bills-of-material (or BOM) for the enclosure should include a complete listing of parts required to build 
+the enclosure.  The control cabinet or enclosure BOMs for most GE Energy power conversion 
+equipment are uploaded to and found on the MRP system located on azure.corporate.ge.com
+ or 
+COPICS.    
+6.5 Design Records and Part Qualification Records 
+Design is documented by: 
+• Bill of Materials 
+• Enclosure Assembly drawings 
+• Product outline drawings 
+• Validation test reports and relevant test data
+===== PAGE 36 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Validation 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Performing Validation Testing 
+To verify that the thermal design of the control cabinet or power conversion enclosure is adequate, it is 
+necessary to test the performance of the cabinet system under emulated operational conditions.  If 
+possible, perform validation testing within the actual product itself, keeping the number of dummy loads 
+in the system to a minimum.  Thermal testing and simulated heat runs should be performed under 
+conditions that are as stable as possible, with the entire system reaching thermal equilibrium.  For Mark 
+VIe controls and IO enclosure, the test temperatures reach thermal stability well within 4 hours. As 
+discussed in section 5.3.4, the document Mark VIe Cabinet Thermal Test Plan should be followed when  
+validating the thermal capability of the specific Mark VIe cabinet.  When performing validation testing on 
+Mark VIe controls equipment, testing at local ambient temperature can be performed, with scaling 
+performed to meet worst case scenario temperatures.  For special test requirements, when 
+environmental testing need to be performed (using the heat chamber or outside testing for sun-loading 
+exposure), a project-specific thermal test plan should be created and followed, with thermal 
+performance validated and documented as outlined throughout this DP. 
+When performing power conversion enclosure validation testing, testing should be performed at full 
+load if possible, as opposed to running at part load and then scaling the results. Past thermal testing 
+with stepped ambient temperatures has shown that this linear interpolation can be performed for 
+temperature scaling, as the typical operating ranges are relatively small, with a reasonably linear 
+relationship between ambient temperature and component ambient temperature.  When performing 
+heat runs on prototype equipment, heat loading should be ramped up slowly, to protect the system and 
+allow for more time to observe thermal performance and cooling/heat dissipation capability, gather 
+data, and stop the heat run if there are any issues.  
+7.1.1 Test Instrumentation 
+There are three basic types of instrumentation used in testing and evaluating a cooling system for a 
+power converter:  temperature measurement instruments, electrical measurement instruments, and 
+flow measurement instruments.  Not all of these will be necessary in all cooling system evaluations, but 
+the thermal engineer should be aware of all options.  
+For temperature measurement instrumentation, the most common devices are the thermocouple, the 
+thermistor (temperature-sensitive resistor), and the fiber-optic temperature probe.  Thermocouples are 
+the most common and least expensive, but they are fairly sensitive to electromagnetic interference and 
+often perform poorly when used in close proximity to power electronics.  Thermistors are less sensitive 
+to EMI, and fiber-optic temperature sensors (the most expensive option listed) are completely immune 
+to EMI.  As a general rule, temperature sensors should be placed as closely to the heat source as 
+possible (when testing Mark VIe controls equipment, refer to MARK* VIe thermal test plan for 
+thermocouple position).  Thermocouples and thermistors are typically accurate within 1°C.  Fiber-optics 
+are accurate within 2°C, for reference. 
+For electrical measurements, the most common devices are the voltmeter, the ammeter, power meter, 
+and the oscilloscope.  With accurate voltage and current measurements, it is possible to determine the 
+amount of power being dissipated within a given power device.  It is also useful to determine the 
+amount of power being consumed by a fan.  Some power converters have extensive built-in electrical 
+and thermal instrumentation that can be accessed from the control system, which can be leveraged 
+during testing. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+29 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 37 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Validation 
+7.1.2 Rescaling Thermal Performance Results 
+The basic method used to ensure that an enclosure is adequate is to test the system under “worst-
+case” condition and verify that it still meets all CTQ requirements, outlined in Section 3.  As it is often 
+difficult to perform validation under true worst-case environmental conditions, it is often necessary to 
+rescale results.  For example, if worst-case outside enclosure ambient is defined as 50°C, and 
+laboratory measurements are taken at 23°C, then all results should have 27°C added to simulate worst 
+case conditions (as noted, test temperatures in this range have shown to have a linear relationship). 
+Similarly, if the power electronics in the prototype enclosure cannot be tested at maximum power 
+loading during validation testing, temperature changes should be scaled to match the equivalent load.  
+Equation 15 provides a general formula for temperature correction. 
+Equation 15:  Temperature Correction Formula 
+()
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=
+=
+=
++ −=
+ambient  allowablemax  
+lab in  measuredambient  actual  
+lab in  measured   temp actual  
+lab in  measured  load heat  actual  
+conditionsoutput max under  load heat  
+    where
+arg
+arg
+tmax_ambien
+ambient
+meas
+meas
+et t
+tmax_ambienambientmeas
+meas
+et t
+corr
+T
+T
+T
+q
+q
+T T Tq
+qT
+ 
+The above temperature correction formula should be used to determine if the enclosure component 
+temperature CTQs are met (the controls and/or power electronics engineer for the program must be 
+part of this effort).  The calculations for Controls component ambient ratings is outlined in section 9.0 of 
+the Mark VIe Thermal Test Plan, and is used to determine the acceptable maximum operating air 
+temperature for the controls cabinet, based on the controls component with the least margin.  For Air-
+cooled power conversion enclosures, CTLDP 208 discusses this process more in depth. 
+7.1.3 Utilizing Test Results 
+The primary use of the thermal test results is to determine the acceptable maximum operating 
+environmental temperature and therefore determine that the internal components (whether controls or 
+power conversion equipment) are within operational ranges during maximum environmental air 
+temperature.  If the temperature sensor is placed directly on the heat generating portion of a device 
+(such as on the imbedded sensor in each Mark VIe I/O pack), then the resulting measurement can be 
+compared directly to the temperature limits listed in the device specifications.  Comparisons should be 
+made with temperatures that are corrected for worst-case operating conditions, as given in Equation 
+15. 
+For many internal cabinet components, it is difficult to put a thermal sensor directly on the device 
+surface and register an accurate consist  reading.  Measurements are taken at the hottest point around 
+the component (component ambient), if known, and corrected for worst-case operating conditions, if 
+required.  An example of such a computation is given in Equation 16.  This calculation is outlined in the 
+MARK* VIe Thermal test plan, as well and is applicable to each component internal to the designed 
+enclosure. 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+30 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 38 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Validation 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+31 
+CTLDP 230          Revision 0          28 May 2010 
+Equation 16:  Component Ambient Temperature Rating 
+()
+⎢
+⎢
+⎢
+⎢
+⎣
+⎡
+=
+=
+=+−=
+Temp.Ambient  Measured  of  Average  
+Temp.Ambient Component  Measured  
+Limit Ambient  Upper Comp.  Case -  Worst    where
+,
+, ,
+, ,
+,
+,, ,, ,,
+AVG AMB
+MEASAMBCOMP
+UL AMBCOMP
+R COMP
+AVG AMBMEASAMBCOMPUL AMBCOMPR COMP
+T
+T
+TTTT T
+= Rating  Temp.Ambient Component  T
+ 
+7.2 Risk Assessment 
+7.2.1 Possible Failure Modes 
+A Failure Modes Effects Analysis (FMEA) performed on controls or power electronic equipment should 
+take into account the enclosure thermal design, particularly if active cooling fans are being used.  Some 
+common failure modes that must be considered include the following: 
+• What happens if there is an obstruction in the ai r inlet or exhaust path (clogged filter elements or 
+blocked louvers)? 
+• What happens if the vendor makes the enclosure assembly incorrectly (enclosure vents or 
+louvers incorrectly stamped or cut?), or there is variation between different vendors (or the 
+same vendor)? 
+• What happens if a part such as a filter/louver assembly, door sealing material, heat exchanger, 
+or fan is implemented into the product incorrectly? 
+• What happens if a part of the enclosure (filter, louver, fan, door sealing, etc.) is implemented 
+poorly during a repair? 
+• What happens if system maintenance is not conducted as specified? 
+• What happens if there is a breakdown or blockage in the ultimate heat rejection path? 
+• What happens if the ambient temperature is significantly higher or lower than the product design 
+specification, or there are large changes in ambient temperature? 
+• What happens if the enclosure is not operated as specified (exposed partially/fully to sunlight, 
+operated with doors open, or in different humidity levels)? 
+• What happens if an enclosure fan motor bearing locks, seizing the fan motor? 
+• What happens if an enclosure fan motor loses its power source? 
+• What happens if an enclosure fan motor burns out, but leaves the fan rotor free to rotate? 
+• What happens if an enclosure fan motor is running backwards?  
+ 
+7.2.2 Safety Considerations 
+As part of the NPI process (usually required for Tollgate 5), one or more safety reviews of the complete 
+controls and power electronics product will be performed.  The cabinet or enclosure subsystem will be 
+reviewed as part of this process.  The follow items should be considered as part of a safety review. 
+===== PAGE 39 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Validation 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 32 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+Table 2:  List of Cabinet and Enclosure Safety Considerations 
+ 
+1. Have all fans/blowers/impellers been “finger-proofed”? For externally-accessible fans, this 
+means that finger guards have been installed. Fans that are attached inside the unit where they 
+cannot be touched while running do not require finger guards. 
+2. Wiring going to the fans, coolers, and associated power supplies must be properly insulated, 
+terminated, and protected against short-circuit by fuses or circuit breakers.  Termination points 
+on the motor itself must not present a shock hazard.  If the fan or pump is a source of significant 
+vibration, wires to the fan must be properly dressed to avoid insulation damage by abrasion or 
+wire strand damage by fatigue. 
+3. All surfaces that are subject to casual human contact must be kept below 70°C.  Warning labels 
+should be provided indicating cool down time for any surfaces that may be touched during 
+maintenance or repair after equipment has been at operating temperatures exceeding 70°C. 
+4. All enclosures and cabinets shall be firmly connected to ground. 
+5. All component wiring that is internal to the enclosure (especially wiring that is located in areas 
+that are commonly in the zone of personal human contact) should be properly insulated and 
+secured. 
+6. All NEMA (National Electrical Manufacturers As sociation) type, IP (Ingress Protection Rating), 
+and any other compartment ratings that apply to enclosure openings, sealing, ventilation will 
+apply to enclosure cooling concepts and safety solutions. 
+===== PAGE 40 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Checklists 
+8. Design Practice Checklist 
+8.1 Tollgate 2:  Identify Product Options 
+Table 3:  Engineering Checklist for Tollgate 2 (For Product Requirement Documentation(PRD)) 
+Step Description Status
+2A 
+Work with the power electronics engineer and/or 
+controls engineer to determine which enclosure 
+components will generate thermal load and the value 
+for total heat dissipation.  
+2B 
+Identify lessons-learned from past and current products 
+that can be leveraged during the cabinet and enclosure 
+design process.  
+2C 
+Identify the customer needs and system thermal 
+requirements for enclosure design.  
+2D 
+Obtain a definition of each separate related system and 
+respective system owners  
+2E 
+Make a preliminary estimate of special enclosure-
+related costs, based on testing and unit costs from 
+similar previous cabinets and enclosures.  
+2F 
+Make a preliminary estimate of how long it will take to 
+obtain materials for enclosure prototype and to perform 
+thermal testing.  
+2G 
+Develop schedule of enclosure design process with 
+itemized tasks needed to reach completion of system 
+design (including parts selection, sourcing, modeling, 
+and lab validation).   
+2H 
+Review SysRS, Design Memo, and Customer for 
+Cooling system requirements.  
+Steps 2A-C are probably the most important steps that are made with regard to the control system 
+cabinet or power electrics enclosure design.  The information has a large and direct impact on the cost, 
+complexity, and scope of the project throughout the design process.  
+8.2 Tollgate 3:  Conceptual Design 
+Table 4:  Engineering Checklist for Tollgate 3 (For Conceptual Design Review (CDR)) 
+Step Description Status 
+3A Confirm that design inputs are complete and stable.   
+3B 
+Confirm temperature limits for components internal to 
+the new enclosure design, and whether the system is 
+sealed or ventilated.   
+3C 
+Develop a preliminary enclosure concept for customer 
+and component requirements.   
+3D 
+Perform a detailed thermal analysis of the enclosure 
+system, adjusting the design if necessary to ensure 
+adequate thermal performance.  See Sections 5 and 
+others for details.   
+3E Determine mechanical concepts for filter/louver   
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+33 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 41 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Checklists 
+assemblies, fans, and heat exchanger (where 
+applicable) to ensure that each part can be safely 
+installed and repaired. 
+3F 
+Identify internal and external suppliers for enclosures, 
+filters/louvers, fans, and heat exchanger (where 
+applicable) and the other major items related to the 
+enclosure system.   
+3G 
+Identify and continue to refine cost estimates for 
+enclosure materials and assembly as part of the overall 
+product conceptual design.   
+3H 
+Identify and continue to refine engineering time and 
+expense estimates that are required for thermal testing 
+and validation.  
+3I 
+Initiate a safety review with the Product Safety 
+Engineering team.   
+Step 3D (performing a initial thermal analysis on the proposed enclosure concept) is the most important 
+step in the conceptual design.  If it is done poorly, the product design may have to be changed 
+substantially during the detailed design phase (Tollgate 5), substantially disrupting the program 
+schedule.  It is a best practice for two different thermal engineers to analyze the thermal performance of 
+the system independently.  If both analyses yield similar answers, then the team may proceed with high 
+confidence that the enclosure system (as part of the overall product structure) is well understood. 
+8.3 Tollgate 4:  Preliminary Design 
+Table 5:  Engineering Checklist for Tollgate 4 
+(For Preliminary Design Review (PDR), or DDR if no PDR is scheduled) 
+Step Description Status
+4A 
+Confirm temperature limits for components internal to 
+the new enclosure design, and whether the system is 
+sealed or ventilated.   
+4B 
+If a completely new enclosure is being used in the 
+design, the system should be ordered.   
+4C 
+Perform preliminary thermal testing on overall product 
+using the prototype enclosure at pre-determined 
+loading, per thermal testing outlined in this document   
+4D 
+Create a preliminary BOM for the enclosure and the 
+related system components (i.e., louvers, filters, fans, 
+heat exchangers, etc.)   
+4E 
+Continue refining cost estimates for enclosure 
+materials and assembly as part of the overall product 
+preliminary design.   
+Steps 4C (thermal testing) is the most important step in the preliminary design.  The results from these 
+tests will help ensure that the analyses of step 3D are grounded in reality.  If the results of the thermal 
+testing are acceptable, the thermal engineer can be confident that the overall product will perform within 
+thermal margins. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+34 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 42 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Checklists 
+8.4 Tollgate 5:  Detailed Design 
+Table 6:  Engineering Checklist for Tollgate 5 (For Detailed Design Review (DDR)) 
+Step Description Status
+5A 
+Verify through enclosure thermal testing that the 
+components internal to the enclosure are operated 
+below their respective temperature limits.   
+5B 
+Assemble a complete product prototype, which should 
+be as close to production ready as possible.   
+5C 
+Perform final thermal testing on the complete enclosure 
+product if necessary.  Also, test failure modes to 
+ensure that the enclosure behaves safely even in the 
+presence of failures (Section 7.2).   
+5D 
+Finalize suppliers for cabinet and enclosure related 
+equipment.   
+5E 
+Produce a spreadsheet that calculates the temperature 
+margins for all critical components in the system. 
+Include all sources of variation (internal and external) 
+listed in 4.2.1 and 4.2.2 of this DP.*   
+5F 
+Create and publish detailed part drawings for the 
+control cabinet or power conversion enclosure into 
+correct GE location.   
+5G 
+Finalize and publish the enclosure BOM as part of the 
+overall product release.   
+5H 
+As part of the overall product safety review, review the 
+safety of enclosure.   
+5I Roll up final cost estimates with regard to enclosure.   
+5J 
+Develop a validation test plan for beta testing in the 
+field and further support in the lab to assess for thermal 
+performance, if needed   
+Step 5C (final test, including tests of failures modes) is probably the most important steps in the final 
+design.  These tests represent the final opportunity to identify any weaknesses in the enclosure design 
+that may cause problems in the field.  
+*Step 5E is optional.  The reason for statement in 5E being present is because:  (1) Customer requests 
+for increased performance or higher ambient temperature or components added into cabinet (2) DMP 
+projects – provide a baseline for determining margins available for future DMP projects and for approval 
+of new suppliers for components (3) Manufacturing defects – provide a baseline to determine whether 
+waivers can be signed if manufacturers or suppliers provide defective components.  Step 5E is often 
+used, but not formally expected or reviewed in the Tollgate process. 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+35 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 43 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Checklists 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 36 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+8.5 Tollgate 6:  Production and Factory Test 
+Table 7:  Engineering Checklist for Tollgate 6 
+Step Description Status
+6A 
+Create and publish a complete set of factory assembly prints for the 
+cabinet (into either ProductView, MyWorkplace, DART, or other 
+official repository for documentation). 
+ 
+6B Receive feedback from manufacturing team to reveal any 
+shortcomings of assembly documentation, if available.   
+6C 
+Make sure that all enclosure and cabinet products outline drawings 
+contain a good estimate of total heat generated so that customers 
+and installers can evaluate the ultimate heat rejection path 
+properly. 
+ 
+6D 
+Establish instructions for repairing cabinet and enclosure-related 
+problems with the cooling system.  The end user and  field 
+personnel will be the target audience of this information. 
+ 
+6E 
+Review validation test plan for beta testing in the field and in the lab 
+to assess for thermal performance acceptability, if available and 
+applicable. 
+ 
+The enclosure design should be complete when Tollgate 6 (Production and Factory Test) is met.  Only 
+required changes to the design should be implemented per factory or end-customer feedback. 
+===== PAGE 44 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+9. Experiences and Lessons Learned 
+9.1 Case Study:  Mark* VIe Cabinet Temperature Study 
+Due to customer complaints from multiple sites, an in-depth Root Cause Analysis (RCA 18628 and 
+20088) was performed to determine and address thermal issues with regard to Mark VIe Control 
+cabinets in customer use with high internal operating temperatures. These customer complaints led to 
+the perception that the high internal cabinet operating temperatures had a direct correlation to Mark VIe 
+component hardware  failures.  This issue was identified as a high impact on future GE controls 
+opportunities, with high visibility and attention to the issue.  In certain instances, this perception led the 
+customer to operate the controls with cabinet doors in open position.  GE Distributed Control System 
+SED cabinets with solid doors (no louvers/filters/fans implemented originally) were the main focus of 
+the study and a significant amount of lab data was gathered.  A series of test (five different test 
+scenarios in total) were performed with the use of a thermal chamber, a test Mark VIe Distributed I/O 
+cabinet, data logging equipment (thermocouple data) and ControlST Dynamic Data Recorders 
+configured on a test HMI. Hardwired I/O load was simulated using 80% Digital input load (using 
+hardware jumpers), 50% Digital output (logic forced), 80% Analog input load (20mA using a hardwired 
+1K Ohm resistor), with the panel layout maintained throughout each test.  For each test scenario, the 
+cabinet was placed in the thermal chamber, with temperatures maintained at four different 
+temperatures in the operational range (specifically, maintained at 20 degrees Celsius, 30 degrees 
+Celsius, 40 degrees Celsius, and 50 degrees Celsius for separate tests) until component temperatures 
+stabilized, with I/O pack and thermocouple temperatures recorded.  The test scenarios were performed 
+at these respective temperatures, with the type of door ventilation being changed to test the effect of 
+ventilation. The same cabinet was tested when configured as a sealed, non-ventilated cabinet; when 
+configured with doors with Rittal 8.8"x8.8" louvers and filters configuration; when configured with doors 
+with Rittal 160CFM Fans with 8.8"x8.8" filters in top door location; when configured with doors with 
+Rittal 160CFM Fans with 8.8"x8.8" filters in bottom door location; and when configured with doors with 
+Rittal 11.5"x11.5" louvers and filters. 
+The test data from these thermal runs displayed that I/O Pack inlet air temperatures yielded improved 
+temperature margin when used with an enclosure using the 8.8"x8.8" louvers with filters configuration, 
+11.5"x11.5" louvers with filters configuration, 8.8"x8.8" Fans with filters configuration in bottom position, 
+8.8"x8.8" Fans with filters configuration in top position (listed in increasing order of temperature 
+improvement over non-ventilated cabinet). With the use of these results, door modifications were 
+implemented at several sites. The long-term corrective actions were to update the MARK VIe Design 
+DP CTLDP, to standardize on ventilated DCS cabinets  (Louvered/filtered designs to be used going 
+forward), and to develop the Mark VIe Thermal test plan.  Shipped and proposed Mark VIe panel 
+designs were reviewed and found to be compliant with revised DP, with all future panel designs to meet 
+or exceed the thermal requirements listed in the revised Mark VIe DP. 
+The valuable outcome of the study was the thorough identification of the direct relationship between 
+ventilation configuration and I/O Pack inlet air temperatures at realistic environmental and operation 
+conditions.  The lessons learned from both the field issues/concerns and the thermal chamber testing 
+improved the COE C&PE engineering understanding of thermal performance, as well as the importance 
+of establishing thermal performance criteria and design standards, going forward. These lessons and 
+implemented actions included: 
+• A confirmation of the long-used assumption that internal component temperature has a linear 
+relationship with enclosure ambient  temperature values, allowing for use of linear interpolation 
+for determining enclosure ambient thermal rating.  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+37 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 45 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+• An outlined reason for the requirement for Mark VIe cabinet configurations to have ventilated 
+doors, at a minimum, dependent on NEMA and IP ratings and operating temperatures. 
+• An update to GEH-6721 documentation, to better define Mark VIe System design capabilities 
+and operational ambient ranges, for customer operation 
+• An update CTLDP202 Mark VIe Mechanical Design DP to include well-defined environmental 
+and clearly operational requirements 
+• Increase awareness of and need for in-depth thermal consideration on Mark VIe controls 
+enclosures. 
+9.2 Case Study: Re-Packaged I/O Thermal Validation 
+During the design review of the Re-packaged I/O Mark VIe Plant controls program, thermal validation 
+and analysis was performed to determine the effect of adding detachable plastic covers to encase 
+terminal board components.  The testing consisted of several panel-level tests using a SED3 
+800mmx800mm NEMA12 cabinet and a heavily instrumented pack casing placed in the top position of 
+filled column of terminal boards and I/O packs.  Thermocouples were attached using high-temperature 
+adhesive, measuring air temperatures entering, inside, and exiting a pack.  This heavily-instrumented 
+pack shell was moved to different locations, using multiple pack boards for different applications.  Many 
+different configurations were used to gather similar data across multiple tests.  The testing 
+configurations consisted of thirteen different combinations, each using the instrumented casing on 
+multiple pack board types (PDIO, PDOA, PAIC, SAII), different terminal board sizes, alternate cover 
+installation (covered versus uncovered), and addition/removal of power to the remaining I/O packs in 
+the column (i.e., all other packs in the column tested in powered/unpowered configuration aside from 
+instrumented Pack in top position), to measure the affect of filled columns of I/O packs on the top 
+instrumented casing. 
+From the large amount of test data gathered, several main points can be concluded.  On average, the 
+board cover adds an average of 1.5 degree C to sensor rise (due to the Pack at the top of the loaded 
+heat column having to slightly reduced cooling flow affects from cover obstruction). The board cover 
+had little effect on board inlet air temperatures of the pack at the top of the loaded heat column.  Both 
+covered and uncovered modules operating "alone" in top of the column (with all of the lower packs 
+remaining off) had a LARGER temperature RISE even though they were operating at lower 
+temperatures when compared with the full column operating (as the top pack had higher airflow caused 
+by a hot column of air generated by lower packs).  Based on lessons learned from these tests, an 
+Excel-based tool was created to determine if the configuration is rated for desired ambient temperature 
+with respective temperature zones, using calculated total panel watts and I/O packs/terminal board type 
+and location as inputs (tool calculations based on two sets of calculations; one for internal ambient rise 
+and one for an iterative solver to calculate buoyancy pressure, flow velocity, mass flow, pack column 
+delta T).  The respective pack BPPB temperature error ranges for this tool are relatively wide when 
+compared to the same configuration of test data, yielding +/-3 degree C error difference at top position, 
+with the calculator tending to predict HIGHER values than test results for this particular, yielding an 
+overly conservative, low rating, applicable only to the test panel geometry. 
+There are several valuable take-aways from the tool and this testing.  When the Top only (only 
+instrumented top I/O pack energized) versus All on (entire column of I/O packs on) configured test 
+results are compared, the top only, the Single, Top-only module experiences a HIGHER sensor 
+temperature rise versus inlet air temperature (even though they are operating at a overall lower local 
+ambient), indicating the STRONG effect of the hot airflow caused by a row of aligned, concentrated 
+heat sources in the form of I/O Packs.  With the large amount of thermal data gathered, the excel-
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+38 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 46 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+based tool created was relatively accurate, but still tended to be conservative, and was only applicable 
+for predicting panel ambient rating on panels of this particular panel geometry and setup.  Again, this 
+indicates that it is extremely difficult to create a comprehensive tool (that covers all Mark VIe controls 
+configurations) for determining temperature changes (and therefore panel ambient rating) from internal 
+watts dissipated without taking terminal board/I/O Pack layout and cabinet geometry into account. 
+9.3 Case Study:  Temperature-Related Mark VIe I/O pack field issues 
+Several product PAC cases were issued to address field issues and concerns related to Mark VIe I/O 
+pack over-temperature related issues or nuisance alarming.  PSB 25171 was created to provide 
+direction regarding I/O packs rebooting when operating at elevated temperatures within the design 
+operational temperatures ranges.  I/O packs with certain serial numbers of BPPB shipped in Mark VIe 
+controls equipment in late 2006 would abnormally reboot at ambient temperatures above 40 degrees C, 
+while not in a true over-temperature operation.  While this issue was directly related to BPPB pack 
+hardware (not directly due to faulty enclosure design or mis-operation), the investigation of the issue 
+confirms the inverse effect of elevated operational temperatures (within functional, non-alarming range) 
+on I/O pack and other Mark VIe component life expectancy, with Mean-Time Between Failure less at 
+higher ambient conditions.  The lesson learned from this study reinforces the need for effective, up-front 
+thermal analysis of Mark VIe cabinet design with respect to internal, critical component temperature 
+margins. 
+Similarly, PSB 25080 was created to address issues where Mark VIe application code was incorrectly 
+applied to I/O pack process alarms, causing erroneous nuisance alarms at acceptable I/O pack air 
+temperatures.  This alarming was caused by incorrect application code that did not take into affect the 
+temperature rise between I/O Pack air temperature and processor surface temperature (with firmware 
+designed to correctly annunciate at 85 deg C for high I/O pack surface temperature alarm).  As with the 
+previous issue mentioned above, this issue is not directly caused by faulty Mark VIe cabinet design, but 
+brought attention to the need for cooler internal cabinet operation due to customer perception, as well 
+as reinforcing the need to effectively design cabinet enclosure to keep components well below 
+minimum design life temperature limits.  
+9.4 Case Study: Mark VIe Distributed I/O Environmental Testing 
+In early 2008, a design review was performed on several different configurations of Mark VIe distributed 
+I/O junction box enclosures. Testing included different configurations during different environmental 
+conditions (solar and thermal chamber testing) to evaluate selected heat-pipe based heat exchanger 
+cooling system, strip heaters, operational and shipping vibration testing and NEMA 4/IP56 testing.  The 
+environmental requirements for validation were to provide sufficient internal enclosure cooling to avoid 
+I/O Pack internal temperatures exceeding  85 degree C alarm limit, with 25 Degree C allowable rise for 
+units operated in outdoor environments, and 15 degree C allowable rise for indoor units.  The overriding 
+system thermal requirements for the validation testing were for I/O pack temperatures to be below 85 
+Degree C (high-temperature alarming condition) when the enclosure is exposed to solar radiation in 
+outdoor environment (with 40 degree C ambient temperature) and when the enclosure is operated 
+indoors (no solar exposure, with 50 degree C ambient temperature). 
+Several selected enclosure features and designs were tested.  Heat-Pipe based heat exchangers with 
+internal and external fans were used, chosen for their simplicity and favorable cost.  Enclosure Strip 
+heaters (125 Watt) were used for anti-condensation control when the door is opened.  Due to solar 
+radiation concerns, absorption coefficient of panel color was evaluated (ANSI Grey, RAL 7035, 
+stainless steel, and white) on a sample test enclosure surface.  As expected, the white enclosure has 
+the smallest temperature rise (ambient to internal box temperature), followed by RAL 7035 and ANSI 
+Grey, with the results used for design reference.  Similarly, a different, lightly-loaded ANSI Grey 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+39 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 47 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+enclosure was thermally tested in shielded and unshielded configuration in outdoor environment that 
+was exposed to solar radiation, with the shielded panel providing a reduced internal temperature rise 
+(from an average of 19-22 degree C temperature rise in unshielded configuration, to a 12 degree C 
+temperature rise in shielded configuration).  
+In-depth outdoor thermal validation was performed over several days on several different panel layouts 
+(Turbine base upstream mixed-I/O Junction box, high-level accessories junction box, and low-level 
+accessories junction box- each with different enclosure I/O layouts and geometries) with different 
+cooling configurations (shielded/unshielded, cooled/un-cooled, and with stirring fan only).  The heavily-
+loaded TBUS enclosure yielded approximately the same maximum I/O pack temperature when 
+exposed to solar radiation in similar ambient temperature when in both the shielded and unshielded 
+configurations (cooling system running in both times), with both results under the 85 degree C 
+maximum I/O pack temperature limit.  When the same enclosure (loaded with same I/O loading, in 
+similar Ambient temperatures and solar exposure) was tested in the shielded configuration without 
+cooling system operation, the maximum I/O pack temperature was approximately 10 degrees C higher, 
+above the 85 degree C maximum I/O pack temperature limit.  In this instance, the test results show that 
+the solar shielding had minimal effect (about 1 deg C), while the Heat-pipe based, fanned cooling 
+system was the driving factor in I/O Pack temperature control.  This echoes similar results for the 
+Stainless Steel Turbine forward Junction box enclosure, with the solar shield showing minimal 
+difference in maximum I/O pack temperature (again approximately 1 degree C), with the cooling system 
+shown to have the driving effect on maintaining the maximum I/O pack temperature under the upper I/O 
+Pack temperature limit.  The temperature difference between maximum I/O temperature and ambient 
+was almost 15 degree C higher without the cooling system than when compared with shielded, cooled 
+cabinet. 
+Thermal chamber validation (at both constant 50 degree C and -29 degree C) was performed on the 
+TBUS, High-level and Low-level, using similar testing configurations as above.  Two day thermal testing 
+at 50 degree C with all equipment loaded and cooling systems operational yielded maximum I/O pack 
+temperatures for each enclosure ranging from 81-86 degrees C when subjected to a steady 50 degree 
+C ambient temperature. 
+The valuable outcome of this program as a case study is that it added significantly to GE's knowledge 
+base regarding thermal management of Mark VIe controls enclosures of varying geometries, 
+configurations, and the actual effectiveness of cooling setups in both the outdoor environment with 
+exposure to direct solar radiation, and in the indoor application with high ambient temperatures at the 
+limit of the product specification.  This program also confirms that I/O packs are the component with the 
+least temperature margin, and should dictate control cabinet rating and cooling requirements.  The 
+testing methodology used during the outdoor validation and thermal chamber validation also sets an 
+excellent precedent for future testing of controls enclosures.  The test data proves that a solid, low-cost 
+heat pipe air to air heat exchanger (with fans as the only moving parts) can accomplish the component 
+cooling requirements, when applied with thoughtful consideration to the product CTQs .   
+9.5 Case Study:  IGCC Control Cabinet and Distributed I/O Junction Box Thermal Validation 
+In early 2010, intensive thermal design was performed on Mark VIe control equipment for use on Duke 
+Edwardsport IGCC project in stage test area. Testing was performed using the Mark VIe Thermal Test 
+plan (an effective test plan dedicated to confirming thermal rating of Mark VIe control equipment that 
+was created using past laboratory testing experience) to determine the acceptable maximum operating 
+outside air temperature, dictated by Component thermal design margin requirements.  One of the GT 
+Control cabinets (for second Combustion turbine unit, consisting of two cases-CA003 and CA004) and 
+Distributed I/O cabinets (DIO14) were instrumented with thermocouples to record outside panel, 
+network switch, power supply, and controller rack ambient temperature over a 4+ hour period, with 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+40 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 48 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+panels panel doors closed and louvers/filters clear of obstruction. For the distributed I/O box, the 
+Thermacore heat exchanger was running per standard operation.  Each I/O pack temperature was 
+trended of the same time period.  Once component temperatures have stabilized, a15-minute segment 
+of data was analyzed, and used to determine component ambient rating.  The overall panel rating is the 
+minimum of the calculated component ambient rating values. 
+The main value of this validation testing as a case study is it adds to GE's test data regarding thermal 
+performance of both free-convection cooled panels with louver/filter ventilation and forced convection 
+on enclosures of different functions/internal volume/geometry/component layout, planned for different 
+operational environments.  The data from the case studies also confirms what has also been shown in 
+past studies, in addition to bringing attention to the importance of thermal validating actual hardware 
+with expectations: 
+• In steady-state ambient conditions, there is an approximate 10 degree C difference
+ between 
+internal cabinet ambient temperature and external cabinet ambient temperature in ventilated 
+cabinet, as seen in past Mark VIe control cabinet testing. (There was about an average 7.7 
+degree C difference between internal component average and external component average in 
+cooled distributed I/O enclosure). 
+• Overall Panel ambient rating is I/O pack-dependent, as  I/O pack have least temperature margin 
+of Mark VIe internal components used (PDIO packs shown producing a consistently higher 
+temperature than other I/O Pack types). 
+• I/O pack overall count, layout, and case volume and geometry strongly affect maximum I/O pack 
+temperature average and other component temperature averages in convection cooled 
+cabinets. 
+As one would expect, the data shows that the I/O packs in the highest position of the column (of same 
+I/O pack type) run the hottest in the convection cooled Control cabinet, with PDIO packs providing the 
+hottest component temperature with lowest margin. 
+It is worth noting that while there is MORE heat dissipated in the second case of the ventilated Control 
+Cabinet that has LARGER internal volume (CA004 contains UCCA controllers, Power Supplies, two 
+DACAs, network switches and low-level I/O, and other components), the first case of the control cabinet 
+lineup (CA003 contains network switches, one DACA, and high-level I/O) of smaller internal volume 
+and LESS heat dissipated has a HIGHER component temperature and HIGHER pack temperatures.  
+From an initial glance at the control power calculation spreadsheet, one might suspect that CA004 
+control cabinet would have higher component ambient than the smaller, adjacent CA003 I/O cabinet 
+due to more heat being dissipated in CA004, yet this is not the case due CA003 having about a one-
+quarter less volume than CA004 and containing a larger number of concentrated heat sources in the 
+form of I/O packs.  For the actively-cooled junction box, it is also worth noting that the hottest I/O pack 
+in the fan-cooled junction box is NOT the highest pack in the enclosure, and is, in fact, below the 
+coolest running I/O pack due to the airflow path of the cooling fan.   
+This case study emphasizes the need for awareness of the effect of enclosure volume, geometry, and 
+cooling airflow path on component temperatures and cooling effects, as well as the need for lab 
+validation testing in addition to hand-calculations and CFD thermal and airflow modeling. 
+9.6 EX2100e Regulator Thermal Testing 
+The EX2100e Regulator developed in 2009 to serve the generator brushless excitation market.  This 
+product featured two 35A IGBT-based PWM power converters along with Mark VIe UCSA controllers 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+41 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 49 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+and several custom I/O boards.  It is typically packaged inside an 800x2200x800mm enclosure with 
+IP21 or IP54 environmental ratings. 
+Because the EX2100e Regulator is offered in both Simplex and Redundant configurations, and 
+because the actual current requirements for the job can vary anywhere from 1A to 35A, the amount of 
+heat produced within the Regulator can vary anywhere from 150 to 400 watts. 
+Cabinet cooling was studied with a sealed case, with a naturally-ventilated case, and with fan-cooled 
+case.  For the sealed case, an equivalent case Rth of 0.0250 °C/W was obtained, meaning that the 
+local ambient near the power converter could be as much as 10°C above the outside ambient 
+(assuming 400W dissipation inside).  For the naturally-ventilated case, a case Rth of 0.0075 °C/W was 
+obtained, and for the fan-cooled case, 0.0045 °C/W was obtained. 
+These results were incorporated into a highly-detailed predictive spreadsheet that would predict thermal 
+performance under a wide range of operating conditions for all three cooling scenarios. 
+9.7 Lessons Learned from Case Studies- Summary 
+9.7.1 Analysis and Thermal Tools use Assumptions and need Validation 
+Simplifications and assumptions made when performing cooling system selection and analysis, CFD 
+modeling and enclosure-level thermal analysis (using heat dissipation calculation tools such as vendor 
+specific thermal tools, power calculation spreadsheet, hand calculations, CFD simulation of simplified 
+model, etc.) can lead to problems such as cooling airflow path not taken into account and/or incorrect 
+assumptions related to internal enclosure geometry and component location (and therefore, overall 
+thermal gradient), heat sources being underestimated, and convection coefficients being under- or 
+over-optimistic.  Lab test results, results of CFD simulation analysis, and automated and hand-
+calculations should be thoroughly compared, with experimental results used for overall ratings and 
+simulation calibration going forward. 
+9.7.2 Account for All Sources of Heat Dissipation 
+As mentioned in section 2.4.1, it is imperative that all of the heat sources are accounted for and heat 
+values estimated correctly.  The values and locations of these heat sources should be confirmed as 
+soon as possible, to provide more cycle time for thermal design, calculation, and testing. 
+9.7.3 Real Validation Results are BEST, TRUE indication of Thermal Performance 
+The ultimate solution to modeling errors, simplified manual calculations, and assumptions is to validate 
+the loaded system in the laboratory for comparison.  Real-world test results with correct hardware 
+configuration and thermal loading will help identify strengths and weaknesses in the control cabinet or 
+power electronics enclosure concept (cooling system performance, cooling system air flow paths, 
+component temperatures, hot spots, etc.).  Validation testing will provide data for showing both 
+expected AND unexpected performance.  The final ratings of the product should be determined from 
+these test results (confirmed by results from a calibrated model) instead of analytical results. 
+9.7.4 Customer Environmental Requirements should be input into Cabinet Design  
+The final customer product is required to be compliant to end-customer, site-specific environmental 
+requirements, in addition to internal product requirements, with customer-specific concerns and 
+requirements being a top-level input into the control system cabinet or power electronics enclosure 
+design process, identified early in the conceptual design stage.  The product should not experience 
+thermal-related hardware failures (perceived or otherwise) while being operated within stated ambient 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+42 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 50 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Experience 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 43 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+thermal and environmental requirements.  Validation testing should confirm that the enclosure system 
+is providing adequate cooling/heating for internal components, that the product is meeting primary and 
+secondary internal and external CTQs, and should clear up uncertainties in design, and should confirm 
+that the enclosure is behaving as designed and expected. 
+9.7.5 Other Lessons Learned 
+Several other lessons from actual experiences were mentioned elsewhere in the design practice.  
+These include the following:  Evaluate trade-offs carefully, balancing cost and performance and 
+reliability.  
+===== PAGE 51 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures References 
+10. References 
+10.1 GE Energy ISO Documents 
+10.1.1 Electro-Mechanical Development (CPE 7.3-5 EM) 
+This ISO procedure provides a high-level overview of the development process for electro-mechanical 
+design in C&PE COE NPI design team.  The development of a enclosure thermal design is a significant 
+sub-task that falls within the scope of this ISO document. 
+10.1.2 C&PE CoE Development Process (CPE 7.3-1 DEV) 
+This ISO procedure defines the New Product Introduction process as used by the Controls and Power 
+Electronics CoE development group.   The products that are to be designed with full use of this DP 
+(CTLDP230) will user and undergo the development process defined within the scope of this ISO 
+document. 
+10.2 GE Energy Design Practices 
+10.2.1 CTLDP202: Mark VIe Mechanical Design 
+This design practice discusses the mechanical guidelines for the design and layout of Mark VIe control 
+and I/O panels.  It outlines environmental  conditions of operation, as well as design constraints for 
+panel layout and overall design for use validating panel designs for use in Fulfillment.   Results from 
+this DP (CTLDP230) should be use in conjunction with CTLDP202 when specifying and engineering a 
+cabinet for use with Mark VIe control system. 
+10.2.2 CTLDP204:  Power Electronics Grounding Practices 
+This design practice discusses grounding practices for power conversion equipment.  The metal frames 
+of fans may also need to be grounded per this DP, and apply to mechanical aspect of cabinet design. 
+10.2.3 CTLDP208:  Air-Cooling Systems for Power Electronics 
+This design practice discusses the technical challenges and analyses necessary to design air-based 
+component cooling systems for power converters.  This document is used for smaller power converters 
+components, and can be used in line with this DP when performing thermal analysis and enclosure 
+design on such a system. 
+10.2.4 CTLDP211:  IGBT Thermal Design 
+This design practice discusses thermal design issues on IGCT-based power converters, which are the 
+most common type of transistor-based power converter.  It provides detailed guidelines on the initial 
+selection of IGBTs and on how to evaluate the thermal response of the system to arbitrary waveform 
+duty.  It does not discuss detailed cooling system design, but instead focuses on evaluating the overall 
+performance of the system once the cooling system has been characterized.  Results from this DP 
+(CTLDP230) should be used in conjunction with CTLDP211 when the system is being enclosed in a 
+newly-designed cabinet. 
+10.2.5 CTLDP212:  Thyristor-Based Power Converter Design 
+This design practice is broader in scope, discussing a broad range of design issues on thyristor-based 
+power converters.  It provides detailed instructions for computing the heat load generated in a thyristor, 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+44 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 52 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures References 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 45 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+and how to evaluate the overall thermal performance of the system.  Results from this DP (CTLDP230) 
+should be used in conjunction with CTLDP212 when the system is being enclosed in a newly-designed 
+cabinet. 
+10.2.6 CTLDP218: Liquid-Cooling Systems for Power Electronics 
+This design practice discusses the technical challenges and analyses necessary to design a liquid-
+cooled components in power conversion system, which is typically reserved for power converters that 
+are either very large or feature very high watt densities.  Results from this DP (CTLDP230) should be 
+used in conjunction with CTLDP218 when the system is being enclosed in a newly-designed cabinet. 
+10.2.7 WTDP102:  Frequency Converter for Wind 
+This design practice discusses many of the higher-level concept involved in designing a power 
+converter for wind turbine applications 
+10.3 Other References 
+10.3.1 Global Research Center (GRC) Technical Documents 
+10.3.2 My Workplace (MWP) Documents 
+MyWorkplace (http://myworkplace.consind.ge.com/
+). 
+===== PAGE 53 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+Drew C. Miller Controls Center-of-Excellence Lead Author 
+Brian Lindholm Controls Center-of-Excellence Contributing author 
+Christopher Finan Controls Center-of-Excellence Contributing author 
+Christopher Moore Controls Center-of-Excellence Contributing author 
+Paul (Steve) Pate Controls Center-of-Excellence Contributing author 
+  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+46 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 54 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Revisions 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Revision Date Author/Owner/Leader Trigger Sections Changed
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 05/28/2010 Drew C. Miller Initial release.      
+ Description:   Initial Release. 
+        
+ 
+        
+ 
+        
+ 
+        
+ 
+        
+ 
+        
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+47 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 55 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Recommendations 
+13. Recommendations 
+13.1 Future Improvements to DP 
+This DP has been created to document the thermal design analysis, processes, tools, and validation 
+that are currently performed for C&PE COE for Mark VIe controls cabinets and power conversion 
+cabinets.  Through creation of this document, several potential areas of improvement have been 
+identified in order to better use design tools and establish a more rigorous design practice.  The 
+following improvements should be made to establish a better thermal enclosure design baseline going 
+forward: 
+• Increase guidelines and awareness regarding the usage of current CFD tools at both the 
+component and cabinet level to improve thermal performance, especially in situations of strictly 
+natural convection (i.e., which CFD tool works best in solving which specific design matters, and 
+when hand calculations and other tools are more than adequate, etc.). 
+• Refine enclosure thermal process map in order to better account for the multitude of thermal 
+design issues encountered during the creation of power conversion and controls cabinets (i.e., 
+when the mechanical engineer needs to model and confirm a certain component airflow or 
+temperature during a certain heat load, when alternative steps in the decision-making process 
+are performed). 
+• Gain more in-depth working knowledge of the available CFD software suites (CFdesign, ANSYS 
+CFX, ANSYS Icepack, for example), for active comparison of user interface, transient 
+animation, hot spot modeling, model "de-featuring" requirements, meshing capabilities, 
+simulation features (material properties, fans, filters, automation and optimization, etc.), and 
+simulation accuracy. 
+• Gain a more firm understanding of vendor-supplied cabinet thermal dissipation tools (i.e., how 
+exactly do the Rittal Therm program and Hoffman Thermal Management Selection Software 
+function, and what assumptions are made?). 
+• Gain a more detailed analysis and understanding of the use of heat pipe and thermoelectric 
+cooling systems for future applications. 
+• Gain a more detailed, empirical analysis of the affect of solar loading on enclosures of similar 
+configuration with differing internal components and component layout. 
+• Gain additional information regarding the treatment of I/O pack cards as silicon wafer 
+component with “junction-to-case” resistances and “case-to-sink” devices in order to better 
+determine respective peak pack temperatures. 
+• Continued addition of case studies, lessons-learned, and lab validation to DP and to a common 
+data repository, in order to better improve overall quality. 
+• Gain a better understanding of thermal loading on component life, and determine if it is possible 
+to incorporate this information into application software (i.e., if the I/O pack temperature is 
+known and the duration that the pack been operated at that temperature is known, is it possible 
+to accurately track remaining, expected life as a function of current temperature?). 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+48 
+CTLDP 230          Revision 0          28 May 2010 
+===== PAGE 56 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Recommendations 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 49 
+CTLDP 230          Revision 0          28 May 2010 
+Uncontrolled when printed or transmitted electronically. 
+• Gain a better understanding of the "chimney" or St ack effect cause by a partially or completely 
+filled column of I/O packs (or any thermal sources internal to a COE enclosure) in open air 
+with/without flue or ducting. 
+ 
+===== PAGE 57 =====
+CTLDP230:  Thermal Design of Cabinets and Enclosures Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Keyword Paragraphs Unit of 
+Measure Description 
+Thermal Resistance  °C/W Measure of how much temperatures will 
+rise per watt 
+Natural Convection  N/A Air movement generated by buoyant forces 
+(density/gravity interaction) 
+Forced Convection  N/A Convection cooling where airflow is driven 
+by an air-movement system (i.e., fan) 
+Heat Pipe  N/A 
+A heat transfer system that uses fluid 
+vaporization inside a evacuated tube to 
+move heat from one location to another with 
+relatively little temperature rise 
+  
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+50 
+CTLDP 230          Revision 0          28 May 2010 

@@ -1,0 +1,2539 @@
+
+===== PAGE 1 =====
+GE POWER & WATER DESIGN PRACTICE 
+CTLDP018
+Short Circuit Calculations
+i
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 2 =====
+Short Circuit CalculationsAttributes
+Attributes
+DPT :Short Circuit Calculations
+DP N : CTLDP018
+ITLE
+O I D :10/14/2005
+UMBER
+L R 02/15/2014Revision 2
+H RIGINAL  L SSUED  :Component DP ATE
+T C :Accessories -Electrical
+ATEST  EVISION
+IERARCHY  EVEL
+S T L (STL-I,II,III,IV)/E C S (Y/N):N
+ECHNOLOGY  ATEGORY
+S T STLE S T STLE
+A)A IINB)T C IIN
+C)L F ,T IIN1.0S IIN
+TRATEGIC  ECHNOLOGY  EVEL  XPORT  ONTROL  ECTIONS 
+2.0C IIN3.0R IIN
+ECTION  ITLE XPORT ECTION  ITLE XPORT
+4.0I IIN5.0P IIIN
+6.0O TTRIBUTES IIN7.0V ,V ,A ABLE OF  R ONTENTS IIN
+8.0C IIN9.0E ,L L IIIN
+IST OF  IGURES ABLES COPE
+10.0R IIN11.0C IIN
+ONCEPT EQUIREMENTS
+12.0R H IIN13.0R IIN
+NPUTS ROCEDURES
+14.0A IIN
+Approvals
+UTPUTS ERIFY ALIDATE SSESS ISK
+HECKLISTS XPERIENCE ESSONS  EARNED
+EFERENCES ONTRIBUTORS
+A CE:Grant, James J02/15/2014
+A FM:Callan, Joseph02/03/2014 EVISION  ISTORY ECOMMENDATIONS
+C O GM:Trayhan, David
+PPENDICES
+A DP A : Fogarty, James M 02/05 /2014
+A DP :Fogarty, James M02/05/2014
+DPT M :Tony Silva, Gregg Lisenbee, Zeeky Bukhala
+PPROVING 
+GENDP259CTLDP301
+R D P :
+PPROVING  GENDP853
+URRENT  RGANIZATIONAL 
+PPROVING  UTHOR
+PPROVING  COORDINATOR
+EAM EMBERS
+ii
+©  2014GENERAL 
+ELECTRIC COMPANY
+ELATED  ESIGN  RACTICES
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 3 =====
+Short Circuit CalculationsAttributes
+Tollgate Association
+TG1TG2TG3TG4TG5TG6TG7O
+X
+THER
+C
+F R P C P D D P
+C R
+R D D D V I
+R R S
+ORRESPONDING  R R R R R R
+ORMAL  EVIEW 
+RODUCT  ONCEPTUAL  RELIMINARY  ETAILED  ESIGN  RODUCT 
+OMMERCI AL EQUISITION 
+EQUIREMENTS  ESIGN  ESIGN  ESIGN  ALIDATION  NTRODUCTION 
+ISK  EVIEWS OR  ERVICES
+EVIEW EVIEW EVIEW EVIEW EVIEW EVIEW
+iii
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 4 =====
+Short Circuit CalculationsContents
+Table of Contents
+Attributesii
+List of Figuresvii
+List of Tablesvii
+1.Scope1-1
+2. Design Concept2-1
+ 
+2.1   Three-Phase vs. Single Line to Ground Faults2-2  
+3. 2.2 Design Requirements and Criteria3-1   Short Circuit Current Decrements2-4  
+ 
+3.1   Codes & Standards3-1
+3.1.1   IEEE3-1
+3.1.2   IEC3-1
+3.2   Customer Acceptance3-2
+3.3   Appropriate SCCR for Electrical Equipment3-2
+4. 3.3.1 Design Input4-1   Maintain Human Safety3-2
+3.3.2   No Equipment Damage3-2
+ 
+4.1   One-Line Diagram4-1
+5. 4.2 Design and Optimization Procedures5-1   System Data4-2
+4.3   Generator Data4-3
+ 
+5.1   Short Circuit Calculations Process Map5-1  
+5.2   Power Island Configurations5-1  
+5.2.1   Generator Configurations5-1  
+5.2.2   Transformer Configurations5-4  
+5.3   Short Circuit Fault Locations5-4  
+5.4   Input Data5-5  
+5.5   Auxiliary Bus Contribution5-7  
+6. 5.6 Design Output6-1   Duty on Circuit Breakers5-9  
+7. 5.7 Design Verification, Validation and Risk Assessment7-1   Identify Electrical Equipment Requiring SCCR5-11  
+5.8   Determination of SCCR5-11  
+ 
+ 
+7.1   Validation7-1
+7.2   Risk Assessment7-1
+iv
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 5 =====
+Short Circuit CalculationsContents
+8. Design Practice Checklist8-1
+ 
+9. Experiences and Lessons Learned9-1
+ 
+9.1   7A6/7EA Generator Circuit Breaker Compartment9-1  
+9.2   Marafiq 7FH2 Generator Ground Fault (338X244)9-1  
+10.References10-1
+10.1   Industry Codes and Standards10-1
+10.2   GE Design Practices and Design Standards10-1
+11.Contributors11-1 10.3   GE Technical Reports and Design Record Book Articles10-1
+12.Revision History12-1
+13.Recommendations13-1
+13.1   Recommendations for Every Revision13-1
+13.2   Recommendations for the Next Revision13-1
+14.Appendices14-1
+13.3   Recommendations for Future Work13-1
+14.1   Nomenclature14-1
+14.2   Deviation History14-4
+14.3   Short Circuit Calculation Spreadsheet14-4
+14.4   Short Circuit Current Calculation14-4
+14.4.1   Driving Voltages14-4  
+14.4.2   DC Currents14-5  
+14.4.3   Single Line to Ground Fault14-5  
+14.4.4   Zero Phase Sequence Impedances14-5  
+14.4.5   Auxiliary Bus Current Contribution14-6  
+14.5   IEEE Method 114-7  
+14.5.1   Grid Current Contribution14-8  
+14.5.2   Auxiliary Bus Current Contribution14-9  
+14.5.3   Generator Symmetrical Current Contribution14-10  
+14.5.4   Generator Asymmetrical Short Circuit Current Contribution14-11  
+14.6   IEEE Method 214-11  
+14.6.1   Grid Current Contribution14-11  
+14.6.2   Auxiliary Bus Current Contribution14-11  
+14.6.3   Generator Symmetrical Current Contribution14-11  
+14.6.4   Generator Asymmetrical Short Circuit Current Contribution14-12  
+14.7   IEC Method14-12  
+14.7.1   Grid Current Contributions14-13  
+14.7.2   Auxiliary Bus Current Contribution14-15  
+v
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 6 =====
+Short Circuit CalculationsContents
+14.7.3   Generator Symmetrical Current Contribution14-15  
+14.7.4   Generator Asymmetrical Fault Currents14-16  
+14.8   High Side Three-Phase Fault14-17  
+14.9   Breaker Duty14-18  
+vi
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 7 =====
+Short Circuit CalculationsContents
+List of Figures
+Figure 2-1-Locations for Power Island Faults2-2  
+Figure 2-2-Three-Line Diagram of a SLG Fault on a Unit-Connected Generator with a 
+Delta-Wye Step-Up Transformer2-3  
+Figure 2-3-Interconnection of the Phase Sequence Networks for the SLG Fault Shown in 
+Figure 2-22-3  
+Figure 5-1-Short Circuit Calculations Process Map5-1  
+Figure 5-2-Unit Connected Generator and GSU5-2  
+Figure 5-3-Three Identical Generators Bused Together at Their Terminals5-3  
+Figure 5-4-Generators 1 -3 in One Group and Generators A & B in a Second Group 
+Bused at Their Terminals5-3  
+List of Tables
+Figure 5-5-Four Locations Considered for Fault Scenarios5-5  
+Figure 5-6-Auxiliary Bus Model5-8  
+Figure 9-1-One-Line Diagram for the Three-Phase Fault at Marafiq9-2  
+Figure 14-1-Auxiliary Bus Model14-7  
+Figure 14-2-An Example of Multiple Generators and Fault Locations A and C14-19  
+Table 4-1-Required System Data4-2  
+Table 4-2-Required Generator Data4-3  
+Table 5-1-Example of Generator Input Data5-6  
+Table 5-2-Example of System and Transformer Input Data5-7  
+Table 5-3-Example of Data Needed to Represent the Auxiliary Bus(es)5-9  
+Table 5-4-Example of Duty on the Generator Circuit Breaker for a Three-Phase Fault5-10  
+Table 5-5-Example of Duty on the Generator Circuit Breaker for a SLG Fault5-10  
+Table 6-1-DRB Article for Short Circuit Fault Currents6-1  
+Table 14-1-GSU Zero Sequence Impedances14-6  
+Table 14-2-Generator Zero Sequence Impedances14-6  
+Table 14-3-Logic to Determine Breaker with Maximum Duty for a Fault at Location C14-20  
+vii
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 8 =====
+Short Circuit CalculationsScope
+1.Scope
+This design practice (DP) provides a method for calculating the maximum three-phase and single-
+phase line-ground(SLG) short circuit currentsfor GE gas turbine-generator and steam turbine-
+generator power plant applications. The calculation described in this DP is based on IEEE and IEC 
+standards. This DP explains how to calculate short circuit currents and also provides an attached
+spreadsheet for calculating thesecurrents that occur within the medium-voltage power island. The 
+power island consists of several basic electrical components:
+System infinite bus
+Step-up transformer
+Generator breaker
+Synchronous generators with rated voltages between 10 KV and 30 KV
+Auxiliary transformer and loads
+Two key areas are addressed in this DP:
+The methodology for calculating three-phase and (SLG) bolted short circuit currents using IEEE 
+and IEC standards
+The determination of the short circuit current rating (SCCR) for electrical equipment based on 
+calculation results
+The SCCR is the primary output from this methods DP. An SCCR must be displayed on all electrical 
+equipment nameplates specified by GE. Prior to applying the SCCR to the equipment nameplate, the 
+SCCR must be validated via short circuit type testing. The electrical equipment supplied by GE that 
+requires an SCCR is as follows;
+MLI: A023 Switchgear  (obsolete)
+MLI: AGCB Generator Circuit Breaker Compartment (gas turbine applications)
+MLI; CGCGGenerator Circuit Breaker Compartment (steam turbine applications)
+MLI: A111Generator Terminal Enclosure (GTE)
+MLI: 914Generator Line Accessory Compartment (GLAC)
+MLI: 913Generator Neutral Accessory Compartment (GNAC)
+MLI: AEL1Generator Line Side Enclosure
+MLI: AEN1Generator Neutral Side Enclosure (bottom mounted)
+MLI: AEN2Generator Neutral Side Enclosure (top mounted)
+A review must be conducted on every requisition referring back to this DP andsubmitting the 
+calculations spreadsheet into DRB as needed.
+A note on nomenclature: The term "system" includes the full extent of the power system looking out 
+from the high voltage terminals of the generator step-up transformer (GSU). It does not include that 
+transformer. The term "grid" is understood to mean the system and the GSU. In addition, RMS and 
+peak quantities are shown as uppercase quantities (V, I, etc.). Instantaneous quantities (functions of 
+time) are denoted by lower case letters (v, i, etc.).
+1-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 9 =====
+Short Circuit CalculationsConcepts
+2.Design Concept
+This DP will provide a standard method for determining the expected three-phase andSLG bolted short 
+circuit currentsbased on both IEEE and IEC standards. Sections14.4-14.8explain the calculations in 
+detail and provideinsight into how the calculation standards differ. Calculation results are usually within 
+a 10% window. The calculations include both the cases of the three-phase and SLGfaults. Given a 
+solidly grounded generator neutral , the SLG fault will tend to produce the highest currents, followed
+in turn by the three-phase fault,and then the line-line fault. Because the line-line fault currents areless 
+than the three-phase fault, it is not considered in these calculations.
+The spreadsheet allows the design engineer to account for variation in the critical input variables that 
+affect the output. This variation can be seen with input variables such as transformer impedance and 
+system steady state voltage. Often, design values do not match actual manufactured values. As a 
+result, industry standards accept amanufacturing tolerance of +/-7.5% with electrical parameters such 
+as transformer impedance. In addition, thesystem steady voltage can vary +/-10% and must also be 
+considered in a calculation. 
+In the short circuit calculations spreadsheet, attached to this DP, three short circuit locations are 
+analyzed using two methods based on theIEEE C37.10 standardand amethodbased on the IEC 
+60909-0 standard.
+Within this DP, these methods are referred to as
+IEEE Method 1 -The generator is assumed tobe at no-load at a voltage determined by the 
+system voltage accounting for the step-up transformer. The current decrements are defined by 
+time constants provided by the engineer.
+IEEE Method 2 -The generator is assumed to be at rated load at a voltage determined by the 
+system voltage accounting for the step-up transformer. Thismethod uses different expressions 
+for the internal voltage behind the subtransient, transient, and synchronous reactances. The 
+current decrements are defined by time constants provided by the engineer.
+IEC Method -The generator is assumed to be at rated load at a voltage determined by the 
+system voltage accounting for the step-up transformer. The current decrements are based on 
+factors in IEC 60909-0.
+The analysis for each locationaddresses three-phase and SLG bolted faultsoccurring in different key 
+system locations, as shown in Figure 2-1. See also Section 5.3. The spreadsheet uses the requisition 
+specific inputs and does a calculation for each locationby each methodto determine the symmetrical 
+transient and subtransient components and the DC componentof current. From this spreadsheet 
+output, the design engineer can determine the maximum current, correlate the fault location with the 
+direction of current flow, and finally determine an accurate SCCR for the electrical equipment.
+2-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 10 =====
+Short Circuit CalculationsConcepts
+Group 1  Group 2 
+Generators Generators
+Gen Gen Gen Gen Gen
+1 2 3 A B
+C
+Auxiliary
+B
+Bus
+A
+D
+Generator
+Step-Up
+Transformer
+Figure 2-1-Locations for Power Island Faults
+System
+2.1Three-Phase vs. Single Line to Ground Faults
+The faults at locations A, B, and C in Figure 2-1are all on the same bus. They differ only in their 
+relationship to the generator circuit breaker and therefore the direction of current through the circuit 
+breaker. They are all the same in terms of the currents passing through the generators and 
+transformers.
+The assumption of a three-phase bolted fault simplifiesthe analysis considerably. Becausethe fault is 
+symmetric and involves all three phases, it isolates each faulted component (generator or transformer) 
+from the others so each can act independently. Then their contributionsto the overall current can be 
+summed.
+That simplification is notavailable for the SLG fault, which is evident in the interconnection of the phase 
+sequence networks. Figure 2-2shows each of the phases for a SLG fault on the generator bus of a 
+unit-connected generator and transformer. The transformer is connected to the systemso that currents 
+on the HV side can flow and its neutral is solidlygrounded, as is typical. The generator neutral is solidly 
+grounded, which is uncommon. The connection of the phase sequencenetworks for this fault is shown 
+in Figure 2-3.
+2-2
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 11 =====
+Short Circuit CalculationsConcepts
+c
+a
+V
+b
+gen
+Figure 2-2-Three-Line Diagram of a SLG Fault on a Unit-Connected Generator with a Delta-Wye
+Step-Up Transformer
+I
+X” X
+a1
+I
+X” X
+dv grid
+V V
+I
+X” X
+a2
+Figure 2-3-Interconnection of the Phase Sequence Networks for the SLG Fault Shown in Figure 
+2-2
+2v grid
+G grid
+a0
+2-3
+©  2014GENERAL 
+ELECTRIC COMPANY
+0v grid0
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 12 =====
+Short Circuit CalculationsConcepts
+The direction of faultcurrents is shown in Figure 2-2. All three phases of the generator are involved as 
+well as two phases of the GSU. Even though the transformer is delta connected, it experiences currents 
+because the fault current can flow through the grid branches of the positive and negative phase 
+sequence networks. Although not shown in this example, any auxiliary transformer on the generator 
+bus would contribute to the fault current by the same means as the GSU.
+The duty on a circuit breaker placed between the generator and the GSU would depend on whether the 
+fault happens on the generator or the GSU side of that breaker. 
+The analysis in this DP assumes the GSU is connected to the system. Therefore, the fault currents in 
+the generator side of the GSU also appear as fault currents on the system side. Note that if the unit 
+were not connected to the system, the effective impedance of the GSU would be quite high because of 
+the magnetizing impedance and so the GSU would not experience the fault currents. However it would 
+experience any high voltages on the unfaulted phases.
+2.2Short Circuit Current Decrements
+The initially high fault currents (AC and DC) decay according to the equivalent resistive and inductive 
+characteristics of each generator, transformer, and the system. The rate ofdecay is expressed in terms 
+X
+ofa time constants or X/R ratios, which are related accordingtothe expression
+R
+[s] 2.1
+where X/R is the ratio and  is the system frequency in rad/s.
+The generator decrements are more complicated. The time constant, T" , T' and T' govern the decay 
+of the subtransient and transient AC components ofcurrents and T andT govern the decay of the 
+DC components of current. 
+One can expect that different equipment (a generator vs.atransformer or two different generators) 
+would have different sets of time constants anddifferent rates of decay of the AC and DC fault currents.
+For the three-phase bolted fault, each source of fault current is isolated from theothers and canbe
+considered without regard tothe others. As the discussion in Section 2.1shows, that does nothold for 
+the SLG fault. The most accurate solution accounting for the variousdecrement characteristics would
+be a time steppingsimulation that accounted for theactions of control systems such as those in exciter 
+voltage regulators. IEEE C37.010 suggests two different methods, neither of which is completely 
+accurate. Recognizing the complexity and difficulty of a simulation and the approximate nature of any 
+closed-form approach, IEC 60909-0 recommends that the decay of currents be ignored.
+Accordingly, for a SLG fault, the fault current spreadsheet attached to this DP does not attempt to 
+estimate the currents at the time the breaker contacts open. Instead, it determines the initial symmetric 
+RMS and peak currents and the DC currentsfora fully offset current wave.
+d d3 d1
+a3 a1
+2-4
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 13 =====
+Short Circuit CalculationsRequirements
+3.Design Requirements and Criteria
+The short circuit calculation is used to predict the maximum short circuit current experienced during an 
+electrical fault occurring inside the power island. Calculating accurate short circuit current levels is 
+required so the equipment can be designed with an appropriate SCCR. In general the following high-
+level CTQs will apply. 
+Codes and standards 
+o IEEE
+o IEC
+Customer acceptance
+Appropriate SCCR for electrical equipment
+o Maintain human safety
+o No equipment damage
+3.1Codes & Standards
+The calculations should follow industry-accepted methods. For this DP, the focus is on calculating 
+three-phase and SLG bolted short circuit currents using IEEE and IEC standards.
+3.1.1IEEE
+IEEE is the Institute of Electrical and Electronic Engineers. In general, IEEE standards are the most 
+common electrical standards followed in 60 Hz North American markets. The specific standards related 
+to short circuit current calculations are:
+IEEE C37.06IEEE Standard for AC High-Voltage Circuit Breakers on a Symmetrical 
+Current Basis-Preferred Ratings and Related Required Capabilities
+IEEE C37.013IEEE Standard for AC High-Voltage Generator Circuit Breakers Rated on a 
+Symmetrical Current Basis
+IEEE C37.010IEEE Application Guide for AC High-Voltage Circuit Breakers Rated on a 
+Symmetrical Current Basis
+IEEE Std 551IEEE Recommended Practice for Calculating Short-Circuit Currents in 
+Industrial and Commercial Power Systems
+3.1.2IEC
+IEC (International Electrotechnical Commission) is the international standards and conformity 
+assessment body for all fieldsof electrical technology and was first developed in the European 
+Community. IEC generally dominates the50 Hz power generation market place in Europe, Asia and 
+Australia. The specific standards related to short circuit current calculations are:
+3-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 14 =====
+Short Circuit CalculationsRequirements
+IEC 60909-0Short-circuit currents in three-phase a.c. systems -Part 0: Calculation of 
+currents
+IEC 60909-2Short-circuit currents in three-phase a.c. systems -Part 2: Data of electrical 
+equipment for short-circuit current calculations.
+IEC 60909-4Short-circuit currents in three-phase a.c. systems -Part 4: Examples for the 
+calculation of short-circuit currents
+3.2Customer Acceptance 
+The calculation for determining the SCCR rating of electrical equipment must be acceptable to 
+customers in all parts of the world. A reasonable level of conservatism must be put into the calculation 
+and some variability in input parameters that affect the output must be considered. Such critical 
+parameters are system voltage condition at the time of the fault (+/-10%), manufacturing tolerance of 
+electrical equipment impedance (+/-7.5%), and fault contribution from auxiliary bus motors.
+3.3Appropriate SCCR for Electrical Equipment 
+The SCCR is based on short circuit current calculations as detailed in this DP. After completing the 
+calculation, the engineer specifies the SCCR in the specifications to the vendor and this value is 
+applied for equipment nameplates only after a successful short circuit type test. A successful short 
+circuit type test satisfies the following two basic criteria.
+3.3.1Maintain Human Safety
+Electrical equipment needs to be designed to carry short circuit currents without creating safety hazards 
+(i.e. exploding parts, arc flash, explosion, etc.)
+3.3.2No Equipment Damage
+Electrical equipment needs to be designed to carry short circuit currents without damage (i.e. broken 
+insulators, bus bar deformation, arc flash, explosion, etc.) provided the fault does not occur inside the 
+equipment. It is understood that damage may likely occur if a fault occurs within a piece of equipment.
+3-2
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 15 =====
+Short Circuit CalculationsInputs
+4.Design Input
+In order to calculate the maximum three-phase and SLG short circuit currentsfor the powerisland 
+being analyzed, several inputsare needed. These input parameters can be requisition specific inputs 
+when evaluating a requisition or they can betypical values obtained from previous requisition 
+experience when evaluating new designs during the NPI process. The three key inputs are as follows:
+1.One-line diagram (MLI: 0444)
+2.System data (by customer or architect/engineer)
+3.Generator data (MLI: C902)
+Items 2 and 3 are used to populate the input fields of the short circuit calculations spreadsheet. 
+4.1One-Line Diagram
+A power island requisition one-line diagram should be used as a reference for locating all critical 
+electrical equipment impacted, verifyingthe proper connections of all medium voltage electrical power 
+equipment, and for understanding the locations of potential short circuits. This DP investigates only the 
+basic power island configuration short circuit locations as detailed in Section 5.3. Power island one-line 
+configurations that differ significantly will require a different short circuit calculation approach outside of 
+the scope of this DP.
+4-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 16 =====
+Short Circuit CalculationsInputs
+4.2System Data
+System data is necessary to calculate the system’s short circuit current contribution from the system
+through the step up transformer. The system data usually includes the details about the system, the 
+step up and auxiliary transformers. These details are determined for each particular project and are 
+included in the project scope by the client or the architect/engineer.Table 4-1shows all the information 
+required. 
+Table4-1-Required System Data
+UnitsSource
+SystemData
+SystemVoltagekVTBD for Each Project, Project Scope --Client
+System Source Symmetrical 
+MVATBD for Each Project, Project Scope --Client
+Short CircuitMVA
+Generator Step Up 
+X/R Ratioor time constant---TBD for Each Project, Project Scope --Client
+Transformer(GSU)
+Transformer Low Voltage and
+kVTBD for Each Project, Project Scope --Client
+High voltage Ratings
+MVA RatingMVATBD for Each Project, Project Scope --Client
+Impedance Z = % @ Rated 
+ZTBD for Each Project,Project Scope --Client
+MVA Base
+Transformer connection---TBD for Each Project, Project Scope --Client
+GSU neutral grounding---TBD for Each Project, Project Scope --Client Aux. Transformer
+X/R Ratio or time constant---TBD for Each Project, Project Scope –Client
+MVA RatingMVATBD for Each Project, Project Scope --Client
+Equivalent motor load (see 
+MVATBD for Each Project, Project Scope --Client
+Section 5.5)
+X/R Ratio---TBD for Each Project, Project Scope --Client
+Short Circuit Reactance (Xaux)puTBD for Each Project, Project Scope --Client
+4-2
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 17 =====
+Short Circuit CalculationsInputs
+4.3Generator Data
+Generator data is required to calculate the short circuit current contribution from the generator. Table 
+4-2shows all the information required from the generator. This in the generator electrical design (MLI: 
+C902).
+Table4-2-Required Generator Data
+ReactancesSymbolUnitsSource
+TBD for each project, PLM
+Rated voltage direct axis subtransient reactanceX" pu
+generator design data
+TBD for each project, PLM
+Rated voltage direct axis transient reactanceX' pu
+generator design data
+TBD for each project, PLM
+Direct axis synchronous reactanceX pu
+generator design data
+TBD for each project, PLM
+Rated voltage negative phase sequence reactanceX pu
+generator design data
+dv
+TBD for each project, PLM
+Rated voltage zero phase sequence reactanceX pu
+generator design data
+TBD for each project, PLM 
+Field Time Constants
+Generator neutral grounding impedanceX pu
+generator design data dv
+TBD for each project, PLM
+Direct axis short circuit subtransient time constantT" s
+d
+generator design data
+Armature DC Component Time Constants
+Direct axis three-phase short circuit transient time  TBD for each project, PLM
+T' s
+constant generator design data
+2v
+TBD for each project, PLM 
+Three-phase short circuit time constantT s
+generator design data
+0v
+n
+d
+d3
+a3
+4-3
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 18 =====
+Short Circuit CalculationsProcedures
+5.Design and Optimization Procedures
+This section explainshow to use the spreadsheet to determine theSCCR for electrical equipment 
+provided by GE. It providesan understanding of input data, basic methodology behind the calculation 
+itself, and how to interpret the output data.
+5.1Short Circuit Calculations Process Map
+The calculations spreadsheet discussed in Section 14.3and attached to this DP uses the input data 
+Perform fault calculations
+detailed in Section 4. These are the variable inputs to the spreadsheet and may be adjusted as needed. 
+After entering the input data into the spreadsheet, the spreadsheet calculates fault currents for three
+S y s t e m  
+locations.Figure 5-1shows a basic process map on how to use the spreadsheet.
+D a t a •IEEE Method 1
+•IEEE Method 2
+G e n e r a t o r  
+•IEC Method
+D a t a
+Identify MLIsaffected: Interpret data
+•3-phase fault
+•SLG fault (if applicable)
+O n e  L i n e
+A023,AGCB,CGCG,A111,
+D i a g r a m
+914, 913, AEL1,AEN1or 
+Determine SCCRs
+AEN2
+Update affected MLIs
+File results in DRB
+Figure 5-1-Short Circuit Calculations Process Map
+5.2Power Island Configurations
+5.2.1Generator Configurations
+Three high-level configurations of generators are considered:
+Unit Connected Generator -The generator terminals are connected directly to the GSU. See 
+Figure 5-2.
+5-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 19 =====
+Short Circuit CalculationsProcedures
+A single group of identical generators are connected together on the LV side of the GSU and 
+are served by that one GSU. See Figure 5-3for an example.
+Two different groups of generators ,each identical within its group, are connected together on 
+the LV side of the GSU and are served by that one GSU. See Figure 5-4foran example.
+The first configurationis quite common, especially for larger generators. The second configuration 
+couldapply for smaller generators, such as a 7A6 generator. The third configuration would also likely 
+be for air-cooled generators and isprovided for flexibility.
+The spreadsheet places the generators of the first two cases in "Group 1". For the unit connected 
+generator, there is just one generator in that group. For the second configuration, there would be two or 
+more in Group 1.The third configuration has oneor more generators in Group 1 and one or more in 
+Group 2.
+Gen
+Auxiliary
+Transformer
+Generator
+Step-Up
+Transformer
+Figure 5-2-Unit Connected Generator and GSU
+Vsys
+5-2
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 20 =====
+Short Circuit CalculationsProcedures
+Gen Gen Gen
+1 2 3
+Auxiliary
+Transformer
+Generator
+Step-Up
+Transformer
+Vsys
+Figure 5-3-Three Identical Generators Bused Together at Their Terminals
+Gen Gen Gen Gen Gen
+1 2 3 A B
+Auxiliary
+Transformer
+Generator
+Step-Up
+Transformer
+Figure 5-4-Generators 1 -3 in One Group and Generators A & B in a Second Group Bused at 
+Their Terminals
+Vsys
+5-3
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 21 =====
+Short Circuit CalculationsProcedures
+5.2.2Transformer Configurations
+The spreadsheet considers threeoptions regarding the GSU low voltage winding configurationand the 
+grounding of anyneutrals. They are:
+Delta ( )LV winding connection. This connection is almost universal.
+Wye (Y)LV winding connection. This connection is uncommon, but if used, be sure to specify if 
+the neutral point is isolated or solidly grounded.
+No transformer . The generator is connected directly to the system. This arrangement will likely 
+result in high fault currents because of the absence of the transformer impedance.
+5.3Short Circuit Fault Locations
+The one-line diagramin Figure 5-5showspower island electrical faults in fourcritical locations. 
+Location A -Low voltage winding of the GSU
+Location B -Feed to the auxiliary transformer
+Location C -At thegenerator terminals of one of the generatorsin oneof the two groups.
+Location D -High voltage side of the GSU
+The location B in Figure 5-5is retained for consistency with the previous versions of this DP. The figure 
+shows, however, that locations A and B are equivalent. For locations A and C, both the three-phase 
+and the SLG faults are consideredusing each of the three calculation methods: IEEE Method 1, IEEE 
+Method 2, and the IEC method.
+Only a three-phase fault is considered for location D and only for the unit connected transformer. SLG 
+and line-line faults on the high voltage side of the GSU both appear as line-line faults on the generator 
+and will be less stressful than other faults considered here. The three-phase fault with multiple 
+generators is not considered in this revision because of the complexity involved in the analysis.
+The duty on the circuit breaker and any generator terminal enclosure will depend on the fault location. 
+For example, if the fault is at location A, it would be fed by the transformer and each of the generators 
+along with any auxiliary buses. Each generatorbreaker would experience the fault current from its own 
+generator. If instead, the fault were at location Cforone of the generators, that circuit breaker would 
+see the contributions from the transformer, the auxiliary bus,and all the other generators.
+Faults on the low voltage side of the auxiliary transformer are not considered in this DP because the 
+impedance of the auxiliary transformer will be very high compared to the GSU impedance and the 
+generator subtransient reactance. That high impedance, most likely greater than 1.0 per unit on the 
+generator impedance base, will limit the fault currents seen by thegenerator to less than the generator 
+rated current. See also GENDP853 for a discussion of the fault currents on the low voltage side of the 
+auxiliary transformer.
+5-4
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 22 =====
+Short Circuit CalculationsProcedures
+Group 1  Group 2 
+Generators Generators
+Gen Gen Gen Gen Gen
+1 2 3 A B
+C
+Auxiliary
+B
+Bus
+A
+D
+Generator
+Step-Up
+Transformer
+Figure 5-5-FourLocations Considered forFault Scenarios
+System
+5.4Input Data
+Table 5-1and Table 5-2show the input data from for the spreadsheet. Table 5-1shows the generator
+data for generators in Group 1 and the optional Group 2. These data are available from theelectrical 
+designresults or the C902 drawing. Note that if generators in Group 2 are present, they must be at the 
+same terminal voltage as the generators in Group 1.
+The last entry in Table 5-2is the "point in time of interest", whichis usually thebreaker contact opening 
+time. The suggested value of this time is 50 ms + 1/2 cycle (0.060 seconds for 50 Hz systems and 
+0.0583seconds for 60 Hz systems). However, other times may be entered if the fault currents at those 
+points are desired.
+5-5
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 23 =====
+Short Circuit CalculationsProcedures
+Table5-1-Example of Generator Input Data
+Generator DataGroup 1Group 2
+Number of generators in group1
+RatingSgenkVA547000
+Terminal VoltageVgenkV18.518.5
+Power FactorPFHz0.8
+FrequencyFreq---5050
+Field Current prior to faultIfflA2898
+Field current, air gap lineIfagA834
+Reactance
+Synchronous direct axisXdpu2.1771
+Rated voltage direct axis transientX'dvpu0.2881
+Rated voltage direct axis subtransientX"dvpu0.2097
+Rated voltage negative phase sequenceX2vpu0.2097
+Rated votlage zero phase sequenceX0vpu0.1409
+NeutralXnpu0100
+Time Constants
+Transient short-circuit, 3-phaseT'd3s0.784
+Subtransient short-circuitT"ds0.031
+Armature short-circuit, three-phaseTa3s0.571
+Generator Neutral ---13
+Enter 1 for a solid ground
+Enter 2 for a high resistance ground
+Enter 3 to specify a ground resistance -----> pu 10 100
+5-6
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 24 =====
+Short Circuit CalculationsProcedures
+Table5-2-Example of System and Transformer Input Data
+LV Winding Connection---1 Transformer
+1 =  ,  2 = Y,  3 = No Transformer
+RatingStranskVA500000
+Voltage, generator sideVprikV18.5
+Voltage, system sideVseckV400
+Short circuit reactanceXtpu0.1
+Time constantTau_tms160
+Resistive voltage componentuRr%0.49
+LV neutral connectionXtnpu10000
+If Winding Connection = 2,  2
+Enter 1 for a grounded neutral
+Enter 2 for an isolated neutral
+Motor load on auxiliary busSmotorkVA4000
+Auxiliary transformer total capacitySauxkVA12000
+Auxiliary transformer reactanceXt,auxpu0.08
+Auxiliary Bus(es)
+Auxiliary transformer X/R ratioXRaux---45
+SC MVASsysMVA4982
+System voltage for faultVsyspu1
+System time constantTau_sysms45
+System
+Point in time of interest
+Usually the contact opening timet_contacts0.06
+Suggested value: 0.06
+5.5Auxiliary Bus Contribution
+Previous versions of this DP and the calculation spreadsheet did not directly address the contributions 
+from the auxiliary loadsto the faults atA or C. It was simply recommended to add 5% to the results 
+obtained neglecting the auxiliary bus.
+This version now includes that contribution. The circuit in Figure 5-6shows the model of the auxiliary 
+bus and the transformer and Table 5-3shows the required input data. Theanalysis assumes that 
+The only auxiliary loads of interest are the motors or other loads that can contribute fault 
+currents similar to motors. Loads such as heaters, lighting,etc. can be neglected. 
+5-7
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 25 =====
+Short Circuit CalculationsProcedures
+The source impedancesof those sourcescan be combined into an equivalent single source 
+(motor) with an impedance, X ,equal to the auxiliary transformer impedancein per unit, but on 
+the motor MVA base . This is for convenience andis a reasonable approach. 
+The auxiliary bus voltage (the internal motor voltage), V , equals the generator bus voltage in 
+m
+per unit prior to the fault. This is for simplicity.
+Finally, it is assumed the high voltage winding of the auxiliary transformer is connectedin a 
+delta so the zero sequence circuit of thattransformer is open.
+Generator
+aux
+Bus
+X”
+X
+V
+X X
+V
+dv
+V
+Aux Bus
+grid
+gen
+Figure 5-6-Auxiliary Bus Model
+t,aux
+m
+For example, Table 5-3shows a 12 MVA auxiliary transformer with an impedance of 8% on the 12 MVA 
+base. The motor loads are 4 MVA. So it is assumed that the impedance of those motors is also 0.08 
+sys
+per unit,  but on the lower MVA base of the motors . Based on this approach, the impedance of the 
+S S
+auxiliary busincluding the transformer and the motor loads,when viewed from thegeneratorterminals,
+X X X
+will be  S S
+aux
+[pu] 5.1
+As the motor load decreases as a fraction of the total auxiliary load, this reactance increases and the 
+fault current contributions decrease.
+If the actual motor loads are not known at the time of an analysis, the most conservative assumption 
+would be to make that load equal to the transformer capacity, which will yield the highest likely fault 
+currents. If there are no motor loads, enter zero and the contributionof the auxiliary bus would be zero.
+gen gen
+aux t, aux m
+5-8
+©  2014GENERAL  aux motor
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 26 =====
+Short Circuit CalculationsProcedures
+Table5-3-Example of Data Needed to Represent the Auxiliary Bus(es)
+Motor load on auxiliary busSmotorkVA4000 Auxiliary Bus(es)
+Auxiliary transformer total capacitySauxkVA12000
+Auxiliary transformer reactanceXt,auxpu0.08
+Auxiliary transformer X/R ratioXRaux---45
+5.6Duty on Circuit Breakers
+Table 5-4and Table 5-5show the duty on the circuit breakers for a three-phase fault and a single line-
+ground fault according to each of the calculation methods. For the three-phase faults, the tables 
+present the initial symmetric AC current (rms and peak), the symmetric RMS currentwhenthe contacts 
+open, and the fraction of current represented by the DC componentat that time. That fraction is defined 
+as  I ( t )
+% DC 100
+I ( t ) I ( t )
+[%] 5.2
+where t is taken as the time of contact opening. In those cases in which the AC and DC components 
+decay accordingto the same time constant, this fraction will be 50%.
+For the SLG fault in Table 5-5, the data pertain to the initial time of the fault. See the discussion in 
+Section 2.2regarding faultcurrentdecrements.
+See also Section 14.9.
+DC
+DC AC , peak
+5-9
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 27 =====
+Short Circuit CalculationsProcedures
+Table5-4-Example of Duty on the Generator Circuit Breaker for a Three-Phase Fault
+Location A Location C Location D
+Fault at  Fault at  Fault on
+IEEE Method 1 (no-load)
+Transformer Generator System
+Initial Symmetric Current81.480.253.0kA rms
+Initial Symmetric Current, peak115.1113.474.9kA peak
+Symmetrical Current at Contact Opening58.734.7kA rms
+% DC5650%
+IEEE Method 2 (rated load)
+Initial Symmetric Current98.580.264.3kA rms
+Initial Symmetric Current, peak139.3113.490.9kA peak
+Symmetrical Current at Contact Opening75.734.7kA rms
+% DC5450%
+IEC Method (rated load)
+Initial Symmetric Current91.671.752.0kA rms
+Initial Symmetric Current, peak129.6101.473.6kA peak
+Symmetrical Current at Contact Opening73.428.7kA rms
+% DC5350%
+Table5-5-Example of Dutyon the Generator Circuit Breaker for a SLGFault
+Location A Location C
+IEEE Method 1 (no-load)
+Initial Symmetric Current97.348.1kA rms
+Initial Symmetric Current, peak137.668.1kA peak
+Initial DC Current137.668.1kA
+IEEE Method 2 (rated load)
+Initial Symmetric Current125.043.1kA rms Fault at  Fault at 
+Initial Symmetric Current, peak176.861.0kA peak Transformer Generator
+Initial DC Current176.861.0kA
+IEC Method (rated load)
+Initial Symmetric Current108.445.0kA rms
+Initial Symmetric Current, peak153.363.6kA peak
+Initial DC Current153.363.6kA
+5-10
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 28 =====
+Short Circuit CalculationsProcedures
+5.7Identify Electrical Equipment Requiring SCCR
+After completing the calculations spreadsheet, review the electrical equipment within the GE scope of 
+supply. This is done by reviewing the requisition one-line diagram and evaluating the potential fault 
+locations. Thenreview the calculations spreadsheet to determine the appropriate SCCR requirements 
+for each piece of equipment identified. This SCCRwill need to be reviewed and/or modified in the 
+equipment specification.
+5.8Determination of SCCR
+The SCCR rating can be analytically determined from the output of the spreadsheet. From the three 
+fault locationsevaluated(A, C, and D),
+Determine the worse case fault current from the multiple methods available in thecalculations 
+spreadsheet. 
+With this data, examinethe faults location to determine the direction of current flow through the 
+electrical equipment in question. 
+Finally select a value of SCCR that exceeds the maximum calculated short circuit current seen 
+by the particular electrical equipment. 
+This SCCR is put in the equipment specification and used as the pass/fail criteria when doing first piece 
+qualification (FPQ) short circuit type testing. The SCCR duration can range from one to three seconds 
+based on the applicable standards. 
+The short circuit currents can be examined at any point in time by the appropriateentry at "Point in 
+Time of Interest".
+5-11
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 29 =====
+Short Circuit CalculationsOutputs
+6.Design Output
+The outputsof this DP arethe calculated fault currents, SCCR,and the populated spreadsheet to 
+support that calculation.
+The use of the fault currents and SCCR is determined by anyhigher level DP that dictates the need for 
+theSCCR. For example, see GENDP259and GENDP853.
+Those DPsrequiring the calculation of fault currents may specify how the calculation is to be 
+documented. At a minimum, the results of a short circuit calculation should be placed in DRB. If not 
+otherwise specified, the article properties are to be as shownin Table 6-1. In the table, "XXX" is some 
+identifier of a project, program, power plant, etc. associated with the study at handsuch as a generator 
+shop order number (180X440), generator model (7FH2B), or customer.
+Table6-1-DRB Articlefor Short Circuit Fault Currents
+TitleSubjectKeywordsContent
+The article should contain the fault
+currentspreadsheet for any 
+applicable cases.
+It should also contain a short 
+description of the particular system 
+Fault Current Study  Fault current  XXX, CTLDP018,  being studiedso the results can be 
+of XXX  calculation Fault current placed in a proper context. 
+At a minimum it should discuss the 
+source of any data (reactances, etc.), 
+any conclusions being made, and any 
+special aspects that merit one's 
+attention.
+6-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 30 =====
+Short Circuit CalculationsValidation
+7.Design Verification, Validation and Risk Assessment
+7.1Validation
+For each project, the short circuit currents are recalculated since many parameters change from project 
+to project such as thesystem contribution. The calculations are issued asan engineering document 
+and will be stored in DRB.
+The lead requisition engineer shall complete the short circuit calculations spreadsheet and review the 
+results withthe technical leader or a qualified engineer with power systems experience before issuing
+them as an engineering document or issuing ordering drawings forequipment impacted and exposed to 
+potential short circuit currents.
+7.2Risk Assessment
+The SCCR calculations directly affect the electrical equipment provided by GE fora project. It is vital
+that calculated short circuit values are equal to or exceed what would actually be experienced if a real 
+electrical fault took place. The interpretation of the data from the spreadsheet requires some analytical 
+judgment by the engineer. Serious consequences may result if the SCCRis underestimated. The over-
+estimation of a SCCR will drive higher cost. However, the result will be a piece of electrical equipment 
+that will more likely comply with the CTQs detailed in Section 3.
+7-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 31 =====
+Short Circuit CalculationsChecklists
+8.Design Practice Checklist
+A PowerPoint version of this checklist is provided as an attachment to this DP. Users are encouraged to provide comments, references, or 
+explanations for any question, as appropriate.
+Question
+No.
+Comments, References,
+Comply?
+1
+DP  Explanation for No or NA
+Applicable  Put an X in the 
+Has an accurate one-line diagram been obtained?4.1 Paragraph 
+2
+Reviews appropriate box
+All questions must be written so that the preferredanswer is Yes.
+Reference
+Has an accurate system input data been obtained?4.2 Other
+3
+Yes   No   NA  
+Has an accurate generator input data been obtained?4.3
+Other
+4
+Have all inputs to the calculation spreadsheet been 
+5.4 Other
+completed?
+5
+Does the actual plant one-line diagram correspond to 
+5.2 Other
+oneconfigurations? 6
+Has all electrical equipment to be reviewed for an SCCR 
+5.7
+Other
+been identified? 7
+Has the worst-case fault calculation methodology for 
+5.8
+8
+each piece of equipment been determined? Other
+Has the contribution from any auxiliary bus been 
+9 5.5
+included?
+Other
+Has the SCCR for all applicable electrical equipment 
+10
+5.8
+been determined?
+Other
+Has the electrical equipment specification been updated,  11
+5.8
+as needed, with the SCCR?
+Other
+Has a complete 1 over 1 engineering check with TL  12
+7.1
+been conducted?
+13 Other
+Has the calculations spreadsheet been placed into DRB, 
+6
+if required by the controlling DP?
+Other The latest revision is Revision 2 issued in 
+Has the latest revision of the DP be used?---
+February2014.
+Other
+ALL
+8-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018    Revision 2         15February 2014
+===== PAGE 32 =====
+Short Circuit CalculationsExperience
+9.Experiences and Lessons Learned
+9.17A6/7EA Generator Circuit Breaker Compartment
+The calculations spreadsheet was first used to determine the SCCR rating for the new MLI:AGBC 
+(generator circuit breaker compartment) for the 7EA/7A6 generator breaker. The FPQ unit was placed 
+with Powergear India and put on the Greenville compressor test stand for the 58 MWsynchronous 
+motor drive. The first requisition was for two units shipping in the third quarter of 2010 for SMEPA 
+7EA/7A6 application.
+In general, in the past we would calculate a new SCCR rating for every requisition. One possible
+approach is todetermine an SCCR rating high enough to cover all applications in a specific frame size. 
+This allows us to perform just one type test on the unit. Often, there is no design change required or 
+added cost to meet the worse case calculated SCCR. One should work closely with the vendor to 
+determine cost versus capability tradeoffs. Name plating the equipment with an SCCR as high as 
+possible while balancing cost is ideal. Most frequently this impacts the bus bar cross section and 
+bracing using a larger number of standoff insulators.
+The approach now used is to calculate the fault currents for each requisition and place those 
+requirements on the ordering drawing for equipment. Vendors typically have a maximum case design 
+that they offer and use the fault current information provided in the ordering drawing as a pass or fail for 
+their equipment.
+9.2Marafiq 7FH2 Generator Ground Fault (338X244)
+This incident emphasizes the need to understand the potential ofvery high fault currents. This 
+generator, with a circuit breaker between the generator and the GSU, suffered a three-phase fault 
+corresponding to location Cshown in Figure 5-5. The fault occurred when a three-phase grounding 
+switch, 57G1,was inadvertently operated with the generator, GTG21,at no-load and nominally 100% 
+voltage.See Figure 9-1. That figure shows the turbine-generators in GE's scope, the generator 
+breakers in ABB's scope, and theGSU in HHI's scope, but all three were part of a GE-led consortium.
+As a result of the sudden short circuit currents,the generator and the bus duct were damaged but 
+repairable. The generator circuit breaker was damaged and unsalvageable. See DRB GEN-64213.
+9-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 33 =====
+Short Circuit CalculationsExperience
+Figure 9-1-One-Line Diagram for the Three-Phase Fault at Marafiq
+9-2
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 34 =====
+Short Circuit CalculationsReferences
+10.References
+10.1Industry Codes and Standards
+1.IEC 60038, IEC Standard voltages, International Electrotechnical Commission, International 
+Electrotechnical Commission
+2.IEC 60909-0,Short-circuit currents in three-phase a.c. systems -Part 0: Calculation of 
+currents, International Electrotechnical Commission
+3.IEC 60909-2,Short-circuit currents in three-phase a.c. systems -Part 2: Data of electrical 
+equipment for short-circuit current calculations, International Electrotechnical Commission  
+4.IEC 60909-4,Short-circuit currents in three-phase a.c. systems -Part 4: Examples for the 
+calculation of short-circuit currents, International Electrotechnical Commission
+5.IEEE C37.010, IEEE Application Guide for AC High-Voltage Circuit Breakers Rated on a 
+Symmetrical Current Basis, Institute of Electrical and Electronic Engineers 
+6.IEEE C37.013, IEEE Standard for AC High-Voltage Generator Circuit Breakers Rated on a 
+Symmetrical Current Basis, Institute of Electrical and Electronic Engineers
+7.IEEE C37.06, IEEE Standard for AC High-Voltage Circuit Breakers on a Symmetrical Current 
+Basis-Preferred Ratings and Related Required Capabilities, Institute of Electrical and 
+Electronic Engineers
+8.IEEE Std 551, IEEE Recommended Practice for Calculating Short-Circuit Currents in 
+Industrial and Commercial Power Systems, Institute of Electrical and Electronic Engineers
+10.2GE Design Practices and Design Standards
+9.CTLDP301, Generator Excitation and Static Start Transformers 
+10.GENDP259, Turbine-Generator Terminal Enclosures
+11.GENDP853, Synchronous Condensers & Synchronous Condenser Conversions  
+10.3GE Technical Reports and Design Record Book Articles
+12.Fogarty, JM, Analysis of Fault Currents for a Single Line-Ground Fault on the Generator Bus, 
+DRB GEN-66430.
+13.Nold, Rebecca, First Energy 180X440 Eastlake Unit 5 Synchronous Condenser Fault Current 
+Study of 89SS Disconnect Switch, DRB GEN-64297.
+14.Lemberg, A, Root Cause Analysis of Marafiq 7FH2 Generator 338x374 Stator Winding 
+Failure, DRB GEN-64213.
+15.Sharma, A, Open Circuit Short Circuit Switch Fault Withstand Capability for Building 281 
+Upgrade, DRBGEN-64041.
+10-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 35 =====
+Short Circuit CalculationsContributors
+11.Contributors
+Contributor Organization Contribution
+GE Generator & 
+Robert Rodick Author, Revision 1
+Electrical Systems COE
+Reconciliation of methods in Section 5.4 and the excel 
+GE Steam Turbine & 
+James Fogarty spreadsheet.
+Generator Engineering
+Author ofRevision 2
+GE Steam Turbine & 
+Tony Silva Technical review
+Generator Engineering
+GE Steam Turbine & 
+Gregg Lisenbee Technical review
+Generator Engineering
+GE Steam Turbine & 
+Zeeky Bukhala Technical review
+Generator Engineering
+11-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 36 =====
+Short Circuit CalculationsRevisions
+12.Revision History
+Sections Changed
+Revision Date Author/Owner/Leader Trigger
+010/14/2005Portal, Emilio Williams Original Issue
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Description:Original Issue
+Scheduled 
+104/23/2011Rodick, Robert xxxxxxxxxxxxxx
+Revision
+Description:Complete rewrite
+Scheduled
+202/15/2014Fogarty, James xxxxxxxxxxxxxx
+Revision
+Description:
+Section 1Expanded the scope to include single line to groundfaults.Expanded the list of MLIs.
+Section 2Added a discussion of the SLG fault and a description of the three methods of calculation used in 
+this DP.
+Section 3Removed NEMA
+Section 4Updated to includenew input data for the SLG case.
+Section 5Moved details of the fault current calculations to Section14. Introduced the configurationof 
+multiple generators bused on the LV side ofthe GSU. Added the capability for a single line-ground 
+fault.Added a discussion of the contributions of the auxiliary bus loads.Removed the fault current 
+vs. time plots.Added fault location D (high side of GSU).
+Section 6Added details of the recommended DRB article.
+Section 7Revised wordingof the technical reviews of calculations.
+Section 8Added the checklist as a PPTX attachment to the DP.
+Section 9Updated Section 9.1. Added the discussion on the Marafiq fault
+Section 10Added several references.
+Section 11Updated contributors.
+Section 12Updated revision history.
+Section 13Updated recommendations for the next revision.
+Section 14Moved the short circuit calculation spreadsheet to a DP attachment.Added the fault current 
+calculationsfrom Section 5.Completely rewrote the fault currentspreadsheet.Updated 
+nomenclature.
+3
+Description:
+4
+Description:
+5
+12-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 37 =====
+Short Circuit CalculationsRecommendations
+13.Recommendations
+13.1Recommendations for Every Revision
+At each revision, verify that the standards defining the calculation methods are consistent with this DP.
+Update Section 9and10regarding lessons learned and field experience.
+Update Section 14.2for any DP deviations.
+13.2Recommendations for the Next Revision
+Investigate the relationship between the DC offset and peak current values when sizing CTs for 
+saturation and understanding short term bus bar / conductor overheating per IEC.
+Review with breaker manufacturers about the definition the %DC capability of the breaker at opening 
+time.
+Consider adding an analysis for faults on theLV side of the auxiliary transformer.
+13.3Recommendations for Future Work
+Consider expanding the scope of this DP to include calculations for synchronous permanent magnet 
+and doubly fed induction generators used in wind turbines. These configurations would consider faults 
+between the generator out to the point the wind turbine connects to the balance of the wind farm or the 
+local system.
+13-1
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 38 =====
+Short Circuit CalculationsAppendices
+14.Appendices
+14.1Nomenclature
+SymbolDescriptionUnit
+(X/R) Reactance to resistance ratio of the system (high side of the GSU)-
+cVoltage factor in accordance with IEC-
+Ratio of generator DC current to the peak symmetrical and DC current at the 
+DC %
+point the breaker contacts open
+Ratio of grid DC current to the peak symmetrical and DC current at the point 
+DC %
+the breaker contacts open
+sys
+EVoltage behind the synchronous reactancepu
+E'Voltage behind the transient reactancepu
+E"Voltage behind the subtransient reactancepu
+gen
+E Generator internal voltage prior to the faultpu
+fNominal frequency of the systemHz
+I" Initial symmetric RMS short circuit current from the generatorpu
+grid
+I" Initial symmetric RMS short circuit current from the gridpu
+I Symmetric component of fault currentpu
+I DC componentof auxiliary bus current at the breaker contact openingpu
+I Initial symmetrical RMS component of auxiliary bus currentpu
+Symmetrical RMS component of auxiliary bus current at the breaker contact 
+I pu
+opening
+I Initial symmetrical peak component of auxiliary bus currentpu
+v
+I Symmetrical breaking short circuit currentpu
+I Symmetric RMS breaking current from the generatorpu
+I k,gen DC component of short circuit currentpu
+i (t)Instantaneous DC component of short circuit currentpu
+k,grid
+IECInternational Electrotechnical Commission-
+IEEEInstitute of Electrical and Electronic Engineers-
+AC,sym
+i (t)Instantaneous generator short circuit currentpu
+aux,DC,breaker
+I Initial DC component of generator currentpu
+i (t)Instantaneous DC component of generator currentpu
+aux,sym
+I DC component of generator current at the breaker contact openingpu
+I Generator load currentpu
+aux,sym,breaker
+I Initial generator symmetrical RMS currentpu
+i (t)Instantaneous generator symmetrical RMS currentpu
+aux,sym,peak
+b
+14-1
+©  2014GENERAL 
+b,gen
+ELECTRIC COMPANY
+dc
+GE Proprietary Information –Class III (Confidential)
+dc
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+gen
+gen,DC
+gen,DC
+gen,DC,breaker
+gen,pu
+gen,sym
+gen,sym
+===== PAGE 39 =====
+Short Circuit CalculationsAppendices
+SymbolDescriptionUnit
+I Generator symmetrical RMS current at the breaker contact openingpu
+I Generator peak symmetrical short circuit currentpu
+I DC short circuit current from the gridpu
+gen,sym,breaker
+I DC short circuit current from the grid at the time the breaker openspu
+I Symmetrical RMS short circuit current from the gridpu
+gen,sym,peak
+i (t)Instantaneous symmetrical RMS short circuit current from the gridpu
+grid,DC Symmetrical RMS short circuit current from the grid at the breaker contact 
+I pu
+opening
+grid,DC,breaker
+I Symmetrical peak short circuit current from the gridpu
+I Steady-state short circuit currentpu
+grid,sym
+Peak of the symmetrical short circuit current from the generator at the time of 
+I pu
+the first crest
+grid,sym
+Peak of the symmetrical short circuit current from the grid at the time of the 
+I pu
+first crest 
+grid,sym,breaker
+I Generator rated currentpu
+I Short circuit currentpu
+grid,sym,peak
+Factor k for the calculation of peak short circuit current in accordance with IEC 
+k -
+60909-1
+k
+K Factor to obtain generator impedance-
+MLIModel List Item-
+p,gen
+R Resistance of the generatorpu
+R Grid resistancepu
+R p,grid System resistancepu
+R Transformer resistancepu
+rG
+S Rating of the auxiliary transformerMVA
+SCCRShort circuit current ratingkA
+sc
+S Generator rated capacityMVA
+SLGSingle line ground fault-
+S Capacity of the equivalent motors on the auxiliary busMVA
+S System short circuit powerMVA
+g
+S Rating of the generator step up transformerMVA
+tTimes
+T" Direct axis short circuit subtransient time constants
+gen
+T Three-phase short circuit time constants
+Time between the initiation of the short circuit and the breaker contacts 
+grid
+t s
+opening
+sys
+14-2
+trans
+©  2014GENERAL 
+ELECTRIC COMPANY
+aux
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+gen may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+motor
+system
+trans
+d
+a3
+contact
+===== PAGE 40 =====
+Short Circuit CalculationsAppendices
+SymbolDescriptionUnit
+T' Direct axisthree-phase short circuit transient time constants
+t Minimum opening time for breaker contactss
+uFactor u in accordance with IEC 60909-
+d3
+ukrShort circuit voltage at rated current of the GSUpu
+Voltage on the generator bus accounting for the operating voltage on the 
+min
+V pu
+system (V ) and the voltage ratio of the GSU
+V Generator voltagekV
+V Primary voltage of the transformer (Low Side)kV
+V Secondary voltage of the transformer (High Side)kV
+V System operating voltagepu
+bus
+xRatio of the short circuit symmetric current to the rated current--- sys
+X" Direct axis rated voltage subtransient reactancepu
+gen
+X Generator rated voltage zero phase sequence reactancepu
+X Generator rated voltage negative phase sequence reactancepu
+pri
+Positive phase sequence reactance of the auxiliary bus viewed from the 
+X pu
+generator 
+sec
+X Zero phase sequence reactance of the auxiliary bus viewed from the generatorpu
+X sys Direct axis synchronous reactancepu
+X' Direct axis rated voltage transient reactancepu
+X Reactance of the generatorpu
+X dv Grid positive phase sequence reactancepu
+X Grid zero phase sequence reactancepu
+0v
+Effective short circuit reactance of the equivalent motor load on the auxiliary 
+X pu
+bus (per unit base is onthe equivalent motor rating)
+2v
+X System reactancepu
+X Transformer reactance on the transformer basepu
+aux
+X Reactance of the auxiliary transformer on its MVA base
+X Transformer reactance on the generator basepu
+aux0
+Z Per unit impedance for Group 1 generatorspu
+d
+Z Per unit impedance for Group 2 generatorspu
+Z Per unit impedance for the GSUpu
+dv
+Z Impedance of the generator pu
+gen
+Z Grid short circuit Impedancepu
+Z Positive phase sequence grid impedancepu
+grid
+Z System impedancepu
+grid,0
+14-3
+m
+©  2014GENERAL 
+ELECTRIC COMPANY
+sys
+GE Proprietary Information –Class III (Confidential)
+t
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+t,aux Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+trans
+base,G1
+base,G2
+base,t
+gen
+grid
+grid1
+sys
+===== PAGE 41 =====
+Short Circuit CalculationsAppendices
+SymbolDescriptionUnit
+Z Transformer short circuit Impedancepu
+Factor to obtain the peak asymmetrical generator short circuit current-
+Decrement factor to obtain the grid current at the point of the breaker contacts 
+-
+trans opening
+Generator power factor angleradians
+gen
+Factor in accordance with IEC 60909-
+Decrement factor to obtain the current at the breaker opening time T -
+grid
+Decrement factor for breaker time t = 0.05 s-
+Decrement factor for breaker time t = 0.10 s-
+Decrement factor for breaker time t = 0.25 s-
+Decrement factor for breaker time t = 0.02 s-
+max
+R Factor to obtain the transformer resistance -
+breaker
+Auxiliary transformer  time constants
+Grid time constants
+,2 min
+System time constants
+,3 min
+Transformer time constants
+Angular frequencyrad/s
+,4 min
+14.2Deviation History
+1 min
+None
+r
+aux
+14.3Short Circuit Calculation Spreadsheet
+The short circuit calculations spreadsheet is provided as an attachmentto this DP.The spreadsheet 
+grid
+uses the methods in Section 14.4-14.8to calculate the maximum short circuit current for the four fault 
+locationsidentified in Section 5.3.
+sys
+t
+14.4Short Circuit Current Calculation
+14.4.1Driving Voltages
+There are four voltages associated with the entire system:
+The generator rated voltage is V
+14-4
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+gen
+===== PAGE 42 =====
+Short Circuit CalculationsAppendices
+The GSU has a low voltage rating, V , and a high voltage rating, V
+The grid is operating at some voltage, V (in per unit of V )
+pri sec
+The voltage level of the entire system is set according to the input parameter, V . This is the system 
+voltage in per unit. If it is 1.0, then the system is running at 100% voltage. If it is 1.05, the system 
+voltage is 5% higher. The generator terminal voltage will be determined by a straight transformation of 
+sys sec
+that system voltage according to the GSU voltage ratio ignoring any voltage drop across the GSU. In 
+some instances, the LV winding of the GSU may be rated less than the generator rated voltage. For 
+example, if the generator is rated at 22 kV it may happen that the GSU LV winding is rated at 20.9 kV 
+sys
+(95%). In such a case, rated voltage on the HV side of the GSU will yield 95% voltage on the generator.
+Therefore, given the operating voltage, V , the voltage on the generator bus and theauxiliary bus is
+V
+V V
+V
+[pu] 14.1
+This is the voltage that drives the fault currents from the generator and the auxiliary bus.It is also the
+voltage on the system side of the GSU because the system impedance and the GSU impedance have 
+been transformed tothe generator per unit impedancebase.
+sys
+14.4.2DC Currents
+pri
+All of the methods assume that the timing of the fault is such that one phase will be carrying currents
+I 2 I
+bus sys
+that are fully offset. Therefore, in general, at the initial point of the fault,
+gen
+[pu] 14.2
+where I is the symmetric RMS current. Note that if the AC and DC components of currentdecay at 
+different rates, as istrue in the generator, this relationship does not hold for any time other than the 
+initial time of the fault.
+14.4.3Single Line to Ground Fault
+The calculation methods in Sections 14.5-14.8are for the three-phase fault. The technical basis for 
+the SLG fault is more detailed and is presented separately in DRB GEN-66430.Note that the SLG 
+analysis does not consider the decay of currents and provides only the initial RMS, peak and DC 
+values.
+14.4.4Zero Phase Sequence Impedances
+This analysis now includes the case for the single line to ground fault. Within that analysis, it allows for 
+DC AC , sym
+various transformer connections and the option to solidly ground neutral connections or not. Therefore, 
+the zero phase sequence impedance of the generator(s) and the GSU will depend on those 
+AC,sym
+14-5
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 43 =====
+Short Circuit CalculationsAppendices
+configurations. Those impedances are defined in Table 14-1andTable 14-2. Note that an impedance 
+of 10,000 per unit is used to represent an infinite impedance. 
+The auxiliary transformers are assumed to have delta connected HV windings, so their zero phase 
+sequence networks are open and therefore X = .
+Table14-1-GSU Zero Sequence Impedances
+Neutral  Zero Phase 
+Transformer LV 
+aux0
+Grounding  Sequence 
+Connection
+Option Impedance [pu]
+---
+YSolid GroundZ
+YIsolated
+None---Z
+Table14-2-Generator Zero Sequence Impedances
+Neutral  Zero Phase 
+Grounding  Sequence  grid1
+Option Impedance [pu]
+Solid GroundX
+High Resistance 
+grid1
+Ground
+14.4.5Auxiliary Bus Current Contribution
+The contribution of fault current by the auxiliary bus is determined by the capacity of equipment on the 
+auxiliary bus to provide fault current. Typically, that equipment would comprise motors (synchronous or 
+induction). It may happen that the auxiliary bus is also energized by a connection to a station start
+transformer, which would be capable of providing significant currents.
+The auxiliary bus will be characterized by a single (net) source of fault current with an equivalent motor 
+rating, S . Furthermore, that "motor" will have an internal source impedance, X , equal in per unit to 
+the impedance of the auxiliary transformer, X , but on the per unit base of the motor rating. The 
+S S
+equivalent circuit is shown in Figure 14-1(same as Figure 5-6). X X X
+S S
+Theimpedance of the auxiliary transformer and the equivalent motor, referred to the generator base is 0v
+[pu] 14.3
+14-6
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+motor Uncontrolled when printed or transmitted electronically m
+t,aux
+CTLDP018          Revision 2         15February 2014
+gen gen
+aux t, aux m
+aux motor
+===== PAGE 44 =====
+Short Circuit CalculationsAppendices
+The zero sequence impedance of the auxiliary transformer circuit, X , is taken as infinite because of 
+an assumed delta connected winding on the generator bus.
+Generator
+aux0
+Bus
+X”
+X
+V
+dv
+X X
+V
+grid
+V
+gen
+Aux Bus
+t,aux
+m
+sys
+Figure 14-1-Auxiliary Bus Model
+aux
+14.5IEEE Method 1
+IEEE Method 1 assumes the generator is faulted from no-load at a voltage determined by the system 
+voltage and the GSU. That is, the generator internal (virtual) voltage before the fault is V .
+In this section and also the sections for IEEE Method 2 and the IEC method, all calculations are 
+performed in per unit with the per unit values referred to the Group 1 generator bases. This differs from 
+the approach in the previous versions of this analysis but yields the same results.
+The overall approach is to find the fault currents 
+Initial symmetric RMS, 
+Initial symmetric peak, 
+Initial DC,
+Symmetric RMS at contact opening, and 
+DC current at contact opening
+for the Group 1 generators, Group 2 generators (if present), the auxiliary bus, and the grid (system plus 
+bus
+GSU). Then those components are selectively combined for the locations A and C.
+14-7
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 45 =====
+Short Circuit CalculationsAppendices
+14.5.1Grid Current Contribution
+Thepositive phase sequence reactancesof the system and the transformer, as seen from the low 
+voltage side of the GSU,on the group 1 generator base,are
+V 1
+X
+S Z
+[pu] 14.4
+and
+Z
+2
+X X
+Z
+gen
+[pu] 14.5
+sys
+sys base , G 1
+so thepositive phase sequencereactance of the grid is X X X
+[pu] 14.6
+V
+The RMS and peak symmetric three-phase fault currents at the instant of short circuit are
+I
+X
+base , t
+trans t
+[pu] 14.7
+base , G 1
+I 2 I
+and
+[pu] 14.8
+where V is the per unit operating voltage on the generator bus prior to the fault. grid sys trans
+X
+R
+Given a system time constant  , thesystem resistance is
+[pu] 14.9
+X
+bus
+R
+grid , sym
+Similarly given a transformer time constant  , the transformer resistance,R is
+grid
+sys
+[pu] 14.10
+R R R
+The total resistance of the grid isthe sum of resistance from the system (R ) and the transformer 
+(R )
+grid , sym , peak grid , sym
+[pu] 14.11
+t
+bus
+and so the equivalent time constant of the system plus transformer, is
+sys
+sys
+sys 14-8
+©  2014GENERAL 
+ELECTRIC COMPANY
+grid
+trans
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+trans
+may not beused or disclosed to others, except with the written permission of GE.
+trans
+Uncontrolled when printed or transmitted electronically
+t
+CTLDP018          Revision 2         15February 2014
+sys
+trans
+grid sys trans
+===== PAGE 46 =====
+Short Circuit CalculationsAppendices
+X
+R [s] 14.12
+grid
+The AC current decays according to that time constant, sothe RMS symmetric current at the contact 
+grid
+opening is
+grid
+t
+I I exp
+[pu] 14.13
+The grid asymmetrical contribution is based on the assumption that the fault occurs such that one of the 
+phases has a fully offset current wave. The current decays exponentially according to the time constant 
+.SotheDC component of current when the breaker contacts openis
+t contact
+I 2 I exp
+grid, sym, breaker grid , sym
+grid
+[pu] 14.14
+where t is the time at which the breaker contacts open [s].
+14.5.2Auxiliary Bus Current Contribution
+grid V
+I
+The RMS and peak symmetric three-phase fault currents at the instant of short circuit are
+X
+[pu] contact 14.15
+grid, DC, breaker grid , sym
+I 2 I
+grid
+and
+[pu] 14.16
+contact
+where V is the voltage on the generator and auxiliary buses.
+1 X
+The auxiliary bus and attached equipment are characterized by a net "X/R" ratio, X/R and the 
+R
+equivalent time constant is
+[s] 14.17
+t
+I I exp
+The AC current decays according to that time constant, so
+bus
+[pu] 14.18
+aux , sym
+aux
+aux , sym , peak aux , sym
+14-9
+©  2014GENERAL  bus
+ELECTRIC COMPANY
+aux
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+aux
+CTLDP018          Revision 2         15February 2014
+aux
+contact
+aux, sym, breaker aux , sym
+aux
+===== PAGE 47 =====
+Short Circuit CalculationsAppendices
+The auxiliary bus asymmetrical contribution is based on a fully offset current wave. The DC component
+of current when the breaker contacts open is
+t
+I 2 I exp
+[pu] 14.19
+contact
+14.5.3Generator Symmetrical Current Contribution
+aux, DC, breaker aux , sym
+aux
+The fault current spreadsheet provides the optionto have two groups of generators that have different 
+electrical characteristics. In the analysis that follows, it is understood that the appropriate reactances 
+and time constants for each group are to be used. Furthermore, the reactances for the Group 2 
+generators, if present, have been transformed to the per unit impedance base of the Group 1 
+generators.
+The generator symmetrical short circuit current is calculated for the unloaded (open circuit) condition. 
+The transient, subtransient and synchronous reactances are taken into account for calculating the 
+symmetrical short circuit of the generator. 
+The three-phase short circuit current of the unloaded generator is 1 1 t
+exp
+X X T
+i t V
+1 1 t 1
+exp
+X X T X
+[pu] 14.20
+V
+I
+The RMS and peak symmetric three-phase fault currents at the instant of short circuit are X "
+[pu] 14.21
+I 2 I
+and
+[pu] 14.22
+where V is the voltage on the generator and auxiliary buses.
+" ' "
+I I t
+d d d
+The symmetrical RMS short circuit current of the unloaded generator at the point the breaker contacts 
+gen , sym bus
+open is
+[pu] ' ' 14.23
+d d d3 d
+bus
+gen , sym
+dv
+14-10
+©  2014GENERAL 
+ELECTRIC COMPANY
+gen , sym , peak gen , sym
+GE Proprietary Information –Class III (Confidential)
+bus
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+gen, sym, breaker gen , sym breaker
+===== PAGE 48 =====
+Short Circuit CalculationsAppendices
+14.5.4Generator Asymmetrical Short Circuit Current Contribution
+The generator asymmetrical short circuit current for the three-phase fault decays according to the 
+three-phase armature time constant, T . Therefore, 
+t
+i t 2 I exp
+T
+[pu] 14.24
+a3
+TheDCcurrent at the point the breaker contacts open is
+t
+I 2 I exp
+T
+[pu] 14.25
+gen , DC gen, sym
+a3
+14.6IEEE Method 2
+IEEE Method 2 uses expressions for an increased virtual voltage corresponding to the generator under 
+rated load at a voltage determined by the system voltage and the GSU. 
+contact
+gen , DC , breaker gen, sym
+a3
+14.6.1Grid Current Contribution
+Thefault current contribution from the grid is thesame as that determinedfor IEEE Method 1. See 
+Section 14.5.1.
+14.6.2Auxiliary Bus Current Contribution
+The fault current contribution from the auxiliary bus is thesame as that determinedfor IEEE Method 1. 
+See Section 14.5.2.
+14.6.3Generator Symmetrical Current Contribution
+The generator symmetrical short circuit current is calculated for the generator under load. The transient,  E" E' t
+exp
+subtransient and the synchronous reactances are taken into account whencalculating the symmetrical
+X X T
+fault currentof the generator. Thus, i t V
+E' E t E
+exp
+X X T X
+[pu] 14.26
+wherethe voltages E”, E’ and E are given by
+14-11
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+" ' "
+d d d
+gen , sym bus
+' '
+d d d3 d
+===== PAGE 49 =====
+Short Circuit CalculationsAppendices
+E” = (1.10+ X” I )
+E’ = (1.10+ X‘ I )
+dv gen,pu
+E = (1.10+ X I )
+I = 1 pu (full load) dv gen,pu
+The RMS and peak symmetric three-phase fault currents at the instant of short circuit are
+E "
+I V d gen,pu
+X "
+[pu] 14.27
+gen,pu
+and
+I 2 I
+[pu] 14.28
+where V is the voltage on the generator and auxiliary buses.
+gen , sym bus
+The symmetrical RMS short circuit currentof the unloaded generator at the point the breaker contacts 
+I i t dv
+open is
+[pu] 14.29
+where i (t) is taken from Eq.14.26.
+gen , sym , peak gen , sym
+14.6.4Generator Asymmetrical Short Circuit Current Contribution
+t
+The generator asymmetrical short circuit current for the three-phase fault decays according to the  bus
+i t 2 I exp
+three-phase armature time constant, T T . Therefore,  
+[pu] 14.30
+t
+i 2 I exp
+T
+The DC currentat the point the breaker contacts open is
+gen, sym, breaker gen , sym breaker
+[pu] 14.31
+gen,sym
+14.7IEC Method
+Like the IEEE Method 2, the IEC method also assumes the generator is at rated load at a voltage 
+determined by the system voltage and the GSU. The output results for the short circuit current should 
+be within the range of 5% of that of the result calculatedfrom the IEEE procedure.
+a3
+gen , DC gen , sym
+14-12
+a3
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+contact
+may not beused or disclosed to others, except with the written permission of GE.
+gen , DC , breaker gen, sym
+Uncontrolled when printed or transmitted electronically
+a3
+CTLDP018          Revision 2         15February 2014
+===== PAGE 50 =====
+Short Circuit CalculationsAppendices
+According to IEC procedures there are fourtypes of current to be calculated in order to size the breaker 
+for the particular system:
+1.Initial short circuit current (I ”)
+2.Peak short circuit current (i )
+3.DC component of the short-circuit current ( i .)
+k
+4.Symmetrical short circuit breaking current (I )
+p
+14.7.1Grid Current Contributions
+dc
+The initial short circuit current (I ”) is defined as the symmetrical short circuitcurrent as in Section 
+14.5.1(IEEE Method #1).In order to calculate the initial short circuit current, calculate the impedances 
+of the transformer and the grid. b
+Z
+The short circuit impedance of the transformer on the Group 1 generator base is
+Z u
+Z
+[pu] 14.32
+S
+where u is the rated short circuit voltage of thetransformer and is given by 8 0 . 92 ln
+1000
+u
+k
+100
+14.33
+[pu]
+and S is the transformer rating in kVA. 
+u Z
+R
+The resistance of the transformer is given by a resistive voltage component,  100 Z R , from IEC 60909-2.
+base , t
+[pu] 14.34
+trans kr
+X Z R
+base , G 1
+and the transformer reactance is
+kr
+c V 1 [pu] 14.35
+Z
+3 S Z
+The short circuit impedance of thesystem on the Group 1 generator base is
+trans
+[pu] 14.36
+kr
+trans
+r
+Rr base , t
+14-13
+©  2014GENERAL  trans
+ELECTRIC COMPANY
+base , G 1
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+2 2
+Uncontrolled when printed or transmitted electronically
+trans trans trans
+CTLDP018          Revision 2         15February 2014
+2
+gen
+sys
+sc _ system base , G 1
+===== PAGE 51 =====
+Short Circuit CalculationsAppendices
+where c is the voltage factor and is determined fromTable 1 of IEC 60909-0.For the class of machines 
+covered by this analysis, the factor, c, is always 1.1.
+The reactance of the system is
+Z
+X
+1 R / X [pu]
+14.37
+where 
+X
+R sys
+[pu] 14.38
+sys
+2
+sys
+The resistance of the system is
+R Z X
+[ ] 14.39
+The gridimpedance, reactance,and resistance are found by summing thosecomponents of the system 
+Z Z Z
+and the transformer. Thus,
+X X X sys
+sys
+R R R
+[pu] 14.40
+Z is the impedance for the three-phase fault.
+c V
+2 2
+I
+The initial three-phase fault symmetrical current is Z
+sys sys sys
+[pu] 14.41
+I 2 I
+and thefirst peak of the short circuit current (I ) is
+[pu] 14.42
+3 X
+grid sys trans
+1 . 02 0 . 98 exp
+R
+where the attenuation factor,  , is
+grid sys trans
+[pu] 14.43
+X grid sys trans
+R
+The effective grid time constant is
+grid
+[s] 14.44
+" bus
+k , grid
+grid
+14-14
+p
+©  2014GENERAL 
+ELECTRIC COMPANY
+"
+p , grid grid k , grid
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE. grid
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+grid
+grid
+grid
+grid
+grid
+grid
+===== PAGE 52 =====
+Short Circuit CalculationsAppendices
+The AC current decaysaccording to that time constant, so the RMS symmetric current at the contact 
+opening is
+t
+I I " exp
+[pu] 14.45
+contact
+t
+grid, sym, breaker k , grid
+I I " exp
+grid
+[pu] 14.46
+The grid asymmetrical contribution is based on the assumption that the fault occurs such that one of the 
+phases has a fully offset current wave. The current decays exponentially according to the time constant 
+. So the DC component of current when the breaker contacts openis
+t
+I 2 I " exp
+[pu] 14.47
+contact
+grid, sym, breaker, SLG k , grid , SLG
+grid
+where t is the time at which the breaker contacts open [s].
+14.7.2Auxiliary Bus Current Contribution
+The fault current contribution from the auxiliary bus is thesame as that determinedfor IEEE Method 1. 
+grid
+See Section 14.5.2.
+contact
+14.7.3Generator Symmetrical Current Contribution
+grid, DC, breaker k , grid
+X X "
+grid
+The contribution from the generator follows the same general approachas for the grid.For the three-
+X
+phase fault, the generator impedance is
+R
+T
+contact
+Z K X R
+[pu]
+14.48
+1 . 1
+K
+1 X " sin
+where 
+[pu] 14.49
+14-15
+©  2014GENERAL 
+ELECTRIC COMPANY
+gen dv
+GE Proprietary Information –Class III (Confidential)
+gen
+Company Proprietary: This document contains GE proprietary information and
+gen
+may not beused or disclosed to others, except with the written permission of GE.
+a 3
+Uncontrolled when printed or transmitted electronically
+2 2
+CTLDP018          Revision 2         15February 2014
+gen g gen gen
+g
+dv
+===== PAGE 53 =====
+Short Circuit CalculationsAppendices
+and is the power factor angle.
+The initial symmetric short circuit currentis
+cV
+I
+Z
+[pu] 14.50
+where the voltage factor, c, is asdetermined before.
+" sys
+The peak short circuit currentat the time of the first crest is
+ 
+I 2 k , gen I
+gen [pu]
+14.51
+where the decrement factor, ,is 
+3 R
+1 . 02 0 . 98 Exp
+X
+14.52
+I I "
+The symmetrical breaking short circuit currentis
+"
+p , gen gen k , gen
+[pu] 14.53
+Thedecrement factor, , depends on the minimum time delay when the short circuit takes place and 
+gen
+the first contact of breaker opens. Determine as follows:
+I "
+x
+I
+1.Compute the ratio of the short circuit symmetric current to the rated current
+gen
+[pu] 14.54
+gen
+gen
+0 . 84 0 . 26 e for t 0.02 s
+where I” is theinitialshort circuit current andI is the rated generator current
+0 . 71 0 . 51 e for t 0.05 s
+2.Compute  to corresponding to t = 0.02, 0.05, 0.10, and 0.25 seconds
+0 . 62 0 . 72 e for t 0.10 s
+0 . 56 0 . 94 e for t 0.25 s
+b , gen k , gen
+14.55
+3.Use logarithmic interpolation across those four values of  and t to calculate the value of 
+for the breaker opening time, t .
+14.7.4Generator Asymmetrical Fault Currents 
+k , gen
+Calculate the DC component of the short circuit currentsas
+rG
+k,gen rG
+1 4 min
+14-16
+©  2014GENERAL  0 . 26 x
+ELECTRIC COMPANY 1 min
+0 . 30 x
+2 min
+0 . 32 x
+GE Proprietary Information –Class III (Confidential)
+3 min
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+0 . 38 x
+Uncontrolled when printed or transmitted electronically
+4 min
+CTLDP018          Revision 2         15February 2014
+min
+contact
+===== PAGE 54 =====
+Short Circuit CalculationsAppendices
+t
+i t 2 I exp
+T [pu] 14.56
+"
+So, theDCcurrentat the breaker openingis
+gen , DC k , gen
+t
+I 2 I exp a 3
+T
+[pu] 14.57
+14.8High Side Three-Phase Fault
+" brea ker
+gen , DC , breaker k , gen
+Location D in Figure 5-5is on the system side of the GSU. The spreadsheet considers athree-phase 
+fault for the unit-connected generator and provides the initial symmetric, peak symmetric and DC  a 3
+currentsfrom the generator and the auxiliary bus. The circuit breaker is assumed tobe between the 
+generator and the auxiliary bus tap so the breaker duty is that arising from the generator currentsonly.
+There are currents in the fault being fed from the system through its impedance, but neither the 
+generator nor the transformer experiences those currents and therefore they are not calculated.
+The voltage on the generator andauxiliary buses, and the generator virtualvoltage determine the 
+currents that flow. The generatorbus voltage is determined by thetotal current flowingthrough the 
+transformerto the fault.
+E V
+Given the generator virtualvoltage, E V X , and the auxiliary bus voltage, V , thegenerator bus voltage is
+X X
+[pu] 14.58
+X X X
+X
+where X is  X X X X X X
+[pu] 14.59
+Note that this expression for X is simply the parallel combination of X , X , and X .
+E
+The transformer impedance is used because the fault is between the transformer andthe system.
+I
+X
+Given that bus voltage, the initial symmetric RMS currents are
+v aux
+[pu] 14.60
+V
+I
+X
+v aux
+and
+bus D
+gen aux
+[pu] 14.61
+D
+gen aux trans
+D
+gen aux aux trans trans gen
+14-17
+©  2014GENERAL 
+ELECTRIC COMPANY
+D gen aux trans
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+v
+gen , sym
+gen
+aux
+aux , sym
+aux
+===== PAGE 55 =====
+Short Circuit CalculationsAppendices
+Note that for the IEEE methods, the reactance X is X" . For the IEC method it is X" increased by 
+the factor K given accordingto Eq. 14.49.
+The initial peak symmetric currents are  gen dv dv
+I 2 I g
+[pu] 14.62
+and
+I 2 I
+[pu] 14.63
+gen , sym , peak gen , sym
+The DC componentsof current are equal to the initialpeak symmetric currents.
+Finally, it is well to notethat if the power island configuration has the generator breaker on the system 
+side of the GSU, then the breaker currents for a nearby fault are the sums of the generator and 
+auxiliary bus contributions.
+aux , sym aux , sym
+14.9Breaker Duty
+The breaker duty depends on the faultlocation and the configurations of the generators (one unit 
+connected generator, or several generators paralleled at their terminals. The logic used to assess that 
+duty is defined in this section. This logic is applied for each method and to both the three-phase and 
+SLG faults.
+Figure 14-2shows an example of three generators in Group 1 and two generators in Group 2 as well as 
+the locations A and C considered in the analysis. The short circuit currents for each of the generators in 
+Group 1 (Gen 1 -Gen 3) and Group 2 (Gen A and Gen B) are computed as well as the currents 
+provided by the auxiliary bus and the grid.
+For a fault at location A, all of the breakers feed current outward from their respective generators 
+toward the fault. One of those breakers, either in Group 1 or in Group 2, will have the highest short 
+circuit current (symmetric AC RMS at the contact opening). The currents for that breaker are 
+summarized on the Breaker Duty tab of the spreadsheet. The total fault currents at the location A will 
+be the contributions from all the generators, the auxiliary bus, and the grid. Those currents will be much 
+higher than for that breaker and the results are presented in each tab (IEEE Method 1, IEEE Method 2, 
+and IEC Method).
+For a fault at location C, the breakerfor the faulted generator will have the greatest duty. The current 
+through that breaker will be the contributions from the grid and auxiliary bus, from all the generators in 
+the other group, and from the "n -1" other generators in its group. The selection between a Group 1 
+generator vs. a Group 2 generator is made based on the symmetric RMS currents at the time the 
+contacts open.
+14-18
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014
+===== PAGE 56 =====
+Short Circuit CalculationsAppendices
+Group 1  Group 2 
+Generators Generators
+Gen Gen Gen Gen Gen
+1 2 3 A B
+C
+Auxiliary
+B
+Bus
+A
+Generator
+Step-Up
+Transformer
+Figure 14-2-An Example of Multiple Generators and Fault Locations A and C
+System
+The logic to make the selection of the most stressed breaker is listed in Table 14-3. The first two cases 
+are straightforward. The third case, for which there are two different groups of generators, is not as 
+evident. To determine that maximum duty for this fault, the contributions of the grid and the auxiliary 
+busdo not matter because they contribute equally to a fault next to any generator. It is only the 
+contributions among the generators that matter. The total generator fault current available is the sum of 
+that from each generator. The current coming through agiven generator's circuit breaker to a fault at 
+location Cfrom all the other "outboard" (unfaulted) generators is all of that total current  minus the 
+contribution of the faulted generator. Therefore, that outboard contribution will be the greatest for the
+generator that contributes the least fault current.
+Once the duty in terms of currents is determined for each method, location, and fault type, the DC  I
+DC 100
+component of the interrupting current can be assessed. In general, the percentage of DC current is 
+2 I I
+defined as
+[%]
+14.64
+14-19
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+grid, DC, breaker
+grid
+CTLDP018          Revision 2         15February 2014
+grid, sym, breaker grid, DC, breaker
+===== PAGE 57 =====
+Short Circuit CalculationsAppendices
+Table14-3-Logic to Determine Breaker with Maximum Duty for a Fault at Location C
+ConfigurationGenerator/Breakerwith Maximum Duty
+A single generator in a unit connection 
+The sole breaker in Group 1 
+arrangement 
+A single group of identical generator s bused 
+Any breaker in Group 1 
+together (No Group 2 generators) 
+Two different groups of generators bused  The breaker for which its generator would 
+together  provide the  least  short circuit duty 
+14-20
+©  2014GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information –Class III (Confidential)
+Company Proprietary: This document contains GE proprietary information and
+may not beused or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP018          Revision 2         15February 2014

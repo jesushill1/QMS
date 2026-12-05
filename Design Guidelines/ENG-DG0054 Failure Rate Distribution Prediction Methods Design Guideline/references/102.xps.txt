@@ -1,0 +1,1637 @@
+
+===== PAGE 1 =====
+ 
+GE POWER & WATER DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+ 
+RELDP102 
+Failure Rate Distribution Prediction Methods  
+ 
+ 
+ 
+ 
+i
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 2 =====
+Failure Rate Distribution Prediction Methods Attributes 
+Attributes 
+DP T : Failure Rate Distribution Prediction Methods 
+DP N   ITLE : RELDP102 
+O I D : 09/30/2011 
+  UMBER
+L R  01/02/2015 Revision 1 
+RIGINAL  SSUED  ATE
+H L : 2 – System / Subsystem DP 
+ATEST  EVISION
+T R : Reliability / Safety 
+IERARCHY  EVEL
+Strategic Technology Level  (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+ECHNOLOGY  OADMAP
+C T  STL E C T STL E  
+A) A II N B) T C II N 
+C) L F , T  II N 1.0 DPS II N 
+2.0 D HAPTER  ITLE C II N 3.0 R XPORT HAPTER  ITLE II N  XPORT
+4.0 I  II N 5.0 P  III N 
+TTRIBUTES ABLE OF  ONTENTS
+6.0 O II N 7.0 V , V , A R II N 
+IST OF  IGURES   ABLES COPE
+8.0 C  II N 9.0 E , L L III N 
+ESIGN  ONCEPT EQUIREMENTS
+10.0 R  II N 11.0 C II N 
+12.0 R NPUTS H  II N 13.0 R  II N  ROCEDURES
+14.0 A II N    
+UTPUTS ERIFY   ALIDATE   SSESS  ISK
+Compliance to EEDI-220 Required 
+HECKLISTS XPERIENCE   ESSONS  EARNED
+DP Leadership Team: 
+EFERENCES ONTRIBUTORS
+A CE: M -L H   
+A FM: B L  
+EVISION  ISTORY ECOMMENDATIONS
+O GM:S H   
+PPENDICES
+ 
+DP A : J K   ii
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+PPROVING  ENG ING  SIAO
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+PPROVING    ENJAMIN  AGRANGE
+RGANIZATIONAL  TEVE  ARTMAN
+  UTHOR OHN  ORSEDAL
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 3 =====
+Failure Rate Distribution Prediction Methods Attributes 
+V B  
+ALERIE  OODEN
+DP : B F  
+ COORDINATOR RADFORD  OULKES
+DP T M : Y Z
+  EAM  EMBERS AN  HAO
+RELDP004 Product Reliability Growth Models  
+RELDP010 Empirical Modeling Methods for Reliability and Risk 
+Analysis 
+RELDP101 Reliability System Modeling 
+CTLDP103  Reliability Block Diagram Modeling of Mark VIe Control 
+Systems 
+R D P : 
+SYSDP106 Methods for the Use of Reliability Data to Estimate and 
+Manage Component Lives 
+SYSDP107 Methods for Probabilistic Life Analysis 
+ELATED  ESIGN  RACTICES
+SYSDP108 Failure Modes and Effects Analysis Guidelines 
+GASDP222 System Reliability Modeling 
+ 
+ 
+iii
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 4 =====
+Failure Rate Distribution Prediction Methods Attributes 
+DP Applicability  (Owning Organization  = X, Potential User = U)  
+X  X  X 
+GE B     GE B GEB  
+U  U  U 
+  USINESS  OR   USINESS  OR USINESS  OR
+C & D
+A E   U C COE U  U 
+T O
+EPEE  U G T T  U G &IGCC T OMPONENT   U    EVELOPMENT 
+ERO  NERGY ONTROLS 
+ESTING  PERATIONS
+S T &G
+U H P G .S  U M E  U 
+E COE 
+NGINEERING AS  URBINE  ECHNOLOGY ASIFICATION    ECHNOLOGY
+J  U PPSD(PPE) U R / S  X 
+TEAM  URBINE  ENERATOR 
+P A S YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING
+NGINEERING  U R T U S  U 
+E  
+W ENBACHER T CCOE U W S  U T S ELIABILITY  U    AFETY
+O       
+LANT AND  CCESSORIES  YSTEM 
+EPAIR  ECHNOLOGY OLAR
+NGINEERING      
+     
+IND  URBINE  IND  YSTEMS HERMAL  YSTEMS
+     
+THER
+     
+     
+ 
+Tollgate Association 
+P TG 3 TG 3 TG4 TG5 TG 6 P TG 6 O
+ 
+ 
+X X X X X X X 
+P R P
+D D
+C   C P I R
+D V
+F R R D R D R   C S  
+  R   R
+R   R  
+RE        OST    THER
+ 
+iv
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+RODUCT  be used or disclosed to others, except with the written permission of GE.  ISK  RODUCT 
+ 
+ETAILED  ESIGN 
+ORRESPONDING    AND  ONCEPTUAL  RELIMINARY  NTRODUCTION AND  EQUISITION OR 
+ESIGN  ALIDATION 
+ORMAL  EVIEW  EQUIREMENTS  ESIGN  EVIEW ESIGN  EVIEW OMMERCIALIZATION  ERVICES
+Uncontrolled when printed or transmitted electronically. 
+EVIEW EVIEW
+EVIEWS EVIEWS
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 5 =====
+Failure Rate Distribution Prediction Methods Scope 
+Table of Contents 
+1. DP Scope 1-1
+ 
+1.1   DP Boundaries 1-1  
+1.2   DP Background 1-1  
+1.3   Related Design Practices and Procedures 1-1  
+2. Design Concept 2-1
+ 
+2.1   Failure Rate Distribution Methods 2-1  
+2.2   Sources of Variation & Uncertainty 2-2  
+3. Design Requirements and Criteria 3-1
+2.3   Acronyms 2-2  
+4. Design Input 4-1
+ 
+ 
+4.1   Design Information 4-1
+5. Design and Optimization Procedures 5-1
+4.2   Baseline Inputs 4-3
+ 
+5.1   Physics Based Failure Rate Distribution Predictions 5-3  
+5.2   Empirical Failure Predictions 5-5  
+6. 5.3 Design Output 6-1   Expert Opinion Failure Distribution Predictions 5-7  
+7. 5.4 Design Verification, Validation and Risk Assessment 7-1   Modifications to Existing Failure Rate Distributions 5-8  
+8.   Design Practice Checklist 8-1
+9. Experiences and Lessons Learned9-1
+ 
+ 
+ 
+9.1   HGP Creep B1 life definition is at set level vs. part level 9-1  
+9.2   Failure Rate generated from Calendar hours vs. Operation hours 9-1  
+10.References 10-1
+9.3   Average vs. P50 9-1  
+9.4   Appropriateness of Weibull and Lognormal models 9-2  
+11.Contributors 11-1
+12.Revision History12-1 10.1   GE Design Practices and Design Standards 10-1  
+10.2   Specifications, Codes, and Textbooks 10-1  
+ 
+v
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 6 =====
+Failure Rate Distribution Prediction Methods Scope 
+13.Recommendations 13-1
+14.Appendices 14-1
+14.1   Homogenous Materials Cyclic Stress Capability-to-Failure Rate Distribution 14-1  
+14.2   Lognormal Parameter Calculations 14-1  
+List of Figures 
+14.3   Shape and Scale Parameters from Life Predictions 14-2  
+ 
+Figure 5-1 - Decision Tree for Model Development 5-2  
+Figure 5-2 - Assumed Beta from True Distribution and Application of B1 or B50 Life from 5-5  
+List of Tables 
+Figure 5-3 - Shape parameters derived from material properties vs. failure data 5-7  
+Figure 9-1 - Weibull Model based on Average vs. P50 for actual average values greater than actual P50 9-1  
+Figure 9-2 - Lognormal Distribution vs. Weibull Distribution for Infancy, Random, and Wear-out Failure 
+Modes 9-2  
+ 
+List of Equations 
+Table 4-1- Common Failure Modes and Associated Failure Criteria 4-2  
+Table 4-2 - Boundary Conditions 4-3  
+Table 5-1  Shape and Scale Parameters 5-1  
+ 
+ 
+Equation 5-1 - BX life to solve for Weibull parameters 5-3  
+Equation 5-2 – BX Life to solve for Lognormal parameters 5-4  
+Equation 5-3 - BX Life to Solve for Scale Parameter with assumed Shape Parameter for Weibull 5-4  
+Equation 5-4 – Fix Effectiveness Factor 5-9  
+Equation 5-5 - Component to System Eta Conversion for Series Systems 5-10  
+Equation 5-6 - Scale Parameter Scaling for Lognormal Distribution 5-11  
+Equation 14-1- Shape Parameter of Lognormal Distribution – RRX 14-1  
+Equation 14-2- Bernard Rank Estimation 14-1  
+ 
+vi
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 7 =====
+Failure Rate Distribution Prediction Methods Scope 
+Equation 14-3- Mean of Lognormal Distribution - RRX 14-2  
+Equation 14-4- Cumulative Distribution Function of Lognormal Distribution 14-2  
+Equation 14-5 - Average and Bx life to solve for Weibull parameters 14-2  
+Equation 14-6 - Average and Bx life to solve for Lognormal parameters 14-3  
+ 
+ 
+vii
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102                                 Revision 102 Jan 2015
+===== PAGE 8 =====
+Failure Rate Distribution Prediction Methods Scope 
+1.DP Scope 
+1.1DP Boundaries 
+This design practice (DP) covers methodology for determining failure rate distributions in support of the EEDI-
+180 Design for Reliability Instructions and RELDP101 Reliability System Modeling.  Development of failure rate 
+distributions is based on either empirical or physics-based models of the system, subsystem, or component 
+failure modes.  The development of empirical models is outside of the scope of this DP (refer to RELDP010 
+Empirical Modeling Methods for Reliability and Risk Analysis). 
+1.2DP Background 
+This DP provides guidance on the development of failure rate distributions to be used for RAM prediction (see 
+RELDP101 Reliability System Modeling) and reliability risk assessment.  It is recommended that users of this DP 
+be reasonably acquainted with suitable software tools for data analysis. 
+1.3Related Design Practices and Procedures 
+The following design instructions & procedures are related to and/or referenced in this design practice: 
+ 
+EEDI-180 Design For Reliability Instructions 
+RELDP004 Product Reliability Growth Models 
+RELDP010 Empirical Life Methods for Reliability and Risk Analysis 
+RELDP101 Reliability System Modeling 
+SYSDP106 Methods for the Use of Reliability Data to Estimate and Manage Component Lives 
+SYSDP107 Methods for Probabilistic Life Analysis 
+SYSDP108 Failure Modes and Effects Analysis Guidelines 
+CTLDP103 Reliability Block Diagram Modeling of Mark VIe Control Systems  
+GASDP222 System Reliability Modeling  
+ 
+ 
+ 
+1-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 9 =====
+Failure Rate Distribution Prediction Methods Concepts 
+2.Design Concept 
+To achieve the most accurate reliability prediction possible within the constraints of cost and time, it is essential 
+to have accurate failure rate distributions for the system components and/or failure modes.A RAM analysis is 
+executed to compare the design performance versus the requirement during development, or to understand 
+reliability risk of products in the field.  Failure rate distributions may be used to predict system level RAM 
+performance, or may be used directly for trade-off purposes.   
+RAM analysis is conducted in accordance with RELDP101 Reliability System Modeling.  Identification of the 
+appropriate failure modes to be included in the failure rate distribution(s) is critical to the accuracy of the 
+system representation; guidance in identifying failure modes can be found in SYSDP108 Failure Modes and 
+Effects Analysis.   
+Development of failure rate distributions for these failure modes (or combinations of failure modes) takes the 
+best available knowledge on the product and develops a prediction of the associated failure rate distribution 
+when in service.The availability of data varies significantly, and it is important to understand methods for making 
+the most accurate failure rate distribution possible with the available data and resources.  In some cases, project 
+risk may justify investment in obtaining new test or field data for the purpose of the analysis.  In lower risk 
+projects, further investment may not be justified and the analysis may be limited by the currently available data. 
+2.1Failure Rate Distribution Methods 
+Depending on the type and quality of data available, different approaches may be taken to determine the failure 
+rate distribution:  physics based (2.1.1), empirical (2.1.2), and expert opinion (2.1.3). 
+2.1.1Physics-Based Model 
+Physics-based models can be used to predict failure rate distribution based upon the technology, materials, 
+construction, operating stress, and environmental conditions.  Physics-based models are preferred when designs 
+or conditions are new (i.e. relevant data is not available).  Physics-based models require a clear understanding of 
+design and material parameters and operating stresses.  Deterministic physics-based models may not capture all 
+sources of variation – it is ideal to check for reasonableness and understand uncertainty based on comparable 
+field experience.  A discrepancy may indicate property or stress changes over time, or interactions that are not 
+adequately represented in the model.  The project risk, maturity of the model, and confidence based on model 
+validation should be included when determining whether a physics-based model is appropriate for failure rate 
+distribution development.   
+2.1.2Empirical data 
+Empirical data is broken into two main classes of data: product failure event data and handbook data.  Product 
+failure event data is failure information garnered from similar products utilized in similar applications.  This 
+information can be processed to develop failure rate distributions.  Industry data is pre-processed data that is 
+arranged into categories and can be utilized for common components applied in similar applications. 
+Product data sources include: Events database, Power Answer Center (PAC), Operational Reliability 
+Analysis Program (ORAP), North American Electric Reliability Corporation (NERC), Trips Database 
+Handbook databases include: Offshore Reliability Data (OREDA), IEEE-500, Exida 
+Empirical data is often used when data is available for similar applications and systems, or when standard 
+components and technologies are used in common application conditions. 
+ 
+2-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 10 =====
+Failure Rate Distribution Prediction Methods Concepts 
+2.1.3Expert Opinion 
+When physics based models or empirical data are not available or are determined not to be cost effective to 
+develop, then expert opinion may be an effective means to estimate the failure rate distribution of a 
+component, or to modify an existing physics-based or empirical distribution from a baseline.  Expert opinion is a 
+means to define the failure rate distribution utilizing information from people with relevant experience.   
+2.2Sources of Variation& Uncertainty 
+There are several types of variation and uncertainty that may impact failure rate distributions.  These may 
+impact the distribution of the data, but may also introduce a bias or mean shift – it is important to be aware of 
+both types of effects.  In some cases, segmentation of the data may be practical to gain a clearer picture of the 
+factors and effects.  Understanding the sensitivity to the variation and the expected range are critical to creating 
+representative failure rate distributions.  Some sources of variation and uncertainty include: 
+Configuration Differences 
+Operation Condition Differences 
+Material Variation 
+Repair Effectiveness 
+Inspection and Maintenance Durations & Intervals 
+2.3Acronyms 
+CBM-O  Condition Based Maintenance - Outage 
+NERC  North American Electric Reliability Corporation 
+ORAP  Operational Reliability Analysis Program 
+OREDA  Offshore Reliability Data 
+PAC  Power Answer Center 
+RAM  Reliability, Availability, and Maintainability 
+S/S/C/FM System/Subsystem/Component/Failure Mode
+ 
+2-2
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 11 =====
+ Failure Rate Distribution Prediction Methods Requirements 
+3.Design Requirements and Criteria 
+Complete and accurate failure rate distributions of system components and failure modes are essential for 
+evaluating RAM and safety risks of the system.  Requirements for the failure rate distributions are generally the 
+result of the modeling and prediction needs, which are based on project risk.  The failure rate distribution data 
+sources to be used and analysis to be done should be defined as part of the activity scoping. 
+The availability and applicability of failure data, analysis methodology, and engineering judgment directly impact 
+the accuracy of the failure rate distribution and the RAM assessment. Prior to performing failure rate 
+distribution generation, it is important to understand the validity and limitations of data sources (including 
+design analysis, events, and handbook data), and to judge if the available data sources are suitable to be used 
+for the analysis.   The accuracy of the failure rate distribution is also dependent on proper definition of failure 
+and understanding of the limiting failure modes.   
+Failure rate distributions contain one or more aging parameters such as hours, starts, or revolutions.  It is 
+imperative that the aging parameter(s) be captured appropriately throughout the duration of the analysis.  Any 
+gaps in the data must be clearly identified and accounted for in the analysis; assumptions used to fill in any gaps 
+in the data must be communicated. 
+Because the accuracy needs for a distribution will often be dependent on the risk, the confidence should be 
+documented along with the analysis and communicated along with the failure rate distributions generated. 
+ 
+3-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 12 =====
+Failure Rate Distribution Prediction Methods Design Inputs 
+4.Design Input 
+Inputs into a failure rate analysis are varied and potentially extensive.  The inputs for any analysis are based on 
+the needs for that project and time and budget constraints.  Typically, reliability data sources or methodologies 
+have a finite number of parameters on which they specify failure rates; an analysis for a new 
+system/subsystem/component/failure mode (S/S/C/FM) may be limited by the data source or methodology.   
+Developing failure rate distributions requires significant understanding of Design Information (4.1) and Baseline 
+Inputs (4.2) in order to accurately represent the product.  Failure rate analysis will also require assumptions; the 
+analyst must understand these and communicate them appropriately.   
+4.1Design Information 
+4.1.1Definition of Scope and Requirements of the Failure Rate Distribution Analysis 
+The scope defines what equipment is being considered in the reliability analysis.  At a system level, this is 
+defined by the product specification.  At a subsystem or component level, this is defined by a division of scope 
+within the engineering team.  There should be a drawing or written explanation of the scope of equipment – this 
+should be considered down to component and function levels.  From this, a determination is made of the 
+relevant failure modes and the failure rates distributions that must be obtained or developed. 
+The failure rate distribution generation needs must be clearly identified so that appropriate confidence can be 
+achieved and failure rate distributions that are compatible with the modeling assumptions can be developed, if 
+applicable.  In addition to the failure definition(s), this will include operating states under evaluation, and the 
+aging parameters (physics-based may be appropriate for risk analysis, or the model aging parameters if intended 
+for use in a system RAM model to ensure compatibility). 
+4.1.2Definition of Failure 
+The definition of failure is the criteria by which the part is determined to have failed for the purposes of the 
+analysis.  An understanding of the limiting failure modes is the starting point for selecting the appropriate failure 
+definition.  Depending on the goal of the model for which the distribution is being developed, the failure 
+definition might be selected from anywhere along the failure mode progression.  For example, a crack of a 
+certain length or larger, a subsystem or system level symptom (e.g. function loss, vibration, or noise), or a 
+liberation/forced outage. 
+Any data to be used in generating a failure rate distribution must be consistent in failure definition to the 
+current analysis.  In some cases, sufficient information on failure mode propagation may be available to adjust 
+the data or distribution based on the different failure criteria. 
+Examples of common failure modes and their associated criteria are given in Table 4-1.   
+ 
+ 
+Failure Mode  Failure Criteria 
+Low Cycle Fatigue  Crack propagation beyond limit allowable for another tour of service. 
+Low Cycle Fatigue  Crack propagation beyond a repair limit or economic constraints. 
+Low Cycle Fatigue  Crack propagation beyond a field service limit; near-term repair 
+ 
+4-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 13 =====
+Failure Rate Distribution Prediction Methods Design Inputs 
+Low Cycle Fatigue  Crack propagation beyond critical length 
+Oxidation/ Corrosion  Oxidation / corrosion beyond limit allowable for another tour of service. 
+Oxidation/ Corrosion  Oxidation / corrosion beyond repairable limit or economic constraints. 
+Oxidation/ Corrosion Oxidation / corrosion beyond field service limit ; near - term repair  
+Oxidation/ Corrosion Hot gas leaking beyond limit to meet emissions 
+Oxidation/ Corrosion  Oxidation significant enough to liberate material 
+Creep  Creep cracking beyond limit allowable for another tour of service. 
+Creep  Creep cracking beyond repairable limit or economic constraints. 
+Creep  Creep cracking beyond field service limit / clearance less than field service limit; near-term repair. 
+Creep  Creep rupture or interference 
+Table4-1- Common Failure Modes and Associated Failure Criteria 
+ 
+4.1.3Operational Profile and Conditions 
+Operation profile defines how an equipment item is utilized in field service.  In order to adequately define the 
+operational profile, the stress factors driving the limiting failure modes must be well understood.  These stress 
+factors allow the analyst to understand the critical operating parameters that must be known or assumed in 
+order to predict the failure rate behavior.  Aging parameters selected for developing a distribution should relate 
+to the stress conditions that drive the limiting failure modes.  For example, valves typically age with actuations, 
+and vessels with pressure cycles.  Parameters to consider include: 
+Operating Hours  
+Cycles 
+Duty cycle  
+Other operating conditions such as temperature, voltage, humidity, mechanical shock and loads, and pressure 
+(see Table 4-2 for a more complete listing) must also be documented and utilized where relevant to the aging of 
+the component or failure mode.  The analyst will need to compare the boundary conditions represented in 
+baseline data (see Section 4.2) with the application conditions as part of the analysis. 
+Voltage Current Mechanical Shock 
+TemperatureSolar Heating Pressure 
+Temperature Cycling Vibration (Sine/Random) Humidity 
+Rain Fungus Salt Atmosphere 
+Corrosive Atmosphere Sand & Dust Altitude 
+Electromagnetic Interference (EMI) Electrostatic Discharge (ESD) Mechanical Loading (compression, 
+tension, centrifugal) 
+ 
+4-2
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 14 =====
+Failure Rate Distribution Prediction Methods Design Inputs 
+Table 4-2 - Boundary Conditions 
+4.1.4Specific Inputs for Data Sources and Methodologies 
+Some failure rate distribution development approaches require detailed design knowledge as specific inputs to 
+the analysis.  These may include: 
+Finite element analysis on critical locations 
+Detailed design parameters for use in failure rate modifications based on major reliability prediction 
+standards (MIL-STD-217, MIL-HDBK-217F, Telcordia/Bellcore and NSWC - included in software tools such 
+as ReliaSoft Lambda Predict suite) 
+4.2Baseline Inputs 
+Baseline equipment is selected that is similar in technology, application and environment to the equipment of 
+interest; this is the reliability baseline and provides the starting point for analysis.  If sufficient data isn’t 
+available for the most similar designs, other similar options with good data availability should be considered.  
+Changes from past designs must be clearly identified.   
+Once the most similar systems and applications are identified as baselines, the differences between the new 
+system and application and the baseline must be defined.  Engineering analysis and comparisons, as well as 
+product requirement documents may be used to identify these differences.  In addition to design or 
+configuration changes, differences in application & operation conditions must be identified (see examples in 
+Table 4-2). These deltas drive adjustments made or expected from the baseline during the analysis and 
+verification. 
+Development of empirical models based on event data is addressed in RELDP010. 
+4.2.1Handbook Data 
+Mechanical components 
+Several data sources exist for various types of mechanical and electromechanical components.  It is often not 
+known what stress conditions the data represents, so caution must be used when utilizing handbook numbers 
+for RAM analysis.  However, these handbooks offer reasonable guidelines for standard applications if other data 
+is not available.  The primary sources are: 
+OREDA 
+IEEE-500 
+Exida 
+Electronic components 
+Failure rate distribution prediction handbooks such as NSWC-98 and MIL-HDBK-217 contain reliability data for 
+electrical components. Additional information on semiconductor reliability is available from JEDEC (Joint 
+ 
+4-3
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 15 =====
+Failure Rate Distribution Prediction Methods Design Inputs 
+Electron Devices Engineering Council) documentation (http://www.jedec.org ).  JEP122E and JP001-01 are good 
+resources for understanding introductory semiconductor reliability.  
+4.2.2Baseline Empirical Models from Event Data 
+Existing empirical models on fielded baseline product may be modified to develop a distribution to be used on 
+the new product, or to provide a check on new distributions.  Event data may be used to develop failure rate 
+distributions based on a particular population per RELDP010.  The datamay be internal or industry data such as 
+PAC, ORAP, Forced Outage or Maintenance Reports, or Trips.   
+ 
+4-4
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 16 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+5.Design and Optimization Procedures 
+During the design phase, product reliability is predicted based upon the components, materials, construction & 
+application.  Failure rate distribution prediction utilizes a mathematical function to describe the statistical nature 
+of failure behavior.   
+The method selected to generate a distribution should be based on existing empirical or physic-based models, 
+quality of empirical data, and project needs.  The confidence in available models based on validation and extent 
+of design or application changes must be understood, and compared against the level of certainty required for 
+the prediction and the investment needed to improve confidence, if necessary.  Some or all of these methods 
+may be utilized within an analysis: 
+Physics based models (5.1) 
+Empirical models (5.2) 
+Expert Opinion (5.3) 
+Modifications to existing distributions (5.4) 
+ 
+Figure 5-1provides a decision tree guiding the engineer through development of a model.More information on 
+location parameters is available in RELDP-010.  Table 5-1 lists the shape and scale parameters that are used in 
+this document. 
+     
+     
+Exponential WeibullLognormal
+       
+Shape 1/
+Table 5-1  Shape and Scale Parameters  Scale N/A
+ 
+5-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 17 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+Failure
+Mode
+1
+Is a relevant 
+Is Lifing Analysis  Use Expert Opinion to develop a 
+N baseline empirical N
+Available? model.*
+model available?
+Y
+2
+Y Use the baseline empirical model and compare (and potentially 
+scale)by expert opinon*
+Is a relevant 
+3
+baseline empirical 
+N Use Bx life to develop the model.
+failure mode 
+available?
+Y
+4
+Is the Baseline 
+Lifing analysis  Use Bx life to develop a model.
+Empirical Model 
+from Baseline  N N Compare to baseline empirical model 
+sufficient
+Design available? with baseline.**
+quality***?
+Y
+5
+Use Bx life for age of intrest to develop a model for scale parameter 
+Y
+alone and assume shape parameter from empirical baseline.
+Compare to baseline empirical model.
+6
+Is the Baseline  Develop a shape parameter from Bx life, build a baseline empirical 
+Empirical Model  model using this shape parameter, and scale the baseline empirical 
+N
+sufficient model.Compare to the results in (3)and use engineering 
+quality***? judgment in the selection between the two models.**
+Y
+7
+Use lifing analysis to scale the baseline empirical model.Compare to baseline empirical model.
+*If no lifing analysis is available (as can be expected early in the design process),the engineer 
+should select a baseline empirical model or rely on Expert Opinion or some combination of the two.
+Assumptions behind the analysis should be stated.If such risks are not acceptable,a preliminary 
+lifing analysis should be completed.
+ 
+**If the baseline empirical models have no failures,it is important to consider that the baseline 
+empirical model establishes that the baseline reliability is better than or equal to the model with no 
+Figure 5-1- Decision Tree for Model Development 
+failures.
+***Indicators that the empirical model lacks sufficient quality would be failure points clustered 
+  around the same point,excessive curvature of the failure points,and failure points less than 3.
+5-2
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 18 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+ 
+5.1Physics Based Failure Rate Distribution Predictions 
+Physics based failure rate distribution models are generally defined by use of engineering analyses that relate 
+the stress factors causing failure to time-to-fail and/or cycles-to-fail.  These models represent the 
+stress/strength relationships between the hardware and the stress factors in the operating environment over 
+time. These analyses may include analytical models, numerical models, transfer functions, meta-models, and 
+others. Factors of failure depend on technology, materials, construction, operating stresses, and environmental 
+conditions. For example, in order to predict  the failure rate distribution of wind-turbine rotor blades, a 
+prediction model including wind speed, a flap-wise bending stress, environmental conditions (e.g., humidity, 
+temperature) can be constructed.  This can then be used to construct probabilistic models according to the 
+relevant design practices.  A probabilistic approach allows for the creation of a failure rate distribution, rather 
+than a constant failure rate.   
+An accurate physics-based model requires a thorough understanding of the factors contributing to the limiting 
+failure modes.  Constructing probabilistic failure or life models require a batch of experiments or simulations 
+(e.g. ANSYS) at different operating conditions over the usage range to adequately define the relationships.    
+Additional information can be found in SYSDP107 Methods for Probabilistic Life Analysis
+ 
+5.1.1Shape and Scale Parameters from Life Predictions 
+At least two levels of probability of failure(such as two distinct BX-life values) defined at specific conditions and 
+failure criteria can be used to generate a model from an engineering analysis.  For example, for a 2P Weibull, the 
+two predictions can then be solved for the parameters of a model, which can then be used within the larger 
+system model in accordance with RELDP101 to understand the potential range of reliability risks.    .
+The failure criteria for the prediction must be consistent with the definition of failure.  Examples of common 
+failure modes and their associated criteria are given in Section 4.1.2.     
+Sources of variation need to be incorporated to the physics-based analysis.  Common sources of variation are 
+material properties, boundary conditions, mission profile, and part location.  The distribution is typically 
+described by two BX-Lives.  A BX Life is the point in time at which a certain percentage (‘X’) of product will have 
+failed; for example, a B5 life of 10 years indicates that 5% of the product will have failed at 10 years.  From the 
+Weibull
+two data points a Weibull or Lognormal model can be created by solving for 2 equations and 2 unknowns using 
+the following equations for BX life.   Weibull++ is capable of solving for these functions given two BX lives.  
+( ) =1
+ 
+             
+           
+Equation 5-1- BX life to solve for Weibull parameters 
+ 
+5-3
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 19 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+ 
+Lognormal  
+ln ( )
+( ) = = ( )  
+               
+               
+               
+Equation 5-2 – BX Life to solve for Lognormal parameters 
+  
+ 
+In the case that all sources of variation are not fully understood, it may behelpful to assume a shape  5.1.2Scale Parameter and Assumed Shape Parameter 
+parameter from an adequate baseline to capture variation that has been observed in the field, but still 
+apply the BXlife for the new component.  Section 5.4 addresses considerations for baseline shape 
+parameter assumptions.  With BXand baseline shape parameter assumed it is possible to generate a 
+new scale parameter by Equation 5-3.  Weibull++ will solve for both Weibull and Lognormal functions 
+for this case as well. 
+=  
+( ln ( 1 ) )
+           ( )     is   the   time   associatedwiththeB  
+         
+                 
+Figure 5-2 illustrates the failure rate prediction uncertainty when the estimated beta from physic-
+based analysis is different to the true distribution. In this example, a beta of 3 was estimated with B1 
+Equation 5-3 - BX Life to Solve for Scale Parameter with assumed Shape Parameter for Weibull 
+and B50 provided from the physic-based analysis while the true distribution may be best modeled with 
+beta of 2.  
+1
+ 
+5-4
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 20 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+Probability - Weibull
+Wbl\Assumed Beta - B1
+Weibull-2P
+MLE SRM MED FM
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+F=0/S=0
+Probability Line
+Wbl\Assumed Beta -> B50
+99.000
+Weibull-2P
+MLE SRM MED FM
+F=0/S=0
+  Probability Line
+90.000
+Figure 5-2 - Assumed Beta from True Distribution and Application of B1 or B50 Life from  Wbl\Physics Based Model
+Weibull-2P
+Physics Based Model  MLE SRM MED FM
+F=0/S=0
+5.2Empirical Failure Predictions  Probability Line
+Empirical data can be utilized to determine failure rate distributions to be used for prediction based on industry 
+or internal experience with the same or similar products or components.  Understanding the data available and 
+50.000
+how it compares to the modeling needs is critical.  In particular, in order for the distribution to be directly 
+applicable to the new prediction, the failure definition must be consistent.  Failure definitions may represent a 
+Time, (t)
+range of component or system damage; a crack failure mode may have failure defined as crack initiation, 
+propagation to a specified length (a service or repair limit), or material liberation.     
+Depending on the data available, the analyst may be able to determine a failure rate distribution for the 
+S/S/C/FM; however, in many cases where insufficient data is available on part age at failure, the value calculated 
+will assume a constant failure rate.  The failure rate, in this case, will represent the number of failures over the 
+reporting period in either operating or calendar hours. Handbook data may be used for failure rates of standard 
+components.  NSWC-98 provides information for mechanical & electromechanical components, and MIL-HDBK-
+217 and Telcordia/Bellcore provide failure information for electronic components.  When selecting handbook 
+values, the technology, sample size, and application conditions should be considered.  In some cases, the failure 
+10.000
+rate values may be modified based on changes to the S/S/C/FM or application.  Modifications are discussed in 
+5.4. 
+Multiple sources may be available for a particular component or system.  When selecting the appropriate 
+source, it is important to consider the following: 
+5.000
+Sample size and operation hours represented 
+Data application conditions (compared to intended usage conditions for this application) 
+Comparison to similar field data experience 
+Sensitivity analysis over the range of failure rates (for limiting or critical components) 
+ 
+5-5
+©  2011 GENERAL 
+1.000
+ELECTRIC COMPANY  1000.000 10000.000 100000.000
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+  Wbl\Assumed Beta - B1: 
+Wbl\Assumed Beta -> B50: 
+Uncontrolled when printed or transmitted electronically. 
+Wbl\Physics Based Model: 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 21 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+RELDP010 provides detailed guidance for Empirical Modeling Methods for Reliability and Risk Analysis. 
+5.2.1Using Material Property Data 
+It is possible to develop a scale parameter from material property data alone, but the analyst needs to be fully 
+aware of the assumptions being made.  Some of the assumptions that the analyst should consider before 
+applying this method are: 
+Selection of the appropriate material property curve is critical; a material engineer should be consulted. 
+Applicability of the curve does not imply that all variation is represented; in particular, the effects of 
+geometry are not represented by material property data.  
+The use of material property curves to develop a shape parameter assumes that the failure criteria of 
+the curve will be consistent with how the part fails.  In the instance of creep, the variation of material 
+properties may vary greatly from 1% (where most material property curves end and usually 
+characterized by dislocation and grain boundary movement) to creep rupture (where defects are 
+noticeable and usually characterized by void formation and growth).   
+Material property curves are usually characterized by lognormal distributions. 
+To develop a shape parameter from material property curves, the average and sigma values for the property at 
+the closest possible operational condition are used, and the equations in 5.1.1 for lognormal or Weibull 
+distributions are applied.  An example is provided for the 6B S1B (GTD-111) where field experience on creep 
+failures is available.    Using either -3 sigma ornominal values,select points from the material property curve to 
+calculate the parameters for the distribution using the equations referenced above.  The  -3 sigma and nominal 
+values can be used to understand sensitivity of the overall model.  The graphical solution is provided below 
+inFigure 5-3; notice the similarity of the slopes of the material property and failure data lines.  This 
+demonstrates that using material property curves to develop shape parameters may provide a valid approach in 
+some cases. 
+ 
+5-6
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 22 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+6B S1B EQ GTD 11 11-Hole Design vs. Material Property Curve
+99.000
+Probability-Lognormal
+Note the similar 
+CB@90% 2-Sided [T]
+slope.
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+S1B\EQ GTD111 11-hole
+Lognormal-2P
+MLE SRM MED FM
+F=14/S=8
+Data Points
+Susp Points
+50.000
+Probability Line
+Top CB-I
+S1B\Material Property Curve
+Bottom CB-I
+Lognormal-2P
+MLE SRM MED FM
+F=0/S=0
+10.000
+5.000
+Figure 5-3 - Shape parameters derived from material properties vs. failure data 
+Probability Line
+ 
+1.000
+4000 10000 100000
+5.3Expert Opinion Failure Distribution Predictions  Accm. Fired Hours
+S1B\EQ GTD111 11-hole: 
+When physics based models or empirical data are not available, expert opinion can be an alternative means to 
+S1B\Material Property Curve for GTD 111: 
+estimate the failure distribution.  
+Experts may include engineering or services personnel, customer project managers (CPMs), CSA fleet managers, 
+M&D center personnel, or other individuals with extensive product experience. Literature-reported data and 
+methodologies may be carefully reviewed and adopted, which requires the review and approval of the cognizant 
+Chief Consulting Engineer or other appropriate technical expert. 
+The recommended inputs and questions to determine the failure rate are suggested below. 
+Determine failure rate distribution - Is the failure rate expected to be constant? 
+o For constant failure rate: 
+For a specified population with a given duty cycle, how many failures would you expect 
+by time X (e.g. Operating hours)? 
+The failure rate is calculated by dividing the number of failures by the operating hours 
+(  
+o For non-constant failure rate:  
+For a specified population with a given duty cycle, how many failures would you expect 
+by time X (e.g. operating hours)?  By time Y?  Times should be selected from across the 
+expected range of the operating life.  These estimates will be used as BX life values. 
+ 
+5-7
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 23 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+Is the failure mode typically lognormal or Weibull in nature? 
+Weibull and Lognormal parameters can be calculated based on the methods 
+described in Section 5.1.1. 
+Alternatively or as a check, for Weibull, a selected beta may be used with a 
+single BX life estimate.  If failures are expected to be infant mortality, the beta 
+selected will be less than 1.  If failures are wear-out, a beta greater than 1 is 
+appropriate.  Approximate betas for common failure modes can be found in 
+RELDP010. 
+Confirm the results with the expert(s). 
+Note:  Failure rate distributions should align with FMEA occurrence ratings.  Disparities should be resolved. 
+In addition to initial estimation of a failure distribution, expert opinion can also be used to modify an existing 
+failure distribution based on expected impacts of various changes in the design, manufacture, or application 
+compared to the baseline. 
+ 
+5.4Modifications to Existing Failure Rate Distributions 
+If empirical models are already established for a similar fielded system, it may be used as a baseline from which 
+adjustments can be made to represent the new failure rate distribution.  Adjustments may need to be made for 
+a variety of reasons including differences in failure definition or application stresses compared to the conditions 
+of the existing empirical data set.  Adjusting baseline empirical models implies that the other parameters in the 
+model will be held constant.  If the new design is significantly different from the baseline, this assumption may 
+not be true, and full physics-based analysis should be considered.  If physics-based or empirical data is not 
+available, the team may elect to continue to scale a baseline with awareness of the differences in assumptions 
+and associated confidence in the analysis.  
+When determining whether or not an empirical model from a fielded system is appropriate to use for a new 
+system the following are some of the questions to be considered: 
+How different is the design from the previous design? 
+Does the new design fulfill the same function as the fielded design? 
+Is the life limiting location/feature the same? 
+Is the anticipated duty cycle the same? 
+Are the boundary conditions vastly different?  Particularly consider boundary conditions that may not be 
+captured in the vital X of the empirical model (for example, if a model is based off of hours of service, 
+but the product will experience much more stress when put through a thermal cycle). 
+Is the material different for the new design? 
+In order to accurately predict reliability, failure rate distributions based on field data should be adjusted to 
+reflect the proper aging parameter prior to use.  The modeler needs to ensure proper adjustments are made to 
+the failure rate distribution to achieve consistency with the model aging parameter and the duty cycle of the 
+ 
+5-8
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 24 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+intended study.  Other adjustments may be needed based on differences between the baseline and new 
+products: 
+5.4.1Fix Effectiveness and Failure Mode Elimination 
+Design changes from previous products that are expected to impact the failure rate distribution for a failure 
+mode may utilize adjustments to the baseline to account for the expected impact of the change on the 
+probability of failure over time.  In some cases, a failure mode may be no longer applicable at all (typically a 
+significant design change); in this case, the failure mode can be directly removed if the original model was based 
+on the single failure mode, or if the percentage of failures represented in a component model is well 
+understood.  For Weibull distributions with multiple failure modes, the Weibull parameters can simply be 
+recalculated after removal of the failure events associated with the failure mode that has been removed. 
+More commonly, design changes reduce the likelihood or move the timing of a failure through smaller design 
+adjustments (e.g. dimension or material changes).  In this case, a ‘fix effectiveness factor’ may be used to adjust 
+for the impact of these design changes on a constant failure rate baseline.   
+       
+    =1  
+       
+ * 
+Equation 5-4 – Fix Effectiveness Factor 
+ 
+5.4.2Changes in Redundancy with Constant Failure Rate 
+If the baseline component empirical model is known then RELDP-010 can be directly employed to account for 
+changes in redundancy.  Most data systems in place today, however, do not capture the failure of individual 
+components within a redundant system.  Rather, they capture the frequency of failure of the redundant system 
+as a whole.  Underlying component failure rates for redundant systems can be found by applying Figure 5-1.  
+Effective Failure Rate Equations for Constant Failure Rate cases can be found in the Reliability Toolkit: 
+Commercial Practices Edition (RAC). 
+ 
+baseline
+ 
+5.4.3Weibull Distribution with Part Count Adjustments 
+new
+Multiple components can be assumed to have a series reliability relationship when failure of any of the 
+components will cause a system failure.  Although component failure mode models can be applied to a system 
+model, it is often desirable to simplify to a system level failure mode model in order to reduce the complexity of 
+a system model or to produce a more meaningful representation of the component model.  An example of this 
+is the Stage 1 Buckets on a Gas Turbine with 92 parts in the system.  Any failure of a bucket brings the system 
+down.  A basic understanding of series reliability is helpful in understanding this approach to part count 
+adjustments and RELDP-101 should be consulted. 
+ 
+5-9
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 25 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+Eta scaling for part count adjustment assumes that the failure mode is in series reliability based on the number 
+of opportunities for the failure mode in the system, and all of the parts are characterized by the same failure 
+rate distribution.  Equation 5-5is used to adjust from component eta to system eta and vice versa allowing for 
+part count adjustments.   
+( ) = ( )                 ( ) =  
+ 
+                                                                                                
+ 
+                                     
+  (   )            
+= ( )
+   
+Equation 5-5 - Component to System Eta Conversion for Series Systems 
+Part count adjustments may be all that is required for many systems.  For systems such as piping where life 
+limiting locationsare generally at the connections, the number of connections in the baseline system compared  1
+to the new design will be considered.  For many situations, however, additional analysis is required to account 
+for other factors that will affect the failure mode. 
+ 
+5.4.4Weibull Distribution Eta Scaling based on Physics-Based Analysis 
+Eta scaling adjusts a baseline eta according to a ratio of physics based analyses or properties comparing the 
+baseline to the new design in order to create a more reasonable prediction of the new probability of failure.  The 
+purpose of scaling eta is to better predict the point at which 63.2% of the new design will have failed.  The basis 
+for the ratio must be clearly established and must include all of the relevant vital X’s which are impacting the 
+failure mode of interest.  For example, if a failure mode will be influenced by contact stress it is more 
+appropriate to compare the ratios of design stress to ultimate tensile strength of the material vs. a simple ratio 
+of stresses when the materials are different.  Since a well-established empirical model will capture the variation 
+in the model, B50 life should be applied.  In general, however, the governing design practice for the hardware in 
+question will describe the vital X’s to be considered for the ratio development.   Once the ratio is developed that 
+compares the baseline to the new, the ratio (or adjustment factor,  ) is multiplied by the eta parameter of the 
+baseline to get the scaled eta parameter for the new system.   
+ 
+5.4.5Lognormal Model Adjustments 
+For adjusting a lognormal model, the adjustment factor, X, is developed in the same manner as in 5.4.4.  If the 
+underlying distribution happens to be Lognormal in nature, scale parameter scaling requires a different 
+approach.  If the standard deviation (shape) parameter is assumed to be held constant, then the mean of the 
+baseline distribution can be shifted by the following equation. 
+ 
+5-10
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 26 =====
+Failure Rate Distribution Prediction Methods Design and Optimization Procedures 
+=ln    
+2 2
++
+2
+2
+=     
+Equation 5-6 - Scale Parameter Scaling for Lognormal Distribution 
+ 
+5.4.6Physics of Failure Correction Factors 
+For some components and systems, stress-factor-based models can be constructed by utilizing available data in 
+the standard or handbook such as NSWC-98, MIL-HDBK-217, or Telcordia/Bellcore.  Industry methods have been 
+developed to analyze commodity/common equipment such as valves, sensors and I/O cards.   These methods 
+utilize a base failure rate from empirical data and then adjust that failure rate based on key application 
+parameters such as temperature, pressure or size.   
+NSWC, Handbook of Reliability Prediction Procedure for Mechanical Equipment, issued by Naval Surface 
+Warfare Center Carderock Division, provides reliability prediction models for mechanical components such as 
+seals, springs, pumps, and valves. MIL-HDBK-217, Reliability Prediction of Electronic Equipment, issued by the 
+U.S. Department of Defense, provides both part-stress and parts-count calculation methods for electronic 
+components in commercial and military applications. Telcordia/Bellcore, Reliability Prediction Procedure for 
+Electronic Equipment provides reliability prediction models for electronic components in commercial 
+applications. Note that NSWC, MIL-HDBK-217 and Telcordia/Bellcore assume a constant (exponential) failure 
+rate over the useful life of the component. 
+The Lambda Predict suite from ReliaSoft contains major reliability prediction standards (MIL-STD-217, MIL-
+HDBK-217F, Telcordia/Bellcore and NSWC) and provides for specific inputs that are required to adjust the failure 
+rate distributions.  Inputs are specified by the ‘modification factors’ which are stress factors that account for 
+adjustments from the baseline stress conditions. 
+For each of the factors, design information is required to determine the proper coefficient. Note that ‘base 
+failure rates’ in NSWC, MIL-217, and Telcore/Bellcore are empirical, but the factors are based on physics of 
+failure.  Examples and further instructions can be found within the ReliaSoft Lambda Predict software and user 
+guide.  The output of this analysis provides an exponential failure rate.  For mechanical or electromechanical 
+analyses, the output should be confirmed with expert opinion or empirical data.
+ 
+5-11
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 27 =====
+Failure Rate Distribution Prediction Methods Design Output 
+6.Design Output 
+The failure rate distributions for system components and failure modes that are generated may be inputs to a 
+product specification, system level RAM assessment, or design trade-off study.  If a relevant baseline empirical 
+distribution is available, it should be compared to the developed distribution. If the new distribution is more 
+complex than an exponential model, a comparison of the new design with the baseline should be provided as 
+part of the output if appropriate.   Additional outputs may be required depending on how the model will be 
+used.  These outputs may include hazard rates, system models, or risk contours, and others.   
+The sources and data used in the evaluation, any adjustments made due to design/application changes or 
+product reliability growth, and confidence bounds should be documented and stored with the RAM analysis.  
+Depending on project reliability risk, these may also be reviewed in a Technical Review. 
+If available, the following should be provided: 
+Definition of Failure 
+Definition of predictor variable (vital x) used for creating the model, including the starting point for 
+accumulation of exposure (since new make, since repair, etc.) 
+What type of model was used (Exponential, Lognormal, Weibull, GLL, or PHM) 
+Model Parameters used or developed, and source 
+Method used to develop the parameters (2 BX Lives, 1 BX life and assumed shape parameter, etc.) 
+A graphical representation of the model showing the risk prediction at the component level and the 
+subsystem level (if different). 
+If the model is an update to an existing model incorporating new analysis, a summary comparison of the 
+previous an updated model. 
+If needed, a prediction of the risk at one or more given exposures (such as inspection or repair intervals 
+or replacement life) possibly at the subsystem level rather than the component level. 
+ 
+For physics-based failure rate distributions , the source of the shape parameter and parameter calculations 
+should be provided. 
+For failure rates based on texts , the source, data population information, MTBF, and confidence bounds (if 
+available) should be provided. 
+If Material Property Data is used , the source of the data, use of -3sigma or nominal values (or both/other), 
+alignment of the property with the failure mode, and comparison of the curve to any relevant field data should 
+be provided. 
+If expert opinion is used  to develop the failure rate distribution, any references used, the BX assumptions, 
+calculations, and a comparison to any similar equipment data should be provided. 
+ 
+6-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 28 =====
+Failure Rate Distribution Prediction Methods Validation 
+7.Design Verification, Validation and Risk Assessment 
+Integrity and confidence of the inputs, appropriate processing, and the interpretation of the results all have risk 
+associated. The uncertainty in the data and assumptions increases risk and must be understood and 
+communicated by the analyst to reviewers and users of the distribution. 
+The extent of verification and validation of the failure rate distributions is based on the accuracy required by the 
+model due to project risk.  However, a review of data sources, population, and any modifications or translations 
+in the development of the rate/distribution should be conducted by a knowledgeable team or individual in 
+reliability engineering before the scheduled technical review to verify proper process. 
+For verification purposes, the model developed should be compared to the baseline model to ensure that 
+differences are reasonable based on design and application changes and other adjustments.  Verification can be 
+achieved through comparison of failure rate distributions to baseline fleet statistics or testing. Expert opinion 
+(see Section 5.3) may also be used to verify results are reasonable.   
+Validation compares the failure rate distribution to the empirical model once the field data is available.    
+The quantity and quality of data used for validation and verification should be clearly documented and 
+communicated. 
+ 
+7-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 29 =====
+Failure Rate Distribution Prediction Methods Checklists 
+8.Design Practice Checklist
+Applicability 
+Comply? 
+Question  C = CDR 
+DP Paragraph  Explain (if no 
+P = PDR 
+No.    Reference    Yes No NA  or NA) 
+D = DDR  Put an X in the 
+V = DVR  appropriate box
+1 Are the mission profile and 
+All questions must be written so that the  If other, list 
+operating conditions to be 
+4.1 C, P, D, V 
+correct answer is Yes. review type
+represented by the distribution 
+understood?          
+2 Are drivers of limiting failure 
+modes understood and  4.1 C, P, D, V 
+correlated to aging parameters?       
+3 Are aging parameters used for 
+the distribution aligned (or 
+correlated) to the failure mode 
+4.1 C, P, D, V 
+driver(s) and the system model in 
+which the distributions are to be 
+used, if applicable?          
+4 Has a representative baseline 
+system, model, and/or data set  4.2 C, P, D 
+been selected, if available?          
+5 Is the analysis based on design 
+analysis or empirical data (not 
+relying solely on expert opinion) 
+7 D, V 
+by DDR? 
+ 
+         
+ 
+ 
+ 
+ 
+8-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 30 =====
+Failure Rate Distribution Prediction Methods Experience 
+9.Experiencesand Lessons Learned 
+9.1HGP Creep B1 life definition is at set level vs. part level 
+The analyst must be aware of whether a life definition or prediction (e.g. Bx life) is being quoted for a part or set 
+level so that it can be properly accounted in the analysis.Some Gas Turbine Creep Analysis tools provide set level 
+risk vs. part level risk associated with a B life.  Incorrectly applying part level where set level is intended or vice 
+versa, the analysis will off by several orders of magnitude (reference Equation 5-5 - Component to System Eta 
+Conversion for Series Systems). 
+9.2Failure Rate generated from Calendar hours vs. Operation hours 
+Aging parameters must be consistent through an analysis – data collection which only contains calendar hours 
+must be adjusted if it is to be used for a distribution in a model based on operating hours.  See RELDP101 for 
+more information. 
+9.3Average vs. P50 
+ 
+Assuming that P50 is equal to average when it is not will produce a different solution than the actual.  The 
+differences become amplified as beta becomes smaller  as shown in Figure 9-1.
+Average vs. P50
+Average with Beta>1
+Average with Beta <1
+P50 with Beta>1
+P50 with Beta <1
+Figure 9-1 - Weibull Model based on Average vs. P50 for actual average values greater than actual P50 
+ 
+ 
+9-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Time, (t)
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+99.000
+90.000
+RELDP102               Revision 102 Jan 2015
+50.000
+10.000
+5.000
+1.000
+10.000 100.000 1000.000 10000.000
+Beta Greater than 1\Average: 
+Beta Greater than 1\P50: 
+Beta Less than 1\Average: 
+Beta Less than 1\P50: 
+===== PAGE 31 =====
+Failure Rate Distribution Prediction Methods Experience 
+9.4Appropriateness of Weibull and Lognormal models 
+In infant mortality failure modes, the PDF of a lognormal distribution starts with 0% probability at time 0.  In a 
+Weibull distribution, the slope of the CDF curve decreases as the time increases, while in lognormal the slope of 
+the curve increases at the beginning and decreases later. That can be easily translated to instantaneous failure 
+rate: 
+In a Weibull distribution (for infant mortality), failure rate will decrease with the age of the system 
+In a Lognormal distribution, failure rate increases at the beginning of life, achieves its maximum and 
+then decreases similar to a Weibull distribution. 
+Therefore when failures are expected to be caused by human errors (during manufacturing or assembly), the 
+Weibull may be better suited to describe those events, as the chance of having an error during startup may be 
+significant. 
+The lognormal distribution may better describe the failure modes connected to mechanical parts, as it allows 
+some time for failure to occur. 
+The one difference in all other failure modes is the fact that the lognormal distribution tends to be more skewed 
+to the right compared to the Weibull distribution based on the same sample. Therefore, a lognormal distribution 
+predicts a higher risk sooner than the Weibull. 
+ 
+ 
+Figure 9-2 - Lognormal Distribution vs. Weibull Distribution for Infancy, Random, and Wear-out Failure Modes 
+ 
+9-2
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Random Failure Rate vs. Time Wearout Failure Rate vs. Time
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+Random Failure Rate vs. Time
+Lognormal v Weibull\Rando... Lognormal v Weibull\Wearo...
+Lognormal-2P Weibull-2P
+MLE SRM MED FM MLE SRM MED FM
+F=100/S=0 F=0/S=0
+Failure Rate Line Failure Rate Line
+Lognormal v Weibull\Rando... Lognormal v Weibull\Wearo...
+Weibull-2P Lognormal-2P
+MLE SRM MED FM MLE SRM MED FM
+F=0/S=0 F=100/S=0
+Failure Rate Line Failure Rate Line
+Time, (t) Time, (t)
+Lognormal v Weibull\Rando...
+Lognormal-2P
+MLE SRM MED FM
+F=100/S=0
+Failure Rate Line
+Lognormal v Weibull\Rando...
+Weibull-2P
+MLE SRM MED FM
+F=0/S=0
+Failure Rate Line
+Time, (t)
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+2.000E-4 7.000E-4
+1.600E-4 5.600E-4
+1.200E-4 4.200E-4
+8.000E-5 2.800E-4
+4.000E-5 1.400E-4
+0.000 0.000
+0.000 2000.000 4000.000 6000.000 8000.000 10000.000 0.000 8000.000 16000.000 24000.000 32000.000 40000.000
+Lognormal v Weibull\Random Lognormal:  Lognormal v Weibull\Wearout Weibull: 
+Lognormal v Weibull\Random Weibull / Exponential:  Lognormal v Weibull\Wearout Lognormal: 
+ReliaSoft Weibull++ 7 - www.ReliaSoft.com
+2.000E-4
+1.600E-4
+1.200E-4
+8.000E-5
+4.000E-5
+0.000
+0.000 2000.000 4000.000 6000.000 8000.000 10000.000
+Lognormal v Weibull\Random Lognormal: 
+Lognormal v Weibull\Random Weibull / Exponential: 
+===== PAGE 32 =====
+Failure Rate Distribution Prediction Methods References 
+10.References
+10.1GE Design Practices and Design Standards 
+EEDI-120, Technical Review Instructions 
+EEDI-180, Design for Reliability Instructions 
+RELDP004, Product Reliability Growth Models 
+RELDP010, Empirical Life Methods for Reliability and Risk Analysis 
+RELDP101, Reliability System Modeling 
+CTLDP103, Reliability Block Diagram Modeling of Mark VIe Control Systems 
+SYSDP106, Methods for the Use of Reliability Data to Estimate and Manage Component Lives 
+SYSDP107, Methods for Probabilistic Life Analysis 
+SYSDP108, Failure Modes and Effects Analysis Guidelines 
+GASDP222, System Reliability Modeling 
+10.2Specifications, Codes, and Textbooks 
+ISO 14224.  Collection and exchange of reliability and maintenance data for equipment.  
+ISO 3977-9:1999 - Gas turbines -- Procurement -- Part 9: Reliability, availability, maintainability and safety 
+Reliability Toolkit:  Commercial Practices Edition, (Reliability Analysis Center (RAC)} 
+ 
+ 
+ 
+10-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 33 =====
+Failure Rate Distribution Generation Contributors 
+11.Contributors 
+ 
+Contributor  Organization  Contribution 
+Product Safety & Life Cycle 
+John Korsedal Co-Author 
+Reliability 
+Product Safety & Life Cycle 
+Valerie Booden  Co-Author 
+Reliability 
+Product Safety & Life Cycle 
+Yan Zhao  Section 5 Contributions 
+Reliability 
+Meng-Ling Hsiao Chief Engineer’s Office Reviewer 
+Product Safety & Life Cycle 
+Tim Collins  Reviewer 
+Reliability 
+ 
+ 
+ 
+11-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 34 =====
+Failure Rate Distribution Prediction Methods Revisions 
+12.Revision History 
+ 
+Sections Changed 
+Author / Owner / 
+Revision  Date  Trigger 
+Leader 
+John Korsedal 
+0 9/30/2011  New Release X X X X X X X X X X X X X X 
+1  2  3  4  5  6  7  8  9  10  11  12  13  14 
+Valerie Booden 
+Description: New Design Practice 
+John Korsedal 
+0.1 11/16/2011  N/A     X          
+Valerie Booden 
+Description: Editorial fixes 
+Preston Kemp 
+1 01/02/2015  ISO review X              
+Bradford Foulkes 
+Description: Revision in place, removed references to discontinued DPs. 
+2                  
+Description:  
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+ 
+Description:  
+ 
+ 
+12-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 35 =====
+Failure Rate Distribution Prediction Methods Recommendations 
+13.Recommendations 
+ 
+Future revisions should include additional information on validation of failure rate distributions with empirical 
+models and determination of goodness-of-fit. 
+Future revisions should address adjustments for part-count for lognormal distributions.
+ 
+13-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+===== PAGE 36 =====
+Failure Rate Distribution Prediction Methods Appendices 
+14.Appendices
+14.1Homogenous Materials Cyclic Stress Capability-to-Failure Rate Distribution 
+Two modes of material failure exist under cyclic stress condition. First, a material under cyclic stress can initiate 
+a crack via exceeding its LCF life.  The crack will then grow (according to the fracture mechanics model) to 
+failure.  Second, a material with a pre-existing defect will grow according to a fracture mechanics model.  Both 
+modes exist in all structural materials. A Weibull failure rate distribution is typically the most suitable to describe 
+the failure behavior. 
+Material capability normally is a design requirement built into design practices for highly loaded equipment 
+items. In field performance, these failure modes may not be the limiting failure mode for the equipment; other 
+materials or failure modes may dominate the equipment failure rate. However, in general, components that are 
+highly stressed are prone to dominate the system failure behavior. 
+Before performing this analysis, the analyst should check for a similar equipment analysis. DRB should be 
+searched and the appropriate Reliability Engineering group should be contacted to find similar equipment. For 
+certain equipment & failure modes, this analysis may already be completed. 
+14.2Lognormal Parameter Calculations 
+x y
+Firstly, Rank Regression on X is performed, with given BX Lives, to generate parameters of the lognormal  x y
+N
+distribution. The standard deviation (shape parameter) of lognormal distribution is computed directly as shown 
+in Equation 14-1. 
+y
+y
+N
+y F ( Ln ( T )
+x Ln ( T )
+i 0 . 3
+F ( T )
+Equation 14-1- Shape Parameter of Lognormal Distribution – RRX 
+N 0 . 4
+Where: 
+N N
+N i i
+i 1 i 1
+i i
+i 1
+2
+N
+ 
+i
+N
+Equation 14-2- Bernard Rank Estimation  2 i 1
+1 i
+i i 1 i
+ 
+14-1
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not  i i
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+i
+RELDP102               Revision 102 Jan 2015
+===== PAGE 37 =====
+Failure Rate Distribution Prediction Methods Appendices 
+F[Ln(T )] is computed using Bernard’s equation as shown in Equation 14-2. Once the shape parameter is 
+computed, the Mean (mu) of lognormal distribution can be computed as shown in Equation 14-3. 
+x y
+i
+N N
+  N N
+i i
+Equation 14-3- Mean of Lognormal Distribution - RRX  i 1 i 1
+This developed lognormal distribution can then be used to compute an equivalent 2P-weibull. The estimated 
+( Ln ( T )
+F ( T )
+parameters of lognormal distribution can be used to compute time to failures, for a given probability of failure, 
+and is as shown in Equation 14-4. 
+ 
+Equation 14-4- Cumulative Distribution Function of Lognormal Distribution 
+ 
+i
+14.3Shape and Scale Parameters from Life Predictions 
+i
+In the case that B50 is known to not equal average life and only average life is available, the following equations 
+ 
+are applicable in solving for model parameters.    
+Weibull
+1
+= 1+  
+ 
+                ( )  
+                 
+                 
+         
+Lognormal  
+Equation 14-5 - Average and Bx life to solve for Weibull parameters 
+  =  
+             
+               
+ 
+14-2
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
++
+2
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015
+2
+===== PAGE 38 =====
+Failure Rate Distribution Prediction Methods Appendices 
+Equation  14 - 6  - Average and Bx life to solve for Lognormal parameters 
+ 
+14-3
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+ 
+ 
+Uncontrolled when printed or transmitted electronically. 
+GE Proprietary Information – Class II 
+RELDP102               Revision 102 Jan 2015

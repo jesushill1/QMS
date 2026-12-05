@@ -1,0 +1,3465 @@
+
+===== PAGE 1 =====
+GE ENERGY       DESIGN PRACTICE 
+ 
+g 
+ 
+ 
+SYSDP 106 
+ 
+Methods for the Use of Reliability Data 
+to Estimate and Manage Component Lives 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 2 =====
+SYSDP106   ATTRIBUTES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+DP TITLE: Methods for the Use of Reliability Data to Estimate and Manage 
+Component Lives 
+DP NUMBER: SYSDP 106 
+ORIGINAL ISSUED DATE: 03/12/2009 
+LATEST REVISION 03/12/2009               Revision 0  
+HIERARCHY LEVEL: 2:  System/Subsystem Level 
+TECHNOLOGY ROADMAP: Gas & Wind COE 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES 2 N B) TABLE OF CONTENTS 2 N 
+C) L IST OF FIGURES, TABLES 2 N 1.0 DP S COPE 2 N 
+2.0 D ESIGN CONCEPT 2 N 3.0 R EQUIREMENTS 2 N 
+4.0 I NPUTS 2 N 5.0 PROCEDURES 2 N 
+6.0 O UTPUTS 2 N 7.0 VERIFY, VALIDATE, ASSESS RISK 2 N 
+8.0 C HECKLISTS 2 N 9.0 EXPERIENCE, LESSONS LEARNED 2 N 
+10.0 R EFERENCES 2 N 11.0 CONTRIBUTORS 2 N 
+12.0 R EVISION HISTORY 2 N 13.0 R ECOMMENDATIONS 2 N 
+14.0 A PPENDICES 2 N    
+Compliance to EEDI-220 Required 
+DP Leadership Team: 
+APPROVING CE: David Leach 03/12/2009 
+APPROVING FM:  Greg Bass 03/12/2009 
+ORGANIZATIONAL GM:  Gary Mercer  
+DP AUTHOR:  John Simo 03/12/2009  
+DP COORDINATOR:  Greg Bass  
+DP TEAM MEMBERS: Reference Section 11 of this Design Practice 
+ 
+RELATED DESIGN PRACTICES: RELDP004, RELDP010, RELDP011, RELDP013  
+===== PAGE 3 =====
+SYSDP106  ATTRIBUTES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS U A ERO ENERGY U  CONTROLS COE U 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS U ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE U 
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY X GASIFICATION & IGCC 
+TECHNOLOGY U GENERATOR AND ELECTRICAL 
+COE U 
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING U OIL & GAS STEAM TURBINE U 
+JENBACHER U OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS U 
+OIL & GAS CC COMPRESSORS U OIL & GAS PII  OIL & GAS GAS TURBINE U 
+OIL & GAS INDUSTRIAL PLANT U OIL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY U PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING U R EPAIR TECHNOLOGY U 
+SOLAR U WIND TURBINE CCOE U WIND SYSTEMS U 
+ 
+STEAM TURBINE TECHNOLOGY U THERMAL SYSTEMS U OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE    
+ 
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X X X X X 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+SYSDP106  TABLE OF CONTENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iv 
+SYSDP 106               Revision 0               12 March 2009 
+TABLE OF CONTENTS 
+1 Introduction 1-1 
+1.1   Purpose of Design Practice 1-1  
+1.2    Scope of Design Practice 1-2  
+2 Design Concept 2-1  
+2.1   Design Function 2-1  
+2.2   Design Process 2-1  
+2.3    Design Tollgates 2-3  
+3 Design Requirements and Criteria 3-1  
+3.1   Planning and Expert Opinion 3-1  
+3.1.1   Product Requirements Document 3-1  
+3.1.2   System Reliability Allocation 3-1  
+3.1.3   Literature Search 3-1  
+3.1.4   Design Features 3-1  
+3.1.5   Failure Modes and Effects Analysis 3-1  
+3.2   Empirical Modeling 3-2  
+3.2.1   Assemble the Component Reliability Models 3-2  
+3.2.2   Adjust Reliability Models 3-2  
+3.2.3   Finalize the Baseline Reliability Model 3-2  
+3.2.4   Baseline Physics-Based Predictions 3-2  
+3.2.5   Establish Shifts for Physics-Based Models 3-2  
+3.3    Physics-Based Modeling 3-3  
+3.3.1   Boundary Conditions 3-3  
+3.3.2   Steady-State Analysis 3-3  
+3.3.3   Transient Analysis 3-3  
+3.3.4   Model Validation 3-3  
+3.3.5   Error Estimation 3-3  
+3.3.6   Design Space Analysis 3-3  
+3.4    Reliability Modeling 3-4  
+3.4.1   WeiBayes Models 3-4  
+3.4.2   Risk Contours 3-4  
+3.4.3   System RAM Analysis 3-4  
+3.4.4   Repair Cost Model 3-4  
+3.4.5   Forced Outage Cost Model 3-5  
+4 Design Input 4-1 
+5 Design and Optimization Procedures 5-1  
+5.1   Planning and Expert Opinion 5-1  
+5.1.1     Product Requirements Document 5-1  
+5.1.2     System Reliability Allocation 5-2  
+5.1.3     Literature Search 5-2  
+5.1.4     Design Features 5-3  
+5.1.5     Failure Modes and Effects Analysis 5-7  
+5.2   Empirical Modeling 5-13 
+5.2.1     Assemble the Component Reliability Models 5-13 
+===== PAGE 5 =====
+SYSDP106  TABLE OF CONTENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+SYSDP 106               Revision 0               12 March 2009 
+5.2.2     Adjust Reliability Models 5-13 
+5.2.3     Finalize the Baseline Reliability Model 5-15 
+5.2.5     Establish Shifts for Physics-Based Models 5-18 
+5.3    Physics-Based Modeling 5-19 
+5.3.1     Boundary Conditions 5-20 
+5.3.2     Steady-State Analysis 5-21 
+5.3.3     Transient Analysis 5-25 
+5.3.4     Model Validation 5-26 
+5.3.5     Error Estimation 5-28 
+5.3.6     Design Space Analysis 5-30 
+5.4   Reliability Modeling 5-32 
+5.4.1     WeiBayes Models 5-32 
+5.4.2     Risk Contours 5-35 
+5.4.3     System RAM Analysis 5-39 
+5.4.4     Repair Cost Model 5-41 
+6 Design Output 6-1  
+7 Design Verification, Validation, and Risk Assessment 7-1  
+7.1    Verification 7-1  
+7.2    Validation 7-1 
+7.3    Risk Assessment 7-1  
+8 Design Practice Checklist 8-1  
+9 Lessons-Learned and Field Experience 9-1  
+9.1    Testing-Based Approaches versus Analysis-Based Approaches in DFR 9-1  
+9.2    High-Level Comparison of DFR Processes Across GE 9-4  
+9.3    Confidence Scoring 9-6  
+10 References 10-1  
+10.1  Additional References 10-1  
+11 Contributors 11-2  
+12 Revision History 12-1  
+13 Recommendations 13-1  
+14 Appendices 14-1  
+14.1  Nomenclature 14-1  
+14.2  EEDI-180 Versus SYSDP-106 14-2  
+ 
+===== PAGE 6 =====
+SYSDP106  SCOPE 
+ 
+1   Introduction 
+1.1   Purpose of Design Practice 
+This DP is one of a group of “core lifing” system-level design practices developed to 
+improve the life analysis process by providing a hierarchal structure that eliminates 
+redundancy, clearly identifies accepted methods, and provides appropriate process 
+guidance.  These core lifing design practices will provide the general methodology 
+and instruction needed to maintain consistency and provide for easy methodology 
+update and enhancement.  Figure 1.1 below shows an overview of this approach. 
+Component and discipline level design practices (e.g., combustor design, blade 
+design, rotor design, etc.), will refer to and follow the general methodology described 
+in this practice.  However, this practice describes the methodology at a high enough 
+level and in terms general enough that it is applicable across a range of components 
+and disciplines.  Therefore, the component and discipline level design practices will 
+be responsible for covering those process element details, adjunct methods and other 
+non-traditional lifing aspects, not covered in this practice, and as appropriate for the 
+specific component and discipline. 
+ 
+Figure 1.1  Core Lifing Design Practices 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 7 =====
+SYSDP106  SCOPE 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-2 
+SYSDP 106               Revision 0               12 March 2009 
+1.2    Scope of Design Practice 
+This design practice outlines the system-level design criteria, analytical procedures 
+and validation guidelines for using reliability data in gas turbine and wind turbine 
+component designs.  It is a sub-level document to EEDI-180, “Design for Reliability 
+Instructions,” and provides specific instructions for the design teams.  Where EEDI-
+180 outlines the general requirements for a DFR process across GE Energy, this DP 
+defines a specific approach for reliability in design.  These guidelines provide an 
+approach to combine design experience with field data, analysis, laboratory testing, 
+and field testing, to establish a reliability status for a system or subsystem.   
+This design practice shall be used where subsystem or component design practices 
+do not address the reliability requirements covered in this DP.  Specific component 
+design practices shall establish the primary design requirements and take precedence 
+over this design practice in the event of a conflict.   
+The following work instruction and design practice are required: 
+• Design for Reliability Instructions          EEDI-180 
+• Empirical Methods for Reliability and Risk  RELDP-010 
+Appendix 14.2 provides a specific comparison of this DP against EEDI-180.  Design 
+deviations may be requested when conditions warrant and with the approval of the 
+Chief Consulting Engineer, as specified in EEDI-130, “Design Practice Instructions.”  
+In addition, the following design practices are considered good references for DFR, 
+due to their coverage of similar approaches: 
+• DFR Guidelines for PASE     ACCDP 002 
+• Reliability Prediction     GE Aviation DP 1702 
+• System Reliability Management & DFR Process GE Aviation DP 7754 
+• General Mechanical Design, Section 4.5    GE Aviation DP 3001 
+This design practice supports DFR and component reliability modeling.  The ultimate 
+goal is to present a unified, validated, and relevant model, which aids the leadership 
+in making informed decisions based on risk and return, and satisfying the high-level 
+CTQ’s for cost and reliability. 
+===== PAGE 8 =====
+SYSDP106  CONCEPT 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+2   Design Concept 
+2.1   Design Function 
+Reliability analysis serves an important function within GE Energy.  It ties component 
+design into the higher-level business metrics of performance, risk, and life-cycle cost 
+(including repair cost and unscheduled outage cost).  Furthermore, reliability analysis 
+is often probabilistic by nature.  Reliability models are one important element in the 
+development of probabilistic lifing models. 
+Reliability analysis also requires component owners to understand historical 
+performance and current issues within the fleet.  Use of fleet reliability data is one 
+form of validation, feeding back actual performance metrics into the predictive 
+physics-based models.   
+Fleet reliability data functions similarly to instrument data from field tests:  validating 
+the physics-based models and/or providing the data to tune the empirical models 
+(though in a more general fleet-averaged sense).  Combining an understanding of 
+past performance with current design is one element of robust design; following this 
+approach, high-confidence predictions are possible for the performance, risk, and cost 
+of future systems.   
+The goal of this design practice is to describe a comprehensive approach to reliability 
+analyses.  This framework is meant to complement, not replace, the processes 
+outlined in other reliability-based design practices (e.g., RELDP-010, EEDI-180, etc.).  
+This study also attempts to set engineering design processes within the larger context 
+of the business.  In the following discussion, a series of steps are described.  These 
+steps form an outline for future work in reliability as well as DFR. 
+2.2   Design Process 
+The process map in Figure 2.1 outlines the series of steps performed in the design 
+process.  Each step describes an associated section in this document.  Generally, the 
+process starts with the program/product targets and the RAM allocation.  The basic 
+tools of the analysis consist of expert opinion, empirical data analysis, and physics-
+based models.   
+The final outputs may include risk models for the new system (e.g., WeiBayes 
+curves), risk contours, and/or cost contours.  The outputs may be reported as 
+reliability percentages vs. aging parameters, z-scores relative to the targets or spec 
+limits, and/or maintenance factors relative to other products. 
+ 
+===== PAGE 9 =====
+SYSDP106  CONCEPT 
+ 
+ 
+Figure 2.1.  Reliability Process Map 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 10 =====
+SYSDP106  CONCEPT 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-3 
+SYSDP 106               Revision 0               12 March 2009 
+2.3    Design Tollgates 
+It is possible to use the majority of these steps to develop a coarse reliability estimate 
+at the outset of the program prior to CDR; typically, though, there will be many gaps 
+at this time.  Conversely, by DDR these four phases may be fairly well defined, with a 
+resulting higher confidence in the reported metrics.  Some additional details are 
+provided as a general guideline for progress through the different program phases. 
+Prior to CDR, a Program Requirements Review is held.  At this stage, it is expected 
+that the Product Requirements Document is issued in draft form and that a 
+preliminary risk assessment is complete.  This Program Requirements Review forms 
+the basis for reporting risks against program requirements. 
+The objective at CDR is to determine with some degree of confidence that the end 
+product will meet the subsystem reliability targets and spec levels and identify any 
+significant gaps that need to be addressed.  These gaps can be addressed by 
+1) changing the PRD requirements or reallocating reliability requirements, and/or 
+2) adding scope to the NPI program to address the gaps.  A secondary objective at 
+CDR is to establish a subsystem FMEA and identify program/technical risks and 
+associated mitigation strategies.  
+At PDR, further testing and analysis is performed.  The system-level reliability model 
+may be updated by validating shifts through analysis or testing.  Risk is reduced 
+through the execution of mitigation actions.  The risk profile may be acceptable for 
+ATQ (Approval to Quote) for limited fleet introduction. 
+Progress at DDR is expected to be similar to that at PDR, but with increased fidelity 
+and confidence in the shift validation.  The risk profile should be acceptable to allow 
+production shipments. 
+The Product Validation Review (PVR) is held after the fleet has been fielded.  The 
+purpose is to validate fielded performance.  Weibull reliability models may be created 
+and WeiBayes models may be updated.  Lurking failure models may be generated 
+based on suspensions or assumed profiles. 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 11 =====
+SYSDP106  REQUIREMENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+3   Design Requirements and Criteria 
+This section is divided into four main subsections:  Planning and Expert Opinion, Empirical 
+Modeling, Physics-Based Modeling, and Reliability Models.  This is a parallel structure to 
+Sections 3 and 5 below.  Where this Section 3 specifies requirements, Section 5 defines 
+procedures, approaches, and examples to carry out the requirements. 
+3.1   Planning and Expert Opinion 
+This process starts with expert opinion, similarity, and other informal techniques to 
+generate preliminary estimates with low confidence that cover a broad range of failure 
+modes.  The main tool is an FMEA that ranks the risks and forms the basis for a risk 
+waterfall and mitigation plans to be managed throughout the program.   
+3.1.1   Product Requirements Document  
+The PRD shall specify quantitative goals for the program and be documented 
+in e-NPP.  Program CTQ’s may include repair intervals, replacement life, 
+starts, hours, inspection duration, and reliability. 
+3.1.2   System Reliability Allocation 
+Reliability, Availability, and Maintainability (RAM) requirements should be 
+specified.  Quantitative definition of targets and spec limits should receive 
+special attention. 
+3.1.3   Literature Search 
+A literature search should be used for the latest information, lessons-learned, 
+and best practices.  A survey should be made to assess the damage, 
+deterioration, and failure modes that exist in similar fielded designs. 
+3.1.4   Design Features 
+A simplified subsystem design configuration should be assembled from the 
+components of similar designs.  The final assembly should identify each 
+component and the closest similar-to program from which it is taken. 
+3.1.5   Failure Modes and Effects Analysis 
+An FMEA should be developed for the new design.  The primary output is a 
+pareto of the most significant risks, which should aid the design and program 
+teams in prioritizing resources in order to focus on the major risks.  Risk 
+mitigation strategies should be established based on the FMEA results.  The 
+risk profile should be continually updated throughout the program as the 
+mitigations are executed, resulting in acceptable risks at program completion. 
+===== PAGE 12 =====
+SYSDP106  REQUIREMENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+SYSDP 106               Revision 0               12 March 2009 
+3.2   Empirical Modeling 
+The empirical modeling phase leverages reliability data, reliability models, and 
+existing analysis models.  These methods draw heavily from the extensive 
+documentation of fleet history and statistics. 
+3.2.1   Assemble the Component Reliability Models 
+Based on the design configuration developed in Section 3.1.4, a set of 
+baseline reliability models should be assembled for this subsystem. 
+3.2.2   Adjust Reliability Models 
+Empirical reliability models for fielded subsystems should be adjusted prior to 
+adopting them as elements in the current reliability model.  Where changes 
+have been made from the initial fielded design, the reliability model should be 
+adjusted to account for the changes.  Where the reliability model includes 
+failures that may be attributed to other subsystems, the model should be 
+adjusted to remove these failures.  Where the reliability model includes failures 
+that may be attributed to long operation at off-design conditions, the model 
+should be adjusted to account for the difference.   
+3.2.3   Finalize the Baseline Reliability Model 
+After performing the adjustments outlined above, the baseline reliability model 
+should be established.  It is recommended to review all beta values and 
+confirm that the values are reasonable for the failure mode (i.e., either wear-
+out, random, or infant mortality).  A beta value of one should also be checked 
+for an incorrect aging parameter. 
+3.2.4   Baseline Physics-Based Predictions 
+A review of physics-based models should be performed for previous designs, 
+in order to tabulate predicted life estimates from similar programs.   
+3.2.5   Establish Shifts for Physics-Based Models 
+The empirical reliability models for the baseline components and subsystems 
+should be compared to the predictive physics-based models for the same 
+fielded components and subsystems.  The durability models should then be 
+evaluated to determine an initial magnitude of the mean shift between physics-
+based models and field data.  The component designer should develop these 
+mean shift estimates for the failure modes in order to relate the physics-based 
+models to the field performance.   
+===== PAGE 13 =====
+SYSDP106  REQUIREMENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-3 
+SYSDP 106               Revision 0               12 March 2009 
+3.3    Physics-Based Modeling 
+Physics-based modeling uses analytical models and testing to generate estimates 
+with higher confidence.  The physics-based models typically cover a smaller range of 
+failure modes than the empirical models. 
+3.3.1   Boundary Conditions 
+An Operational Conditions Matrix shall be defined for the most likely conditions 
+as well as for the extreme range of operation.  Conditions may include 
+pressures, temperatures, flow rates, profiles, starts, hours, trips, overfire, grid 
+code requirements, environmental location, online water wash, inlet fogging, 
+fuel splits, part load conditions, etc.  A mission or series of missions shall be 
+defined including all major and significant minor cycles. 
+3.3.2   Steady-State Analysis 
+Steady-state analyses should be performed on the assumed median and/or 
+worst-case conditions outlined in the environmental conditions matrix, and 
+conclusions should be made as to the likelihood and severity of the full-load 
+and part-load mission points that were analyzed. 
+3.3.3   Transient Analysis 
+Transient analysis should be performed in order to correctly assess the 
+operation of the component.  Where appropriate, maintenance factors may be 
+applied to characterize the severity of the loading.  Where transient analysis is 
+not relevant, it should be explicitly stated as such. 
+3.3.4   Model Validation 
+Where component life is driven primarily by failure modes associated with 
+physics-based models, rigorous model validation should be applied in order to 
+obtain results with high confidence.  Validation plans should be explicitly 
+defined and developed concurrently with error estimates described below. 
+3.3.5   Error Estimation 
+Error estimation should be used to quantify the magnitude of the model 
+variation.  The component designer should develop error estimates in 
+conjunction with reliability distribution models, such as Weibull models, to 
+ensure consistency between the beta slope and the spread of the data. 
+3.3.6   Design Space Analysis 
+Durability maps and mission-mixing analysis may be implemented as part of 
+the physics-based modeling.  The component designer can develop these 
+approaches to define a larger design space for the component, in lieu of 
+simple worst-case or nominal ISO Day analyses.  The design space should be 
+===== PAGE 14 =====
+SYSDP106  REQUIREMENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-4 
+SYSDP 106               Revision 0               12 March 2009 
+evaluated for the part-load or off-design cases so that the correct maintenance 
+factors may be applied across the ambient and load range. 
+3.4    Reliability Modeling 
+The final stage includes the development of WeiBayes models.  These form the basis 
+for estimating reliability and cost.   
+3.4.1   WeiBayes Models 
+Individual WeiBayes models should be generated to show the component 
+reliability for the system, by combining the physics-based models of 
+Section 3.3.2 with the shift derived in Section 3.2.8.  The mean shift of the new 
+design should be developed based on the mean shift of the fielded baseline 
+design.  Where fielded reliability models or physics-based models do not 
+reflect  all the possible risk, the FMEA should be used as a basis for additional 
+potential failures.  These WeiBayes models may be reported both in tabular 
+and graphical form.   
+3.4.2   Risk Contours 
+A rollup of component failure modes should be performed, so that a 
+subsystem or system reliability risk may be calculated.  A two-dimensional 
+table of risk is a common format that represents failure probability.  A matrix of 
+starts-based and hours-based failure modes are commonly used in gas 
+turbine design; other aging parameters are possible as well.  When combined 
+with existing fleet statistics for typical missions, reliability predictions may be 
+reported for the assumed mission profiles of the new design.  Optionally, 
+z-scores may be calculated by assuming a normal distribution; such an 
+assumption should be peer-reviewed prior to formal review. 
+3.4.3   System RAM Analysis 
+A system reliability rollup should be performed in order to generate estimates 
+of reliability, availability, and maintainability (RAM).  Several missions should 
+be defined, typically baseload, peaking, and cyclic, as well as the worst-case 
+“corner point” mission.  Additional metrics such as annual forced outage hours 
+(FOH), forced outage rate (FOR), failures per million hours (FPMH), and 
+paretos of forced outage drivers should also be reported.  As different teams 
+and different customers use different metrics, a variety of metrics may be 
+reported.  There should be clear definition of the terms used, especially with 
+regards to period hours (e.g., calendar hours, interval hours, etc.) versus 
+service hours (e.g., fired hours, factored fired hours, etc.). 
+3.4.4   Repair Cost Model 
+A cross-functional team should be formed to develop repair cost estimates for 
+the new subsystem.  Individual component repair cost models are based on 
+===== PAGE 15 =====
+SYSDP106  REQUIREMENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-5 
+SYSDP 106               Revision 0               12 March 2009 
+the field repair costs of existing products, with a delta for any design changes.  
+Individual component costs may be followed by a rollup to the subsystem 
+level.   
+3.4.5   Forced Outage Cost Model 
+A preliminary forced outage cost model should be developed for the new 
+subsystem.  The cost models are to be based on the actual unplanned outage 
+costs for similar existing products.  The goal is to convey a preliminary 
+estimate of forced outage costs and risks by leveraging the combined efforts 
+of a cross-functional team.  The component engineering teams may develop 
+simple preliminary models; the commercial teams may develop more involved 
+and accurate models.  In either case, the expectations and deliverables should 
+be defined in advance.
+===== PAGE 16 =====
+SYSDP106  INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+4  Design Input  
+Required inputs are defined, in part, in the product requirements document, the eDRB 
+system, and various sources of repair and cost information.  Due to the system-level focus 
+of this DP, individual subsystem and component teams are assumed to be the experts for 
+detailed inputs and usage.  The following descriptions are meant to be general guidelines.  
+Additional details are provided in Section 5. 
+Inputs to the process include: 
+• Product Requirements Document:  As described in Section 5.1.1, program 
+managers communicate requirements to the design teams through the PRD 
+(formerly called the Product Specification).  It is usually documented in the eNPP 
+application.  System and subsystem requirements are defined and form the basis 
+for the component design efforts.  Optimization and tradeoffs are made in order to 
+achieve CTQ requirements. 
+• Approved Weibull and WeiBayes Models:  Archived reliability studies represent 
+peer-reviewed work to be used as the basis for reliability studies.  Other ad hoc 
+efforts should likewise include peer review and be documented in the final reports 
+for the program.  The reliability team should be consulted for the latest 
+documented reports as well for the schedule for upcoming reviews and reports. 
+• Damage Accumulation Models (DAM’s):  As described in RELDP-010, DAM’s are 
+developed to define the damage growth trend as a function of operational 
+exposure.  Component owners may get value from the DAM’s by comparing field 
+experience against physics-based models and assumptions of the component 
+design.  DAM’s are usually archived in eDRB studies and should be obtained from 
+a controlled source, as described above. 
+• Repair Data:  This information is used during the initial stages for the FMEA, 
+where the frequency and cost of the repairs may be related to the probability and 
+severity rankings.  This data may also be used at later stages for repair cost 
+estimates, whereby the historical record may be adapted for repair estimates on 
+the new system.  This information may be obtained from dedicated commercial 
+teams that manage repair or service agreements.  The service and repair shops, 
+or the teams that own the repair processes, may be good sources of information 
+as well.  Where the information received is obtained informally, or where formal 
+controlled documentation is not available, the engineer is responsible for 
+documenting the information and assumptions in the body of the final report. 
+For example, in gas turbine design, Energy Services maintains COSMOS, the 
+Contractual Services Modeling System; this application provides the framework 
+for commercial teams to estimate costs and risks in the fleet.  In order to do so, 
+detailed information must be collected and transfer functions developed for repair 
+of components.  Although it may be possible to access this application directly, it 
+is also possible to contact the commercial teams such as CBM (Condition Based 
+===== PAGE 17 =====
+SYSDP106  INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+SYSDP 106               Revision 0               12 March 2009 
+Maintenance) who may already have the information filtered, summarized, and 
+documented as part of various CBM reviews in the GTSE-series eDRB volume.   
+• Outage Data:  Similar to the repair data description above, cost data may be 
+available for both scheduled and unscheduled outages from the commercial 
+teams.  Furthermore, outage data, such as duration and manpower, may be 
+obtained from the teams that own the installation and field service of the 
+machines.  Where the information received is obtained informally, or where formal 
+controlled documentation is not available, the engineer is responsible for 
+documenting the information and assumptions in the body of the final report.  In 
+gas turbine applications, ORAP and PLP may be additional sources for this data. 
+• Physics-Based Models:  As described in Section 5.3, physics-based modeling is 
+performed by the subsystem and component design teams, in accordance with 
+the relevant design practices.  This practice does not repeat the details or 
+processes contained in these lower-level DP’s.  Such models are referenced in 
+this DP in order to indicate the source and usage of the models for reliability 
+estimates.  The component and subsystem owners should be consulted for inputs 
+to this process, and models should be obtained from the eDRB system that 
+contains the final archive of the physics-based models. 
+These inputs are described in detail in the following section.  They are adopted in various 
+stages of completion into the reliability estimates and as such contribute to different levels 
+of uncertainty in the final design. 
+ 
+===== PAGE 18 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+5  Design and Optimization Procedures 
+This section is divided into four main sections:  Planning and Expert Opinion, Empirical 
+Modeling, Physics-Based Modeling, and Reliability Models.  This is a parallel structure to 
+Section 3 above.  Where Section 3 specifies requirements, this section specifies the 
+procedures and approaches to carry out the requirements. 
+5.1   Planning and Expert Opinion 
+5.1.1     Product Requirements Document  
+The design process requires product definition at the earliest stages of the tollgate 
+process.  The Product Spec or Product Requirements Document (PRD) typically 
+defines this in e-NPP.  As part of the design trade-off process, which optimizes 
+multiple CTQ’s, the PRD will be initially defined at CDR and updated through out 
+the design phases until DDR.  At a minimum, the PRD specifies the LSL for 
+interval starts and interval hours for a given design life.  Probabilistic lifing targets 
+in the form of z-scores may also be specified.  Table 5.1.1 illustrates an example 
+PRD excerpt.   
+Table 5.1.1.  Example PRD Excerpt 
+Feature Units LSL Target USL Zst
+Availability percent 96.6 P50
+Starting Reliability percent 98.7 P50
+Running Reliability percent 98.3 P50
+Borescope Insp. Annual -
+CI – Hours Factored Hours 12,000 P99
+CI - Starts Factored Starts 450 P99
+Borescope Insp. Annual -
+S3B Inspection Annual P99
+HGPI – Hours Factored Hours 24,000 P99
+HGPI – Starts Factored Starts 900 P99
+Borescope Insp. Annual -
+Major Inspection 
+Interval – Hours Factored Hours 48,000 P99
+Major Inspection 
+Interval - Starts Factored Starts 1,800 P99
+Borescope Insp. Annual -
+Compressor 
+Inspection
+Hours w/ Inlet 
+Fogging 1,500 P99
+Borescope Insp. days 2 P50
+Comb. Inspection days 7 P50
+HGP Inspection days 14 P50
+Major Inspection days 21 P50
+Borescope Insp. Man-hours 40 P50
+Comb. Inspection Man-hours 120 P50
+Gas Turbine Inspection – Labor
+Gas Turbine Compressor Inspections
+Gas Turbine Major Inspections
+Gas Turbine Combustion Inspection
+Gas Turbine Hot Gas Path Inspection
+Reliability and Availability (at the inspection)
+Gas Turbine Inspection – Field Duration
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 19 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.1.2     System Reliability Allocation 
+A top-level reliability estimate is valuable as it ties directly into customer CTQ’s for 
+Reliability, Availability, and Maintainability (or RAM).  The requirements are 
+commonly defined as spec levels and z-scores for time-based reliability and/or a 
+probability-based reliability.  Allocations are typically expressed for annual forced 
+outage hours (FOH), failures per million hours (FPMH), or a time-based 
+unreliability percentage.  EEDI-180 provides definitions for these terms. 
+ 
+  Table 5.1.2.  System Reliability Allocation 
+ 
+For example, as shown in Table 5.1.2, a system-level power plant reliability 
+allocation USL may be 121 FOH per year; within that, the compressor subsystem-
+level allocation USL may be 45 FOH.  The individual compressor component 
+design teams may further allocate component reliability as required in order to 
+meet their subsystem rollup requirement USL of 45 FOH.  The same process may 
+be applied to unreliability and the forced outage rate, as well as availability and 
+maintainability targets. 
+5.1.3     Literature Search 
+This search establishes lessons-learned from a review of existing documentation 
+for similar designs.  The eDRB studies in the Gas Turbine Technology volume 
+(prefixed with GTT-) and the Wind Energy volume (prefixed with WE-) contain 
+work on mechanical design, analysis, RCA’s, field issues, etc.  The other major 
+eDRB studies are the Reliability volume (prefixed with REL-) and the Gas Turbine 
+Services Engineering volume (prefixed with GTSE-).  In addition to component-
+level and system-level reliability models and CBM summaries, these eDRB 
+volumes may also include repair histories, inspection guidelines, service limits, 
+and cost models. 
+Recent CBM programs have also developed FMEA’s that contain listings of failure 
+modes.  Each FMEA for similar systems should be reviewed and leveraged.  
+Furthermore, the various CBMO, CBRL, and CBMI programs have generated 
+detailed reports that contain significant detail that may be used for design.  All 
+three program reviews for similar machines should be leveraged as part of this 
+step. 
+Subsystem Annual FOH Unreliability (%pt) FO Rate (FPMH)
+Compressor 45 0.51% 26
+Combustor 15 0.17% 43
+Turbine 8 0.09% 8
+Accessories 20 0.23% 114
+Controls 11 0.13% 63
+Generator 15 0.17% 14
+BOP 7 0.08% 80
+Total (USL) 121 1.38% 347
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 20 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+These eDRB’s are generated through thorough cross-functional reviews of various 
+fielded subsystems.   
+As described in RELDP-010, additional sources of field data include the Parts Life 
+Portal (PLP), site inspection reports, the Life Discipline Manual (LDM) database, 
+Contractual Services forced outage data from the Monitoring and Diagnostics 
+(M&D) Center, the Reliability Engineering Trips Database (TRDB), Field Service 
+Report (FSR) data, the Operational Reliability Analysis Program (ORAP) from SPS 
+Inc., and service notices.  Power Answer Center (Clarify-PAC) cases are 
+sometimes used as well.  Furthermore, individual site CPM’s and service shops 
+may be familiar with specific types of damage, deterioration, and failures and the 
+associated repairs.  All these sources may be useful as additional sources for 
+understanding failure data.   
+5.1.4     Design Features 
+Early in the program, certain design features will be identified and defined.  These 
+features are often “similar-to” existing machines.  Sometimes a graphical design 
+evolution diagram is available.  An example of turbine component evolution is 
+shown below in Figure 5.1.2, taken from the eDRB study GTSE-20098, 
+“9FA/9FA+e S1B CBMO.” 
+  
+ 
+Figure 5.1.2.  Component Evolution 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 21 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+This type of diagram helps in selecting the correct component configuration to be 
+used in the analysis.  Next, a rough outline of the assembly is useful in 
+establishing a baseline configuration.  Figure 5.1.3 provides an example. 
+ 
+ 
+ 
+Figure 5.1.3.  Design Feature Similarity Example 
+In this particular example, design features from three different gas turbines (9E 
+DLN, 7EA Staged Dilution, and 7EA DLN1+) are combined into a single combustor 
+for the 9E Upgrade program.  As such, the physics-based models and empirical 
+reliability models from these three designs will be leveraged for the new design.  
+Additional examples are provided in the eDRB study GTT-10342, “DFR Process 
+and Reliability Estimate for the 9E Upgrade Program.” 
+In each case, the engineer should identify the essential elements of the subsystem 
+design, including similarities and differences to existing machines.  This step may 
+be worked in conjunction with the FMEA as well as referencing design practice 
+technology tables and lessons-learned sections.  The goal is to develop a 
+comprehensive and rigorous basis for the new design using feature similarities 
+and differences, interfaces, and lessons-learned. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-4 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 22 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+The design team may elect to document some of this approach.  Both qualitative 
+and quantitative similarities and differences should be documented.  In some 
+cases, such as for one-off syngas/IGCC systems, there may be a significant lack 
+of similar systems to use as a go-by, due to the small fleet and specialized fuels 
+used.  Table 5.1.4 shows an example taken from a cross functional review, where 
+the similar-to decisions were justified.   
+ 
+Table 5.1.4.  Example Documentation for Design Similarity 
+In this particular case, common with many syngas/IGCC combustion systems, one 
+MLI is similar to one machine, the next MLI is similar to another machine, and so 
+on.  It is not often that a new design is taken wholly from a single previous 
+combustor design.  The best features from various machines may be mixed and 
+matched in order to specify the best design.  Other systems, such as the turbine, 
+compressor, structures, etc. may use common hardware for the natural gas, liquid 
+fuel, and syngas configurations.   
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-5 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 23 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-6 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 24 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.1.5     Failure Modes and Effects Analysis 
+This section describes traditional FMEA techniques, with additional notes and 
+approaches that are specific to GE Energy equipment and services.  Generally, 
+two broad categories are defined for component failures:  
+• Relatively common yet benign failures that are addressed as part of 
+scheduled outages 
+• Relatively infrequent yet severe failures that contribute to the incidence of 
+unscheduled or forced outages 
+An FMEA is created in order to rank and rate the failures.  The FMEA addresses 
+both the common lower severity (repair) failures as well as the higher severity 
+(forced outage) failures.  EEDI-180, Section 7.2 describes the FMEA process.  An 
+example is provided below in Table 5.1.5.  The engineer has the option of 
+performing two separate FMEA’s, or rating the two different types of failure in the 
+same table; either approach is acceptable. 
+Table 5.1.5.  Failure Modes and Effects Analysis 
+Failure modes are shown in the first two columns labeled Damage Mechanism and 
+Deterioration Mode.  The type of analysis to be used is shown in the column 
+labeled Analysis Method.  The intended analysis may be physics-based analytical 
+models, empirical data, or expert opinion. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-7 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 25 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+An example ranking system is defined in Table 5.1.6.  This particular example is 
+taken from a Combustion FMEA; other design teams may use a different scoring 
+system for their subsystem. 
+Rating Severity Probability Detectability
+1 Standard Repair, No Extra Cost.  Negligible 
+Severity: Customer will not notice the adverse 
+effect or it is insignificant.
+Unlikely that 
+this would 
+occur.  0.01%
+Documented Data from 
+Fleet or Advance Warning 
+from In-Situ Borescope.  
+The effect will be predicted 
+and will be 
+prevented.
+2 Additional Repair. Mild Severity: Customer will 
+probably experience slight annoyance with no 
+change in performance. Repair (less than 
+~$100/set averaged across the fleet) can be 
+done at time of regular maintenance.
+This would 
+occur only 
+under rare 
+circumstances.  
+0.1%
+Fleet Leader/Field Test 
+Data.  The effect is likely to be 
+predicted and prevented.
+3 Additional Repair, Slight Performance Hit.  
+Mild Severity: Customer will experience 
+annoyance due to the slight degradation of 
+performance.  Repair (~$100/set averaged) can 
+be done at time of regular maintenance.
+This would 
+occur only 
+under rare 
+circumstances.  
+1%
+Validated Analysis and High-
+Quality Material Properties.  
+The effect probably will be 
+predicted and prevented.
+4 Small Performance Hit.  Moderate Severity: 
+Customer dissatisfaction due to reduced 
+performance. Repair (~$1000/set averaged) is 
+required and downtime is short.
+Occasional 
+occurrences.  
+3%
+Unvalidated Analysis and/or 
+Estimated Material 
+Properties.  The effect may 
+be predicted and/or 
+prevented.
+5 Large Performance Hit.  Moderate Severity: 
+Customer is made uncomfortable by reduced 
+performance or degradation.  Repair (~$10k/set 
+averaged) is expensive with signficant scrap.
+Relatively 
+moderate 
+likelihood of 
+occurrence.  
+10%
+Quantitative Similarity (i.e., 
+WeiBayes Models).  The 
+effect may be predicted and/or 
+prevented.
+6 Trip (with MTTR less than 24 hours).  
+Moderate Severity: Customer dissatisfied due to 
+intolerable performance degradation. Repair is 
+inexpensive and downtime is short.
+Moderate 
+likelihood of 
+occurrence.  
+25%
+Estimated Material 
+Properties and/or Novel 
+Analytical Techniques.  The 
+effect may be predicted and/or 
+prevented.
+7 Forced Outage (with MTTR between 24 and 
+60 hours).  High Severity: High degree of 
+customer dissatisfaction due to cost 
+(~$100k/set) component failure without 
+complete loss of function.  Downtime is 
+expensive.  Possible nonconformance to 
+Relatively high 
+likelihood of 
+occurrence.  
+60%
+Hand-Calculations and 
+Correlations.  The effect may 
+be predicted and/or 
+prevented.
+8 HGP FOD (with MTTR greater than 60 hours). 
+Very High Severity: Very high dissatisfaction due 
+to cost (~$1M/set) and the loss of function 
+without a negative impact on safety or 
+government regulations.  
+Cause is very 
+likely to occur.  
+90%
+Qualitative Similarity to 
+Other Machines.  The effect 
+may be predicted and/or 
+prevented.
+9 Potential Safety Problems: Customer 
+endangered due to the adverse effect on safe 
+system performance with warning before failure 
+or violation of government regulations.
+Cause is almost 
+certain to occur. 
+99%
+Handling or Installation 
+Error.  The effect probably will 
+not be predicted nor 
+prevented.
+10 Potential Safety Problems: Customer 
+endangered due to the adverse effect on safe 
+system performance without warning before 
+failure or violation of government regulations.
+Cause is 
+certain to occur. 
+99.99%
+Random Event.  The effect 
+will not be predicted or 
+prevented.
+Table 5.1.6.  Example Design FMEA Ranking 
+For the traditional FMEA categories of Effect, Severity, Probability, and 
+Detectability, two separate rankings were performed, for both low and high 
+severity failures.  Two FMEA categories were defined because of the widely 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-8 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 26 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-9 
+SYSDP 106               Revision 0               12 March 2009 
+different scoring numbers for repair (typically high probability and low severity) 
+versus forced outage (typically low probability and high severity).  Therefore, there 
+are separate RPN scores for these two categories so that risk analysis may be 
+performed and evaluated independently.  
+There is some granularity within forced outages rankings, where longer duration 
+outages are a higher severity.  For example Combustion uses a seven for outages 
+between 24 hours and 60 hours.  Exterior components such as Spark Plugs and 
+Flame Detectors require less than 24 hours to replace (severity of six), versus 
+certain TP and Fuel Nozzle failures that may FOD the turbine (severity of eight).  
+Therefore the severity rating is seven for most combustion forced outage events.  
+Turbine, Rotor, and Compressor outages are normally of much longer duration 
+and may even use a different severity scale to rank the failures. 
+Note that there is a negligible cost (severity rating of one) for certain repairs.  Parts 
+that go to a service shop at the completion of an inspection interval receive 
+standard repairs (e.g., Combustion repairs such as strip and re-coat of TBC, hula 
+seal replacement, etc).  In these cases, the damage does not necessarily incur 
+any additional cost beyond the standard repair; therefore, the cost is minimal.   
+Repair data should be assembled to support the FMEA.  Damage Accumulation 
+Models, as described in RELDP-010 are useful for this purpose.  Table 5.1.7 
+below also shows a data set is taken from the eDR review R0054820 document, 
+“CBRL 6B-7EA-9E Transition Piece,” which is useful for evaluating both the 
+severity and probability.  Other CBRL reviews have similar repair cost data.  The 
+repair and commercial teams should be consulted for the latest repair cost data to 
+be used in making these estimates. 
+FMEA’s have often been used for evaluating operational failures.  But this 
+particular application is for a Design FMEA, where the detectability score refers to 
+how likely the failure is to be detected or predicted during the design phase.  
+Expert opinion and experience are used to evaluate the predictive ability of the 
+engineers, analysts, and tools.  (Note that GE Aviation practice uses the term 
+escape instead of detectability.  The definition is similar, however:  the likelihood 
+that the design process will allow the inherent design flaw to escape into fielded 
+service.) 
+For example, in a certain component it's possible that detectability could be likely 
+for LCF cracking, since the tools are advanced and it’s likely that the failure will be 
+predicted to some degree.  Medium detectability may be assigned to TBC 
+spallation, since the predictive tools are not well-defined and because material 
+properties are of estimated quality.  For this same component, detectability may be 
+unlikely for certain wear failures, since there might be limited knowledge of how to 
+predict this failure mode other than using empirical data from similar machines.  
+The detectability scale will be specific to the design team and the design tools 
+used. 
+===== PAGE 27 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+Damage 
+Mechanism Deterioration Mode Repair Process
+ CS Cost of 
+Repair 
+% of Set 
+Needing 
+Repair
+Average 
+Repair 
+Cost Per 
+Part
+Creep Deformation Recontour Picture Frame Repair  $        1,000 54% $     540 
+Body Deformation Repl.  Std Repair  
+$           500 5% $       25 
+Cracks Body Cracks Repair  $           120 6% $         7 
+Aft Frame Weld Joint to Body Repair  $           269 8% $       22 
+Wear Seal Land Insert Replace  $           400 100% $     400 
+Forward Mount H-Block Wear Weld & Blend  $             70 10% $         7 
+Floating Seal (inner) Replace  $           436 84% $     366 
+Floating Seal (outer) Replace  $           573 16% $       92 
+Fwd Sleeve ID Wear Coating Strip & Recoat  $           500 25% $     125 
+Seal Retainers Weld & Blend  $           300 54% $     162 
+Seal Retainers Replace  $           479 3% $       14 
+Oxidation Nitriding 
+TBC Erosion
+Substrate Oxidation (due to TBC spall 
+or erosion) Repair  $           269 78%  $     210 
+Overhead (clean, 
+inspect, etc)  $           836 100%  $     836 
+Replacement Part Cost = $16,357 $2,806
+17%
+Repair Cost per Part
+Repair as a Percentage of Replacement Cost
+ 
+Table 5.1.7.  Repair Data Example 
+Following the completion of the FMEA ranking, the RPN scores may be arranged 
+in a pareto from highest risk to lowest risk.  Table 5.1.8 shows an example.  The 
+highest risk items will provide direction and justification for resource allocation 
+during the design phase.  Note that risks may be mitigated through durability 
+improvement, additional testing and validation, cost-of-failure reduction, or even 
+method development for better predictive tools. 
+When ranking risks, consider that FMEA’s have an intrinsic risk:  the ranking for 
+the RPN score is not always valid in a strict mathematical sense.  The severity, 
+probability, and detectability are scored from one to ten using an ordinal scale, and 
+multiplication for RPN’s is a not a valid operation for ordinal numbers.  The 
+reasoning is that an ordinal scale simply states that one item is more significant 
+than the previous item, but does not state by how much.  However, multiplication 
+implies that a ranking of four is twice as significant as a two, or half as significant 
+as an eight.   
+A more useful rating system could assign a ratio scale to the severity, probability, 
+and detectability.  For example, if one event is ten times more expensive than 
+another event, then the severity rating could be a number ten times larger.  
+Alternatively, the scales may be re-ordered, such that severity ranges from one to 
+eight, or detectability ranges from five to ten. 
+The ultimate goal is to accurately report-out the level of risk, and to not 
+accidentally bury a severe risk by giving it a low probability or detectability score—
+thus creating a so-called RPN rank reversal.  The same risk applies to elevating a 
+relatively minor risk due to it having a high score in one category.  In every case, 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-10 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 28 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+the ranking system used by the design must be consistent and sensible; otherwise 
+the FMEA is of limited use. 
+When using this or any other FMEA, a sanity check should be performed in order 
+to guard against misleading results.  Although the severity scale is fairly standard, 
+the end-user may wish to revisit the probability and detectability scales and 
+possibly modify them to ensure believable RPN scores across the entire 
+subsystem. 
+ 
+Table 5.1.8.  RPN Ranking 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-11 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 29 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+The final stage of the FMEA is to assign mitigation plans and dates.  An example 
+is provided in the eDRB study GTT-18534, “7241D Program Plan and Risk 
+Assessment.”  Note that this study provides a high-level program risk assessment, 
+including schedule, cost, operability, performance, interfaces, and RAM.   The 
+mechanical FMEA is archived in the eDRB study GTT-17028, “FA200 CDR,” and 
+is organized on a component basis.  Both eDRB studies taken together provide a 
+fairly complete FMEA example for a program. 
+As mitigation actions are successful in later stages of the program, the RPN 
+decreases and program risk is reduced.  A risk waterfall may be constructed which 
+shows the RPN score as a function of program milestones and risk mitigation 
+strategies.  Figure 5.1.9 below illustrates an example risk waterfall.   
+ 
+Figure 5.1.9.  Risk Waterfall 
+The risk waterfall should be periodically updated throughout the program; the 
+minimum recommended frequency is at CDR, PDR, and DDR.  This provides a 
+means to track and convey specific risks to the business.  Detectability scores are 
+generally improved through increased testing and analysis.  Probability scores 
+may change, for better or for worse, as the design is developed and additional 
+knowledge is gained.  It is also possible that the business may not pursue some 
+risk mitigation strategies, in which case the risk would continue at some level, until 
+such time when field experience is obtained at the first fire, field test, fleet leader 
+inspection, etc. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-12 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 30 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.2   Empirical Modeling 
+5.2.1     Assemble the Component Reliability Models 
+Based on the selected design configuration, a complete set of baseline reliability 
+models should be assembled for this subsystem.  This step consists of reviewing 
+the literature for the “closest cousin” or “similar-to” models and collecting them for 
+use in a single configuration.   
+Table 5.2.1.  Example of Similar-To Sources for Reliability Models 
+Table 5.2.1 shows an example indicating the source of the model.  In this 
+particular case, four separate machines were used as the basis for the individual 
+component Weibull models.  In each case, the supporting source document 
+(preferably the eDRB study) should be referenced. 
+Note in the example above, starts and hours are defined as the aging parameters 
+(also called vital X’s or predictors in RELDP-010).  For high-temperature gas 
+turbine operation, starts and hours are common aging parameters.  However, 
+other aging parameters are possible.  Generator stator bars cure slowly, so bar 
+damage may relate to calendar hours, not operational hours; VAR swings, grid 
+faults, and load rejections are other aging generator parameters.  In each case, 
+the damage and forced outage models should use the correct aging parameters.  
+RELDP-010 provides guidance for selection of aging parameters. 
+5.2.2     Adjust Reliability Models 
+Empirical reliability models for fielded subsystems should be adjusted prior to 
+adopting them as elements in the current reliability model, as described in the 
+following four subsections. 
+5.2.2.1    Adjust Reliability Models for Design Changes 
+Reliability models for fielded subsystems include many failure modes.  
+Some of these failure modes may have been addressed and fixed since 
+the launch of the fleet.  New designs that avoid these obsolete features 
+should remove this failure mode in the reliability rollup.  A peer review is 
+recommended as the correct forum for such decisions. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-13 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 31 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-14 
+SYSDP 106               Revision 0               12 March 2009 
+ 5.2.2.2   Adjust Reliability Models for Unrelated Failures 
+Reliability models are often generated as part of a commercial team’s 
+effort to rollup system risk and cost.  At the subsystem level the end-user 
+must be careful to account for individual failures, especially near 
+boundaries.  For example, the failure of an upstream component (e.g., 
+combustor section) may cause damage in the downstream system (e.g., 
+turbine section).  In this case the cause occurs in the upstream 
+subsystem and the effect is manifested in the downstream subsystem.  
+When using the reliability data, the designer should ensure that the 
+failure is attributed to the correct subsystem and that is not double-
+counted in the system rollup.  Where a failure mode is incorrectly 
+included in the subsystem model, it should be removed.  Tribal 
+knowledge meetings are helpful in accurately accounting for these 
+failures. 
+5.2.2.3    Adjust Reliability Models for Off-Design Conditions 
+Some machines are operated for long periods of time at off-design 
+conditions and consequently have experienced failures that are not 
+consistent with the nominal design.  Such conditions should be 
+addressed in the durability model for the appropriate off-design condition, 
+rather than the baseline analysis.  Similarly, some failures (notably HCF) 
+may be the result of extended operation at dynamic conditions caused by 
+system noise, random loading, or unbalance.  There should be a careful 
+analysis made of the likelihood of such dynamics being either an integral 
+part of the machine’s design space, versus these dynamics being an off-
+design case caused by a machine upset.   
+It is significant that current gas turbine reliability models are based on 
+actual hours, not factored hours.  For example, an E-Class combustor 
+that operates in extended lean-lean mode for its entire inspection interval 
+may have a forced outage at 3000 hours.  Simple analysis could indicate 
+forced outage at 3000 hours, whereas the GER-3620 maintenance factor 
+of ten would indicate that this unit forced out at the equivalent of 30,000 
+factored hours.  The first case would be incorrectly considered 
+premature, whereas the second case would correctly identify this as a 
+rather robust part.  Such reviews are critical to developing robust 
+reliability models with high confidence. 
+Gas turbine reliability models for starts are slightly different.  Starts are 
+usually factored according to the load at the time of the trip, and may also 
+be factored according to the start status (i.e., hot, warm, cold) as well.  
+The eDRB study REL-888, “Evolution of 7241 Factored Starts,” shows an 
+example of an analysis that determined the average ratio of factored 
+starts to actual starts based on trips, load, trip severity factor, etc. 
+===== PAGE 32 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-15 
+SYSDP 106               Revision 0               12 March 2009 
+5.2.3     Finalize the Baseline Reliability Model 
+All the adjustments described in the previous four sections should be considered 
+before finalizing the baseline model.  A model may give pessimistic and 
+misleading estimates if it contains obsolete design features or lumps in off-design 
+operation.  It is critical that the mode of the field failure is understood (e.g., LCF, 
+HCF, oxidation, creep rupture, etc.) and that the field unit’s operation is well 
+understood.  This is especially the case when an unknown failure of some sort is 
+classified simplistically as an operability issue (i.e., the machine did not operate 
+because of an unknown failure).  This may be seen in reliability models where the 
+operability category is skewed toward a beta value near unity, leading to the 
+appearance of random failure.  It's also possible that a very shallow beta is a result 
+of mixed-mode failure, where infant mortality and wearout are combined. 
+A beta of one implies random failure against the aging parameter.  This beta may 
+be the true measure of the fleet failure distribution, but it may also be the result of 
+an incorrect aging parameter being selected.  For example, a truly starts-based 
+failure mode plotted against hours could result in the appearance of random 
+failure, since they are not necessarily correlated.  Certainly if a starts-based failure 
+mode were plotted against ambient temperature, the failure mode would look 
+completely random.  The end-user is advised to provide additional scrutiny when 
+seeing beta values near one, to make sure that the value is physical and not just 
+the result of an incorrect aging parameter. 
+Another consideration is when a single machine is inspected multiple times.  
+Previously, a machine outage interval at 4000 hours followed by a failure 8000 
+hours later would have been counted as a 4000-hour suspension and an 8000-
+hour failure.  The current approach would be to count this as a single failure at 
+12,000 hours (assuming that no hardware was replaced at 4000 hours).  This 
+improvement in data quality yields steeper betas and higher etas, which is a better 
+representative of the fleet performance.  Failures should be researched to 
+accurately determine the true exposure of the part.  The eDRB study REL-891, 
+“7241 Forced Outage Models,” addressed a similar data quality issue; Figure 5.2.2 
+shows the effect of the improved accounting, with a steeper beta that is a better 
+indicator of fleet performance.   
+===== PAGE 33 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-16 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Super B (24k)\Super B (24k) Turbine (Non-adjusted) Intervals: β=1.0206, η=9.1163Ε+4
+Super B (24k)\Super B (24k) Adjusted Intervals: β=2.0765, η=3.0013Ε+4
+Time, (t)
+Unreliability, F(t)
+10 100000100 1000 100001.E-1
+5.E-1
+1
+5
+10
+50
+90
+99
+1.E-1
+Super B (24k)\Super B (24k) Adjusted Intervals
+Weibull-2P
+MLE SRM MED FM
+F=26/S=432
+Data Points
+Susp Points
+Probability Line
+Top CB-II
+Bottom CB-II
+Super B (24k)\Super B (24k) Turbine (Non-adjusted)
+Weibull-2P
+MLE SRM MED FM
+F=26/S=432
+Data Points
+Susp Points
+Probability Line
+Top CB-II
+Bottom CB-II
+Preston Kemp, Jr.
+GE Energy 
+8/1/2008
+9:00:01 AM
+Figure 5.2.2.  Assumed Versus Actual Hours 
+Whether the reliability model is a Reliability Block Diagram (as shown in GTT-
+17028, “Combustion FA200 Conceptual Design DFR”) or a series of 
+Weibull/WeiBayes plots (as shown in GTT-8101, “WeiBayes Lifing Approach”), the 
+ultimate goal of the previous four adjustment steps is to create an accurate 
+reliability model that reflects the current state-of-the-art design and operation.   
+In cases where random failure is derived (beta of one) and such randomness is 
+non-physical, it is recommended to investigate if an incorrect aging parameter is in 
+place.  In cases where an unusually high slope is found (betas of four or more), it 
+is possible that this is an artifact of the inspection data.  This may occur when a 
+series of failures are found at a single inspection; the data appears to be clustered 
+at the same inspection time, leading to the impression of a rapid failure rate and 
+therefore a high beta.  High betas should therefore be peer-reviewed for accuracy.  
+It is not useful to build reliability models with suspect data, unusual operation, 
+obsolete configurations, or are dominated by a failure category with an unlikely 
+beta.  A final rigorous review process should be performed to ensure consistent 
+quality. 
+===== PAGE 34 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.2.4     Historical Physics-Based Predictions 
+In this step, a literature search is performed specifically for previous designs, in 
+order to tabulate predicted life estimates from similar programs.  Table 5.2.3 
+illustrates an excerpt from the GTDP205 technology table; note the references at 
+the bottom of the table for the sources of the physics-based models.   
+ 
+ 
+Table 5.2.3.  Technology Table Excerpt with Historical Analysis Results 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-17 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 35 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+The major risk with comparing analyses across programs is that the analytical 
+techniques vary and evolve over time.  The user must evaluate methods and 
+boundary conditions, especially heat transfer coefficients, on a case-by-case basis 
+in order to rank their relevance to the current program.   
+5.2.5     Establish Shifts for Physics-Based Models 
+The goal of this step is to adjust or “tune” the previous physics-based or empirical 
+models.  In order to use analysis with confidence, there should be a demonstration 
+of how the models worked on previous designs.  The previous durability models 
+should be evaluated to determine the magnitude of any shift between models and 
+field data.  This same DFR approach is detailed in GE Aviation DP1702, 
+“Prediction of Reliability Failure Rates or Probabilities,” in Section 4.1.5.  With the 
+durability prediction for a fielded subsystem is combined with the actual 
+performance of the fielded subsystem, a shift can be derived.   
+For a fielded machine currently in service, there will most likely be records of the 
+original FEA durability prediction (in the Wind and Gas Turbine eDRB 
+subvolumes), as well as reliability models for repair and forced outage events (in 
+the LDM system or in the CBM report eDRB volumes).  All three of these curves 
+may be plotted as shown in Figure 5.2.4.  This figure is taken from the eDRB study 
+GTT-8101, “WeiBayes Lifing Approach.” 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-18 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+Figure 5.2.4.  Crack Initiation, Repair Fallout, and Forced Outage Example 
+Failure Distribution
+0.01
+0.1
+1
+10
+100
+10 100 1000 10000 100000
+Starts
+Probability (%)
+Crack Initiation
+Repair
+Forced Outage
+===== PAGE 36 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-19 
+SYSDP 106               Revision 0               12 March 2009 
+In Figure 5.2.4, there is roughly a 1% probability of model-predicted crack initiation 
+at 140 starts.  Field data indicates a 1% probability of forced outage at 1000 starts; 
+therefore there is a shift of approximately 7.1 (i.e., 1000 ÷ 140) between the 
+incidence of crack initiation and forced outage.  The shift between model-predicted 
+crack initiation and repair fallout is approximately 3.7 (i.e., 520 ÷ 140), using a 
+similar approach at 1%. 
+The eDRB study GTT-17133, "6B Aft Frame Weld Cracking Weibull Analysis," 
+illustrates another example of generating a shift between model and field data.  
+This study also shows how inspection data may be collected and used to develop 
+Weibull models. 
+At first glance, Figure 5.2.4 appears to be a reasonable explanation of fleet 
+durability.  The first red curve predicts crack initiation, followed by the likelihood of 
+crack propagation.  With increasing service, cracking may progress to a point 
+where repair is no longer economical, therefore leading to repair fallout as shown 
+in the green curve.  Under continued service, parts may deteriorate to a point 
+where a forced outage occurs, as shown in the blue curve.  These three curves 
+form the initial baseline prediction for the fielded machine. 
+An implicit assumption of this approach is that the repair fallout and forced outages 
+are linked to cracking.  If this is the case, then the progression of crack initiation, to 
+repair fallout, and on to forced outage is logical.  However, it may also be possible 
+that these failures are unrelated.  For example, the plot might show curves with 
+crack initiation due to LCF, repair fallout due to oxidation, and forced outage due 
+to HCF.  These failures could be unrelated.  The engineer would need to be 
+careful when using such data as the basis for new-design reliability. 
+Note that it is entirely possible that the curves for repair fallout and forced outage 
+may be reversed.  For example, a valve or fuel nozzle may fail in such a way that 
+a forced outage occurs, but the failure is repairable.  In this case the repair fallout 
+would be less likely than forced outage, thus the repair fallout curve will lie to the 
+right of the forced outage curve. 
+5.3    Physics-Based Modeling 
+Physics-based modeling is used to develop high-confidence estimates for durability 
+and reliability of hardware.  Requirements for physics-based modeling are typically 
+defined in the functional design practices (e.g., GTDP- or WDP- documents) and 
+most design groups already have detailed processes or procedures in place to 
+generate physics-based estimates. The purpose of this section is to set their function 
+within the larger context of DFR modeling.  This section is not meant to duplicate or 
+supersede the component design practices.  The intent is to reiterate the critical 
+elements and highlight the ones that apply to the DFR approach. 
+ 
+===== PAGE 37 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.3.1     Boundary Conditions  
+An operational conditions matrix should be created which lists the operating 
+modes and fuel splits of the subsystem.  This matrix forms the basis for identifying 
+the significant and/or worst-case design points.  It is possible that at the outset of 
+the analysis it is not known whether full-load or part-load is more limiting, in which 
+case multiple conditions should be analyzed.  The eDRB study GTT-6421, “9FB-
+B1A Transition Piece Load Path Study,” provides an example of an operational 
+conditions matrix and subsequent FEA studies at the various cycle points.  An 
+excerpt is shown below in Table 5.3.1. 
+ 
+ 
+ 
+Table 5.3.1.  Operational Conditions Matrix 
+Operating missions should be defined within the PRD.  Peaking, cyclic, and 
+baseload service may be obtained from GER-3620 where the PRD does not 
+provide definition.  An example is shown below in Table 5.3.2.   
+ 
+Table 5.3.2.  Mission Definition Example 
+For this particular system reliability application, the reliability and availability are 
+reported against these missions, as described in the relevant section below. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-20 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 38 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-21 
+SYSDP 106               Revision 0               12 March 2009 
+5.3.2     Steady-State Analysis 
+This step forms the bulk of the physics-based analytical work, using methods 
+formed over many years of development.  Such analyses include designing 
+against deflection, yield and deformation, fatigue (both LCF and HCF), oxidation, 
+spallation, buckling, and creep. The paired eDRB studies GTT-4101 and GTT-
+4282 form a reasonably comprehensive example of this process for Combustion 
+Design.  The eDRB study GTT-6421, “9FB-B1A Transition Piece Load Path 
+Study,” shows another example, run at various cycle points.  These steady-state 
+analyses should be performed on the assumed median and worst-case conditions 
+outlined in the environmental conditions matrix, and conclusions should be made 
+as to the severity of the full-load and part-load mission points that were analyzed. 
+5.3.2.1    Legacy –3σ LCF Robustness Check   
+This number is provided to the program team and compared against the 
+PRD and field experience.  It may also be used with previous analyses, 
+providing a consistent basis for comparison.  It is not typically considered 
+the actual life of the part; it represents a measure of design robustness 
+based on empirical experience.  As a single point design limit, it only 
+accounts for material property variation.  Going forward, it is still a 
+familiar and reasonable (though not comprehensive) check for durability, 
+and thus its designation as a robustness check. 
+5.3.2.2    Mean LCF Life   
+Similar to the –3σ plots described above, plots of mean LCF crack 
+initiation are a useful check against historical data.  As defined in the 
+eDRB study GTT-2664, “Weibull Lifing Summary Method,” the difference 
+between the average and –3σ estimate is often just a factor of 0.317 
+(which is the ratio of –3σ material properties to average material 
+properties for LCF).  The average value for lifing is also useful when 
+constructing Weibull and WeiBayes plots or other statistical measures, 
+where the average value is equivalent to the B50 life.  Given the product 
+spec definition of required starts and hours, it is also possible to report 
+durability in terms of inspection intervals.  For example, given a 900-start 
+requirement, a part with 1800 starts capability may be reported as a “two 
+interval” part. 
+5.3.2.3    Qualitative Contour Plots   
+Even without numeric scales, these plots show qualitative rankings of the 
+weak areas of a part.  For example, some parts will show areas that, 
+although not life-limiting, should still receive attention.  Figure 5.3.3 
+illustrates an example, where the head end contained the predicted life-
+limiting location, but the aft end is also weak and would therefore benefit 
+from redesign.   
+===== PAGE 39 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+ 
+Figure 5.3.3.  Example LCF Contour Plot 
+ 
+ 
+ 
+ 
+ 
+Figure 5.3.4.  Example HCF Contour Plot 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-22 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 40 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+ 
+ 
+Figure 5.3.5.  Example Oxidation Contour Plot 
+ 
+ 
+ 
+ 
+ 
+Figure 5.3.6.  Example Creep Contour Plot 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-23 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 41 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+Emphasis should be placed on correcting the major weak spots of the 
+part and not just the single worst location.  Given the uncertainty in the 
+analysis, it’s possible that the other areas may in fact contain the true 
+life-limiting area, whereas the predicted life-limiting location may actually 
+have better durability.   
+Another important reason to generate these plots is for qualitative 
+comparisons against fielded hardware and as an element of model 
+validation (as described in more detail in the following section).  In 
+current and future analyses, a design engineer may review the qualitative 
+contour plots against photographs of fielded hardware as a means of 
+evaluating the basic predictive capability of the models.   
+ 
+Figure 5.3.7.  Analysis Versus Field Experience 
+For example, photos of fielded hardware may show distress at the ends 
+of a component.  Where the model predicts high stresses at these same 
+ends, it may be inferred that the model is qualitatively correct.  
+Conversely where the model indicates that the primary distress should 
+be in the center of the part, it may be inferred that the physics-based 
+model has a fundamental error.  Figure 5.3.7 shows an example of this 
+type of qualitative comparison. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-24 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 42 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-25 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+5.3.3     Transient Analysis 
+Transient stresses and strains are capable of exceeding the steady-state stresses 
+and strains for many gas turbine components, especially in parts with thick 
+sections that have high thermal inertia.  In aviation gas turbine design, transient 
+conditions are commonly found to be life-limiting, especially for the fast 
+acceleration and deceleration response in military engines.   
+For heavy-duty industrial gas turbine design, mode changes are longer duration, 
+typically on the order of minutes instead of seconds.  However, in industrial gas 
+turbines, the largest structures (e.g., rotors, casings) have high thermal inertia and 
+are similarly life-limited by transients.  Trips, load rejections, and fast starts may 
+also create an environment, even in thin-walled parts, where the thermal time 
+constant of the material exceeds the time constant of the mode change, and 
+therefore transient stresses may be significant. 
+GER-3620 discusses transient analysis and the response of S1B turbine 
+hardware.  Normal startup and shutdown load paths produce high transient 
+thermal gradients.  Trips from full load produce even higher gradients.  The 
+resulting maximum strain range provides a basis for transient LCF analyses.   
+This practice recommends such physics-based transient analyses where 
+appropriate, especially for high-inertia parts such as rotors, casings, shells, HGP 
+castings, and Combustion Endcovers.  Where transient analysis is not performed, 
+it should be explicitly stated as such and justified.   
+Model fidelity may be 0-D, 1-D, or 3-D, depending on the level of design iteration.  
+A highly accurate quantitative analysis is not necessarily required, since 
+maintenance factors may be determined by taking a ratio of the baseline versus 
+the off-design case.  Keep in mind that the main objective here is not to second-
+guess the physics-based modeling of the component designers, but to develop a 
+physics-based understanding into the severity of transient operation in order to 
+place the correct factoring onto the starts or hours of the component or subsystem. 
+===== PAGE 43 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+5.3.4     Model Validation   
+For high-quality physics-based models, there should exist a validation method for 
+the model.  Thermal models require thermocouple instrumentation and validation, 
+vibration models require accelerometer instrumentation and validation, etc.  
+Without such validation approaches in place, physics-based models and the 
+associated testing may produce data that are significantly in error.  Unvalidated 
+models provide a single-pass, open-loop, general purpose solution that may or 
+may not be close.  Validation provides the means to iterate in a closed feedback 
+loop until the agreement between model and lab/field experience are acceptable, 
+as defined by the design practices and the peer review team. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-26 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5.3.8.  Validation Example for a Base Excitation Analysis 
+For example, the eDRB study GTT-9853, “Base Excitation Method FEA," provides 
+an example of an iterated solution.  Figure 5.3.8 shows good agreement between 
+the lab data and the physics-based model.  With sound validation in place, the 
+physics-based models may be used for predicting reliability changes from the 
+===== PAGE 44 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-27 
+SYSDP 106               Revision 0               12 March 2009 
+baseline system to the new design. 
+===== PAGE 45 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-28 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+5.3.5     Error Estimation 
+One of the major goals of physics-based modeling is to provide a rational basis for 
+understanding real-world phenomena.  Such models, at a minimum, provide 
+estimates of median behavior.  However, real-world behavior also includes 
+variation; believable physics-based models should include models to account for 
+the observed variation.  One of the simplest ways to model variation is through 
+error estimation.  The eDRB study GTT-7979, “9FB-B1A Thermal Sensitivity 
+Study,” demonstrates an example of how these error bars are quantified.   
+These error bars are important for several reasons.  The first is that these error 
+bars provide a simple indicator for statistical distributions of temperature and lifing.  
+Distributions with high scatter and large standard deviations may also have beta 
+values near unity.  Conversely, failure distributions with steep betas are achievable 
+with relatively small standard deviations.  It is therefore expected that models that 
+show large variation will likely have widely scattered failures. 
+Secondly, error estimates are useful for understanding the contributors to design 
+variation and in framing a plan to reduce such variation.  Simply put, the largest 
+contributors to variation are the biggest targets for reducing variation.  Other 
+sources of variation may turn out to be minor contributors and therefore not worth 
+the effort to pursue.  A robust effort for reducing variation should pareto the 
+contributors and frame a plan based on their rank. 
+Lastly, error bars provide awareness as to the sheer magnitude of design space 
+variation.  For example, for a 2σ or 95% confidence interval on the 9FB-B1A 
+combustor, GTT-7979 indicates variation of roughly ±40°F on measured lab 
+temperatures, ±80°F on predicted Liner temperatures, ±70°F on predicted TP 
+temperatures, and ±20°F on predicted Cap temperatures.  Such temperature 
+ranges translate into an order of magnitude of variation for the Liner and TP LCF 
+estimates (though less so for the Cap).  Therefore, this particular probabilistic 
+approach would seem to support the large variation seen in part conditions for 
+similar designs.   
+===== PAGE 46 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+Figure 5.3.9.  Can-to-Can Variation and Lab-to-Field Variation 
+These temperature error estimates in GTT-7979 do not even take into account any 
+sort of quantified can-to-can or machine-to-machine variation, and thus may be 
+considered a non-conservative estimate of variability in the fielded machine.  Refer 
+to Figure 5.3.9 for examples of additional can-to-can variation and lab-to-field 
+variation measured on the 7EA DLN1+ program, which well exceed 100°F in both 
+cases.   
+Reporting of error bars is recommended in durability analysis.  Without error bars 
+and statistical variation in place, there is a lack of discussion about efforts to 
+reduce variation, especially how to rank variation contributors and how to minimize 
+them.   
+Furthermore, a lack of statistical error estimation leads to a sort of pass-fail 
+perception that some designs are “marginal,” but with some iteration they can be 
+made “acceptable” with a slight improvement.  In reality, the failure distributions 
+are so wide that a slight improvement or shift is just that—slight.  A more 
+comprehensive approach to durability would take the variation in component life 
+estimates due to errors and compare this to the observed lifing variation in field 
+data, as expressed through reliability models.  Life variation errors should be equal 
+to or less than the observed variation in fielded parts. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-29 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 47 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.3.6     Design Space Analysis 
+5.3.6.2  Durability Map 
+A response surface map for the mean LCF life may be created across the 
+ambient and load range.  A response surface map provides a simple way 
+to show the effect of various parameters on life.  Ambient temperature and 
+load range variation are two common aging parameters in gas turbine 
+design.  Other environmental aging parameters (e.g., relative humidity, 
+salt air concentration, etc.) are possible for other components and 
+subsystems.   
+In this approach, the component designer will typically run analyses at 
+various cycle points, including but not limited to the full-load case.  
+Additional cycle point analyses may be run; transfer functions may also be 
+applied to generate additional points.  Software then creates a response 
+surface map.  Figure 5.3.10 below shows an example map for the 9H-B1A 
+combustor.  The eDRB study GTT-5657, “Durability Map,” documents an 
+example of this approach.   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+020406080100120
+40
+60
+80
+100
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+Ambient Temperature (F)
+Avg Life as a Function of Ambient and Load
+Load (%)
+Avg Life, Ni (cycles)
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+Figure 5.3.10.  Durability Map 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-30 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 48 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-31 
+SYSDP 106               Revision 0               12 March 2009 
+5.3.6.1  Mission Mixing   
+With the durability response surface map described above, it is possible to 
+establish the lifing estimate for a given mission.  Using Miner’s Rule, the 
+life estimate can be generated with defined set of full-load and part-load 
+mission points at a variety of ambient conditions.  It is also possible to 
+generate mission mixes based on starts and hours, ultimately leading to 
+durability predictions for baseload, peaking, and midrange missions (as 
+described in more detail in Section 5.4.3).   
+For example, a site that operates at 70% part load for 60% of the time 
+during the winter months can use the durability mission mix model and 
+durability map to generate a new lifing estimate.  Current models, which 
+are often focused on 100% load for 100% of the time at ISO Day 
+conditions, usually do not contain this level of granularity. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 49 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.4   Reliability Modeling 
+This final stage of the reliability process describes the final metrics and reporting for 
+subsystem reliability.  The following subsections of this DP cover the various measures of 
+operational reliability, low-severity repair costs, and high-severity forced outage costs.  
+This is similar in concept to the approach taken by GE Aviation, where the three major 
+measurement categories (on-wing reliability, scrap & repair life, and high-cost failure life) 
+are analogous to these three GE Energy reliability metrics.   
+5.4.1     WeiBayes Models   
+A significant output of the DFR process is the generation of WeiBayes models for 
+the new design.  The WeiBayes model is created by either adopting the adjusted 
+Weibull failures (from Section 3.2.3) or by applying the derived mean shift (from 
+Section 3.2.5) to the mean life estimate (from Section 3.3).  The eDRB study GTT-
+17028, “FA200 Conceptual Design DFR,” provides an example of this process.   
+Note that Weibull models are defined in this DP as being based on actual field 
+data with actual failures.  Where failures are assumed, or where an existing 
+distribution is applied to a new product with no field data, the models are called 
+WeiBayes. 
+ 
+Table 5.4.1.  Tabular WeiBayes Model Example 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-32 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 50 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-33 
+SYSDP 106               Revision 0               12 March 2009 
+There are several ways of presenting WeiBayes models.  A table of WeiBayes 
+data is useful for showing several different types of failure.  Table 5.4.1 shows an 
+example.  The data in this table was for a specific program and should not be used 
+for general design. 
+The use of reliability data from fielded systems is an important part of this design 
+practice.  However, a key limitation of this data is that it only accounts for 
+documented failures.  As described in the FMEA previously in Section 5.1.5, there 
+are many possible failure modes that the design team feels may be relevant and 
+likely.  The actual failures to date may be a small subset of the total possible 
+failures.  
+Recall that in performing the FMEA, existing failure modes may be documented 
+and new failure modes may be assumed based on brainstorming or expert 
+opinion.  A probability is assigned to each failure mode.  A WeiBayes model may 
+be developed for each potential failure mode.   
+For example, if the design team decides that a certain failure mode has a 1% 
+chance of occurrence at 12,000 hours, then a WeiBayes line may be constructed 
+passing through the B1 point at 12,000 hours.  The slope of the line may be similar 
+to that of existing failure modes or determined through other methods.   
+It is also possible that multiple failure modes may be grouped together for a single 
+WeiBayes model.  For example, suppose that there are no documented failure 
+modes due to wear for a component or subsystem.  Also suppose that based on 
+the current fleet size and experience that the design team identifies wear failure is 
+less than 0.5% likely at 24,000 hours.  An hours-based WeiBayes model for "all 
+subsystem wear failures" may be constructed with an assumed beta slope, 
+passing through 0.5% at 24,000 hours.  In this manner, an aggregate wear failure 
+mode may encompass dozens of individual wear failure modes from the FMEA. 
+Forced outage data from the reliability team is not the sole source of data, 
+however.  Repair shop data may indicate hardware distress in many other 
+locations.  A failure mode may be more likely for a feature that sees significant 
+repair, as opposed to a feature that sees relatively little repair.  The team should 
+review such data and use it to improve the confidence of the WeiBayes model.  In 
+doing so, the FMEA should be updated continually to reflect these adjustments. 
+ 
+ 
+===== PAGE 51 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+Figure 5.4.2 shows an example WeiBayes model.  The individual component 
+Weibulls are shown.  Through ~1000 starts of operation, the unreliability is driven 
+by Spark Plug damage.  However, beyond a few thousand starts there is an 
+increase in the probability of failure from Endcover and Liner damage.   
+ 
+Figure 5.4.2.  Graphical WeiBayes Model 
+Note that on this simple log-log scale, there is a rolloff of the curves at high 
+unreliabilities.  On a Weibull scale, these curves would be straight. 
+0.10%
+1.00%
+10.00%
+100.00%
+100 1,000 10,000 100,000
+Starts
+Unreliability
+Endcover Pipe Cracking
+Endcover Braze Leaking
+Liner Body Cracking
+Spark Plug Damage
+0.10%
+1.00%
+10.00%
+100.00%
+100 1,000 10,000 100,000
+Starts
+Unreliability
+Endcover Pipe Cracking
+Endcover Braze Leaking
+Liner Body Cracking
+Spark Plug Damage
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-34 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 52 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.4.2     Risk Contours   
+RELDP010, “Empirical Methods for Reliability and Risk Analyses,” Section 6.1.2.3, 
+describes a tabular method for combining two separate aging parameters into a 
+single two-dimensional subsystem failure table.  This table represents the 
+subsystem unreliability; i.e., the risk of forced outage.  An example is shown below 
+in Tables 5.4.3 and 5.4.4.  The tables below represent the probability that 
+hardware (i.e., a component, subsystem, or system) will not perform its function for 
+a given interval, assuming a median or P50 estimate.  This is distinguished from 
+the quantity Rt, the time-based reliability, described in the next section. 
+ 
+Table 5.4.3.  Forced Outage Risk (Turbine Example) 
+ 
+ 
+ 
+ 
+Table 5.4.4.  Forced Outage Risk (Combustor Example) 
+ 
+The hours-based failure rates are repeated in the bottom horizontal row, with the 
+hours-based beta and eta resolved into unreliability percentages.  Likewise, the 
+starts-based failure rates form the left-most vertical column, with the starts-based 
+beta and eta resolved into unreliability percentages.  By multiplying the 
+complementary reliability percentages, a single combined hours-based and starts-
+based unreliability risk matrix is created.  This approach may also be rolled-up to 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-35 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 53 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+the entire gas turbine system, not just the subsystem.  Combined with other 
+transfer functions, it may be used to address outage planning, maintenance 
+interval adjustments, ATA’s, life extension, and ultimately, cost. 
+In the two examples above, there is a significant difference between the forced 
+outage rates.  Gas turbine hot gas path components, rotors, structures, and 
+compressors often have a relatively low probability of forced outage, when 
+compared against components such as combustors or accessory systems.  For 
+example, a 1% chance of forced outage would be considered fairly low for a 
+combustor, whereas this same rate might be considered high for other gas turbine 
+subsystems.   
+Recent reliability efforts have expanded these tables, using the term “Direct 
+Calculation Method” to describe this approach.  This approach uses a basis of 
+service hours; i.e., time that the machine is in service and generating power.  This 
+is in contrast to the system reliability approach, described in the next section, 
+which uses period hours; i.e., calendar time.   
+The reliability table, shown in Table 5.4.5, is generated by assuming a 60-hour 
+outage duration.  For an 8000-hour service example, a 25% chance of a 60-hour 
+forced outage yields an average outage of 15 hours, which results in 99.81% 
+reliability.  This may be calculated as: 
+Reliability = 1 – [(60 hours)*(25%)/(8000 hours)] = 1 – (15/8000) = 99.81% 
+Note that the unreliability is lowest when the service hours are high.  At longer 
+durations, such as 24,000 hours, the 60-hour outage is a relatively smaller fraction 
+of the service hours, and therefore the reliability improves somewhat, as compared 
+to low-hour service. 
+ 
+ 
+Table 5.4.5.  System Reliability Contours 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-36 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 54 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+The duration of an outage is a required input to this study.  A recent eDRB study 
+GTT-893, “Outage Durations for 7F Simple Cycle Natural Gas Turbine with Flared 
+Compressor and DLN 2.6 Super B Combustor,” provides an overview of recent 
+outage durations for the Turbine, Compressor, and Combustor. 
+Note that this direct calculation method is not the preferred approach for reporting 
+system reliability.  It indicates a lower forced outage rate and is therefore non-
+conservative since it doesn’t account for renewal of the system after the outage.  
+This direct calculation method is based on service hours rather than period hours, 
+and this method also does not include trips.  The RBD method, described in the 
+next section, is the preferred approach for time-based reliability predictions.   
+Consider that several different mission profiles may need to be generated as part 
+of the reliability analysis.  As described in the eDRB study GTT-10342, “DFR 
+Process and Reliability Estimate for the 9E Upgrade Program,” the subsystems 
+may operate with various starts and hours combinations for baseload, peaking, 
+and midrange missions.  The PRD is to define such missions.  Where not explicitly 
+defined, GER-3620 gives standard definitions for these terms. 
+Figure 5.4.6 shows a specific example for a 7EA combustor. 
+ 
+ 
+Figure 5.4.6.  7EA DLN1 Combustor Field Experience 
+As seen in this example, the 7EA DLN1 fleet operates either in baseload missions 
+(greater than 50 hours per start) or peaking missions (less than 10 hours per 
+start), with very few missions that would be characterized as midrange cycling 
+duty.  Combining this plot with the forced outage contours (Table 5.4.4a) provides 
+a very simple and powerful way of evaluating the reliability of specific 7EA 
+missions.  A generic 20-hours-per-start mission will miss the specific 
+characteristics of this fleet, and a generic lifing metric will not provide the 
+granularity that the forced outage contours provide.   
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-37 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 55 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+Figure 5.4.7 shows another example for the 7241 S1B.  In this particular case, the 
+fleet experience is more evenly distributed between peaking, cyclic, and baseload 
+duty. 
+ 
+7FA+e S1B Repair
+0
+200
+400
+600
+800
+1000
+1200
+1400
+0 5000 10000 15000 20000 25000 30000
+Accumulated Fire Hours
+Accumulated Fired Starts
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5.4.7.  7241 S1B Field Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-38 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 56 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+5.4.3     System RAM Analysis   
+The durability of individual component failure modes may also be rolled-up into a 
+subsystem-level durability analysis through the use of a Reliability Block Diagram, 
+as illustrated in study GTT-17028, “FA200 CDR DFR.”  This rollup provides a 
+meaningful model for the business, which may then use this to address RAM, 
+forced outage estimates, maintenance interval adjustments, life extension, etc.  
+Furthermore, the reliability model may be paired with cost transfer functions to 
+create cost models for these different scenarios.  Figure 5.4.8 illustrates an 
+example RBD. 
+ 
+ 
+Figure 5.4.8.  Reliability Block Diagram 
+ 
+ 
+The current tool used for creating RBD’s (i.e, BlockSim) generates results based 
+on a single aging parameter, such as hours.  Hours and starts are related, based 
+on one of three defined mission profiles.  These are the same GER-3620 
+definitions for peaking, baseload, and cyclic missions shown in Table 5.3.2.  In 
+addition, unreliability due to short-duration outages (e.g., trips) is accounted for; 
+typically these are unplanned outages of less than 24 hours duration.  Once these 
+missions have been input into the RBD, software calculations allow the user to 
+generate estimates for RAM as well as paretos for the drivers of forced outage.  
+Figures 5.4.10 through 5.4.12 illustrate the results from this process.  As 
+mentioned in the previous section, REL-893 provides estimates of outage duration 
+for the Turbine, Compressor, and Combustor. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-39 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 57 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-40 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5.4.10.  Reliability Estimate for Baseload, Peak, and Cyclic Operation 
+Reliability
+DLN2.6+ vs DLN2+ Weibull +Lurking (24k/450)
+99.88% 99.92%
+99.78%
+99.86% 99.87%
+99.70%
+99.37%
+99.58%
+99.79%
+100.00%
+Base Load Peak Load Cyclic Load
+Reliability (%)
+DLN2.6+ Weibull+Lurking
+Baseline Weibull+Lurking
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5.4.11.  Availability Estimate for Baseload, Peak, and Cyclic Operation 
+ 
+Availability
+DLN2.6+ vs DLN2+ Weibull + Lurking (24k/450)
+97.41% 97.45%
+97.31%
+97.39% 97.41%
+97.23%
+97.02%
+97.23%
+97.44%
+97.65%
+Base Load Peak Load Cyclic Load
+Availability (%)
+DLN2.6+ Weibull+Lurking
+Baseline Weibull+Lurking
+ 
+ 
+ Base Load FOH Drivers
+0.00
+0.50
+1.00
+1.50
+2.00
+2.50
+3.00
+3.50
+4.00
+4.50
+5.00
+6X F
+N co
+ntam
+ination
+TP IS H
+CF Crack
+En
+dco
+ver clo
+g
+Lu
+rking
+ failu
+re (
+hrs)
+Spar
+k plug wear o
+ut
+TP body crackTP TBC Loss
+Lurking fa
+ilure (starts
+)
+PM4 pipe
+ flange weld crack
+Failure Mode
+FOH
+9311 DLN2.6+ Baseline 9351 DLN2+ EI
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5.4.12.  Pareto of Forced Outage Drivers 
+ 
+===== PAGE 58 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-41 
+SYSDP 106               Revision 0               12 March 2009 
+The user should also be careful in defining the term “interval.”  For forced outage 
+failures, the interval may be defined as being since the last service shop visit.  For 
+forced outage suspensions, the interval may be defined as being since the last 
+outage on the unit.  For fallout models, the interval may be defined as being since 
+the original new-make manufacture date.  The model should be consistent with all 
+these definitions. 
+The RBD approach to RAM is valuable since it uses probabilistic Monte Carlo 
+methods to simulate operation over the life of the gas turbine.  There are two 
+important concepts to consider in the RBD approach: 
+• The current RBD software only has a single aging parameter (typically 
+hours), so an a priori assumption of the mission profile (baseload, peaking, 
+or cyclic) must first be provided.  This links starts and hours, and then the 
+simulation may be completed. 
+• The results are for three specific mission points.  Contrast this to the forced 
+outage risk contour method, where an infinite range of starts and hours may 
+be arrayed to yield a contour plot.   
+Future efforts should continue to use and compare these two related approaches, 
+while carefully considering and defining the assumptions and limitations for each. 
+5.4.4     Repair Cost Model 
+In this final stage of the durability and reliability analysis, it is possible to develop 
+cost models for the common low-severity failures, which are manifested through 
+repair charges at each inspection interval.  Table 5.4.11 shows an example for a 
+specific machine, using data provided by a service shop for a particular combustor 
+configuration.  In this table, both the event rates and the associated costs are 
+shown.  It is likely that engineering will have better access to the event rate than 
+the associated cost; at a minimum, engineering should develop the event rate 
+estimate. 
+The engineer should develop similar tables for their specific application.  Note that 
+in this discussion, the costs below are provided for reference and example only; 
+actual costs should be obtained from the commercial teams, not from existing 
+eDRB studies and not from this design practice.    
+Where a new design has similar features to an existing design, the repair costs 
+may be similar between designs.  Where reliability and analytical models indicate 
+different durability, the repair costs may likewise vary between designs.   
+This table also illustrates a means of evaluating if the repair technologies are 
+considered standard and if additional repair development is needed.  Where repair 
+costs are considered excessive, then additional design features may be advised to 
+reduce repair costs.  Conversely, where a given repair cost is considered 
+acceptable, it may be advisable to put program resources into other higher-priority 
+===== PAGE 59 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+concerns instead of reworking these minor cost-of-failure features. 
+ 
+Table 5.4.11.  Repair Costs Example 
+There is no absolute cost that defines acceptability, since the average cost of a 
+subsystem repair is a product of the risk of damage, the risk of fallout, and the cost 
+of repairs.  Some cast hot gas path components, rotors, structures, and 
+compressors often have relatively high repair costs but relatively low repair rates; 
+this is in contrast to wrought components used in combustors or accessory 
+systems, where repair costs are lower yet repair rates may be higher.  These 
+results are a consequence of wrought thin-walled parts such as combustors being 
+mostly weld-repairable, versus heavy cast parts such as nozzles and buckets 
+which may have unrepairable damage or unrepairable materials.   
+5.4.5     Forced Outage Cost Model 
+The final stage of cost estimation includes accounting for high-severity failures.  
+Typically this involves the cost of an unscheduled outage.  A single forced outage 
+event that requires combustion hardware replacement can cost on the order of a 
+quarter of a million dollars; a hot gas path or compressor outage can easily be 
+twice this cost, and possibly much more.  Note that this excludes the cost of the 
+affected hardware.  These estimates only cover the costs of mobilizing inspection, 
+installation, and service personnel to site and their associated equipment and 
+overhead.  It does not include any warranty or contractual charges such as 
+liquidated damages or other CSA-related charges, and does not include the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-42 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 60 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+customer's lost revenue.  Note that dual-fuel machines typically have significant 
+additional piping and accessory systems which need removal; this may increase 
+the cost and cycle time, especially for combustors and accessory systems.   
+The “cost exposure” per machine is defined here simply as the product of the 
+probability of forced outage and the cost of an outage.  This exposure represents 
+an amount that the services team could hold in reserve, per machine, against 
+probable field failures.  For a design with 15% unreliability and an assumed $300k 
+outage cost, the exposure is roughly $45,000 per machine.  Because the mission 
+may vary for a given machine, there will be cost exposures for each combination 
+of starts and hours.   
+Table 5.4.12 estimates the cost exposure based on the forced outage probability 
+(or event rate) defined in Section 5.4.2 above.  It is likely that engineering will have 
+better access to the event rate than the associated cost; at a minimum, 
+engineering should develop the event rate estimate. 
+The eDRB study GTT-17028, “Combustion FA200 DFR,” illustrates an example of 
+a cost model that includes both mobilization and hardware costs.  Note that in this 
+discussion, the costs below are provided for reference and example only; actual 
+costs should be obtained from the commercial teams, not from existing eDRB 
+studies and not from this design practice.    
+ 
+Table 5.4.12.  Forced Outage Exposure Contour 
+To reiterate from above, these cost models simply outline a preliminary approach 
+that may be used by the design teams in assessing initial risk and cost.  The 
+commercial teams own these costs, and a coordinated cross-functional effort is 
+advised in order to get maximum value from this approach.  With an awareness of 
+risk and cost, the design teams are able to prioritize efforts, make tradeoffs, and 
+quantify additional resources as required.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-43 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 61 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+6 Design Output 
+Various outputs are generated as part of the reliability estimate, as described in detail in 
+Section 5.  These may be supported by different functions (e.g., design, services, reliability, 
+repair, etc.) at different stages of the program.  Some of the major outputs include: 
+• System-level and component-level WeiBayes plots for the new design 
+• System-level RAM estimate from the RBD 
+• Forced outage risk contours as a function of starts and hours 
+• Lifing adjustments from transient conditions 
+• Error estimates and error bars for all reported quantities 
+• Durability map showing life as a function of ambient and load 
+• Mission-mix lifing estimate 
+By following the processes and approaches outlined in this document, the design team is 
+able to generate outputs to the business necessary for making informed tradeoffs for cost 
+and risk.  Specifically, the repair costs and forced outage costs generated in Section 5 may 
+be useful in supporting a life cycle cost (LCC) estimate.  Figure 6.1 shows a simple LCC 
+model.  Although such estimates are typically a commercial function, engineering may have 
+significant input into such estimates.   
+LCC = CostProduct + CostPlanned Outage + CostRepair + CostFallout + CostForced Outage 
+Figure 6.1.  Life Cycle Cost (LCC) Model 
+More importantly, where engineering is able to generate LCC estimates, it may be possible 
+for the design teams to make tradeoffs between product cost, repair cost, repair intervals, 
+and forced outage costs.  A PRD defines the initial product cost or design-to-cost (DTC) 
+target, the repair interval, the reliability, and other product specifications.  However, the 
+design teams may use an LCC model to propose an alternate product, with different 
+specifications resulting in an improved LCC.  For example, assuming a well-defined LCC 
+transfer function, the design team could propose a more technically advanced subsystem, 
+with higher initial cost, longer inspection intervals, higher repair cost, and lower forced 
+outage cost.  Such a product would be successful where it results in a lower LCC than the 
+initial baseline PRD. 
+Figure 6.2 shows an example of a baseline product, with all dollar amounts in thousands.  
+In this case, the product is inspected and repaired every 12,000 hours.  The product is 
+scrapped every 48,000 hours, after its fourth tour.  Final life of the system is assumed to be 
+at 96,000 hours.  Other assumptions include a new part cost of $150k and a planned 
+outage cost of $100k.  The repair costs vary between $30k and $40k, increasing with the 
+age of the system.  Fallout is also included, with replacement of scrapped components 
+increasing from $2k to $6k as some parts age and become unrepairable.  Lastly, the 
+unplanned outage exposure is figured as $5k per interval, based on a 5% chance of forced 
+===== PAGE 62 =====
+SYSDP106  DESIGN & OPTIMIZATION 
+outage at 12,000 hours multiplied by an outage cost of $100k; therefore $5k becomes a 
+reserve amount for all machines.  The final LCC estimate is $1274k across the system life 
+of 96,000 hours. 
+Figure 6.2.  LCC for a Baseline System 
+Figure 6.3 shows an example of an alternate system.  This system is similar to the baseline 
+system described above, with the product  being scrapped every 48,000 hours and with 
+system retirement at 96,000 hours.  However, in this case the new product cost is much 
+higher, at $240k.  This is a more durable product that goes twice as long (i.e., 24,000 hours) 
+between inspection and repair.  It is repaired once and then scrapped after the second tour 
+every 48,000 hours.  Repair and fallout total $56k at the repair interval.  The unplanned 
+outage exposure is figured as $6k per interval, based on a 6% chance of forced outage at 
+24,000 hours multiplied by an outage cost of $100k. 
+ 
+Figure 6.3.  LCC for an Alternate System 
+In the alternate case, the final LCC estimate is $896k across the system life of 96,000 
+hours, or roughly 70% of the baseline case.  Certainly the alternate system has a lower 
+LCC than the baseline system, even with the high initial cost of the part. 
+In these examples, LCC metrics were reported in dollars.  For power generation systems it 
+is also possible to normalize the metrics in dollars per hour of operation, or dollars per 
+kW-hr.  A recent effort on the 9H gas turbine reported all LCC metrics in mils per KW-hr, 
+where a mil is one-thousandth of cent.  In most cases, engineering efforts should be 
+consistent with the metrics used by the commercial teams. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-2 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 63 =====
+SYSDP106  VALIDATION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+7 Design Verification, Validation, and Risk Assessment 
+7.1    Verification 
+The term verification is commonly applied to physics-based models.  In this context, a 
+verification study would involve running a model against a known case to see how 
+well it predicts the known outcome.  For example, a known input to a model (such as 
+temperature or stress field) should produce the expected outcome in the model. 
+Process verification is another form of verification.  This type of verification will ensure 
+that the procedures used in our approaches give consistent results.  One form of 
+process verification would be to ensure that the RBD method for system reliability is 
+consistent with the Forced Outage Contour method.  It should be possible to verify 
+that both methods roll-up to the same system reliability.  A test case could include 
+Weibulls for an existing machine, WeiBayes for a new design, or even a few sample 
+reliability models for a fictitious system.  To date, no such verification study has been 
+performed. 
+7.2    Validation 
+The validation process is performed in order to ensure that the analytical models 
+provide reasonable estimates.  Typically, models are run in conjunction with 
+instrumented components and confidence bounds are derived.  Models may be fine-
+tuned so that they may be used for predictions of new designs.  The best models are 
+accurate enough to provide quantitative estimates.   
+Other models are lacking in precision, but still are accurate enough to provide 
+qualitative estimates.  Sometimes several qualitative models are run in succession 
+and compared, so that general trends may be inferred.  Such trending analyses 
+provide, at a minimum, indications that the new designs will be stronger or weaker, 
+hotter or colder, more or less robust, etc., compared to baseline designs. 
+7.3    Risk Assessment 
+The DFR process provides two significant ways to convey risk to the business:  
+through the FMEA and through the risk contours and RAM analyses.  The FMEA and 
+risk waterfall of Section 5.1.5 provide an effective means to communicate risk to the 
+business early in the program.  The final system reliability assessment communicates 
+detailed risk at the completion of the program.  Both of these methods, when coupled 
+with cost models, allow the business leadership to make informed tradeoffs for cost 
+and risk.  
+===== PAGE 64 =====
+SYSDP106  CHECKLIST 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-1 
+SYSDP 106               Revision 0               12 March 2009 
+ 
+8 Design Practice Checklist 
+The following checklist provides a list of significant items established in this design 
+practice.  The codes for level of effort, described under the heading “Design Review”, are 
+as follows: 
+1 = Compare to Existing Design and/or Simple Hand Calculations 
+2 = Detailed Hand Calculations and/or Preliminary Analysis 
+3 = Satisfy Complete Requirements  
+ 
+Design Review Yes, 
+No, 
+or 
+N/A 
+Explain if 
+Deviation 
+Where 
+Documented 
+Section Checklist Item 
+PRR CDR PDR DDR PVR    
+3.1.1 
+ 
+Is there an issued 
+product spec that 
+specifies design 
+targets, spec 
+levels, & z-scores? 
+2 3 3 3 3    
+3.1.2 Is subsystem RAM 
+at an interval 
+allocated to the 
+subsystem? 
+2 3 3 3 3    
+3.1.3  
+3.1.4 
+Have all similar-to 
+designs and 
+results been 
+identified (through 
+literature search) 
+and presented? 
+1 1 2 3 3    
+3.1.5 Have all possible 
+failure modes 
+been identified 
+and ranked in the 
+FMEA? 
+1 1 2 3 3    
+3.1.5 Does the RPN 
+pareto identify the 
+top risks? 
+1 1 2 3 3    
+3.1.5 Does a risk 
+waterfall 
+1 1 2 3 3    
+===== PAGE 65 =====
+SYSDP106  CHECKLIST 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-2 
+SYSDP 106               Revision 0               12 March 2009 
+communicate the 
+mitigation plans 
+and timing to the 
+business 
+leadership? 
+3.2.1 Are the baseline 
+set of reliability 
+models acceptable 
+to the peer team? 
+1 1 2 3 3    
+3.2.2  
+3.2.3 
+Do reliability 
+adjustments and 
+models reflect the 
+latest experience?  
+1 1 2 3 3    
+3.2.4  
+3.2.5 
+Are the shifts 
+between historical 
+physics-based 
+models and 
+historical reliability 
+models defined? 
+1 1 2 3 3    
+3.3.1 Are the operating 
+conditions and 
+missions defined 
+based on the 
+latest cycle 
+conditions? 
+1 1 2 3 3    
+3.3.2   
+3.3.3 
+Are all physics-
+based models 
+design review 
+approved? 
+1 1 2 3 3    
+3.3.4 Has a validation 
+process been 
+completed for the 
+models? 
+1 1 2 3 3    
+3.3.5 Is the error 
+analysis consistent 
+with the observed 
+variation and beta 
+slopes? 
+1 1 2 3 3    
+3.3.6 Are additional 
+design space 
+studies required to 
+1 1 2 3 3    
+===== PAGE 66 =====
+SYSDP106  CHECKLIST 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-3 
+SYSDP 106               Revision 0               12 March 2009 
+fully characterize 
+the subsystem 
+variability? 
+3.4.1 
+3.4.2  
+3.4.3 
+Does the reliability 
+models convey the 
+risk and RAM 
+performance to the 
+business? 
+1 1 2 3 3    
+3.4.4 
+3.4.5 
+Do the cost 
+models capture 
+the life-cycle cost? 
+1 1 2 3 3    
+7.1    
+7.2  
+7.3 
+Are verification 
+studies and 
+validation 
+processes in place 
+to assess all risks? 
+1 1 2 3 3    
+ 
+===== PAGE 67 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+9  Lessons-Learned and Field Experience 
+9.1    Testing-Based Approaches versus Analysis-Based Approaches in DFR  
+Many GE businesses use reliability methods.  This section makes a brief comparison 
+of the methods used in the various businesses, in order to put the SYSDP-106 
+process of the Gas & Wind COE in context.  
+The GE businesses share similarities in their reliability approach, though each 
+business uses a custom-tailored approach for their specific technology.  One of the 
+major distinctions between the various businesses is the degree of testing and 
+analysis used.  At one end of the spectrum are large and expensive systems that are 
+challenging to prototype and test; therefore, analysis becomes one of the main 
+predictive tools.  At the other end of this spectrum is the design and manufacture of 
+small, inexpensive, discrete components, where testing is one of the main predictive 
+tools. 
+Consider an example such as light bulbs.  In this case, it is relatively simple to create 
+a testing process that uses accelerated life testing (ALT) on a large set of 
+components in order to generate reasonably accurate reliability data.  Especially 
+where infant mortality is the driving failure mode (i.e., beta values less than one), the 
+testing is run long enough to characterize the failure rates from an initial start time.  
+Component testing and data analysis are essential elements in the design process. 
+Where assemblies of components are tested, the degree of rigor and expense is 
+higher than that for single components.  As assemblies grow in size and expense, the 
+cost to test increases accordingly.  Fewer subassemblies may be tested, resulting in 
+lower confidence due to smaller sample size.  Furthermore, where mechanical 
+wearout is the driving failure mode (i.e., beta values between two and four), the 
+testing may need to be run for long durations in order to get to the point where 
+failures start to occur.   
+For the large locomotive engines developed at GE Transportation (on the order of 
+5000 hp), there may only be a single engine test due to the cost of the engine.  Large 
+engines at GE Aviation are an order of magnitude larger in cost and size (roughly 
+50,000 hp equivalent).  Cycle testing is used during the final validation phase; 
+therefore expert opinion and predictive physics-based modeling becomes 
+increasingly more important during the earlier design phase.  Process rigor and risk 
+management of the unknown play increasingly larger roles, as opposed to small-
+component DFR where testing and statistical data analysis are the primary process 
+tools. 
+For the largest industrial turbines at GE Energy (on the order of 500,000 hp), 
+prototype testing is often not feasible.  Subscale testing is not typically used, though 
+full-scale testing of subassemblies (such as single combustors or compressor 
+sections) is sometimes used.  The launch customer is often the first full-scale test.  
+Risk management, modeling, and similarity to existing systems are paramount, given 
+===== PAGE 68 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-2 
+SYSDP 106               Revision 0               12 March 2009 
+the commercial exposure in these tests.  Mechanical wearout may be initially 
+characterized only after the first inspection interval, usually between one to three 
+years.  Gasification systems may have some of the same limitations as well.   
+It is also worth noting that some products are considered safety-critical.  Safety is a 
+primary consideration in businesses such as Aviation, Healthcare, and Consumer & 
+Industrial.  User safety for these products may require a high degree of confidence 
+prior to the first commercial shipment, with a high degree of testing required.  Many of 
+these products are regulated and the testing programs are defined in advance. 
+For large systems, the small sample sizes are a concern for confidence intervals.  For 
+example, a 90% confidence interval may be reported in large sample sizes for 
+products falling within ±1.6σ of the mean.  However, for limited sample sizes, the 
+Student’s T-Distribution should be used to characterize the confidence intervals.  As 
+sample sizes drop, 90% confidence is achieved only for increasingly larger sigma 
+ranges.  For example, with six samples, 90% confidence will be achieved for products 
+within ±2σ of the mean.  With only three samples, 90% confidence will be achieved 
+for products falling within ±3σ of the mean.  As would be expected, small sample 
+sizes result in lower confidence or wider variation.  Design and reliability efforts 
+should recognize this limitation and develop validation plans accordingly. 
+Lastly, long hold-time failure modes are often unique to GE Energy systems, 
+especially hot-section parts like gas turbine combustors, turbines, and gasification 
+reactors.  In these systems, time-based failure modes such as oxidation or long hold-
+time LCF (low cycle fatigue) require substantial periods of time to characterize.  
+Whereas an aviation gas turbine may be required to operate at max thrust for a few 
+minutes, an industrial gas turbine may need to operate for several months at 
+maximum conditions.  Some gas turbine materials do not reach full thermal relaxation 
+or saturation for several hours.  In these cases, the material requires several hours 
+per cycle in order to characterize.  Significant cost is incurred in order to understand 
+material and system behavior out to several thousand cycles.  As a result, material 
+testing may take a year to complete, and high-cycling is not a typical part of field 
+testing.  ALT is possible for failure modes such as wear, and transfer functions may 
+be applied for ALT oxidation testing with some success, but long hold-time LCF 
+testing is done in real time and may not allow for accelerated testing. 
+In conclusion, some of the reliability efforts within GE Energy should account for the 
+inherent limitations and challenges associated with the high cost, small sample sizes, 
+and long-duration validation efforts associated with large industrial gas turbines and 
+gasification systems.  Other teams within GE Energy may not have the same cost, 
+scale, and duration issues, such as gas turbine accessory systems, wind turbines, 
+small-frame gas turbines, and aeroderivatives.  Teams outside of GE Energy similarly 
+may not have the same constraints.  In summary, where cost is relatively low, DFR 
+may place more emphasis on testing; where cost is high, modeling and risk 
+assessment plays a larger role in DFR.  The balance between testing versus analysis 
+===== PAGE 69 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-3 
+SYSDP 106               Revision 0               12 March 2009 
+will need to be balanced for each technology and product. 
+===== PAGE 70 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-4 
+SYSDP 106               Revision 0               12 March 2009 
+9.2    High-Level Comparison of DFR Processes Across GE  
+Given the differences across GE businesses in the DFR approaches outlined above, 
+it may be useful to survey the various processes in outline form.  The intent is to 
+convey a high-level overview of the steps, to benchmark SYSDP-106 against other 
+approaches.  This is not intended to be comprehensive or detailed; individual design 
+practices should be consulted where available. 
+GE Energy SYSDP-106, “Methods for the Use of Reliability Data to Estimate and 
+Manage Component Lives.”  This DP is meant for gas turbine and wind turbine 
+design in the Gas & Wind Component COE.  This is a sub-level document to 
+EEDI-180, described below. 
+• Planning and Expert Opinion:   
+• Empirical Modeling 
+• Physics-Based Modeling 
+• Reliability Modeling 
+Section 3 of this document spells out the specific tasks in detail. 
+ 
+GE Energy EEDI-180, “DFR Instructions.”  This practice is meant to apply generally 
+across all of the business, and is the governing document for DFR at GE Energy. 
+• Define DFR Program Plan 
+• Define RAM Requirements and Allocations 
+• Evaluate Expert Opinion, Historical Failure Data, and Lessons-Learned 
+• Initiate DFR Program 
+• Define Operating Conditions 
+• System/Component Analysis 
+• System/Component Test 
+• FRACAS 
+Appendix 14.2 of this DP provides a comparison of EEDI-180 versus SYSDP-106. 
+ 
+GE Aviation DP7754, “System Reliability Management and DFR Process,” defines a 
+seven-step process to identify tasks and analyses for Aviation products.  It is used in 
+conjunction with DP1702, “Prediction of Reliability Failure Rates or Probabilities.”  
+• Define Reliability System Requirements 
+• Baseline Comparison/Entitlement Reliability 
+• Develop DFR Program Plan 
+• Systems Modeling and Allocations 
+• Reliability Modeling and Predictions 
+• Reliability Test Planning, Execution and Validation 
+• Tracking and Reporting 
+GE Transportation Systems has recently adopted the Aviation seven-step process as 
+well.  Previous Transportation work used a draft document QSW 12-XXX, “DFR 
+Process.”  This process is now obsolete.    
+ 
+===== PAGE 71 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-5 
+SYSDP 106               Revision 0               12 March 2009 
+GE Healthcare has developed a 10-step DFR process; this is similar to the approach 
+used at GE Consumer & Industrial.  The Healthcare DFR process is:  
+• Establish Product Goals 
+• Define System and Environment 
+• Baseline Failure Rates 
+• Allocate Goals to Subsystems and Parts 
+• Develop Reliability Models 
+• Baseline Failure Modes 
+• Conduct FMEA 
+• Develop Life Predictions 
+• Define and Execute Life Tests 
+• Develop and Execute a Reliability Audit Plan 
+ 
+The DFR process used at Consumer & Industrial is defined as: 
+• Set System Reliability Goals  
+• Understand Critical Subsystems and Components 
+• Define Functional Block Diagrams 
+• Benchmark/Baseline Product Reliability 
+• Allocate Reliability 
+• Conduct FMEA 
+• Predict Reliability 
+• Understand Noise Factors 
+• Execute Reliability Tests and Validate Targets 
+• Develop and Execute an Audit Test Plan 
+At both Healthcare and Consumer & Industrial, it may be noted that testing is used 
+extensively to characterize the components.  This is in contrast to Aviation and 
+Energy, where analytical modeling plays a larger role.  
+===== PAGE 72 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+9.3    Confidence Scoring  
+The following section is adapted from use in other GE businesses, notably Aviation.  
+An important function of the reliability analysis is to convey not only reliability metrics, 
+but also to report confidence and capability in the reliability efforts.  It is useful at all 
+stages of the design process to have the capability to report the confidence of the 
+overall effort. 
+Table 9.3.1 provides an example table.  It is written in fairly generic fashion and 
+should be adapted for the specific subsystem to which it is applied.  The approach is 
+to rate and rank the progress of various high-level efforts.  The scheme is similar to 
+the approach described in this design practice.   
+10% 30% 60% 90%
+Feature Similarity Open-Loop Models Validated Models Field Experience
+Cycle Conditions & 
+Mission Profiles
+Preliminary cycle data 
+and similarity to 
+fielded missions
+Detailed cycle data 
+based on final 
+hardware design
+Cycle data correlated 
+to engine no-load test
+Detailed operating 
+conditions from fielded 
+machine
+Material Properties
+Class E, estimated 
+propoerties
+Class 3, preliminary 
+properties
+Class 2, detailed 
+properties
+Class 1, validated 
+properties
+Thermal, Static and 
+Vibration Analysis Simple 1D correlations
+Scaling of existing 
+similar models Unvalidated 3D models
+Data-matching of 
+model against 
+instrumented field 
+units
+Wear Evaluation
+New design concept 
+or unproven materials
+Similar designs or 
+materials with limited 
+success
+Proven materials or 
+designs on similar 
+machines Field experience
+Performance, 
+Emissions, and 
+Operability
+Based on similar 
+machines
+Initial transfer 
+functions
+Validation through 
+component, rig, or no-
+load test data
+Full machine 
+characterization at full 
+load
+Testing Similar rig tests Component testing
+Prototype subsystem 
+testing
+Full machine testing at 
+full load
+Assembly Hand-calc stackups 3D solid model Prototype assembl
+y First unit assembly
+Product Cost
+Based on similar 
+machines Preliminary quotes Initial PO's
+Production hardware 
+basis
+Reliability
+Weibulls for similar 
+machines Empirical models
+Validated physics-
+based models Fleet Weibulls
+Confidence
+Table 9.3.1.  Example Confidence Ranking Matrix 
+Expert opinion and similarity are used at the onset of a development program, with 
+relatively low confidence.  Unvalidated or “open-loop” models are then applied, using 
+standardized tools.  Alternately, component or prototype testing may be used at this 
+stage, using assumed inputs and boundary conditions.  As described in Sections 
+5.3.4 of this document, additional confidence is achieved only when the analytical 
+models are validated against actual data, or when full-scale system testing is initiated.   
+The highest level of confidence is achieved when actual operating data is available 
+for the fielded machine.  The subsystem design teams should make the decision as 
+to the final level of confidence after the field test.  In some cases, a single machine 
+may be adequate for characterizing confidence; in other cases, a fairly large fleet will 
+be required before high confidence is achieved. 
+The approach discussed in this section represents a synthesis of best practices found 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-6 
+SYSDP 106               Revision 0               12 March 2009 
+===== PAGE 73 =====
+SYSDP106  FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-7 
+SYSDP 106               Revision 0               12 March 2009 
+elsewhere at GE, but the outlined methods are not meant to be requirements at this 
+time.  It is hoped that the presentation of this material will provide a basis for further 
+discussion and development of confidence reporting.  Ultimately, a “confidence score” 
+of some sort may be a useful metric, on a par with risk, reliability, and cost.  In 
+conjunction with these other three metrics, the confidence score will contribute a high-
+level picture of the state of the technology, enabling business leaders to make 
+informed tradeoffs.
+===== PAGE 74 =====
+SYSDP106  CONTRIBUTORS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 10-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+10 References 
+All references to other documents are contained in the body of the text in Sections 4 
+through 9.  Refer to the Design Practices and Design Record Book entries listed in the 
+previous subsections during the design process.   
+10.1  Additional References 
+Balevic, Burger, and Forry, GER-3620, Heavy Duty Gas Turbine Operating and 
+Maintenance Considerations, Revision K, December 2004 
+Dell’Anno, Michael, EEDI-180, Design for Reliability, Revision 2.1, March 2008 
+Curtis, Lance, RELDP 010, Empirical Methods for Reliability and Risk Analyses, 
+Revision 1, January 2009 
+Hu, Iris, and Hooper, Audrey, ACCDP 002, DFR Guidelines for Plant and Accessory 
+Systems Engineering, Revision 1, June 2007 
+Woodmansee, Donald, RELDP 013, Data Collections Systems for Reliability and Life 
+Management, Revision 0, March 2007 
+===== PAGE 75 =====
+SYSDP106  CONTRIBUTORS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-2 
+SYSDP 106               Revision 0               12 March 2009 
+11 Contributors 
+ 
+Contributor Organization Contribution 
+John Simo Combustion COE Author 
+Dave Leach Chief Consulting Engineer Approver 
+Meng-Ling Hsiao Chief Consulting Engineer Approver  
+Ron Wiederhold System Reliability Approver 
+Tim Yang Fleet Reliability Approver 
+Greg Bass Component COE Reviewer & SYSDP Leader 
+Preston Kemp Fleet Reliability Reviewer & Team Member 
+Tim Collins Fleet Reliability Reviewer 
+Wenzhen Yan System Reliability Reviewer 
+Ian Hughes Generator Reviewer 
+Dave Purnell Combustion COE Reviewer 
+Mitch Merrill Turbine COE Team Member 
+Dan Tragesser Turbine COE Team Member 
+ 
+ 
+The author would like to acknowledge the contribution of Eric King who provided the initial vision 
+of this design practice, and Jim Fossum who provided guidance and resources for the success 
+of this design practice. 
+ 
+  
+ 
+===== PAGE 76 =====
+SYSDP106  REVISION HISTORY 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 12-1 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+12 Revision History 
+    DP Sections Changed 
+Rev Date Author Notes 1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 3/12/2009 Simo N/A - - - - - - - - - - - - - - 
+Description:  Original issue 
+ 
+===== PAGE 77 =====
+SYSDP106  RECOMMENDATIONS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+SYSDP 106               Revision 0               12 March 2009 
+13 Recommendations 
+Recommendations for future revisions include, but are not limited to: 
+• Currently this document draws heavily from Combustion programs and designs, as well 
+as Turbine designs to a lesser degree.  It needs revision and consensus from other 
+stakeholders so that it will be more generally applicable to Compressor, Rotor, 
+Structures, and Wind.  Specific examples are needed for steady-state analysis, transient 
+analysis, model validation, repair costs, and FMEA’s. 
+• Work with Contractual Services to understand the process and issues associated with 
+cost modeling. 
+• Work with Energy Services to understand the duration of scheduled and unscheduled 
+outages for various frame sizes. 
+• Investigate the GE Aviation DFR process in more detail, especially DFR scoring.  
+Incorporate best practices from Aviation design practices DP1702 and DP7754.   
+• Define the requirements for additional data collection for Turbine, Rotors, Wind, 
+Combustion (e.g., hours in part-load modes, combustion dynamics data, etc.) and 
+Compressor (e.g., environmental location, water washes, inlet fogging, etc.) to support 
+more robust reliability models and to identify the correct aging parameters. 
+• Address in more detail the issue of actual starts versus factored starts.  Define the 
+impact of adding this data to the process. 
+• Investigate the potential for applying this DP across GE Energy. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 78 =====
+SYSDP106  APPENDICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+SYSDP 106               Revision 0               12 March 2009 
+14 Appendices 
+14.1  Nomenclature 
+Abbreviations and acronyms are defined below.   
+ 
+Term Description 
+ATA Approval to Apply 
+CBM Condition Based Maintenance 
+CBMO Condition Based Maintenance Outage 
+CBMI Condition Based Maintenance Inspection 
+CBRL Condition Based Replacement Life 
+CDR Conceptual Design Review 
+CFD Computational Fluid Dynamics 
+CI Combustion Inspection 
+COE Center of Excellence 
+COSMOS Contractual Services Modeling System 
+DAM Damage Accumulation Model 
+DDR Detailed Design Review 
+DM Design Memo 
+DRB Design Record Book 
+FEA Finite Element Analysis 
+FMEA Failure Modes and Effects Analysis 
+FSR Field Service Report 
+HTC Heat Transfer Coefficient 
+LCC Life Cycle Cost 
+LCF Low Cycle Fatigue 
+LDM Life Discipline Manual 
+LLL Life Limiting Location 
+LSL Lower Specification Limit 
+MaCH Materials Characterization Handbook 
+MLI Model List Item 
+PAC Power Answer Center 
+PDR Preliminary Design Review 
+PLP Product Life Portal 
+PRD Product Requirements Document 
+PVR Product Validation Review 
+RAM Reliability, Availability, and Maintainability 
+RCA Root Cause Analysis 
+TBC Thermal Barrier Coating 
+USL Upper Specification Limit 
+===== PAGE 79 =====
+SYSDP106  APPENDICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-2 
+SYSDP 106               Revision 0               12 March 2009 
+14.2  EEDI-180 Versus SYSDP-106 
+EEDI-180, “Design for Reliability Instructions,” provides guidance in GE Energy’s 
+Engineering Division for a complete DFR methodology.  SYSDP-106 is meant to satisfy 
+some, but not all, requirements of EEDI-180 as applied to the design of components in the 
+Gas & Wind COE.  The following is a walkthrough of the EEDI-180 elements.  The end-
+user may find it useful to compare this appendix to the “DFR Task Checklist” table found in 
+Section 5.2.4 of EEDI-180.  All references below to section numbers apply to EEDI-180, 
+unless specifically indicated as being a part of SYSDP-106. 
+5.0  Program Development 
+System Reliability Engineering (SRE) is the typically owner of this step, which occurs at the 
+Tollgate 2 (TG2) preparation phase.  Deliverables include scope, schedule, business case, 
+system-level historical data, system-level lessons learned, program plan, RAM goals, and 
+RAM allocations.  Designers in the Component COE may be solicited to support these 
+efforts, especially for historical data.  However, most of these efforts are fairly high-level 
+and may be addressed at the subsystem level by SRE with limited COE input.   
+• These concepts are covered here in SYSDP-106 in Sections 3.1.1, “PRD,” and 
+3.2.2, “System Reliability Allocation.”  
+6.0  Concept Reliability Analysis 
+This next step occurs prior to the program TG3.  The Component COE engineering team 
+will be included in the efforts in satisfying the requirements of this section.   
+• Sections 6.1 and 6.2 specify data collection and lessons learned.  These are 
+covered in SYSDP-106 in Section 3.1.3, “Literature Search.”   
+• Section 6.3 defines operating conditions and the operational environment, which is 
+covered here in Section 3.3.1, “Boundary Conditions.” 
+• Section 6.5 describes system reliability models and the reliability block diagram 
+(RBD).  This is described in SYSDP-106, Section 3.4.3, “System Reliability 
+Analysis.” 
+7.0  Reliability Design Analysis 
+Several steps in Section 7.0 relate to processes outlined in  SYSDP-106. 
+• Section 7.2 defines the use of an FMEA to address risks.  This corresponds to 
+SYSDP-106 Section 3.1.5, “FMEA.” 
+• Section 7.4 describes the analysis of the ambient environment and its effect on the 
+design.  This is especially relevant for components and subsystems subject to 
+atmospheric conditions such as wind turbines, compressors, and accessory 
+systems.  This section may not apply to internal systems such as the rotor, 
+combustor, and turbine sections of the gas turbine.  Where such analysis is applied, 
+===== PAGE 80 =====
+SYSDP106  APPENDICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 14-3 
+SYSDP 106               Revision 0               12 March 2009 
+Uncontrolled when printed or transmitted electronically 
+Section 3.3.1, “Boundary Conditions,” of  SYSDP-106 may be relevant. 
+• Section 7.5 describes boundary conditions and is most closely tied to SYSDP-106 
+Section 3.3.1, “Boundary Conditions.” 
+• Section 7.6 specifies the prediction of component failure distributions.  This is a 
+fairly detailed part of EEDI-180, and the process corresponds to several elements 
+within SYSDP-106, including Section 3.3, “Physics-Based Modeling,” and Section 
+3.2.4, “Historical Physics-Based Predictions.” 
+• Section 7.9 covers the simulation and computation of system reliability models, and 
+as such is closely related to SYSDP-106 Section 3.4.3, “System Reliability 
+Analysis.” 
+All other sections of EEDI-180 that are not discussed here are unique to EEDI-180.  The 
+component and subsystem design engineers should work in conjunction with SRE to 
+define the work scope required for a complete DFR approach. 
+ 
+ 
+ 

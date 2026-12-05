@@ -1,0 +1,1564 @@
+
+===== PAGE 1 =====
+GE
+Power Conversion
+C T L D P 0 2 7
+L O W  V O L T A G E  C O N V E R T E R  A R C  H A Z A R D S
+Author:Bernhard Eggert
+Co-Authors:Gerard Conway
+Andrew Goldney
+Neil Theobald
+Allen Ritter
+Robert G. Wagoner
+Christian Keller
+Approving CCE:Harold Schnetzka
+Design Office:CEO
+Reason for new issue:General Update
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved. This document 
+and the information it contains is the property of the General Electric Company and/or its affiliates. It has been 
+provided solely forprivate use. Copying, reproducing, selling, importing, exporting, displaying, transmitting or 
+distributing this document and any of the information it contains is strictly prohibited except as expressly 
+authorized in writing by the General Electric Company and/or its affiliates.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 1/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 2 =====
+GE
+Power Conversion
+C O N T E N T S
+1 .   I N T E N T I O N  O F  T H I S  D P . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3  
+2 .   N E C E S S A R Y  D A T A  F O R  T H E  R I S K  C O N S I D E R A T I O N  O F  E L E C T R I C A L  A R C S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3  
+3 .   B A S I C  U S A B L E  S T A N D A R D S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4  
+3.1   ARC CLASSIFICATION FOR ARC RESISTANCE TEST............................................................................................4  
+3.1.1   Classification in IEC 62271-200........................................................................................................................4  
+3.1.2   Classification in IEEE Std. C37.20.7..................................................................................................................5  
+3.2   EXPECTED TEST RESULTS FOR TESTED ARC RESISTANT EQUIPMENT......................................................5  
+3.3   TEST PROCEDURE.............................................................................................................................................................5  
+3.4   PERSONAL PROTECTION EQUIPMENT RELATED TO THE ARC INCIDENT ENERGY..............................8  
+4 .   R E A S O N A B L E  R A N G E  O F  S H O R T  C I R C U I T  P O W E R  F O R  A R C  R E S I S T A N C E . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 0  
+4.1   SHORT CIRCUIT LIMITSABOVE ARC CONTAINMENT BECOMES AN ISSUE..........................................10  
+4.2   CONSTRAINTS FOR MAXIMUM SHORT CIRCUIT POWER.............................................................................12  
+5 .   P R O P O S A L S  F O R A R C  R E S I S T A N T  D E S I G N S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 3  
+6 .   P R O C E E D I N G  T O  G E T  A  C E R T I F I E D  A R C  R E S I S T A N T  C O N V E R T E R . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 4  
+7 .   E X A M P L E S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 8  
+7.1   LOW VOLTAGE DRIVE CONVERTER LV8000......................................................................................................18  
+7.2   LOW VOLTAGE DFIG WIND CONVERTER............................................................................................................29  
+8 .   R E C O M M E N D A T I O N S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 5  
+9 .   C O N C L U S I O N S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 7  
+1 0 .   A P P E N D I C E S . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 8  
+10.1   GUIDANCE BY FLOW CHART....................................................................................................................................38  
+10.2   GUIDANCE BY CHECKLIST.........................................................................................................................................39  
+10.3   CONFIRMATION CHECKLIST.....................................................................................................................................42  
+10.4   ASSESSMENT CRITERIA FOR ARCING TESTS......................................................................................................44  
+10.5   SAFETY IN THE WORKPLACE (NFPA 70 E) IN EXTRACTS...............................................................................46  
+1 1 .   B I B L I O G R A P H Y . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 8  
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 2/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 3 =====
+GE
+Power Conversion
+1 . I N T E N T I O N  O F  T H I S  D P
+This design practice(DP) provides the guidelines for designing and testing productswith regard to Arc 
+hazards. Accordingly this DP will provide the needed information to allow for the selection of the 
+Personal Protective Equipment to safeguard against the Arc Flash hazardand Enclosure Arc 
+Resistance/Containment if specified in the Product Requirements.
+This procedure leverages international standards.There are several dangers associated with an 
+electrical arc: 
+Light emission
+Noise emission
+Over pressure, bursting enclosures
+Heat emission
+Fall out of vaporised material, smoke
+The above dangers can cause damage to health.There are several ways to avoid these hazards. One is 
+to keep a specified distance away fromthe exposure of the electrical hazards. Another is to wear 
+protective clothes, protective eyeglasses, ear protectionand abreathing mask, called Personal 
+Protective Equipment (PPE). A third method is keeping the electrical arc and its impact inside the 
+enclosures of the electrical components and designs. 
+2 . N E C E S S A R Y  D A T A  F O R  T H E  R I S K  C O N S I D E R A T I O N  O F  E L E C T R I C A L  A R C S
+These different methods are also reflected in different Technical Regulations and Standards.
+Section 3of this Design Practice discusses the standards associated with arc flash and arc containment. 
+It also defines power levels above which arc hazardsshouldbe considered in the design of a product.
+Section 8of this Design Practice gives recommendations for addressing arc hazards associated with 
+new productdevelopment.
+The maximum short circuit current and maximum short circuit power/energyat the terminals are the 
+first absolutely necessary information which should be known for arc hazard consideration. Also 
+important are the parameters of the upstreamprotection, which determines the time to interrupt the 
+fault. Likewisethe minimum short circuit currentand timeto interruptthe electrical faultis also needed.If 
+the electrical equipment is connected to more than one energy source,then of course the information is 
+needed fromboth input and output. At minimumthe nominal voltages andresulting short circuit
+currents oftheenergy supply sources should be known.The product requirements should also specify 
+all Arc Resistance ratings requirements.
+Checklistsare provided in section 10.2and 10.3of this Design Practice.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 3/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 4 =====
+GE
+Power Conversion
+3 . B A S I C  U S A B L E  S T A N D A R D S
+There are fourbasic standards which should be appliedasa minimum. The rules for testing the 
+capability of arc containment are described inIEC62271-200[1]and IEC 61641 [2]for Europe and in IEEE 
+Std.C37.20.7-2007[3]for the US.They differ in the voltage ranges but are very similar in the test 
+procedures.These threestandards are related to metal-enclosed switchgear in the low and medium 
+voltage ranges,but they are also applicable as a reference for arc containment testingin power 
+electronics. On the other hand,the risk potential of an electrical arc is defined inthe fourth standard, 
+NFPA70E:2012[4]as well as the required personal protection equipment (PPE). The purpose of 
+NFPA70E:2012 [4]is to provide a practical safe working environmentfor employees relative to the 
+hazards arising from working in the vicinity of electricity. 
+Safety requirements for power drive systems are specified inIEC 61800-5-1[5]in which the focus is more 
+on the insulation requirements to protect people from electrical shock. The short circuit behaviour 
+should be studied ifinsulation faults might occurto any component. Detailed test proceduresare 
+contained inIEC 62271-200 [1]and IEEE Std.C37.20.7-2007 [3].The arc containment testsin these two 
+standardsapplyto closed switchboards under normal conditions. If enclosure parts need to be removed 
+or doors need tobe opened for manual switching, then the testsshould be performed with these covers 
+removed and doors opened (6.106.2 in IEC 62271-200 [1]), however, maintenance conditions are not 
+covered by this test procedure. The two standards IEC 62271-200[1]and IEEE Std.C37.20.7-2007 [3]are 
+similar to each other because they are related to the same issue, but they differ in some definitions and 
+categories. One main topic is the definition of the accessibility, another one the positioning of ignition 
+indicators during the tests.
+3 . 1 A R C  C L A S S I F I C A T I O N F O R  A R C  R E S I S T A N C E T E S T
+3 . 1 . 1 C l a s s The standardsIEC 62271-200 [1], IEEE Std.C37.20.7-2007 [3]andNFPA 70E [4]are focused on ac-power  i f i c a t i o n  i n  I E C  6 2 2 7 1 - 2 0 0
+grids. In NFPA 70E:2012 [4]some recommendations are given in case of dc-power supply up to 600V.
+In IEC62271-200 [1]the classification is divided into three categories related to the accessibility. 
+Accessibility category A:Restricted to authorized personnel only
+Accessibility category B:Unrestricted accessibility including that of the general public
+Accessibility category C:Restricted by installation out of reach and above a general 
+public area
+The sides of the enclosure which meet the criteria of the internal arc test are designated as
+FFront side
+LLateral side
+RRear side
+If the internal arc classification is assigned and verified by tests, the classification shall be indicated by 
+means of a designation as follows:
+Classification:IAC (I nternal A rc C lassified)
+Type Accessibility:A, B, C
+Classified sides of the enclosure:F, L, R
+Rated three-phase arc fault values:current/kA, duration time/s
+Rated single-phase arc fault values:current/kA, duration time/s
+The designation shall be included in the nameplate.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 4/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 5 =====
+GE
+Power Conversion
+3 . 1 . 2 C l a s s i f i c a t i o n  i n  I E E E  S t d . C 3 7 . 2 0 . 7
+In IEEE Std.C37.20.7-2007 [3]the classification is divided into two categories related to the accessibility. 
+Accessibility category Type 1:Switchgear with arc resistant design or features at the freely 
+accessible front of the equipment only
+Accessibility category Type 2:Switchgear with arc resistant design or features at the freely 
+accessible exterior (front, back, sides) of the equipment only
+So the accessibility is only classifiedaccordingto the sides of the equipment but notaccording to 
+whetheronly authorized persons are allowed to approachthe equipmentas in IEC62271-200[1].
+The test procedure considers additional suffix A, B, C, D. Type 1A or 2A relates to the basis ratings. Suffix 
+B is used for example, if normal operation includes opendoors for control or other low 
+3 . 2 E X P E C T E D  T E S T  R E S U L T S F O R  T E S T E D  A R C  R E S I S T A N T  E Q U I P M E N T
+voltagecompartments. Then the test is performed with different arrangement of indicators. Suffix C 
+covers designs in which the compartments isolated from the effects of internal arc in adjacent 
+compartments. Suffix D is usedif some external surfaces are not accessible.
+The internal arc flash test should cover the hazard related to the arc. The tested equipment can be 
+signedor name-platedas arc resistant ifthe resultof an internal arc flash testshows:
+Covers and doors are always closed; deformations are acceptable and do not achieve the heat 
+indicators
+Covers should not been broken, no parts with higher mass than 60g are thrown away
+No holes are burnt in the cover or doors by the arc flash heat
+Heat indicators are not ignited by hot gas or flame fluids
+The protectiveearthing circuit for accessible parts of the enclosure is still effective
+During and after the test, accessible SELV and PELV circuits shall not exhibit voltages greater 
+than the time dependent voltages of Figure 7 in IEC 61800-5-1[5]
+These test results can be extended to other equipment provided that the original test was more onerous 
+and this other functional unit can be considered as similar to the tested one in the following aspects, 
+IEC62271-200 [1]and IEEE Std.C37.20.7-2007[3]:
+Dimensions
+Structure and strength of the enclosure
+3 . 3 T E S T  P R O C E D U R E
+Architecture of the partition
+Performance of the pressure relief device, if any
+Insulation system
+Physical influence (pressure rise, gas flow and thermal effects)
+So it is not necessary to test all equipment of a product family. If some are covered by the same sized 
+cubicles, testing of the highest power range may be sufficient.
+The maximum supply voltage, the maximum bolted short circuit current (three-phase, phase to ground) 
+and the duration time must be specified for the test. Thisdata should match the maximum 
+specifications ofthe upstream protection design,at customer’s site. The bolted short circuit current 
+hasto be adjusted for the test,at the incoming terminals.  Then the arc is initiatedby ametalwireof 
+0.5mm diameter, which is wound between the phases or between one phase and earth conductor. The 
+point of initiation shall be located at the furthest pointfrom the supply within the compartment under 
+test.IEEE Std.C37.20.7-2007 [3]offersan additional wire diameter of 2.6mm for equipment defined by 
+IEEE Std.C37.20.1-2002.There is given a more detailed proposal for ignition wire in 
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 5/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 6 =====
+GE
+Power Conversion
+[2], but the recommendations are not acceptable in the USA, Canada and the 
+United Kingdom.
+If conductors are covered by insulation material the arc shall be initiated at the following locations:
+a) Atgaps or joining surfaces between the insulation of insulation-embedded parts
+b)By perforation at insulation joints made on site when prefabricated insulation parts not used
+c)When a) and b) are not applicable, by perforation or partial removal of solid insulation from the 
+conductors
+IEEE Std.C37.20.7-2007 [3]restricts c) only to non-solid insulation.
+Figure 1
+The indicators for heat or hot gas emissions and their positions are defined differently accordingto the 
+category of accessibility.Indicators are constructed from pieces of black cotton fabric with a dimension 
+Figure 2
+of 150mmx150mm. They are placed in frames and mounted parallelto the vertical surfaces of the test 
+sampleup to a high of 2m, .At the same height horizontal indicators are to be located 
+covering the area up to 800mm from the test sampleto evaluate hazards from falling debris, particles, 
+or gas reflected by room simulations or adjacent Equipment, .These hazards are particularly
+expected in cases where overpressure relief flaps usedon the top surface of the equipment.
+F i g u r e  1 V e r t i c a l  i n d i c a t o r  m o u n t e d  i n  a  f r a m e
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 6/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 7 =====
+GE
+Power Conversion
+F i g u r e  2 H o r i z o n t a l  i n d i c a t o r s  n o t  m o u n t e d  i n  a  f r a m e
+Figure 3
+The standards IEC62271-200 [1]and IEEE Std.C37.20.7-2007[3]differ in their definition ofaccessibility 
+Figure 4
+and therefore also in the specification of the indicator quality and its position.
+IEC62271-200 [1]defines for the accessibility category Atheindicators to be made of black cretonne 
+with a density of 150g/mm mounted in a distance of 300mm from the equipment under test, .
+For category B the indicator is defined to be made of black cotton-interlining lawn withthe density 
+40g/mm and mounted in a distance of 100mm, .The ignition temperature differs from 
+1000°C, accessibility A, to 400°C, accessibility B, which is much more ambitioustogether with the shorter 
+distance.
+F i g u r e  3 I n d i c a t o r p o s i t i o n i n g  f o r  a c c e s s i 2 b i l i t y  A
+2
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 7/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 8 =====
+GE
+Power Conversion
+F i g u r e  4 I n d i c a t o r  p o s i t i o n i n g  f o r  a c c e s s i b i l i t y  B
+Figure 4
+IEEE Std.C37.20.7-2007 [3]differs now from IEC62271-200[1]as the distance of the heat indicators to 
+the device under test areidentified to be 100mm, similar tothe test requirements for accessibility Bin 
+IEC62271-200 [1], .But the indicators in the case of the C37 standard are made of black 
+cretonne with a density of 150g/m ,similar to the accessibility Acategory in IEC62271-200 [1].
+Power electronic converters may not be located in public areas. In these cases the approaching people 
+may be authorized personal andare wearing the required protectivework clothes made from 150g/m
+cretonne. However, carrying out a test perIEEE Std.C37.20.7-2007 [3]will provide a higher protection 
+levelvia the closer distancerequirement as compared to accessibility A of IEC62271-200[1]Thus by 
+performing the arc flash resistancetest per the procedure given in IEEE Std.C37.20.7-2007[3]the arc 
+resistant design will also complywith accessibility category A in IEC62271-200 [1].
+If the power electronic converteris to be located in a space where electrical PPE is not required during 
+3 . 4 P E R S O N A L  P R O T E C T I O N  E Q U I P M E N T  R E L A T E D  T O T H E  A R C  I N C I D E N T  E N E R G Y
+converter energization, the test procedure outlined in IEEE Std.C37.20.7-2007 [3]should be conducted 
+using ignition indicators made of 40g/m black cotton-interlining lawnwith an ignition temperature of 
+400°C. Attention should also be paid to enclosure openings such asoverpressure relief flaps, ventilation 
+grills and thesealing of doors and the sealing between cubicles before performingthe test. Whenever 
+possible, the probability of exhausting hot gas should be minimized.
+The standard NFPA 70E:2012[4]is applicable in the United States(similarly in Canada)and has been 
+2
+adopted by GE. It mustbe consideredif maintenance work is to be performed on the system while 
+electricalenergy is still supplied to the system.Standard NFPA 70E:2012 [4]is also tobe used as a means 
+to provide suitable personnel protection after Lock-out Tag-out has been applied and while zero energy 
+verification is underway. In thissituation the electrical arc is no longer enclosed,so the working 
+2
+personnelmust becovered to protectthemselves from arc injury. HereNFPA70E:2012[4]provides the 
+rules to calculate the incidence of heat energy density,depending upon the short circuit values known 
+from 2. Detailed calculation rules can also be taken fromIEEE 1584,2002[6]. From these calculations
+boundaries are derived which providethe approaching distance limits, dependentupon the PPE 
+(Personal Protecting Equipment)used. The maximum heat densityis derived from the curable injury of 
+second degree burntskin. The meaning is that independent from protection boundariesor the used PPE 
+no more heat energy density then 5J/cm (1.2cal/cm )will impact peoples skin. The arc flash boundary is 
+Bernhard Eggert 006
+Doc Ref 2 08 Jul. 14
+380098~CTLDP027 8/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+2 2
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 9 =====
+GE
+Power Conversion
+defined inNFPA70E:2012[4]for systems above 50V and gives the distance at which the incident energy 
+equals 5J/cm . The limitation is described inNPFA70E[4]as followed:
+When arc flash hazards exists, an approach limit at a distance from a prospective arc source 
+within which a person could receive a second degree burn if an electrical arc flash were to 
+occur.
+2
+Informational Note: A second degree burn is possible by an exposure of unprotected skin to an 
+electric arc flash above the incident energy level of 5J/cm .
+Approaching higher energy levels, PPE is used in such a wayso that the maximum incident energy level 
+reaching the skin is reduced to 5J/cm maximum.The GE Design PracticeCTLDP 065[7]is derived from 
+the 2009 edition of NFPA 70E [8]. It contains examples on how to calculate the potentialarc flash energy 
+and from these results it defines several arc flash boundaries. There are also requirements given on how 
+to label the electrical equipment with the required labels and the required information regarding the 
+Figure 5
+approach boundaries, although equipment arc-flash analysis and labelling falls within the scope of the 
+customer. People approaching the system mustknowthe levelof PPE to be used,depending on the  2
+approaching distance,to do the agreed upon work.There are four boundariesdefined inNFPA70E[4],
+:
+Arc flash boundary
+2
+Limited approach boundary
+Restricted approach boundary
+Prohibited approach boundary
+The meaning of the last three boundaries isdefined as protection boundaries against electrical shock.
+So this DP relates to the arc flash boundary defining the distance for heat energy density of 5J/cm .
+Approaching closer than this boundary requiresaPPE of higher risk category than zero to reduce the 
+heat density below 5J/cm .
+F i g u r e  5 L i m i t s  o f  a p p r o a c h  b o u n d a r i e s
+2
+2
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 9/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 10 =====
+GE
+Power Conversion
+4 . R E A S O N A B L E  R A N G E  O F  S H O R T  C I R C U I T  P O W E R  F O R  A R C  R E S I S T A N C E
+In this chapter we want to verify therange of short circuit power where arc resistance may beneeded 
+4 . 1 S H O R T  C I R C U I T  L I M I T S A B O V E  A R C  C O N T A I N M E N T  B E C O M E S  A N  I S S U E
+and is also possible to be realized economically.
+Arc resistantcertified equipment should be tested for the highest power range. Due to the cost we want 
+todetermine if it is possible to abstain from the testfor lowerpower devices. So the hazard risk category 
+defined in NFPA 70E [4]approaching the equipment should be zero, also for verifying voltage. In that 
+case no arc rated clothes are necessary.Long sleeve shirt and long pantsaresufficient if made of 
+untreated cotton with a fabric weight of at least 4,5oz/yd or 0,15kg/m . The needed PPE covers then 
+only safety glasses, hearing protection, heavy duty leather gloves.For such arisk category the exposed 
+incident energy must be less or equal 1,2cal/cm or 5J/cm , NFPA 70E [4]Annex H. The minimum 
+working distance is 18in or 45,7cm.So the risk category zero is applicable if the arc flash boundary is 
+less than 18in or 45,7cm.With equation [D.2(d)] from NFPA 70E [4]Annex D we get the maximum 
+allowed bolted short circuit power S :
+s 1
+=
+E q u a t i o n  1
+MVA ft 2.65
+2 2
+wherein is
+We can transform the units in Equation 1into the SI unit system: 2 2
+MJ
+=4.062
+m
+E q u a t i o n  2 bf
+2
+wherein is
+From both equations, Equation 1undEquation 2, we get at the distance Dc=18in=1.5ft=0.457m the 
+maximum allowed bolted short circuit power to operate at risk category zero for a switch off time of 0.1s 
+to:
+s 1 1 1
+= MVA=1.5 MVA=8. 49  MVA
+ft 2.65 0.1   s 2.65
+and also :
+E q u a t i o n  3 2
+MJ ( 0.457   m ) MJ
+=4.062 =4.062 =8. 49  MVA
+2
+m 0.1   s m
+If the device is connected to a power supply with less than 8.49MVA bolted short circuit power and an 
+upstream protection within 100ms, than for service people the hazard risk category zero defines the 
+quality of needed clothing and PPE in the same manner as it does for arc-safe devices, keeping the arc 
+energy contained.
+If there are any reasons to increase the duration time, than we get the maximum short circuit power for 
+t =300ms:
+Bernhard Eggert 006
+2
+Doc Ref 08 Jul. 14
+2
+380098~CTLDP027 10/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+2 2
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+2 2
+F i l e : P a g e :
+d
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 11 =====
+GE
+Power Conversion
+E q u a t i o n  4
+s 1 1 1
+= MVA=1.5 MVA=2. 83  MVA
+ft 2.65 0.3   s 2.65
+And for a duration time of t=500ms follows:
+2
+2
+E q u a t i o n  5
+s 1 1 1
+= MVA=1.5 MVA=1. 7  MVA
+ft 2.65 0.5   s 2.65
+So we propose to take S =8MVA with a switch off time less than 100ms, S =2,65MVA with less than 
+300ms duration time and S =1,6MVA with less than 500ms duration timeas the maximum short circuit 
+power foran electrical equipment without having tested in case of arc.In all other cases with highershort  2
+circuit power the safety of equipment must be studied and proofed by test. 2
+Nevertheless the equipment’sdocumentation has to state the requirements for the upstream protection 
+circuit, meaning:
+Highest short circuit current, depending on highest short circuitpower and grid voltage
+Minimum short circuit current for fault detection inside the equipment
+Maximum switch off time in case of ashort circuit/arcing fault
+sc sc
+Distance of arc flash boundary
+sc
+For an examplewe assumenow:
+Grid Voltage line to line:U =690V
+Grid frequency:f =50Hz
+Maximum short circuit power:S =8MVA
+Fault switch off time:t =0.1s
+Then we get for the bolted short circuit currentI :
+8   MVA
+= = =6.7   kA
+3 3 690   V
+E q u a t i o The distanceD n  6 for the flash boundary becomes:
+8   MVA 0.1s
+=0.3048   m 2.65 =0.3048   m 2.65 =0.444   m
+MVA s MVA s
+E q u a t i o Which is less than 18in=45.7cm and complies withNFPA 70E-2012[4]for working conditionsunder risk  n  7 LL
+category zero. If a voltage drop of 6% during nominal load is acceptable, than our electrical equipment 
+canhaveroughlythe nominal powerS :
+L
+bf
+= 0.06=480   kVA
+And the nominal current I :
+d
+bf
+E q u a t i o n  8
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 11/48
+c
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+n
+n
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 12 =====
+GE
+Power Conversion
+E q u a t i o n  9
+= 0.06=402   A
+The maximum arc flash power would appearif the arc flash voltage is nearly 60% of grid voltage, see 
+presentation[9]. In that case we get a lower short circuit currentI during an arc flash:
+E q u a t i o n  1 0
+= 1 0.6 =6.7   kA 0.8=5.36   kA
+So the tripping level of the upstream short circuit breaker should be adjusted less than 5.36kA in 0.1sor 
+less inrespect to 90% of grid voltage.Thereare also other formulasavailable to calculate the possible 
+sc
+arc flash current depending on the systemvoltageand gaps between conductors. Please refer to NFPA 
+70E [4]Annex D and IEEE 1584[10].
+Normally the low voltage grid (208V up to 690V) is supplied by medium voltage transformerswith ratings 
+2
+in a range from 200kVA up to 2500kVA. In special cases ratingsmay be higher, attained by connecting
+multiple transformers in parallel. The relative short circuit impedances u of the transformers varies and 
+is typically from 4% (lower power) to 8% (higher power). 
+We can assume the short circuit power to 8MVA for a 500kVA transformer with u =6.25% for example. In 
+case of 208V the short circuit current will be 22kAwhereas it becomes 11.5kA for a 400V system. The 
+nominal transformer power gets 320kVA for the same short circuit power and u =4%. 
+Under these circumstances with short circuit power less than the discussed values above, an arc 
+resistancetest need not to be performed. Verifying zero energy may be accomplished by using the PPE 
+recommended in NFPA 70E [4]for risk category zero in a minimum distance of 18in or 0.457m.More 
+useful is a cubicle design which allows for the zero energy verification tests without opening the 
+enclosure. That should be the aim for future designs. 
+The equipment shouldbe signedor name-platedwith theupstream protectiverequirementswhich were
+used to determine the incident energy and hazard risk categoriesper NFPA 70E [4]for LOTO, zero energy 
+k
+verification and GE personnel servicing processes during the equipment design.The responsibility for 
+labelling the equipment in accordance with NFPA70E however belongs to the equipment customer, who 
+knows the site specific parametersof the voltage supply grid. The equipment manufacturer has to 
+4 . 2 C O N S provide the data for the short circuit current and related disconnecting time in order to ensure the arc  T R A I N T S  F O R  M A X I M U M  S H O R T  C I R C U I T  P O W E R
+k
+resistance rating of the equipmentis suitable for the siteand that GE personnel will be suitably 
+protected.
+For uncovered electrical equipment the approach boundary for shock protection is defined to 1m per k
+NFPA 70E-2012 [4].
+In cases where the supply voltage is 1kV and more or the short circuit power is more than 8MVA as 
+mentioned in 4.1an arc resistancetest as described in IEC62271-200[1]and in IEEE Std C37.20.7-2007 
+[3]may be required.If such a test was successfully performed for a given design then it may be possible 
+to avoid a retest, dependent upon the standard that is required to be met,3.2. The arc flash boundary 
+should be calculated as well as the energy density for a given working distance e.g. for usetoverify zero 
+energy in the equipment, NFPA 70E-2012 [4]and IEEE 1584 [10]. These values lead to the appropriate 
+PPE which must be use.For uncovered electrical equipment the approach boundary for shock protection 
+is defined to 1m, NFPA 70E-2012[4].
+More useful is a cubicle design which allows the zero energy verification testswithout opening the 
+enclosure. That should be the aim for future designs.Nevertheless we have to verify if there are any 
+constraints for a reasonable maximum of short circuit power.
+Looking at the higher power low voltage ratings,we find that the available short circuit breakersare 
+limited in the switch off capability of the short circuit current to below 85kA. If we think about a shared 
+grid supply of 5MVA nominal power, the short circuit current has to belower than 85kA. This limit results 
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 12/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 13 =====
+GE
+Power Conversion
+in a maximum short circuit power of 100MVAfor a 690V grid. That’s why the voltage drop at nominal 
+current should be more than 5%. If we select the transformers with u =8.4% the short circuit current is 
+reduced to 50kA, which is more suitable for circuit breakers.The maximum short circuit power is then
+reduced to 60MVA.
+So we recommend for the maximum short circuit power range an upper limit of 60MVAfor a 690V 
+grid.This is because available short circuit breakers are limited in their short circuit switch off behaviour.  k
+If one drive has its own upstream protection, arc containment should be tested for 100ms. The switch off 
+time of the short circuit breaker should be adjustedto be asfast as possible, but at least less than 
+100ms.
+If the upstream short circuit protection is balanced for a shared grid supply, than we should test arc 
+containment for 300ms or 500ms at the maximum short circuit current, which is a challenging 
+requirement. Nevertheless it is also possible to install an additional stand-alone circuit breaker as an 
+upstream protection with a switch off time lower than 100ms in a single safe cubicle. 
+Weproposeto design our in feeding cubicles to be arc resistantfor a short circuit current of 50kA, 100ms
+duration timeas aminimum,to avoid many individual solutions. A second choice might be possible in 
+special cases, but only when customers are willing to pay forthem. In such cases the arc containment 
+requirement can be increased up to 85kA short circuit currentand/or up to 500ms.Other possibilities are 
+upstream fuses to reduce the duration time or additional upstream chokes (without saturation) to 
+reduce the capability short circuitpower.
+There are special requirements for renewables. Such equipment has to operate like apower plant. In 
+case of a short circuit inside the grid the system has to supply current to the short for times that may 
+approach several seconds.Because this current is controlled by the renewable’s equipment it should be 
+less than the short circuit current supplied from the grid into a fault inside the renewable system. So the 
+5 . P R O P O S A L S  F O R  A R C  R E S I S T A N T  D E S I G N S
+upstream protection shouldbe well tuned to the application requirements. Thearc containment test for 
+such renewablesequipment must consider that arc duration time in these application may be longer 
+than 500ms.In all cases implementing increased strike and creep distances can often provide an arc 
+resistant design at minimal product cost.
+The maximum permitted short circuit current and tripping time must be stated in the user 
+documentation for the cubicle.
+The idea of arc resistant design is to keep the arc energy as low as possible and ensure the pressure
+wave andany heat is kept away from personnel. Thereforethe enclosure should be strong enoughto
+withstand the mechanical and heat forces. That may of course increase the weight and the cost.
+Normally people never approach the top/roof of the equipment. In that case overpressure relief flaps 
+can be used on topof converters. They open in case of fault by overpressure, exhausting hot gases.In 
+this way the pressure applied to the doors and to the sides is reduced. Weaker enclosure then might be 
+used. The converter arrangement on site has to provide enough space toallow personnel to escape 
+before the fall-out can be breathed,in the case of a fault and exposure.
+If longer duration timesarenecessarya second plate inside the enclosure can be used. In this way the
+arc can’t burn holes into asimple reinforced enclosure.
+We also can reduce the short circuit capability limiting the allowed short circuit current. In such case the 
+upstream transformer should have a larger stray inductance. Otherwise we have to install an additional 
+upstream choke to reduce the possible short circuit current,4.2.
+Nevertheless we can increase the distances between conductors up to that values where the arc 
+extinguishes itselfby the higher arcvoltage. The length of an arc may also be increased by additional 
+arc resistant covers or stiffening plates of solid material. All active voltage parts with lower distances 
+should be covered by insulation material.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 13/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 14 =====
+GE
+Power Conversion
+Another approach is to use additional components to detect the arc immediately by light emission.From 
+these detectorsa trigger device can be used to cause a short circuit that will forcethe arc voltage down 
+to zero and the arc will be extinguished in a fewmilliseconds.
+Arc resistanceis usually specified and tested for aclosed enclosure.This might be a problem for service 
+workif not considered early in the design.Before starting anywork the absenceof voltage should be 
+verified. If it is necessary to open the enclosure following LOTOto verify zero energy, then personnel 
+willbe exposed to the risk of arc flash, soit is highly recommendedthat an enclosure design which allows 
+for zero energy verification without opening the enclosure be used. Otherwise personnelwill be required 
+to use the proper arc rated PPE asspecified by NFPA 70E-2012[4]which is dependent on the site specific 
+arc energy and the approach distance.In such case GE IS provide a service to customer conducting an 
+6 . P R O C E E D I N G  T O  G E T  A C E R T I F I E D A R C  R E S I S T A N T  C O N V E R T E R
+arc flash hazard analysis.If the product requirement designatessales in US or Canada, GE IS must sign 
+off on the arc flash analysis.
+Figure 
+6
+The process forobtaining an arc resistant converterin the case of a simple systemis shownin 
+.There is only one upstream path to the energy source which can supply short circuit current,sothe
+upstream protection can be well defined. Now, in the first step we collect the grid parameters for the 
+maximum short circuit power and the upstream protection adjustment. If these parametersarelessthan 
+our proposed short circuit powerand less than the proposed duration time, we can use the converters 
+which are tested under our proposed condition, or we can create a design which should be tested for a 
+bolted short circuit of50kA and a duration time of 100ms as proposed in 4.2.The test field should have 
+the capability to reach a peak current 2,5 times of 50kA in case of 50Hz and 2,6 times in case of 60Hz, 
+IEC62271-200 [1].This specification should be given to the customer as the requirements for grid 
+installation on site.Also the nominal current rating should be told to the customer or to those who are 
+responsible to adjust the overload upstream protection.
+For the second step we want tohave the standard IEEE Std.C37.20.7-2007 [3]for further validation 
+present. It’s also useful to know IEC62271-200[1].NFPA70E:2012 [4]gives the standard PPE description 
+for risk category 0, which should be used approaching electrical systems, also in case of arc resistant 
+equipment.If we think about standard converters as a product, then we should specify the accessibility 
+to type 2 of IEEE Std.C37.20.7-2007 [3]. In caseof some openings in the enclosure or if it should be 
+possible to operate with an open control compartment reading the standards in detail is very helpful. 
+The position of ignition indicators varies on such details. Also how to initiate the arc depends in some 
+details on the design or on the used insulation material.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 14/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 15 =====
+GE
+Power Conversion
+F i g u r e  6 S i m p l e  S y s t e m  - P r o c e s s  t o  g e t  a n  a r c  r e s i s t a n t  l o w  v o l t a g e  c o n v e r t e r
+Figure 7
+The process for a more complex systemis shownin  .In that case more equipment is 
+connected to the same grid level as the converter is. Sowe have to verify, if there are energy storage
+sourcesproviding additional short circuit power as well as directly connected electrical machines do 
+also. Most inverters are also equipped internally with electrical energy storagesources and will have 
+active loads connected to their output. All these energy storagesourcesand active loads will supply 
+additional short circuit energy in case of arc fault, but this is always known from the converter 
+specifications. We have to calculate the capability of short circuit power supplied to theequipmentat 
+different fault locations inside the converter.Therefor also all parameters at that grid level should be 
+known. It might be helpful to use for that information a tool to calculate the sum of short circuit power 
+supplied by the shared grid components, e.g.: “EASY POWER”, CTLDP 065[7].
+For an arc containment testwe have to specify the points at which the arc should be initiated. For 
+voltage source inverters the highest fault energy will appear mostly at the grid connectionterminals 
+downstream to the first current limiting component. The short circuit current supplied by the grid in case 
+of fault in the DC link will be less, limited by chokes whenever saturated.But short circuit current will be 
+increased by discharging capacitive energy storage and short circuit current from an active load. For an 
+induction motor the short circuit current disappears in approximately 300ms and can be assumed to be 
+seven times the nominal current. For externallyexcited machines (DC or synchronous drives) it depends 
+on the exiting controlor additional fault protection. The overpressure is generated mostly by the peak 
+value of short circuit current in the first 5msto 20ms. So a DC link fault might be onerous for capacitive 
+energy storage. In such cases we must test two times. The first test is related to a fault at grid 
+connection, the other one is related to a DC link fault. For the second test the influence of the short 
+circuit current from an active load should be considered by a second AC source. The power electronic 
+switches can be exchanged by diodes similar building type, conducting direction in line with fault current 
+flow.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 15/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 16 =====
+GE
+Power Conversion
+F i g u r e  7 C o m p l e x  S y s t e m  - P r o c e s s  t o  g e t  a n  a r c  r e s i s t a n t  l o w v o l t a g e  c o n v e r t e r
+Figure 8
+If the short circuit power of a shared grid connection becomes too high for an economical arc resistant 
+converter design, the short circuit current to the converter can be limited by transformers with greater 
+leakage inductance, linear reactors,fuses or lower rated short circuit breakers, . But 
+nevertheless such limiting componentsshould be arc tested also. It might be easier with lower effort 
+because only a few components are assembled in a whole cubiclewith more available space for energy 
+expansion.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 16/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 17 =====
+GE
+Power Conversion
+F i g u r e  8 G r i d  c o n n e c t i o n  w i t h  l i m i t a t i o n  o f  s h o r t  c i r c u i t  c u r r e n t  t o  t h e  
+e q u i p m e n t
+It may not be necessary(check the Std. being used) but it is preferable touse the original equipment 
+during an arc containment test. Components maybe replaced by dummies if they have no influence on 
+short circuit current. Such dummiesshould be made of similar size and volume. The dummy’s surface 
+should have same behaviour related to electric conductivity, pressure and heat.
+For an arc flash test we have to specify thenthe maximum bolted short circuit currentat the incoming 
+andoutgoing terminals. Also the maximum input and output voltage must be specified. The maximum 
+energy level for relevant internal storages should be assigned. We can run the test with the minimum 
+duration time of 100ms for economical solutions. If our equipment will be used morein shared grid 
+connections we should specify higher duration time.Usually are 300ms or 500ms depending on the
+ratings we want to specify to the customerin respect to the application.For active loads, especially 
+permanent magnetic synchronous machines and solarpanels, the duration time chosen might be much 
+longer than the value chosen for the grid side. It will dependupon the protection parameters of the load 
+circuit.
+With these specifications we hand over our test equipment to the test facility which runs the test 
+according to the standard given in IEEE Std.C37.20.7-2007 [3].
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 17/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 18 =====
+GE
+Power Conversion
+In case of DC supply like batteries, solar cells or others, aduration time of two seconds may beassumed 
+for supply voltages up to 600V in NFPA70E:2012 [4]. So in the case of afaultpeople can escape in that 
+timeperiod.In tight area applications we want to specify 10s duration time. The minimum duration time 
+depends on the short circuit protectionswitch off timeor is related to that timewhich personal will use 
+to escape safely.
+The incident energy can be calculated similar to the method used for an AC supply. Up to now DC grids, 
+batteryor solar cell supplied systems are not common. Most of them arecustomiseddesigns. Sothe 
+7 . E X A M P effort increases for an arc flash hazard analysis. Also the protection components switching off a DC  L E S
+short circuit current in less than two secondsare special.
+7 . 1 L O W  V O L T A G E  D R I V E  C O N V E R T E R  L V 8 0 0 0
+Figure 9
+The first example shows some parts of an arc flash TR-LV8000[11]ona GE LV8000 drive. The tests were 
+done by an external institute at its facility. The test specificationswere given by GE with 690V, 50kA 
+Figure 10 Figure 11
+bolted short circuit current, 300ms duration time,  .
+There were several tests done on the incoming and outgoing cubicles. The first test always started with 
+short circuit current of 25kA, the second was done with 50kA. The test specifications are shown
+in . An overview about the test circuit and measurements is given in  .
+F i g u r e  9 H e a d e r  o f  t e s t  r e p o r t T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 18/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 19 =====
+GE
+Power Conversion
+F i g u r e  1 0 D e t a i l e d  t e s t  s p e c i f i c a t i o n , T R - L V 8 0 0 0  [ 1 1 ]
+F i g u r e  1 1 T e s t  c i r c u i t  a n d  m e a s u r e m e n t s  o v e r v i e w , T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 19/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 20 =====
+GE
+Power Conversion
+Figure 12 Figure 13
+At the beginning of the test,facility parameters were adjusted to achieve the short circuit specifications. 
+Figure 14
+The diagrams of the bolted short circuit currents are shown in  and .Some more 
+detailsof each phaseand the adjustment of the bolted short circuit current are given in  .
+F i g u r e  1 2 B o l t e d  s h o r t  c i r c u i t  c u r r e n t  a d j u s t m e n t  t o  2 5 k A , T R - L V 8 0 0 0  [ 1 1 ]
+F i g u r e  1 3 B o l t e d  s h o r t  c i r c u i t  c u r r e n t  a d j u s t m e n t  t o  5 0 k A , T R - L V 8 0 0 0  [ 1 1 ]
+F i g u r e  1 4 A d j u s t m e n t  d e t a i l s  a b o u t  b o l t e d  s h o r t  c i r c u i t  c u r r e n t , T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 20/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 21 =====
+GE
+Power Conversion
+Figure 15
+After theadjustments are completed the test can be performedwith the equipment. In we 
+Figure 16
+can see the thin wire for the arc ignition at the incoming terminals.The installation of the frames with the 
+mounted heat indicators is shown in .Then the test was performedwith an adjusted bolted 
+Figure 17
+short circuit current of 50kA. The measured values of currents, voltages related to time are represented 
+in a diagram, shown in  .From these measurements the arc power and arc energy were 
+calculated. At the end of arc duration time the arc energy reaches the level of 1700kJ, which is less than 
+the theoretical maximum arc energy:
+E q u a t i o n  1 1
+50   kA 690   V 3
+= = 300   ms=8960   kJ
+2 2 Figure 18
+wherein is
+For closed enclosure the drive equipment LV passed thetest successfully,  .
+F i g u r e  1 5 W i r e  c o n n e c t i o n  f o r  a r c  i g n i t i o n  a t  i n c o m i n g  t e r m i n a l s , T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 21/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 22 =====
+GE
+Power Conversion
+F i g u r e  1 6 F r a m e s  w i t h  m o u n t e d  h e a t  i n d i c a t o r s  i n s t a l l e d  i n  a  d i s t a n c e  o f  
+3 0 c m , T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 22/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 23 =====
+GE
+Power Conversion
+F i g u r e  1 7 C u r r e n t s ,  a r c  v o l t a g e s  a n d  a r c  e n e r g y  d e p e n d i n g  o n  t i m e ,  T R - L V 8 0 0 0  
+[ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 23/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 24 =====
+GE
+Power Conversion
+F i g u r e  1 8 R e s u l t s  o f  p a s s e d  a r c  r e s i s t a n c e t e s t  w i t h  5 0 k A ,  T R - L V 8 0 0 0  [ 1 1 ]
+Figure 19
+Figure 15
+Figure 20
+In a further test the arc flash was ignited at the outgoing terminals, . The bolted short circuit
+Figure 21 Figure 22
+current was adjusted to 50kA again.Different componentsare mounted inside the output cubicle than 
+inside theinput cubicle,  . So the expansion space in the output cubicle is smaller than in the 
+incoming cubicle leading to a higher risk due to overpressure.The test procedure is very similartothe 
+one usedfor the in feed cubicle.The measured voltage and current curves are shown in the diagram of  Figure 23
+Figure 3 Figure 4
+. The arc voltages are higher than those for the incoming cubicle. This fact relates directly to 
+the larger gaps between the conductors. So the arc energy consumption is also higher at the end. Lower 
+expansion space and higher arc energy increase the risk for the enclosure. And indeed the output 
+cubicle of LV8000 failed this test,  . The summary of this test result is given in  .Five 
+monthslater anothertest was performed, TR-LV8000 [12]. This reinforced cubicle was equipped with 
+internal overpressure relief flaps and stronger screwswith larger washerswere fixing the back side of 
+the enclosure.That modified design of LV8000 has now passed the test with 50kA bolted short circuit 
+current within 300ms successfully, .If we compare the location of heat indicators in the test 
+with the proposed arrangement in  and , than the horizontal indicators were not 
+usedin the test.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 24/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 25 =====
+GE
+Power Conversion
+F i g u r e  1 9 W i r e  c o n n e c t i o n  f o r  a r c  i g n i t i o n  a t  o u t g o i n g t e r m i n a l s ,  T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 25/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 26 =====
+GE
+Power Conversion
+F i g u r e  2 0 C u r r e n t s ,  a r c  v o l t a g e s  a n d  a r c  e n e r g y  d e p e n d i n g  o n  t i m e ,  T R - L V 8 0 0 0  
+[ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 26/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 27 =====
+GE
+Power Conversion
+F i g u r e  2 1 O u t p u t  c u b i c l e  a f t e r  a r c  r e s i s t a n c e t e s t  w i t h  5 0 k A ,  T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 27/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 28 =====
+GE
+Power Conversion
+F i g u r e  2 2 R e s u l t s  o f  f a i l e d  a r c  r e s i s t a n c e t e s t  w i t h  5 0 k A ,  T R - L V 8 0 0 0  [ 1 1 ]
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 28/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 29 =====
+GE
+Power Conversion
+F i g u r e  2 3 R e s u l t s  o f  p a s s e d  a r c  r e s i s t a n c e t e s t  w i t h  5 0 k A / 3 0 0 m s ,  T R - L V 8 0 0 0  [ 1 2 ]
+7 . 2 L O W  V O L T A G E  D F I G  W I N D  C O N V E R T E R
+Figure 24
+Figure 33
+Figure 25
+Figure 26
+Figure 27 Figure 28
+Figure 29
+In the report: Arc Flash Procedure [13]there is given a description about the fault location and the test 
+specification for the converter equipment. A single line diagram is shownin  .The converter is 
+connected to the grid via fuses and atransformer. As such the upstream protection is fast, reducing the 
+peak current and duration time in the case of an arc fault.The tests are passed successfully, 
+Test Report [14]. The name plate assigns a short circuit current capability of35kA,  , whereas 
+the test specificationsare given only for 25,1kA,  .Thereforethis test is only sufficient for 
+installations with short circuit current less than 25,1kA on site. The locations of heat indicators are 
+shown in  and the upstream fuse protection in the test facility is presented in  . Due 
+to the fuse limited short circuit current not all parts of the ignition wire are cleared,  and
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 29/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 30 =====
+GE
+Power Conversion
+Figure 30
+Figure 31 Figure 32
+.Also the arc flash test for a phase to ground fault shows only small traces of arc incident, 
+and  .
+F i g u r e  2 4 S i n g l e  l i n e  d i a g r a m  s h o w i n g  t h e  f a u l t  l o c a t i o n s  f o r  a r c  f l a s h  t e s t s
+F i g u r e  2 5 N a m e  p l a t e  o f  t e s t e d  c o n v e r t e r ,  n o  d e t a i l e d  r e l a t i o n  t o  t h e  a r c  r e s i s t a n t  
+t e s t  p a p a r a m e t e r
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 30/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 31 =====
+GE
+Power Conversion
+F i g u r e  2 6 T e s t  s p e c i f i c a t i o n  f o r  a r c  f l a s h  t e s t ,  d u r a t i o n  t i m e  n o t  s p e c i f i e d
+F i g u r e  2 7 V e r t i c a l  l o c a t i o n  o f  h e a t  i n d i c a t o r s ,  n o t  i n s t a l l e d  i n  h o r i z o n t a l  d i r e c t i o n
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 31/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 32 =====
+GE
+Power Conversion
+F i g u r e  2 8 E l e c t r i c a l  c o n n e c t i o n  t o  t e s t  f a c i l i t y  v i a  f u s e s
+F i g u r e  2 9 I g n i t i o n  w i r e  l o c a t e d  f o r  t e s t  1  b e t w e e n  r e a c t o r  a n d  r e c t i f i e r
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 32/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 33 =====
+GE
+Power Conversion
+F i g u r e  3 0 I g n i t i o n  w i r e  d o e s  n o t  w o r k  b e t w e e n  a l l  p h a s e s ,  s h o r t  c i r c u i t  c u r r e n t  
+l i m i t e d  b y  r e a c t o r s  a n d  b l o w n  f u s e s
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 33/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 34 =====
+GE
+Power Conversion
+F i g u r e  3 1 I g n i t i o n  w i r e  f o r  t e s t  4 ,  p h a s e  t o  g r o u n d  f a u l t  t e s t
+F i g u r e  3 2 I g n i t i o n  w i r e  c l e a r e d ,  c o n d u c t o r s  s h o w  t h e  t r a c e s  o f  a r c  f a u l t .  T h e  f u s e s  
+l i m i t  t h e  a r c  f l a h  e n e r g y
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 34/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 35 =====
+GE
+Power Conversion
+F i g u r e  3 3 S u m m a r y  o f  a r c  f l a s h  t e s t s .  I n  c a s e  o f  u p s t r e a m  f u s e  p r o t e c t i o n  t h e  
+t e s t s  w e r e  p a s s e d  s u c c e s s f u l l y .
+8 . R E C O M M E N D A T I O N S
+As discussed in 4.1an arc flash resistancetest shouldbe performed for any low voltage converter if one 
+of the following statements is true:
+Agreed bolted short circuit power S >8MVA
+Agreed bolted circuit power 2.65MVA<S 8MVAand duration time td>100ms
+Figure 34
+Agreed bolted circuit power 1.6MVA<S
+Agreed duration time td>500ms
+In fact the upper values are arough worst case estimation of Equation 1. If we like it more flexible, than 
+we can use the diagram in  derived from Equation 1. The arc flash test must be performed if 
+the short circuit power depending on duration time fits the curve or is above thecurve.
+10
+8 bf
+bf
+6
+Sk_bf () 0.4572m td
+F i g u r e 3 4 M a x i m u m  s h o r t  c i r c u i t  p o w e r  d e p e n d i n g  o n  d u r a t i o n  t i m e ,  a t  w h i c h  t h e   bf
+6
+h e a 10 t  e n V e r A g y  r e a c h e s  t h e  d e n s i t y  o f  5 J / c m i n  a  d i s t a n c e  o f  1 8  i n c h e s  o r  
+4
+0 . 4 5 7 2 m
+2
+0
+0.10.150.20.250.30.350.40.45
+td
+s
+If we think about a standard converter with a wide area of applications it isour responsibility to define
+the strength of arc fault containment, and thenwe should verifythe arc flash resistanceby test. Related 
+to the capability of common available short circuit breaker we propose to take these values to specify 
+the arc resistanceand likewise the arc fault test requirements:
+Bolted short circuit current I =50kA, td=300ms
+Bernhard Eggert 006 2
+Doc Ref 08 Jul. 14
+380098~CTLDP027 35/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+bf
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 36 =====
+GE
+Power Conversion
+So the short circuit power supplied to the equipment on side must beswitched off after 300ms and must 
+belimited to
+S <60MVA for nominal three phase grid voltage of 690V
+S <34MVA for nominal three phase grid voltage of 400V
+The internal stored energy and the short circuit power supplied by the converter load must be 
+consideredprior tothe arc flash test.This additional energy should be supplied during the test also if it 
+forces the initiated arc too. Whenever possible, the length of an arc flash should be increased by 
+bf
+insulating barriersor higher distance between the conductors up to that value, where the arc voltage 
+becomes higher than the supply voltage. Then the arc becomes self-extinguishing. For rough 
+bf
+calculations we can use 30V/cm for arc voltage.On the other hand we can reduce the arc flash energy 
+keeping the gaps between conductorsassmall as possible. But then of course the likelihood of 
+overbridging is increased.
+In cases with stronger requirements depending on customer’s application (higher fault current, longer 
+duration time) a standard, arc proofed design should be considered and add a compartment containing 
+fault energylimiting components like chokes, fuses or special circuit breakers to reduce the energy 
+available down to the arc resistant capability of the standard equipment. If this approach is used only 
+this added compartment must be tested against the higher short circuit requirements. Otherwise much 
+effort may have to be spent on changes to the standard converter designto meet the arc resistance 
+requirements.
+The arcfault resistancetest should comply with the standard IEEE Std.C37.20.7-2007 [3]to also provide 
+compliance toaccessibility category A ofIEC62271-200[1] .
+To reduce the amount of arc flash testing requiredreferenceto thearc proofed designs which are 
+similar and tested under onerous conditions, especially higher short circuit power density inside the 
+equipment, 3.2.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 36/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 37 =====
+GE
+Power Conversion
+9 . C O N C L U S I O N S
+This practice has examined the available Technical Regulations and applicable Standards associated 
+with Arc Hazards
+Service work associated with electrical converters should consider Global standards associated with 
+Electrical and Arc Hazard safety. Voltage verification following Lock-Out Tag-Out (LOTO) might not be 
+possible without openingthe enclosuredoors,where arc containment mayno longer be ensured. For all 
+servicing tasks, including zero energy verification following LOTO, the approach distance should be 
+calculated and the required personal protection equipment should be identified over the equipment’s 
+operating envelope.
+The applicable standards are described roughly in their philosophy and some examples are calculated 
+by the rules given in the used standards.Also some arc resistancetests results for low voltage 
+converters were presented as examples. This DP includes some proposals to provide an arc resistant 
+converter design. 
+The appending flow chart and checklists provide additional guidance.
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 37/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 38 =====
+GE
+Power Conversion
+1 0 . A P P E N D I C E S
+In this chapter we provide some help to manage the procedure to obtain an arc resistant converter 
+design. This procedure is described graphically in 10.1. The needed parameter specifications and 
+requirements are listed in 10.2. The main topic is to determinethe electrical requirement conditions 
+wherein the product will be safe, keeping all hazardousenergyaway from personnel. That meansthat
+only PPE risk category 0 must be used when approaching the equipment.Also the test specifications are 
+derived from these parameters for an internal arc fault test. In 10.3a confirmation list is presented. All 
+points should be checked before the product is stated as an arc resistant design. Similarlyis the 
+guidance given in 10.4, where the criteria are listed and the product has to successfullypass the arc 
+1 0 . 1 G U I D A N C E  B Y  F L O W  C H A R T
+resistancetest.Some definitions of risk categories, NFPA 70E [4], are given in 10.5. Also the PPE is 
+described in detail for some risk categories. 
+T h e  f l o w  c h a r t  i n  
+Arc Containment Procedure in case of: Test results
+Specification:
+New design from similar device 
+Arc classification
+no
+Design Change available?
+Nominal voltage
+Performance change
+Bolted short circuit power
+Arc duration time
+Similar More or equal internal space,
+no
+Similar
+structure and strenght  equal or reduced power range?
+Figure 35 dimensions?
+yes yes
+yes of enclosure? Not incresed t ,I ,U
+no
+Similar
+architecture of the 
+partition? no
+shows a method to achieve an arc resistant design. It based on a specified arc flash 
+yes
+compliance test. The manufacturer is responsible for definingthe specificationsfor a standard product. 
+Arc
+Design Change:
+The customer has to provide a grid connection that conforms to the device specifications. As an 
+containment
+orientation for the test specification we can use the recommended values inchapter8. Partial arc free design
+Similar test
+no More space
+performance of the 
+Overpressure flaps
+yes pressure relief device,if
+Stronger enclosure
+any?
+Bernhard Eggert 006 d bf LL
+Doc Ref 08 Jul. 14 Test results 
+380098~CTLDP027 38/48 comply to 
+Similar
+no
+standard?
+insulation system? no
+yes
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : yes R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+Similar
+no
+physical influences (pressure
+rise,gas flow and thermal 
+effects)?
+Arc Containment 
+Certification
+yes
+Design release
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 39 =====
+GE
+Power Conversion
+Arc Containment Procedure in case of: Test results
+Specification:
+New design from similar device 
+Arc classification no
+Design Change available?
+Nominal voltage
+Performance change
+Bolted short circuit power
+Arc duration time
+Similar More or equal internal space,
+no
+Similar
+structure and strenght  equal or reduced power range?
+yes dimensions? yes
+yes of enclosure? Not incresed t ,I ,U
+no
+Similar
+architecture of the 
+partition? no
+d bf LL
+yes
+Arc
+F i g u r e  3 5 S i m p l i f i e d  F l o w  C h a r t  f o r  a r c  c o n t a i n m e n t  p r o c e d u r e Design Change:
+containment
+Partial arc free design
+Similar test
+no More space
+performance of the 
+1 0 . 2 G U I D A N C E  B Y  C H E C K L I S T Overpressure flaps
+yes pressure relief device,if
+Stronger enclosure
+any?
+Test results 
+comply to 
+Similar
+no
+standard?
+insulation system? no
+The following checklist shall ease thearc faultanalysis forpractical cases. If any issues arise during this 
+yes
+analysis, the equipment needs to be further validated and must not be delivered.
+yes
+The checklist asks for the equipment description and further for the short circuit parameter of grid 
+installation. For a standard product these values are defined by the manufacturer of the products. For 
+custom designed converters the values of short circuit power, short circuit current and duration time  Similar
+no
+depend on the plant installation and have to be delivered by the customer or plant manufacturer. physical influences (pressure
+rise,gas flow and thermal 
+Collecting the specification and requirement data:
+effects)?
+Project:
+Arc Containment 
+Certification
+yes
+Design release
+System identification:
+Type of converter (cyclo, dc current link, dc 
+voltage link…)
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 39/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 40 =====
+GE
+Power Conversion
+System nominal data:
+AC Supply voltageV
+AC Voltage Motor/GeneratorV
+Maximum shortcircuit power from grid 
+supplykVA
+Minimum short circuit power from grid 
+supplykVA
+Maximum short circuit power from system 
+connected to output sidekVA
+Minimum short circuit power from system 
+connected to output sidekVA
+Maximum stored energy in dc link storagekJ
+Upstream protection short term current 
+levelkA
+Upstream protection short term switch off 
+timems
+Upstream protection long term current 
+levelkA
+Upstream protection long term switch off 
+timems
+Type of certified accessibility for cubicles 
+IEEE Std C37.20.7-2007 [3]
+Specified maximum short circuit current 
+kA, ms
+and switch off time for containing the arc
+  kA, ms
+Arc containment is provenby describedtest 
+instandard IEEE Std C37.20.7-2007[3]Yes / No
+Arc containment is derived from a similar  Identification of tested equipment, 
+successfully tested equipment standard the test procedure comply withYes / No
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 40/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 41 =====
+GE
+Power Conversion
+Calculation result for arc flash boundary 
+5J/cm^2 in case of open enclosure(NFPA 
+70E[4],IEEE 1584 [10])m
+L owest distance people has to approach to 
+do specified service(verifyingvoltage, open 
+enclosure)m
+Highest incident arc energy at this distancekJ
+Definitionof risk category doing this service 
+(NFPA 70E [4])leading to the PPE, which 
+must be used doing the serviceat the  Catogery 0 
+specified distance to 4, J/cm^2
+Printout all needed signs to label the front cover of 
+the cubicles
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 41/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 42 =====
+GE
+Power Conversion
+1 0 . 3 C O N F I R M A T I O N  C H E C K L I S T
+Specified maximum short circuit current
+Specified maximum short circuit current switch off time
+Specified minimum short circuit current
+Specified minimum short circuit current switch off time
+Arc containment test passed
+Arc containmentderived from similar tested design
+Arc flash boundary specified
+LOTO and zero energy verification procedures with required personnel PPE 
+Service process with required personnel PPE
+Related standards and short circuitspecification provided in the 
+operating manuals
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 42/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 43 =====
+GE
+Power Conversion
+Asimilar checklist but closer related to the NPI process specifies the points at whichnecessary 
+information and test results should be available:
+GE Proprietary Information
+DP Number:CTLDP027 -Low Voltage Converter Arc Hazards
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+Q u e s t i o n
+D P  P a r a g r a p h   E x p l a i n  ( i f  n o  
+N o . R e f e r e n c e Y e s N o N A o r  N A )
+Have the converter Arc Resistance 
+C = CDR
+requirements been adequately defined 
+P = PDR
+in the Product Requirements 
+D = DDR
+Put an X in the 
+1 document? C
+V = DVR
+appropriate box
+Has the operating envelope for the 
+All questions must be written so that the correct  If other, list 
+Converter (Max/Min SCA &Max trip 
+answer is Yes. review type
+time) been defined in the Product 
+2 Requirements Document?  C
+Has the GE IS team been engaged to 
+provide cost & schedule for conducting 
+3 an arc flash hazard analysis?5.C 2./ 10.2/ 10.3
+Have all electrical servicing, repair and
+replacement processes been identified 
+4 and mapped?10.5P
+Has the PPE map for all electrical 
+2./ 10.2/ 10.3
+servicing, repair and replacement 
+processes including zero energy 
+verification related to LOTO been 
+5 identified?10.5D
+Has the GE IS final report for the 
+product been completed and stored in 
+6 the product design files?5.D
+Has the Converter successfully 
+completed all Arc Resistance tests 
+required per the Product Requirements 
+7 document?3.1/ 3.2/ 3.3V
+If required, has the Converter 
+nameplate drawings been completed 
+8 indicating the Arc Resistance rating?3.1.1V
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 43/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 44 =====
+GE
+Power Conversion
+1 0 . 4 A S S E S S M E N T  C R I T E R I A  F O R  A R C I N G  T E S T S
+A S S E S S M E N T  C R I T E R I A  F O R  A R C I N G  T E S T S
+P E R F O R M E D  I N  A C C O R D A N C E  W I T H  I E E E  C 3 7 . 2 0 . 7 ™ - 2 0 0 7
+Criterion No. 1: That properly latched or secured doors, covers, etc., do not open.   Bowing or other distortion 
+is permitted provided no part comes as far as the position of the indicator mounting racks or walls 
+(whichever is closest) on any assessed surface. To extend the acceptance criterion to an 
+installation mounted closer to the wall than tested, two additional conditions shall be met:
+a) The permanent deformation is less than the intended distance to the wall.
+b) Exhausting gases are not directed to the wall.
+Remarks: Enter assessment information here
+Criterion No. 2: That no fragmentation of the enclosure occurs within the time specified for the test.
+The ejection of small parts, up to a individual mass of 60g, from any assessed external 
+surface above a height of 2m and from any external surface not under assessment, is 
+accepted. There is no restriction on the number of parts allowed to eject. 
+Remarks: Enter assessment information here
+Criterion No. 3: That no external surfaces are subjected to burn-through as a result of arcing. It is 
+assumed that any opening in the switchgear caused by direct contact with an arc will also 
+ignite an indicator mounted outside of the switchgearat that same point.  Since it is not 
+possible to cover the entire area under assessment with indicators, any opening in the area 
+under assessment that results from direct contact with an arc is considered cause for failure.  
+Openings above the indicator mounting rack height (2m) that do not cause ignition of the 
+horizontally mounted indicators are ignored.
+Accessibility Type 1B: That arcing does not cause holes in the freely accessible front of 
+the enclosure or in the walls isolating the LV control or 
+instrument compartment(s).
+Accessibility Type 2B: That arcing does not cause holes in the freely accessible front,
+sides or rear of the enclosure, or in the walls isolating the LV 
+control or instrument compartments
+Accessibility Type 1C: That arcing does not cause holes in the freely accessible front of 
+the enclosure or in the walls separating the compartment in 
+which the arc is initiated from all adjacent compartments.
+Accessibility Type 2C:That arcing does not cause holes in the freely accessible front, 
+sides and rear of the enclosure or in the walls separating the 
+compartment in which thearc is initiated from all adjacent 
+compartments.
+Accessibility Type 1D:That arcing does not cause holes in the freely accessible front 
+and any other surface under evaluation of the enclosure.  Must 
+note with the acronyms SR (right side), SL (left side) and R 
+(rear) 
+Remarks: Enter assessment information here
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 44/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 45 =====
+GE
+Power Conversion
+Criterion No. 4: That no indicators ignite as a result of escaping gases.   Indicators ignited as a result of 
+the burning of paint or labels, glowing particles, etc. are excluded from this assessment.  
+High-speed movies or video may be utilized to evaluate the cause of indicator ignition.  
+Holes in horizontally mounted indicators caused by particles that do not ignite the indicator 
+are ignored. Surface discoloration or charring that does not result in glowing or flaming of the 
+indicator cloth is allowed.  Any indicator cloth with surface discoloration or charring shall be 
+replaced with new cloth prior to further testing.
+Remarks: Enter assessment information here
+Criterion No. 5: That all the grounding connections remain effective.
+Remarks: Enter assessment information here
+Notes: Room simulation description and details:
+Remarks: Enter assessment information here
+Assessment By:
+Date
+Test No.:  Trial No.:
+Test Identification: 
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 45/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 46 =====
+GE
+Power Conversion
+1 0 . 5 S A F E T Y  I N  T H E  W O R K P L A C E  ( N F P A  7 0  E )  I N  E X T R A C T S
+Figure 36
+The following table, ,gives an impression of risk categories doing specified work on the equipment, 
+NFPA 70E [4]. If for voltage testing the enclosure has to be opened, the hazard risk category is increased to level 2 
+Figure 37
+under the given specifications. Switching circuit breakers with closed enclosure reduces the risk category to level 
+0. Therefore we recommend designing all equipment with the possibility to verify voltage with closed enclosure.
+Depending on the risk category the PPE is classified in the additional table,  .
+F i g u r e  3 6 R i s k  c a t e g o r i e s  s p e c i f i e d  d e p e n d i n g  o n  s h o r t  c i r c u i t  p r o t e c t i o n  a n d  k i n d  o f  
+w o r k  t o  d o
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 46/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 47 =====
+GE
+Power Conversion
+F i g u r e  3 7 P e r s o n a l  P r o t e c t i o n  E q u i p m e n t  d e p e n d i n g  o n  r i s k  c a t e g o r y
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 47/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.
+===== PAGE 48 =====
+GE
+Power Conversion
+1 1 . B I B L I O G R A P H Y
+[1] IEC, „High-voltage switchgear and controlgear -Part 2000: AC metal- enclosed switchgear and controlgear for 
+rated voltages above 1 kV and up to and including 52 kV,“  10 2011. 
+[2]  IEC, „Enclosed low-voltage switchgear and controlgear assemblies -Guide for testing under conditions of 
+arcing due to internal fault,“  01 2008. 
+[3]  IEEE Std, „IEEE Guide for Testing Metal-Enclosed Switchgear Rated Up to 38 kV for Internal Arc Faults,“ 
+2007. 
+[4]  National Fire protection Association, „Standard for Electrical Safety in the Workplace,“  2012. 
+[5] IEC, „Adjustable speed electrical power drive systems -Safety requirements -Electrical, thermal and energy,“ 
+July 2007. 
+[6]  IEEE Standards, „IEEE Guide for Performing Arc-Flash Hazard Calculations,“  2002. 
+[7] General Electric Company, GE Energy, „Design for Mitigation of Shock and Burn Hazard in Laboratories using 
+Electrical Analysis,“  3 August 2010. 
+[8]  National Fire Protection Association, „Standard for Electrical Safety in the Workplace,“  2009. 
+[9]  B. Eggert, „Arc Supply Energy,“ 21 December 2012. 
+[10]  The Institute of Electrical and Electronics Engineers, „Guide for Performing Arc-Flash Hazard Calculations,“ 
+2002. 
+[11]  R. Borchert, „Test Report No. 2734.2111102.0654 (LV8000),“ 10 October 2011. 
+[12]  R. Borchert, „Test Report No. 2734.2120322.0095 (LV8000),“ 22 March 2012. 
+[13]  J. S. H. R. G. Wagoner, „Arc Flash Procedure for the 3 MW DFIG Converter,“ 10 2013. 
+[14]  J. H. M. M. Darrel Baines, „DFIG MMW Arc Flah and Rotor Over Voltage Testing Report,“ 09 August 2013. 
+Bernhard Eggert 006
+Doc Ref 08 Jul. 14
+380098~CTLDP027 48/48
+C L A S S  I I  ( G E  I N T E R N A L  N O N - C R I T I C A L )
+A u t h o r : R e v i s i o n :
+D o c R e f : D a t e :
+F i l e : P a g e :
+©COPYRIGHT 2013-2014GENERAL ELECTRIC COMPANY AND/OR ITS AFFILIATES. All rights reserved.

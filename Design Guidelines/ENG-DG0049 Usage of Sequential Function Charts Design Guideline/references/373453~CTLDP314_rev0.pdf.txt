@@ -1,0 +1,1888 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+i 
+ 
+This image cannot currently be displayed.
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 314 
+Usage of Sequential Function Charts 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Usage of Sequential Function Charts Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+ii 
+ 
+This image cannot currently be displayed.
+Attributes 
+DP TITLE: Sequential Function Chart 
+DP NUMBER: CTLDP314 
+ORIGINAL ISSUED DATE: 9/30/2013 
+LATEST REVISION 9/30/2013                    Revision 0 
+HIERARCHY LEVEL: 2 - System/Sub-system DP 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) LIST OF FIGURES, TABLES II N 1.0 DP SCOPE II N 
+2.0 DESIGN CONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 INPUTS II N 5.0 PROCEDURES II N 
+6.0 OUTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 CHECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 REFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 REVISION HISTORY II N 13.0 RECOMMENDATIONS II N 
+14.0 APPENDICES II N    
+Compliance to EEDP-230 Required 
+DP Leadership Team: 
+APPROVING CE:  Joseph Law 9/30/2013 
+APPROVING FM:  Stephane Tondon 9/30/2013 
+ORGANIZATIONAL GM:  Emmanuel Kerrand 9/30/2013 
+DP AUTHOR:  Mehdi Moutamani 9/30/2013  
+DP COORDINATOR:  Matthew Mosley 9/30/2013  
+DP TEAM MEMBERS:  Jerome Lefin Christian Solacolu 
+Antoine Bonnemaison  
+ 
+RELATED DESIGN PRACTICES: 
+CTLDP002 – Controls Application Software Development 
+CTLDP003 – Control Application Software Coding 
+CTDPL004 – Software Validation Process 
+CTLDP013 – HMI Screens Development 
+CTLDP014 – Naming Convention  
+ 
+===== PAGE 3 =====
+Usage of Sequential Function Charts Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+iii 
+ 
+This image cannot currently be displayed.
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE U 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP U EPE ENGINEERING X 
+GAS TURBINE TECHNOLOGY U GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE U 
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE U 
+JENBACHER U OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS U 
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE U 
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE) U 
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING U REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY U THERMAL SYSTEMS  OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE    
+ 
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+       
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Usage of Sequential Function Charts Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+iv 
+ 
+This image cannot currently be displayed.
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables vi 
+1. DP Scope 1-1 
+1.1 Scope of DP 1-1 
+1.2 Background of DP 1-1 
+1.3 General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+3. Design Requirements and Criteria 3-2 
+4. Design Input 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 How to conceive a SFC? 5-1 
+5.1.1 Phase I: Functional Specification 5-1 
+5.1.2 Phase II:  System Specification 5-5 
+5.1.3 Phase III: Macro-Actions Identification 5-9 
+5.1.4 Phase IV: Protection with SFC 5-13 
+5.2 How to implement a SFC? 5-16 
+5.2.1 SFC Variables 5-16 
+5.2.2 SFC control 5-17 
+5.2.3 Transitions types 5-19 
+5.2.4 Time Management 5-20 
+5.2.5 Macro Step Triggering 5-21 
+5.2.6 Counter Management 5-22 
+5.3 HMI Visualization 5-24 
+6. Design Output 6-26 
+7. Design Verification, Validation and Risk Assessment 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+9.1 Actions Qualifiers 9-1 
+9.2 Timers 9-2 
+9.3 Multiple writes 9-2 
+10. References 10-1 
+11. Contributors 11-1 
+===== PAGE 5 =====
+Usage of Sequential Function Charts Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+v 
+ 
+This image cannot currently be displayed.
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Acronyms 14-1 
+ 
+List of Figures 
+Figure 1: Way too complex SFC 3-3 
+Figure 2: Easily translated SFC 3-5 
+Figure 3: System Approach 5-1 
+Figure 4: Online Water Wash big picture 5-2 
+Figure 5: Water Wash Online Chart 5-3 
+Figure 6: Closed-loop vs Open-loop SFC 5-4 
+Figure 7: Actions Diagram for the Online Water Wash 5-6 
+Figure 8: Online Water Wash SFC 5-7 
+Figure 9: Before and after SFC optimization on FE50 Offline Water Wash 5-8 
+Figure 10: FE50 Offline Water Wash Master SFC 5-9 
+Figure 11: FE50 Offline Water Wash Rince Sub-SFC 5-10 
+Figure 12: Explicit synchronization with FE50 Water Wash 5-11 
+Figure 13: Explicit synchronization with FE50 Liquid Fuel system 5-12 
+Figure 14: Online Water Wash stop and reset management on fault 5-14 
+Figure 15: Offline Water Wash error handling with SFC management 5-15 
+Figure 16: SFCs in structural coding representation 5-16 
+Figure 17: SFC Internal Variables Creation 5-17 
+Figure 18: FE50 Liquid Fuel SFC Reset macro 5-18 
+Figure 19: Transition in ToolboxST 5-19 
+Figure 20: Step Time Implementation 5-21 
+Figure 21: Master to sub-SFC synchronization 5-22 
+Figure 22: Water Wash Offline Washing Offline Sequence 5-23 
+Figure 23: Counter Initialization 5-23 
+Figure 24: Counter Indentation 5-24 
+Figure 25: Drag & Drop SFC root to Cimplicity Screen 5-24 
+Figure 26: SFC main button and its faceplate 5-25 
+Figure 27: Complete SFC represented on HMI using drag & drop 5-25 
+Figure 28: Time representation of Time Limited Action 9-1 
+===== PAGE 6 =====
+Usage of Sequential Function Charts Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+vi 
+ 
+This image cannot currently be displayed.
+Figure 29: Time representation of Time Delayed Action 9-1 
+Figure 30: Time representation of Pulsed Action 9-2 
+Figure 31: Time representation of Non-Stored Action 9-2 
+ 
+List of Tables 
+Table 1: SFC Pareto chart for FE50 3-2 
+Table 2: SFC advised limitations 3-3 
+Table 3: System Identification for Online Water Wash 5-5 
+Table 4: Out Enumeration 5-20 
+Table 5: SFC variables auto-generated 5-20 
+ 
+ 
+===== PAGE 7 =====
+Usage of Sequential Function Charts Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+1-1 
+ 
+This image cannot currently be displayed.
+1. DP Scope 
+1.1 Scope of DP 
+This Design Practice intends to set a common way to define, create, implement and test Sequential 
+Function Charts –  called SFC in this document – into Mark*VIe Control System. The SFC feature i s 
+available from version 03.05 of ControlST software release. 
+This DP does not intend to replace the official SFC Application Guide for ToolboxST (GEH-6741) but to 
+provide guidance to properly define and implement SFC since the possibilities to achieve a purpose 
+using SFC are multiple. 
+ 
+1.2 Background of DP 
+While developing FlexEfficiency 50 (FE50) Power Plant, SFC appeared as a very powerful tool to  
+implement sequential programs. SFC helps the programming itself as well as the understanding of the 
+program, especially when the code is complex to write using classic blockware diagrams, it becomes a 
+lot clearer with SFC. 
+SFC has been used on DCS application since it is available but FE50 is the first broad applicable of 
+SFC for unit control. 
+Therefore, controls engineers have to follow good coding practices and that is more obvious on SFC 
+that allows many possibilities to be used and if not correctly implemented, can be very difficult to read 
+and maintain. 
+ 
+1.3 General Guidance for Use of DP 
+This Design Practice applies to any Controls Software that has SFC capabilities, no matter what 
+purpose it has (Gas Turbine, Steam Turbine, HRSG, BOP…). Note that CTLDP002, Controls  Software 
+Development Process, takes precedent and should be consulted as the primary design practice for any 
+software development effort. 
+ 
+ 
+===== PAGE 8 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+2-1 
+ 
+This image cannot currently be displayed.
+2. Design Concept 
+ 
+A Sequential Func tion Chart (SFC) is a graphical programming model typically used in 
+Programmable Logic Controllers (PLCs) to define operational flow for a given process.  
+Description of a SFC structure and programming rul es are detailed in GEH -6741 and GEH -
+6700. 
+ 
+ 
+  
+===== PAGE 9 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+3-2 
+ 
+This image cannot currently be displayed.
+3. Design Requirements and Criteria 
+SFCs are applicable to any sequential code such as GT Compressor Water Wash, Prestart Checks, 
+Plant one-button startup / Shutdown, Gas Leak Tests and much more. 
+FE50 Pareto Chart
+ 
+Table 1: SFC Pareto chart for FE50 
+SFCs are not applicable to: 
+- Continuous regulation (i.e. PID control) 
+- Safety Instrumented Functions (MarkVIeS) (SFC not IEC-61508 certified) 
+ 
+SFC implementation in ToolboxST follows t he IEC-61131-3 guidance in term  of functionalities which 
+also means that the possibilities to use SFCs are very wide. For a simple function, a controls engineer 
+can write a pretty different SFC from another controls engineer but both can serve the same purpose 
+and have the same behavior. 
+This wide range of operation requires guidance to bring consistency. 
+It also means that SFC cannot be used for every purpose. As its name suggests, only sequential 
+functions are good candidate for SFC for simple reasons. 
+A SFC serves a good purpose if at least 3 steps  and transitions are in place or if a loop is required ( cf. 
+GEH-6741). 
+On the other hand, too many steps can render the global chart unreadable and impossible to fit on an 
+HMI screen. 
+===== PAGE 10 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+3-3 
+ 
+This image cannot currently be displayed.
+ 
+Figure 1: Way too complex SFC 
+Thus an efficient and powerful SFC shall have a limited amount of OR and AND branches, a limited 
+amount of steps and transitions and a limited amount of loops. 
+As a good design practice, the following good practice values shall be followed: 
+Items Min Max Typical 
+Steps & Transitions 3 25 5-15 
+Actions per step 0 5 1-3 
+AND/OR branchs 0 5 0-2 
+Loops 0 5 1-3 
+Table 2: SFC advised limitations 
+
+===== PAGE 11 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+3-4 
+ 
+This image cannot currently be displayed.
+Those numbers are not strict technical limitations but design rules to ensure proper use of SFC tool. 
+Hard size limitations from ToolboxST are documented in GEH-6741 chapter “SFC Size Limitations”. 
+Following those rules, s ome generic functions can easily be coded using SFC, such as periodic tests. 
+Indeed most periodic tests are sequential functions that can be described as following: 
+1) Ensure all test permissives are met 
+2) Open valve VA-1 
+3) Wait for 10 seconds 
+4) Check downstream pressure 96PP-1 
+5) Close valve VA-1 
+6) Display result 
+In this case, each line can be translated into either a step or a transition of an SFC. The resulting SFC 
+is though self-explanatory if all steps and transitions are properly named. 
+===== PAGE 12 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+3-5 
+ 
+This image cannot currently be displayed.
+ 
+Figure 2: Easily translated SFC 
+ 
+Following the same spirit, other functions are easily translated into SFC, such as those FE50 examples: 
+
+===== PAGE 13 =====
+Usage of Sequential Function Charts Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+3-6 
+ 
+This image cannot currently be displayed.
+• Water Wash: very sequential, various functions, sub-SFCs for each main step. An advantage of 
+the SFC way of coding, after a fault, the water wash process can be resumed where it was 
+stopped, and it is no more necessary to restart it from the beginning and thus save several 
+hours of outage to the customer 
+• Liquid Fuel: Many possible states and a lot of sequences to move from one to the other, ver y 
+complex to manage using rungs, SFC brings clarity 
+• Purge Credit: Also very sequential 
+• Any test sequence: such as valves stroke test or Gas Leak Test, very sequential 
+• Plant overall start/stop sequences: brings clarity on the main sequences and sub-systems 
+interactions 
+ 
+SFC implementation in ToolboxST results from a great deal of work. As such and since no requirement 
+have been identified, SFCs are not SIL certified and thus not available for MarkVIeS library and 
+controller. All safety applications that requires IEC -61511 conformity is then forcibly excluding SFC 
+usage. 
+ 
+To summarize, basic rules for SFC usage as applied for FE50: 
+• Use it when it makes sense (sequential code for normal operation and even protection, but not 
+regulation) 
+• Use it smart (complex SFC is worse than sequential with rungs) 
+• Use it for the customer  (Most SFCs will be shown on screens, must be clear  and easily 
+readable) 
+• Keep it simple (create multiple sub-SFCs if one is too big) 
+ 
+ 
+===== PAGE 14 =====
+Usage of Sequential Function Charts Inputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+4-1 
+ 
+This image cannot currently be displayed.
+4. Design Input 
+Control application software coding is just one part of the software development process. For heavy -
+duty gas turbine and large steam turbine controls, the process is defined by CTLDP002, “Controls  
+Application Software Development”. For ICS applications, the process is defined by these two  
+documents: 
+• Plant Controls System Software Development – ToolboxST Software Configuration, CPE 
+7.3-1005 REQ 
+• Plant Controls Custom Logic Software Development, CPE 7.3-1006 REQ 
+Design inputs come from the sources identi fied in these process documents as well as application of 
+design rules described in chapter 3. 
+ 
+===== PAGE 15 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-1 
+ 
+This image cannot currently be displayed.
+5. Design and Optimization Procedures 
+5.1 How to conceive a SFC? 
+ 
+5.1.1 Phase I: Functional Specification 
+This phase is crucial to understand in which way a system is automatic  and sequential . 
+Messages exchanged are identified before realizing SFC  diagrams. That is the role of System De sign 
+Standard document initiated by the System Owner to describe the system operations, when available 
+with a SFC representation. 
+Then Controls engineer creates the CRS and uses this document to describe more precisely the 
+permissive, actions and transitions to be coded in SFC structure.  
+ 
+5.1.1.1 Control Part, Operative Part and Operators 
+In the SDS document, process must be described without controls details such as signal 
+names, by identifying messages exchanged from Control Part to Operative Part and Operators ( Figure 
+3). 
+ 
+ 
+Figure 3: System Approach 
+FE50 Online Water Wash is described this way: 
+The online washing is performed with GT in operation. The main permissive conditions to start 
+an online washing are: 
+• IGV angle below 15° 
+• CTIM temperature greater than 10°C (50°F) 
+• Pressure at the water wash skid pump inlet must be above 3 bar(g) 
+• GT between 99 and 101% of speed 
+When an online water wash sequence is launched, the online manifold stop valve opens (VA16-
+3) and then the water wash skid pump starts. 
+Online washing lasts 15 min. The online water wash sequence can be stopped at any time by 
+the operator from HMI 
+It is possible to perform a total of 30 min of online washing per 24 hours of operation. 
+Control 
+Part 
+Operative 
+Part 
+Operator
+ 
+Order
+ 
+Information 
+Data 
+Sets 
+===== PAGE 16 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-2 
+ 
+This image cannot currently be displayed.
+ 
+Figure 4: Online Water Wash big picture 
+ 
+5.1.1.2 Steps Diagrams 
+Messages identified above are organized to fully describe the process. At this stage, one big 
+chart is created using ToolboxST tool (Special Task to create a new SFC). A step is defined as a phase 
+during which the behavior of control part stays constant, no new information or setpoint is received. 
+Step name should: 
+• Start with a verb at infinitive: ‘Start’ 
+• Be as much explicit as possible ‘StartPump’ 
+• Be unique. If several steps require the Same Name, a unique identifier (capital letter or 
+number) is added at the end. 
+Transitions must follow the same rule but use state sentence and not an action sentence. Indeed 
+transitions will check that the previous step was properly executed. 
+ 
+A SFC a lways starts with an Initial step and must follow the SFC Structure (r efer to GEH -6741 
+and GEH-6700 for implementation details). 
+To add a component to the diagram, put the diagram in Edit mode, then click on the desired 
+component and locate it on the diagr am where it belongs. Steps can be moved and sized differently, 
+transitions are fixed. 
+To link steps and transitions, drag & drop from a component to another. All components must be 
+explicitly linked to have a correct SFC, including the last transition with the initial step for a closed -loop 
+SFC (refer to Chapter 9 for details). 
+The operative part of Water Wash is composed of two actuators: one pump (Start/Stop Order ) 
+and one valve ( Open/Close). Every actuator sends back its actual position or status . The operator 
+triggers the sequence. 
+Figure 5 develops the step diagram for the Water Wash Online Function. 
+Control 
+Part 
+Valve, 
+Pump 
+Online WW 
+Start 
+ 
+Order
+ 
+Information 
+Data 
+Sets 
+IGV, CTIM, 
+GT Speed… 
+===== PAGE 17 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-3 
+ 
+This image cannot currently be displayed.
+ 
+Figure 5: Water Wash Online Chart 
+ 
+ 
+5.1.1.3 Closed-loop vs Open-loop SFC 
+There are 2 main ways to draw SFC: as open-loop or closed-loop. 
+With open-loop, the SFC starts with Initial step and end with one or more END transition. It can 
+also end with a final action but that is in contradiction with SFC normalized structure. 
+With closed-loop, the SFC loop back to the Initial step when reaching the final transition(s) and 
+is ready for a new sequencing. 
+Both ways are valid with the main following differences: 
+
+===== PAGE 18 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-4 
+ 
+This image cannot currently be displayed.
+• Open-loop SFC requires a reset when reaching the COMPLETE state, this has to be 
+managed in the code 
+• Closed-loop SFC requires ensuring no continuous sequencing is achieved when closing 
+back to the initial step by ensuring the first transition will be properly re-evaluated. 
+ 
+Figure 6: Closed-loop vs Open-loop SFC 
+  
+Closed-loop 
+ Open-loop 
+===== PAGE 19 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-5 
+ 
+This image cannot currently be displayed.
+5.1.2 Phase II:  System Specification 
+System components  are identified to complete the previous sequential function. The four 
+following steps are iterative. 
+In GE P&W common practice, design of instrumentations and actuators is also done by the 
+System owner and Instrumentation Team upstream Controls development. 
+ 
+5.1.2.1 Sensors, actuators and operator controls 
+At this stage, all the sensors, actuators and operator controls  (push button) messages are 
+identified. All variables going to the control system or leaving from it are clearly detailed. This step 
+permits to fill correctly the diagram created during phase I. 
+Table 3: System Identification for Online Water Wash 
+Name of the 
+signal/variable 
+Device / 
+Source 
+Type of 
+signal/variable 
+Comments 
+L4TW Motor Breaker Boolean Pump Start Order 
+VA163_SP Analog Setpoint Real Valve Setpoint 
+L52TW Motor Breaker Boolean Pump Motor Breaker Feedback 
+VA163_O Limit Switch Boolean Valve Open Position Feedback 
+VA163_C Limit Switch Boolean Valve Closed Position Feedback 
+L83WWON Push Button Boolean Online Water Wash Start PB 
+ 
+5.1.2.2 Actions Diagrams 
+Using signals defined in  5.1.2.1 and main diagram developed in Phase 1 in 5.1.1.2, actions 
+must be coded. 
+Each step can hold multiple actions with different qualifier and settings  (refer to GEH-6700 and 
+chapter 9.1 for details). One action acts like any other task in ToolboxST when it is active. When an 
+action is inactive (step no longer active, qualifier is limited or pulsed…), all operations inside this action 
+stop and all variables written from this task hold last value. It is then necessary to re-write the signal on 
+another action or externally to the SFC. 
+Initial Step should initialize all variables that will be written later on inside the SFC. 
+ 
+===== PAGE 20 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-6 
+ 
+This image cannot currently be displayed.
+ 
+Figure 7: Actions Diagram for the Online Water Wash 
+ 
+5.1.2.3 Transitions Diagrams 
+Transitions are then implemented using the same process. 
+First transition usually check for permissive and sequence start order. 
+For closed-loop SFCs as the following, attention must be taken to avoid the SFC to loop again 
+and again if all transitions are verified (true), except if this behavior is foreseen. That can happen when 
+actions and transitions do not take much time and the operator keep pushing the Start button. It can be 
+avoided with multiple manners such as latch, timer, pulse input. 
+L4TW = 0 
+VA163_SP = 0% 
+TIMER 1 
+L4TW = 0 
+ 
+L4TW = 1 
+VA163_SP = 100% 
+VA163_SP = 0% 
+ 
+TIMER 2 
+ 
+===== PAGE 21 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-7 
+ 
+This image cannot currently be displayed.
+ 
+Figure 8: Online Water Wash SFC 
+ 
+In order to make this SFC fully operational, internal variables are most likely required, such as 
+status variables, timers, constants. 
+The above figure does not represent to exhaustive list of actions and transition variables, there 
+are more logics for Water Wash start permissive  such as valve limit switches fault detection as well as 
+other constraints (permissive lost during washing). 
+ 
+ 
+L4TW = 0 
+VA163_SP = 0% 
+TIMER 1 
+L4TW = 0 
+ 
+L4TW = 1 
+VA163_SP = 100% 
+VA163_SP = 0% 
+ 
+TIMER 2 
+ 
+L83WWON = 1? 
+VA163_O = 1 & 
+L52TW = 1? 
+TIMER 1 = 15min ? 
+TIMER 2 = 3sec ? 
+L52TW = 0? 
+VA163_C = 1? 
+===== PAGE 22 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-8 
+ 
+This image cannot currently be displayed.
+5.1.2.4 Optimization 
+At this stage, Sequential Function Chart can be optimized if, for instance, total number of items 
+is out of advised ranges described in section 3. 
+Below are some leads to follow: 
+• If too many steps, try to combine several if it is compatible with the process. If not macro-
+action SFC structure has to be considered. 
+• If too many actions in each step, combine them by qualifier. There is usually no need to 
+have a lot multiple actions of the same qualifier, all actions (writing, calculation…) can be 
+clearly identified in one action task as this is done in classic program task. 
+• If too many loops, try to combine actions and checks in the same steps and transitions 
+where it is compatible with the process. If not, consider using macro-action SFC structure. 
+• If the overall SFC structure is still complex or difficult to read, consider using macro-action 
+SFC structure in chapter 5.1.3 
+The whole process is repeated until a satisfying result is obtained. 
+ 
+ 
+ 
+ 
+ 
+Figure 9: Before and after SFC optimization on FE50 Offline Water Wash 
+ 
+  
+
+===== PAGE 23 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-9 
+ 
+This image cannot currently be displayed.
+5.1.3 Phase III: Macro-Actions Identification 
+When the SFC is complete,  it could be found too long or  too difficult to read (a good SFC shall 
+be understood at a glance). In order to improve the code, to simplify the reading and take into account 
+ToolboxST limitations, macro actions are introduced. How to distribute one SFC into several? 
+There are two ways to gather steps and create a macro-step: 
+• Identifying a group of steps in series that could be gathered under a Common Nomination. 
+This example is presented in the Water Wash example (Figure 10: FE50 Offline Water 
+Wash Master SFC): Offline Water Wash is composed of 70 steps that could be subdivided 
+in 7 macro steps: Prewash, Wash, Flushing, Rinse, Extra Rinse, Drain and Dry. 
+• Orders identifications. One SFC is created for each family of commands. For instance, a 
+stroke valve test SFC can be used for several valves, only signals for command and 
+feedback will change. More SFCs are obtained but they deliver simplicity of 
+implementations that is very beneficial to the Controls engineer and the customer. In the 
+master SFC, only internal variables shall be implemented in steps that will be used as initial 
+start order for sub-SFCs. 
+• In both cases, several sub-SFC are done but there is one master SFC that manages all. 
+ 
+Figure 10: FE50 Offline Water Wash Master SFC 
+
+===== PAGE 24 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-10 
+ 
+This image cannot currently be displayed.
+ 
+Figure 11: FE50 Offline Water Wash Rince Sub-SFC 
+ 
+5.1.3.1 Synchronization 
+When a macro-action SFC is used, the Master SFC needs to be synchronized with sub- SFCs. 
+There are two types of synchronization: implicit  (with internal SFC variables)  and explicit  (with 
+specifically created variables). Only explicit synchronization will be developed as this synchronization is 
+highly recommended. 
+When FE50 Offline Water Wash is started, first major step is Pre -Wash. The entire Pre -wash 
+function is coded in a sub- SFC. The Master SFC “PreWash” action only triggers a Prewash signal that 
+is used in the first transition of the “Prewash” sub-SFC to start this sequence. 
+Then the last “Prewash” sub- SFC’s transition will jump to Initial action that trigger a “Prewash 
+Complete” signal (reset of Prewash Run signal) which will be used in Master SFC’s “Prewash” 
+transition, which will then deactivate to move to the next step, Washing sequence. 
+ 
+
+===== PAGE 25 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-11 
+ 
+This image cannot currently be displayed.
+ 
+Figure 12: Explicit synchronization with FE50 Water Wash 
+ 
+ 
+ 
+  
+
+===== PAGE 26 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-12 
+ 
+This image cannot currently be displayed.
+The same principle is used on FE50 Liquid Fuel system but in that case, open- loop SFCs have 
+been used. The main difference resides in the necessity to reset the sub -SFC before it can be called 
+again. 
+ 
+ 
+Figure 13: Explicit synchronization with FE50 Liquid Fuel system 
+ 
+ 
+ 
+  
+L83LF_DPM_DN 
+= 1 ? 
+L83LF_LIQSTART_ACT = 1 
+L3LF_LIQSTART_START 
+= 1 ? 
+. 
+[PULSED] 
+[NON-STORED] 
+INITIAL 
+. 
+INITIAL 
+DONE 
+. 
+DONE 
+L3LF_DPM_START 
+DRAIN PILOT 
+MANIFOLD 
+DRAIN PILOT 
+MANIFOLD 
+L83LF_DPM_DN 
+(WARMUP COMPLETE) 
+===== PAGE 27 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-13 
+ 
+This image cannot currently be displayed.
+5.1.4 Phase IV: Protection with SFC 
+When a SFC acts directly on process elements (valves, pumps), care must be taken during SFC 
+development to prevent sequence freeze or unsafe operation. For instance, if a step opens a valve and 
+the transition waits for the valve limit switch to indicate a fully open valve, if this limit switch is faulty, the 
+transition will never be fulfilled and the SFC will stuck.  It is then important in such cases to add another 
+condition (usually time based) to that transition or detects abnormal step duration externally to the SFC. 
+There are other cases to take into account for SFC management, such as abnormal operation 
+(pump fault, valve fault, loss of permissive, trip) that will influence the SFC operation. 
+When an external event influences the normal SFC operation, there are 5 possible way -outs to 
+manage safe operation and get ready to start again if required: 
+• During SFC operation, need to bypass current transitions and terminate SFC normally (for 
+instance, during a stroke valve test, if the test is not successful, the SFC will still continue to run 
+until the end): 
+o Intermediate transitions shall have an additional permissive that allows the transition to 
+be true even if all other permissives are not fulfilled 
+o This additional transition condition can be written from external code (fault detection) or 
+internally using a max timer for each transition 
+o The SFC will then continue and end as usual 
+• During SFC operation, reset and going back to initial conditions is required (for instance on 
+Online Water Wash, if a permissive is lost, the SFC is stopped immediately, the SFC is reset to 
+Initial Step then pump is stopped and valve is closed, see Figure 14: Online Water Wash stop 
+and reset management on fault) 
+o simple pause/reset practice must put the system back to the initial state (detailed 
+hereafter) 
+o Initial step can initialize all actuators to initial condition (for closed loop SFC) or this has 
+to be handled separately (open loop SFC) 
+• During SFC operation, the SFC can be run again from the same step after issue is solved: 
+o Pause the SFC when the issue occurs, warn the operator and when the issue is solved, 
+run again 
+o Be careful that this paused condition can last for minutes, hours or even days! It must 
+not be used if this pause condition can create a dangerous behavior during pause or 
+when resumed 
+• During SFC operation, the SFC can be run again from a different step after issue is solved 
+(for instance on Offline Water Wash, when a stop condition raises, the pump and valve must be 
+shut off and after fault is cleared, the sequence must be restarted from the last water pulse): 
+o Pause the SFC when the issue occurs, warn the operator and when the issue is solved, 
+reset it, disable initial step, enable correct step and run again 
+o Be careful that this paused condition can last for minutes, hours or even days! It must 
+not be used if this pause condition can create a dangerous behavior during pause or 
+when resumed 
+o This practice has to be validated with great care, ToolboxST allows to have 2 steps 
+active at a time even if that is in contradiction with the norm, that can lead to dangerous 
+behavior 
+===== PAGE 28 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-14 
+ 
+This image cannot currently be displayed.
+• During SFC operation, another SFC must be invoked to achieve a safe state after issue is 
+solved (for instance on FE50 Liquid Fuel system, when there is a GT transient such as load 
+rejection or trip, there is a quick transfer SFC invoked before returning to normal operation): 
+o Pause/reset the currently running SFC when the issue occurs, warn the operator (if 
+required) and run the safe-state SFC 
+o Once system has reached desired state, resume to normal operation 
+Note that the error management can be done using another SFC (for instance FE50 Offline 
+Water Wash, see Figure 15). 
+Refer to chapter 5.2.2 for details on variables to control SFC. 
+ 
+Figure 14: Online Water Wash stop and reset management on fault 
+ 
+  
+1) On stop condition…  
+3) … pause SFC…  
+4) … wait for safe state…  
+5) … And Reset 
+2) … force actuators…  
+===== PAGE 29 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-15 
+ 
+This image cannot currently be displayed.
+ 
+Figure 15: Offline Water Wash error handling with SFC management 
+   
+Offline WW 
+Rince SFC 
+ 
+Water Pulses 
+(times 30) 
+Problem ? 
+Offline WW 
+SFC Management 
+Ready to 
+resume? 
+Goto 
+Safe State 
+Need to 
+crank? 
+Back in 
+action! 
+===== PAGE 30 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-16 
+ 
+This image cannot currently be displayed.
+5.2 How to implement a SFC? 
+Inside one program, several SFCs can be implemented. For each group of sequences, one 
+function is associated. 
+For FE50, Sequential Function Charts are part of Structural Coding Guideline (Figure 16). SFCs 
+are named as following: 
+“SFC_NameOfTheProgramNameoftheGlobalSequenceNameoftheLocalSequence”. 
+ 
+Figure 16: SFCs in structural coding representation 
+ 
+5.2.1 SFC Variables 
+SFC has automatic generated variables described in GEH-6741 and GEH-6700. 
+ 
+All the other internal variables required by SFC must be created in the “Variables” tab of the 
+associated program. 
+Associated Function 
+SFC Naming 
+Convention 
+Master SFC 
+Macro-SFC 
+===== PAGE 31 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-17 
+ 
+This image cannot currently be displayed.
+ 
+Figure 17: SFC Internal Variables Creation 
+These variables are named following the Design Practice ‘CLDP014 Signal Naming Convention’ 
+and adding ‘_SFC’ at the end (in the middle for few cases). 
+ 
+5.2.2 SFC control 
+Like a classic ToolboxST program task, a SFC can be enabled or disabled. Main difference 
+resides in the fact that a program task is enabled by default when a SFC is paused by default (not 
+running). 
+SFC has actually 3 possible statuses: 
+• PAUSE: the SFC is not running, all steps are disabled, variables are not written 
+• RUN: the SFC is sequencing, steps and transitions are executed in the programmed order 
+• COMPLETE: The SFC has reached the END transition, it is equivalent to a PAUSE status 
+ 
+SFC also has specific modes of operations: 
+• Single step Mode: opposite to Free Running mode, Single step mode will not change step 
+when transition is fulfilled but hold until operator allows moving on (all transitions are placed 
+on HOLD). This mode is not advised on unit control (Gas Turbine, Steam Turbine) when 
+SFC are intended to be used for fully automated process (no operator action needed for 
+SFC operation). 
+
+===== PAGE 32 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-18 
+ 
+This image cannot currently be displayed.
+• Reset mode: when a reset command is sent to the SFC, it will disable all steps and 
+transitions, reset steps active time and enable initial step. Once that is done, SFC will be in 
+RESET condition. This is a furtive mode that usually doesn’t need to last for more than a 
+couple of controller frame cycles. 
+In order to control a SFC, several variables are available, described in GEH -6741. The 2 main 
+ones are: 
+• <SFC_Name>.RUN: when at 0, SFC in PAUSED, when at 1, SFC in RUN 
+• <SFC_Name>.RESET: when at 1, reset the SFC, must be written to 0 when done 
+Since SFC is default to PAUSE, it must be set to RUN by: 
+• Operator from HMI screen (faceplate) 
+• Software (permanently write 1 to the .RUN variable) 
+• Another SFC (write 1 to .RUN when required) 
+Note: if a SFC is open- loop (a final transition connected to nothing), it will automatically pause. 
+If that final transition is a specific E ND transition, it will automatically pause and status will be 
+COMPLETE. 
+If SFC needs to be reset, .RESET variable must be set to 1 by: 
+• Operator from HMI screen (faceplate) 
+• Software/another SFC (write 1 to .RESET when required) 
+Note: write 1 on .RESET only when .RUN is at 0 for at least one controller cycle, .RESET must 
+be 1 for at least one controller cycle. The RESET status can be checked using .RESET_STATUS 
+variable. Example of reset logic is presented in Figure 14. 
+With Open-loop SFC, each time the SFC is complete, it must be reset to be ready to run again.  
+This can be automated using a User Block (macro).  It can also be used for closed- loop SFC in specific 
+cases. 
+ 
+ 
+Figure 18: FE50 Liquid Fuel SFC Reset macro 
+ 
+SFC Built-In Flags 
+ExternalReset 
+SfcRun 
+SfcReset 
+SeqActFlag 
+SfcInitActive 
+SfcReset 
+Trips 
+First Scan 
+Next SFC has Started 
+etc 
+ 
+LiqStart.RUN 
+LiqStart.RESET 
+LiqStart_Initial_Active_Flag 
+L83LF_LIQSTART_ACT 
+  
+ 
+
+===== PAGE 33 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-19 
+ 
+This image cannot currently be displayed.
+5.2.3 Transitions types 
+In ToolboxST, transitions are evaluated using the LOGIC_BUILDER block ( Figure 19). Inputs 
+are the conditions, OUT_VAL the transition value (fulfilled or not), and OUT expressed if conditions 
+have been forced/bypassed (Table 4: Out Enumeration). The OUT pin is not used by the transition but 
+is useful for screen animation (refer to Chapter 5.3). 
+The LOGIC_BUILDER block can contain logic equation to evaluate a complex transition 
+condition. Refer to GEI-100682 for more details. 
+ 
+Figure 19: Transition in ToolboxST 
+  
+
+===== PAGE 34 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-20 
+ 
+This image cannot currently be displayed.
+Table 4: Out Enumeration 
+ 
+ 
+ 
+5.2.4 Time Management 
+Some steps required a time management (typically, wait steps). Since TIMER block does not 
+function properly inside SFCs (refer to chapter 9 : lessons learned), i nternal variables ‘Step_Time’ are 
+used. Every time a step is created on a Sequential Function Chart, three variables are automatically 
+created on EGD: for every step and one additional for every action associated. 
+ 
+Table 5: SFC variables auto-generated 
+Name Type Description 
+SFC_Name.Step_Name_Action_List BOOL Action Status in Step (used 
+for HMI) 
+SFC_Name.Step_Name_Active_Flag BOOL 1 if step is active 
+0 if step is inactive 
+SFC_Name.Step_Name_Step_Time UDINT Time during which the step is 
+active in ms 
+SFC_Name.Step_Name_Action_Name BOOL 1 if action is running 
+0 if action is not running 
+ 
+Figure 20 develops the way time can be implemented in an SFC called “SFC_WWOfflineRinse”. 
+An internal variable “T2wwOFF_Rinse_SFC” is created and initialized. When the step is active, auto-
+generated variable “SFC_WWOfflineRinse_Wait3sec_Step_Time” indicated from how long the step is 
+active. After 3000ms, the comparison is true making the internal variable “T2wwOFF_Rinse_SFC” 
+equal to 1. As the receptivity is true, transition is fulfilled. 
+
+===== PAGE 35 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-21 
+ 
+This image cannot currently be displayed.
+ 
+Figure 20: Step Time Implementation 
+Action created could be named ‘Delay_XXsec’. 
+ 
+5.2.5 Macro Step Triggering 
+The structure of Water Wash Offline SFC was shown in Figure 16 (purple box). Figure 21 
+develops the Master SFC and the macro -step Prewash of Water Wash Offline. In order to manage 
+macro-step, internal variables are introduced (see 5.1.3). One internal Boolean variable is required to 
+run Prewash SFC sequences from Master SFC: “LWWSFCP_ON” . It is set to 1 by the Master SFC  on 
+PreWash step to trigger first PreWash SFC transition. Once PreWas h is complete, the PreWash SFC 
+returns to Initial Step which initializes the LWWSFCP_ON variable to 0 and thus triggers the PreWash 
+transition in Master SFC. 
+ 
+
+===== PAGE 36 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-22 
+ 
+This image cannot currently be displayed.
+ 
+ 
+Figure 21: Master to sub-SFC synchronization 
+ 
+The same philosophy is used for all sub-SFC triggering on FE50 Water Wash. 
+FE50 Liquid Fuel is using a similar method with 2 variables: one to activate sub- SFC and the 
+other one when the sub-SFC is complete (see Figure 13). Both methods are valid. 
+ 
+ 
+ 
+5.2.6 Counter Management 
+Some steps must be repeated several times using a loop. For example, during the washing 
+sequence of Offline Water Wash, a sequence must be repeated 6 times ( Figure 22). An internal 
+LWWSFCP_ON 
+= 1 
+LWWSFCP_ON 
+= 0 
+LWWSFCP_ON 
+= 0? 
+LWWSFCP_ON 
+= 1? 
+===== PAGE 37 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-23 
+ 
+This image cannot currently be displayed.
+variable ‘Washing_SFC_Count’ is created. This variable is initialized ( Figure 23) and indented in an 
+action (Figure 24). 
+ 
+ 
+Figure 22: Water Wash Offline Washing Offline Sequence 
+ 
+ 
+Figure 23: Counter Initialization 
+
+===== PAGE 38 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-24 
+ 
+This image cannot currently be displayed.
+ 
+ 
+Figure 24: Counter Indentation  
+ 
+ 
+5.3 HMI Visualization 
+SFC diagrams can be easily translated into Cimplicity HMI screens using drag & drop 
+functionality, as described in GEI -100697. Design Practice reference for screen development is 
+CTLDP013. 
+Some prerequisites must be completed prior to have the drag & drop enabled. Only the one 
+specific to SFCs are developed hereunder, all other prerequisites and configurations are developed in 
+GEI-100697: 
+• On SFC root properties, the HMI Link Source must match the Cimplicity library currently 
+used (“tp_dcs_sfc_objects.cim” for Cimplicity 8.2) 
+• For main SFC display as well as every step, action and transition, a Description must be 
+entered since the screen will display only the description and not the name 
+• The options “Put Action of Interest Status on EGD” and “Put Transition Progression Status 
+on EGD” must be selected true if used 
+Those prerequisites may not be applicable to UX screens design. 
+ 
+Figure 2 represent a SFC example that can be reproduced to an HMI screen easily, as shown in 
+Figure 25. 
+ 
+ 
+Figure 25: Drag & Drop SFC root to Cimplicity Screen 
+The SFC object is then clickable to display a popup window (faceplate) that permits overall SFC 
+control. Those control pushbuttons can be in contradiction with the software if the SFC is not intended 
+to be manually controlled by the operator. 
+
+===== PAGE 39 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+5-25 
+ 
+This image cannot currently be displayed.
+ 
+Figure 26: SFC main button and its faceplate 
+The complete SFC can be drawn on a Cimplicity HMI screen using drag & drop. Faceplates 
+associated with it are also available automatically. Only links between steps and transitions are 
+manually added. 
+ 
+ 
+Figure 27: Complete SFC represented on HMI using drag & drop 
+
+===== PAGE 40 =====
+Usage of Sequential Function Charts Outputs 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+6-26 
+ 
+This image cannot currently be displayed.
+6. Design Output 
+The design output is the application software that feeds into the softwar e development process, 
+defined by the documents identified in section 4. 
+ 
+===== PAGE 41 =====
+Usage of Sequential Function Charts Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+7-1 
+ 
+This image cannot currently be displayed.
+7. Design Verification, Validation and Risk Assessment 
+Design verification, validation, and risk assessment takes place in the software development 
+process, defined by the documents identified in section 4. 
+Special care must still be taken while testing SFC to ensure that there is neither unwanted 
+behavior nor hazardous operation, especially: 
+• At all time during SFC execution, if a sensor is faulty, the system will not freeze and operate 
+unsafely with no way stopping it 
+o Maximum step time can be implemented for each transition 
+o Sensor fault detection code should be able to detect and override SFC operation if 
+needed (refer to Phase IV: Protection with SFC) 
+• If it is unsafe for the operator to manually operates the SFC (i.e. using the HMI faceplate), 
+the software must have priority control 
+o The .RUN and .RESET variables must be permanently written from the code so that 
+EGD commands (HMI PB) won’t be able to take control 
+o Transition HOLD must be forbidden or permanently overridden by software or detected 
+by other means (max step time detection) 
+• All specific functions such as SFC management, pause/resume from same step or different 
+step must be properly verified 
+o In addition to the usual software validation process, specific attention to SFC 
+management must be paid since interactions between software and SFC or between 
+SFCs can be complex 
+• Ensure that the SFC behavior is repeatable 
+o Do not validate SFC operation only once but run it completely several times as this will 
+be acting on site 
+o Some unwanted operation can occur at the second or third SFC occurrence such as 
+timer not resetting or command not re-initialized 
+ 
+ 
+ 
+===== PAGE 42 =====
+Usage of Sequential Function Charts Checklists 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+8-1 
+ 
+This image cannot currently be displayed.
+8. Design Practice Checklist 
+ 
+An electronic version of the checklist is available in the DP tool by the name 
+CTLDP314_Checklist_revN.xlsx. 
+ 
+Yes No NA
+1
+Is the targeted application suitable for SFC 
+following list of criterias (not a regulation, not SIL)? 3 C
+2
+Is the system operations described using block 
+diagram in the design standard? 5.1.1 P
+3
+Is the SFC close enough to the block diagram and 
+easily readable? 5.1.2 P
+4 Is the SFC optimized and as simple as possible? 5.1.2.4 P
+5
+Is the system using macro-action SFCs if that is 
+necessary? 5.1.3 P
+6 Are all protections properly integrated and coded? 5.1.4 P
+7
+Is the implementation following all guidelines and 
+DPs? 5.2 D
+8 Are all SFC control properly managed? 5.2.2 D
+9
+Have all HMI objects been implemented when it 
+makes sense for the operator? 5.3 D
+10
+Are the SFCs properly tested for normal operation 
+several times? 7 V
+11
+Are the SFCs properly tested for sensor fault  
+proofness? 7 V
+12
+Are the SFCs properly tested for operator action 
+proofness? 7 V
+GE Proprietary Information
+DP Number:
+Design Review Title:
+Design Review Number:
+CTLDP314
+Completed by:
+Applicability
+C = CDR
+P = PDR
+D = DDR
+V = DVR
+If other, list 
+review type Explain (if no or NA)
+Comply?
+Put an X in the 
+appropriate box
+Date:
+No.
+Question
+All questions must be written so that the correct answer is 
+Yes.
+DP 
+Paragraph 
+Reference
+===== PAGE 43 =====
+Usage of Sequential Function Charts Experience 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+9-1 
+ 
+This image cannot currently be displayed.
+9. Experiences and Lessons Learned 
+9.1 Actions Qualifiers 
+GEH-6741 describes all available qualifiers for an action, but only 4 of them are developed in 
+ToolboxST, as described in GEH-6700. 
+Different actions of the same step can have different qualifiers. 
+ 
+a) L (Limited) 
+Action is run for a specific time and as long the step is active. Using Figure 28, action starts when 
+the step is active and it is run during a time L inferior to the active step time T. 
+ 
+ 
+Figure 28: Time representation of Time Limited Action 
+b) D (Delayed) 
+Action runs after a specific time. Using Figure 29, action starts D time later after the activation of 
+the step and it is run until the step is disabled. If active step time T is inferior to D , the action is not run 
+at all. 
+ 
+Figure 29: Time representation of Time Delayed Action 
+c) P (Pulse) 
+Action is run once as soon as the step is active during one pulse, i.e. one frame rate. Typically, 
+a frame rate is 40ms. Figure 30 represents a pulse action.  Pulsed action can also be triggered by a 
+specific variable as described in GEH-6700. 
+ 
+L 
+T 
+Active Step 
+Action 
+D 
+T 
+Active Step 
+Action 
+===== PAGE 44 =====
+Usage of Sequential Function Charts Experience 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+9-2 
+ 
+This image cannot currently be displayed.
+ 
+Figure 30: Time representation of Pulsed Action 
+d) N (Non-Stored)  
+Action is executed as long as the step is active.  
+ 
+ 
+Figure 31: Time representation of Non-Stored Action 
+ Default action qualifier is Pulse. 
+ 
+9.2 Timers 
+TIMER primitive block does not have a correct behavior in SFC actions or transitions; the timer 
+reset does not function properly. This block shall not be used. Step time must be used instead as 
+described in chapter 5.2.4. 
+ 
+ 
+9.3 Multiple writes 
+The way SFC works, meaning enabling writing to output variables when the step/action is active 
+and hold last value when the step/action is not active, requires to write mul tiple times on the same 
+variable. It may at first be surprising but that situation is normal. 
+Because of that, attention must be paid to multiple writes that do not happen inside SFCs (i.e. 
+analyzing the ToolboxST Coding Practice report) and also make sure that the same variable written 
+from different SFCs or with SFC and classic program task will never conflict. 
+ 
+T 
+P 
+T 
+Active Step 
+Action 
+T 
+Active Step 
+Action 
+===== PAGE 45 =====
+Usage of Sequential Function Charts References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+10-1 
+ 
+This image cannot currently be displayed.
+10. References 
+• CTLDP002 – Controls Software Development Process 
+• CTLDP003 – Control Application Software Coding 
+• CTLDP004 – Software Validation Process 
+• CTLDP013 – HMI Screen Development 
+• CTLDP014 – Signal Naming Convention 
+• GEH-6741 – Sequential Function Chart Application Guide 
+• GEH-6700 – ToolboxST User Guide for MarkVIe Application 
+• eDRB EPE-2983 – FE50 Special Purpose Review on SFC usage 
+ 
+ 
+ 
+===== PAGE 46 =====
+Usage of Sequential Function Charts Contributors 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+11-1 
+ 
+This image cannot currently be displayed.
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Christian Solacolu 
+Power and Water EPE 
+Engineering Consulting 
+Engineer 
+Validator 
+Bryan Sweet 
+Power and Water EP 
+Engineering Consulting 
+Engineer 
+Reviewer 
+Jerome Lefin 
+Power and Water EPE 
+Engineering Principal 
+Engineer 
+Reviewer 
+Matt Mosley 
+Power and Water EP 
+Engineering Principal 
+Engineer 
+DP Coordinator & Reviewer 
+Justin Spade 
+Power and Water EP 
+Engineering Technical 
+Leader 
+Contributor to SFC usage criteria 
+Damien Pineau 
+Power and Water EPE 
+Engineering Edison 
+Engineer 
+Major contributor to the initial release as a guideline 
+Antoine Bonnemaison 
+Power and Water EPE 
+Engineering Controls 
+Engineer 
+9F-5 Standard owner and first SFC user for this 
+frame, contributed to lessons learned 
+John Petzen 
+Power and Water EP 
+Engineering Senior 
+Engineer 
+Contributor to SFC behavior explanations 
+Mehdi Moutamani 
+Power and Water EPE 
+Engineering Lead 
+Engineer 
+Author – SFC creation and debug on FE50 Water 
+Wash and guideline leader 
+ 
+ 
+===== PAGE 47 =====
+Usage of Sequential Function Charts Revisions 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+12-1 
+ 
+This image cannot currently be displayed.
+12. Revision History 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 9/19/2013 Mehdi Moutamani DP Roadmap               
+Description: Initial release 
+1                  
+Description:  
+2                  
+Description:  
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+ 
+ 
+===== PAGE 48 =====
+Usage of Sequential Function Charts Recommendations 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+13-1 
+ 
+This image cannot currently be displayed.
+13. Recommendations 
+SFC usage for unit controls world is still in its infancy. During FE50 development and site 
+experience as well as other applications, more lessons learned will need to be incorporated to this 
+design practice. 
+The UX visualization effort will also impact the HMI section when finalized. 
+ 
+ 
+===== PAGE 49 =====
+Usage of Sequential Function Charts Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II  (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP314          Revision 0          30 September 2013 
+14-1 
+ 
+This image cannot currently be displayed.
+14. Appendices 
+14.1 Acronyms 
+Acronym Description 
+BOP Balance Of Plants 
+CTLDP Controls Design Practice 
+DCS Distributed Control System 
+HMI Human Machine Interface 
+HRSG Heat Recovery Steam Generator (boiler) 
+DP Design Practice 
+EP Energy Products (Power & Water) 
+EPE Energy Products Europe (Power & Water) 
+FE50 Flex Efficiency 50 Power Plant 
+GEH GE General Manual 
+P&W Power & Water 
+PLC Programmable Logic Controller 
+SFC Sequential Function Chart 
+UX User eXperience 
+WW Water Wash 
+ 
+ 
+ 

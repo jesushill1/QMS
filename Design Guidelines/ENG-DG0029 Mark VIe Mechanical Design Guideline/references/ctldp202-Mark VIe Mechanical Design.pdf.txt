@@ -1,0 +1,1196 @@
+
+===== PAGE 1 =====
+GE ENERGY       DESIGN PRACTICE 
+ 
+g 
+ 
+CTLDP 202 
+Mark VIe Mechanical Design 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+gGEE 
+Engineering© 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+===== PAGE 2 =====
+CTLDP 202 - Mark VIe Mechanical Design Attributes 
+Printouts are uncontrolled g Version 1.0 
+ ©GE ENERGY— All Rights Reserved page ii 
+Attributes  
+DP TITLE: M ARK VIE MECHANICAL DESIGN 
+DP NUMBER: CTLDP 202 
+PLANNED/ISSUED DATE: 12/11/2007                      REVISION 1 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                     12/11/2007 
+APPROVING FM:  STEPHEN SULLIVAN                                         12/11/2007 
+CURRENT ORGANIZATIONAL GM:  JAMES MAUGHAN 
+DP AUTHOR:  ROBERT GRUBBS                                              12/11/2007 
+DP TEAM MEMBERS: J OHN WALTON 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY U OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING U JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+ U ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+===== PAGE 3 =====
+CTLDP 202 - Mark VIe Mechanical Design Attributes 
+Printouts are uncontrolled g Version 1.0 
+ ©GE ENERGY— All Rights Reserved page iii 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+         
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+Mark VIe Mechanical Design Table of Contents 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+TABLE OF CONTENTS
+1. Scope                                                                                                                           1-1 
+1.1 Scope and Objective 1-1 
+1.2 Definition of Roles 1-1 
+1.3 Overview 1-1 
+2. Design Concept 2-1 
+2.1 Building Blocks 2-1 
+2.2 Good Inputs Required 2-1 
+2.3 Purpose of Design Practice 2-1 
+2.4 Basic Power and Ethernet Configurations 2-1 
+3. Identify Design Require ments and Criteria 3-1 
+3.1 Specific, Quantitative Requirements of Limits 3-1 
+3.2 Design Constraints 3-1 
+3.3 Applicable Codes & Standards for Components for Mark VIe Control Systems 3-2  
+4. Design Input 4-1 
+4.1 Define Operational Input Requirements 4-1 
+4.2 Identify Inputs From Other Design Groups 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 Identify Analysis/Modeling Best Practices 5-1 
+5.2 Identify DFR & Safety DPs Outlining Procedures Assessing Design Uncertainty 5-2  
+5.3 Give Basic Assumption Guidelines 5-3 
+5.4 Define Specific Design and Evaluation Process 5-3 
+5.5 Include Design Review Expectations/Requirements 5-5  
+5.6 Identify Interface Requirements with other Components 5-6 
+5.7 Include Lessons Learned/Best Practices 5-6 
+5.8 Give Material Selection Guidelines Identify Recommended Design Tools 5-6  
+5.9 The Mechanical Designer is responsible for the following 5-6 
+6. Design Output 6-1 
+6.1 Specific Design Outputs 6-1 
+6.2 Outputs to Manufacturing 6-1 
+6.3 Outputs to Fulfillment/Standards Automation Groups 6-1 
+7. Design Verification, Validat ion, and Risk Assessment 7-1 
+7.1 Define Technical Risk Assessment Guidelines 7-1 
+7.2 Identified Possible Failure Modes 7-1 
+7.3 Identify Risk Management Guidelines 7-1 
+7.4 Identify Verification Requirements/Recommendations (RAM & Safety) 7-1 
+7.5 Define Validation Process 7-1 
+8. Design Practice Checklist 8-1 
+8.1 Include Design Phase Specific DP Checklist 8-1 
+9. Field Experiences/Lessons Learned 9-1 
+9.1 Feedback 9-1 
+===== PAGE 5 =====
+Mark VIe Mechanical Design Table of Contents 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v 
+CTLDP 202                    Revision 1                    11 December 2007 
+9.2 Corrective actions 9-1 
+9.3 Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1  Continuous Improvement 13-1 
+13.2  Improved Requirements 13-1 
+13.3  Improved thermal load ratings for enclosures 13-1 
+13.4  Common repository for Mechanical Design Process outputs 13-1 
+14. Appendices 14-1 
+14.1  Mark VIe Component Panel Location Designation Scheme 14-1 
+14.2  Wiring Spreadsheet Template 14-1 
+14.3  Design Process Map 14-1 
+ 
+ 
+===== PAGE 6 =====
+Mark VIe Mechanical Design Practice Scope 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+1. Scope 
+1.1 Scope and Objective 
+This Design Practice covers the key mechanical guidelines for the design and layout of 
+Mark VIe control and I/O panels.  The Practice focuses on the Mechanical Designer 
+function.  The objective of this Design Practice is to document key input requirements 
+and process steps for use by Mechanical Designers in developing Control Panels utilizing 
+Mark VIe control and IO technology. 
+This Design Practice is not a formal, in depth NPI process and does not directly align with 
+the NPI Tollgate Process.  There are correlations to some of the functions performed in 
+the NPI Tollgate steps 3, 4, & 5.  This process aligns with the Requisition Procedures for 
+“Design Change” found in ISO Procedures QH50737.1.1 where “New Hardware” is 
+required. 
+1.2 Definition of Roles 
+• Mechanical Designer:  Responsible for converting new requisition Mark VIe panel 
+requests into new control and IO panel configurations, from receipt of Request and Inputs 
+through the delivery of Outputs to Fulfillment or Standards Automation.  In general terms, 
+this person is the Mechanical Detailer. 
+• Mechanical Engineer:  Typically a higher-level Designer, who is also responsible for 
+analytical Mechanical Design activities such as developing and analyzing designs for 
+heat load, vibration characteristics, stress loads, etc 
+• CAD Designer:  Typically an expert in use of 3D modeling tools who creates the actual 
+part models and converts them into outputs used in producing the parts. 
+• Agency Approval Coordinator:  Local expert in Agency Codes and certification 
+requirements. 
+• Mark VIe Systems Engineer:  Electrical expert in Mark VIe electronics, component 
+applications, and system configurations. 
+• Internal Customer:  Typically the GE person requesting the Design and/or who provides 
+details of the requirements to the Mechanical Designer. 
+1.3 Overview 
+The information in this Design Practice provides guidance for converting an identified 
+need for a Mark VIe control or IO panel into a hardware design that can be ordered by 
+Fulfillment.  The Design inputs, provided by others, are defined in this Process as well.  It 
+is imperative that those inputs be defined and documented before the Mechanical Design 
+work begins. The Design Procedures include sequential Mechanical Design steps, 
+guidelines in the form of rules, reference data, and suggestions based on past 
+experience.  Refer to the Design Process Map, Appendix 14.3. 
+===== PAGE 7 =====
+Mark VIe Mechanical Design Practice Concept 
+ 
+2. Design Concept 
+2.1 Building Blocks 
+There are a number of printed circuit cards, modules, devices, and cables that are the 
+building blocks used in designing Mark VIe Control and Remote panels.  This Design 
+Practice describes the stages and considerations in selecting the proper building blocks, 
+laying out the panels, creating the Design documentation, and validating the design for 
+Fulfillment to use in satisfying Requisitions. 
+2.2 Good Inputs Required 
+The building blocks of a Mark VIe system provide a great degree of flexibility and various 
+options for applying the hardware in many configurations.  The philosophy of this Design 
+Practice is to guide the user in selecting a desirable combination that will effectively meet 
+the application requirements.  It is imperative that the inputs to the Mechanical Designer 
+be completed in detail.  For example, if the philosophy behind the Power Distribution and 
+Ethernet topography is not well thought out when the One Line Diagram is created, then 
+inputs to the Mechanical Designer may have to be changed after layout work has 
+progressed.  To assure there is a sound system design before developing the mechanical 
+panel design, the Mechanical Designer should review the inputs received and challenge 
+the logic used, before proceeding too far in the process.  Assistance from other NPI or 
+application experts should be requested in developing an understanding of the 
+permissible options and the advantages and drawbacks of various combinations of parts. 
+2.3 Purpose of Design Practice 
+The application of Mark VIe hardware is growing while there is a limited pool of resources 
+available that are sufficiently familiar with the design to process the requirements to 
+Fulfillment.  This DP is intended as an aid in growing that pool of talent. 
+2.4 Basic Power and Ethernet Configurations 
+The following files show Basic Power and Ethernet Diagrams for Mark VIe System 
+Architectures.  Refer to GEH-6721, Vol I & II for detailed System Information. 
+MarkVIe_Power_Diagram.pdf
+ MarkVIe_Simplex_Architecture.pdf
+MarkVIe_Dual_Architecture.pdf
+ MarkVIe_TMR_Architecture.pdf
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+===== PAGE 8 =====
+Mark VIe Mechanical Design Practice Requirements 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+3. Identify Design Requirements and Criteria 
+3.1 Specific, Quantitative Requirements of Limits  
+The following are the mechanical specifications that apply to the Mark VIe validated 
+designs.  Panel layout activity addressed in this Design Practice assumes the principles 
+and concepts used in the established, tested controls are carried over into the new 
+design configurations resulting from this DP activity.  In the event new mechanical 
+construction concepts are employed, then a Mechanical Engineer would be involved and 
+the rigor of analysis or testing would be applied as part of a new NPI. 
+• Environment 
+o    Cabinets shall endure the following environmental conditions without damage or 
+degradation of performance. 
+ Temperature 
+• Shipping & storage:  - 40 to + 70 degrees Centigrade 
+• I/O electronics and any associated hardware shall be designed so 
+that it can be packaged in a cabinet which will be subjected to an 
+ambient temperature of -30 to +45 degrees Centigrade in a 
+convection cooled cabinet (fans are actively discouraged).  It is 
+expected that the hottest card entry temperature will be 
+approximately 65 degrees C allowing the use of 85 degrees C parts.  
+Humidity: 5 to 95% non-condensing. 
+o    Standard enclosures to provide NEMA 1/IP20 protection 
+o    Optional enclosures to provide up to NEMA 12/IP54 protection 
+ 
+3.2 Design Constraints 
+• Bottom cable entry is standard for all designs and recommended for units requiring 
+protection more stringent than NEMA 1/ IP20. 
+• Relatively compact packaging is desirable  
+• Desire to manufacture panels in the flat prior to inserting into enclosure 
+• Minimize hand wiring 
+• Design for assembly, minimize number of parts/fasteners 
+• Structured/standardized, repeatable designs 
+• See Safety checklist: http://pdweb.salem.ge.com/mechanical/design_tools/Safety.doc
+  
+• Comply with the design’s Requirements Specification Document (the collection of Design 
+Inputs identified in Section 4 of this document) 
+===== PAGE 9 =====
+Mark VIe Mechanical Design Practice Requirements 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-2 
+CTLDP 202                    Revision 1                    11 December 2007 
+3.3 Applicable Codes & Standards for Components for Mark VIe Control Systems 
+• Safety Standards 
+o EN 61010-1 Safety Requirements for Electric Equipment for Measurement, 
+Control, and Laboratory Use, Part 1: General Requirements 
+o CAN/CSA C22.2 No. 1010.1-92 Safety Requirements for Electric Equipment for 
+Measurement, Control, and Laboratory Use, Part 1: General Requirements 
+o ANSI/ISA 82.02.01 1999 Safety Standard for Electrical and Electronic Test, 
+Measuring, Controlling, and Related Equipment – General Requirements 
+o NEMA 250 Enclosures for Electrical Equipment / NEMA 1 
+• Printed Wire Board Assemblies 
+o See CTLDP203, Specification for Rigid Multi-layer Printed Wire Boards 
+• Electromagnetic Compatibility (EMC) 
+o EN 61000-6-4 Generic Emissions Standard  
+o EN 61000-6-2 Generic Immunity Industrial Environment 
+o IEC 61000-4-2 Electrostatic Discharge Susceptibility 
+o IEC 61000-4-3 Radiated RF Immunity 
+o IEC 61000-4-4 Electrical Fast Transient Susceptibility 
+o IEC 61000-4-5 Surge Immunity 
+o IEC 61000-4-6 Conducted RF Immunity 
+o IEC 61000-4-11 Voltage variation, dips, and interruptions 
+• Low Voltage Directive 
+o EN 61010-1 Safety Requirements for Electric Equipment for Measurement, 
+Control, and Laboratory Use, Part 1: General Requirements  
+o IEC 60529 Intrusion Protection Codes / IP 20 
+ 
+ 
+===== PAGE 10 =====
+Mark VIe Mechanical Design Practice Inputs 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+4. Design Input 
+4.1 Define Operational Input Requirements 
+There are a number of Input Requirements to the Mechanical Design Process that are 
+essential for the project to be successful.  The person requesting the panel design for 
+Fulfillment, is responsible for gathering the following data and providing it to the 
+Mechanical Designer in a consolidated document (Requirements Specification 
+Document).  The Input Requirements provided by Internal Customer include: 
+• Allowable mechanical footprint for the equipment, including door swing area, along with 
+the maximum height, width, depth dimensions for the Control configuration requested 
+• Enclosure access available:  Front and Rear entry or Front access only 
+• Type of door locking: key lock, padlock or no preference 
+• Any special code requirements e.g. Seismic Zone 4, Ingress Protection (IP or NEMA 
+rating) 
+• Environmental Definition, any extreme heat, humidity, air quality considerations 
+• Color of enclosure 
+• Maximum number and type of I/O Terminal Boards required by the application 
+specifications 
+• Specify any additional space requirements in the Control to allow for undefined needs 
+• One line Power connection diagrams for power and network 
+• Wire size/diameter for customer connections to each card type 
+4.2 Identify Inputs From Other Design Groups 
+If the Internal Customer does not supply the following information, a resource must be 
+assigned to develop this critically important information.  Someone close to the 
+Requisition being addressed, or the Product Family in general being addressed, should 
+be assigned to complete this set of inputs to the Mechanical Designer. 
+• One line connection diagram that defines the following 
+o Ethernet connectivity from I/O Packs and Processor Cards to Switches, single or 
+dual cabling 
+o Number of input Voltages and types e.g. two 115vac plus one 125vdc 
+o Power Supply/converter definition including scheme for shared or independently 
+bussed power 
+o Power distribution cards/modules with connectivity 
+o Branch circuit cards/modules along with connectivity 
+===== PAGE 11 =====
+Mark VIe Mechanical Design Practice Inputs 
+o Backup Protection interconnect, if applicable 
+o Any special features e.g. utility outlet, heater, thermostat, lights 
+ 
+• Example PDF images of sheets from a One Line drawing follows: 
+ 
+EthernetOneLineEx.pdf
+PowerOneLineEx.pdf
+    
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-2 
+CTLDP 202                    Revision 1                    11 December 2007 
+===== PAGE 12 =====
+Mark VIe Mechanical Design Practice Optimization 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+5. Design and Optimization Procedures 
+5.1 Identify Analysis/Modeling Best Practices 
+• Using the Design Inputs, determine the components, specific catalog numbers listed in 
+MRP, required in the system 
+• Review existing design layouts that have been developed and supplied to Fulfillment for 
+compatibility with new requirement 
+o Utilize an existing design documented in Pro Engineering 3D models 
+o Start with existing design to develop design concepts for additional features 
+• “Sketch” various layout concepts, organizing the hardware in logical groups that allow 
+separation of high and low level powered components and wiring: 
+o Input power distribution modules, Power supplies/converters, and additional power 
+distribution modules 
+o Racks containing the processor cards, Ethernet switches, 28vdc branch 
+distribution card 
+o Low level I/O Terminal cards/I/O Packs, 28vdc branch distribution cards, Ethernet 
+Switches 
+o High level I/O Terminal cards/I/O Packs, 28vdc branch distribution cards, Ethernet 
+Switches, wetting voltage branch circuit cards 
+o Backup Protection card set as dictated from the Design Input Requirements 
+• Level Wiring Separation 
+o Mark VIe panel wiring falls into only two categories, Level 1 Low and Level 3 
+Power 
+• Ethernet cables and cables with less than 50 volts, e.g. switch, cPCI rack, 
+pack, and < 50v wetting power fall into the Low Level 1 
+• Distributed incoming power or > 50v, e.g. 115vac, 240vac, 125vdc, falls into 
+the Power Level 3 wiring 
+o Refer to ISS501-09 General Wiring Practices for guidance in wire separation and 
+wire routing http://pdweb.salem.ge.com/mechanical/design_tools/SI_index.htm
+ 
+• Wire Trough Sizing 
+o Customer Wire Trough 
+ For each column of IO Terminal Boards, determine the quantities of each 
+wire diameter that can terminate on those terminal boards. 
+• Account for 100% connections in each column 
+===== PAGE 13 =====
+Mark VIe Mechanical Design Practice Optimization 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2 
+CTLDP 202                    Revision 1                    11 December 2007 
+• Use the values supplied in the Design Input section of this DP and 
+extrapolate for 100% terminations 
+• If the types of IO Terminal Boards are variable, choose a 
+representative mix for the count 
+ Using the DuctWireCalculatorV3.xls spreadsheet, fill in the quantities and 
+diameters for the wires in a column of cards and use the resulting 50% 
+trough fill data to size the trough cavity for the design. 
+o Panel Wire Troughs 
+ Evaluate the One line wiring diagrams supplied in the Design Input section 
+of this DP, and determine which wires will land in the trough being 
+evaluated. 
+ Determine the quantity of each diameter wire that will be in the trough 
+ Using the DuctWireCalculatorV3.xls spreadsheet, fill in the quantities and 
+diameters for the wires in a column of cards and use the resulting 50% 
+trough fill data to size the trough cavity for the design. 
+• Electrically isolate the FE (Functional Earth) panel from the PE (Potential Earth/Safety) 
+enclosure. 
+o CTLDP204, Power Electronics Grounding Practices and ISS501-09 General 
+Wiring Practices define the proper methods for grounding the devices that are to 
+be bonded to the PE (Protective Earth) ground 
+o cPCI rack, N-tron switches, I/O Terminal card assemblies must be mounted on FE 
+o Power supplies, high voltage (>50v) power distribution modules must be grounded 
+to the PE ground bus and when installed, be isolated from FE sheet metal.  Use 
+Green & Yellow colored wire for PE grounds to comply with CE requirements. 
+o Determine grounding requirements on any device that may be in question 
+o Install 2 #4 yellow & green GND cables between the PE bus and FE bus as 
+illustrated in GEH# 6721 Volume 1, 5-16 & 5-17 
+5.2 Identify DFR & Safety DPs Outlining Procedures Assessing Design Uncertainty 
+• Prior to final layout, input the quantities of cards, I/O Packs, Processor Rack components, 
+and Ethernet Switches into “MK VIe Control Power Calculator” spreadsheet to determine 
+total typical system watts to determine 28vdc power supply loading. Validate supplies 
+chosen. 
+• Web link:  http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp
+, 
+document 222 
+• Review the design for the items spelled out on Safety Checklist located at: 
+http://pdweb.salem.ge.com/mechanical/design_tools/design.htm 
+===== PAGE 14 =====
+Mark VIe Mechanical Design Practice Optimization 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3 
+CTLDP 202                    Revision 1                    11 December 2007 
+5.3 Give Basic Assumption Guidelines 
+• Mark VIe components have been CE and CSA NRTL approved in a system and 
+documented in a Technical Construction File maintained by the resident Agency Approval 
+Coordinator.  Subsequent layouts using those components will not have to be re-qualified 
+for CE.  Contact the resident Agency Approval Coordinator if approval of a device is in 
+question. 
+• Use established, validated designs for methods of mounting components and panels in 
+enclosures in order to remain compliant with the vibration requirements and the listed 
+Codes and Standards requirements. 
+5.4 Define Specific Design and Evaluation Process 
+The ISO Documented Procedures that align with the following process steps are in the GE 
+Drives & Controls Quality Procedures, 4000 Development Procedures, TAB 4 Product 
+Development – Electro-Mechanical located at: 
+\\Vasalf10misge.salem.ge.com\FolioViews\nfo4\ISO9001\DCQH4000\QH4000.doc  
+• Panel Layout design 
+o Work with CAD Designer to develop panel layout from concept sketches 
+o Determine where wires will run and allocate sufficient wire paths, segregating high 
+level wires (>50v) from low level paths 
+o IO Terminal Board Mounting, Single layer of cards 
+ Elevated card mounting on one piece steel bracket (Stick) 
+• Low level Ethernet & Pack power wires in trough under right edge of 
+Stick (2” w x 3” h) 
+• High level wetting power wires, where required, in trough under left 
+edge of Stick (2” w x 1” h) 
+• Customer wires to IO Terminal Boards secured to panel in 
+appropriately sized cavity to left of Stick. 
+• Stick occupies approximately 10” of panel width 
+• Choose length of Stick to fit design, 1, 2, 3, 4 or 5 T card sizes 
+ Direct card mounting on panel 
+• Low level Ethernet & Pack power wires in appropriately sized trough, 
+located 1.5” to the right of the card column 
+• High level wetting power wires, where required, in appropriately 
+sized trough, located to the left of the customer wire path 
+• Customer wires to IO Terminal Boards secured to panel in 
+appropriately sized cavity to the left of the boards. 
+===== PAGE 15 =====
+Mark VIe Mechanical Design Practice Optimization 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-4 
+CTLDP 202                    Revision 1                    11 December 2007 
+•  Occupies approximately 14” of panel width, plus space for the 
+customer path and high level wetting power wire path where 
+required. 
+• Direct panel mounting typically used on side panels where depth 
+allows.  Use on back panels when panel width is not a constraint. 
+o Review and clarify all design inputs to assure they are considered when laying out 
+the panels 
+o Review proposed layout with the internal GE customer for approval to proceed 
+o Create a scaled layout that may be used in determining wire runs and lengths 
+• Determining wiring 
+o Assign Nomenclature names for each device using established jobs as a guide for 
+the naming convention (see “Mark VIe Component Panel Location Designation 
+Scheme” for rules, found in Appendix 14.1) 
+o Using One Line Wiring Diagram, develop the detailed From/To Ethernet wire list, 
+following the established Wiring Spreadsheet Template (see Appendix 14.2) that is 
+supplied to Productivity Automation for use in generating factory wire reports and 
+wire labels. 
+• Color code is Red = R connections, Black = S connections, Blue = T 
+connections for Ethernet and Pack power cables 
+• When assigning Ethernet Switch connection port numbers, leave 1 port 
+unassigned for Factory Test use 
+• Document required cable lengths by building formulas, utilizing the wire 
+path segment lengths, in the wire list spreadsheet 
+• Select appropriate cable catalog numbers from spreadsheet found at Web 
+link:  http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp
+, 
+document 221 
+o Repeat previous step for power cables 
+• A guide for selecting and applying power distribution models along with the 
+interconnect to them is found at: Web link: 
+http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp, 
+document 223 
+• Color code is gray and white for low level power cables, black and white for 
+high level power cables 
+o Create a point to point hand wire list for any wiring where cables are not 
+developed following the established Wiring Spreadsheet Template (see Appendix 
+14.2) 
+• Bill of material 
+===== PAGE 16 =====
+Mark VIe Mechanical Design Practice Optimization 
+PART_NO DESCRIPTION SHORT_DESC Control
+Control Front Panel:
+151X1222EUSG01 800mm Control BOP BACK PANEL - FRONT 1
+44A378416-003 1"X3" PANDUIT TROUGH 6
+44A378416-007 1" PANDUIT TROUGH COVER 6
+44A378416-005 2"X3" PANDUIT TROUGH 4
+44A378416-008 2" PANDUIT TROUGH COVER 4
+336A4940DNP508FX2M N-Tron Switch 508FX2, 6 Copper & 2 Fiber ports 2
+151X1202MYP03 Ntron 516, 517 switch bracket 2" x 8.6" mtg pattern (508, 509, & 900 sw also fit) 2
+336A4940CTP2 CPCI control rack six slot w/ fan & dual power 2
+IS215UCCAM03A CPCI  Controller module use w/ nextgen runtime 2
+o Compile the material identified in the design process, into a spreadsheet, listing it 
+in structured groupings e.g. Panel, Case, Lineup.  A typical Example follows: 
+Compile the material identified in the design process, into a spreadsheet, listing it 
+in structured groupings e.g. Panel, Case, Lineup.  A typical Example follows: 
+  
+  
+  
+o Evaluate if fixed design bills of material should be documented or if Automation 
+Tools will process the parts for use by Fulfillment in processing Requisition orders 
+o Evaluate if fixed design bills of material should be documented or if Automation 
+Tools will process the parts for use by Fulfillment in processing Requisition orders 
+• Detailed Factory assembly drawings • Detailed Factory assembly drawings 
+o Work with CAD Designer to establish sequence of assembly for factory drawings o Work with CAD Designer to establish sequence of assembly for factory drawings 
+o Review assembly drawings for proper part numbers, part quantities, accuracy of 
+explosions, correctness in general 
+o Review assembly drawings for proper part numbers, part quantities, accuracy of 
+explosions, correctness in general 
+o Make note of assembly drawing numbers that the factory will need to print when 
+they build the job and validate that those drawings are “Published” from 3D Cad 
+design tool and available to the factory in Product View tool. 
+o Make note of assembly drawing numbers that the factory will need to print when 
+they build the job and validate that those drawings are “Published” from 3D Cad 
+design tool and available to the factory in Product View tool. 
+• Provide Outline Drawing details for Requisition Engineering if any changes apply: • Provide Outline Drawing details for Requisition Engineering if any changes apply: 
+o Document the data for mounting the equipment at site e.g. bolt pattern, 
+dimensions, footprint, clearances 
+o Document the data for mounting the equipment at site e.g. bolt pattern, 
+dimensions, footprint, clearances 
+o Detail Customer access points, conduit plates o Detail Customer access points, conduit plates 
+o Provide approximate weight and center of gravity o Provide approximate weight and center of gravity 
+o An Example Requisition Outline Drawing found in the Release Directory of 
+Requisition Autocad Drawings is:  152B1273AO 
+o An Example Requisition Outline Drawing found in the Release Directory of 
+Requisition Autocad Drawings is:  152B1273AO 
+5.5 Include Design Review Expectations/Requirements 5.5 Include Design Review Expectations/Requirements 
+• If the resulting design is a simple variation of established designs, a review with the 
+internal customer is appropriate to assure fulfillment of the requirements 
+• If the resulting design is a simple variation of established designs, a review with the 
+internal customer is appropriate to assure fulfillment of the requirements 
+• If the resulting design is a significant departure from established designs, e.g. employing 
+new components/assemblies, new mounting techniques, new processes, then a 
+Mechanical Engineer will be involved to qualify the changes/new features.  A formal 
+Design Review and/or as a minimum, a Safety Review should be held for the packaged 
+Design. 
+• If the resulting design is a significant departure from established designs, e.g. employing 
+new components/assemblies, new mounting techniques, new processes, then a 
+Mechanical Engineer will be involved to qualify the changes/new features.  A formal 
+Design Review and/or as a minimum, a Safety Review should be held for the packaged 
+Design. 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-5 
+CTLDP 202                    Revision 1                    11 December 2007 
+===== PAGE 17 =====
+Mark VIe Mechanical Design Practice Optimization 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-6 
+CTLDP 202                    Revision 1                    11 December 2007 
+5.6 Identify Interface Requirements with other Components 
+• Standards Automation may incorporate the Design into Automated Ordering Tools.  
+Verify that the format of the outputs from this Process satisfy that Organization’s input 
+requirements. 
+5.7 Include Lessons Learned/Best Practices 
+• If the new design is to be used for multiple jobs, strive to have one unit built early to 
+validate there are no unforeseen issues. 
+• Early in the process, review any Electrical or device selection questions or issues with the 
+Mark VIe Systems Engineer. 
+5.8 Give Material Selection Guidelines Identify Recommended Design Tools 
+• Valid material catalog numbers must be in the Salem MRP/CAS system to allow valid 
+orders to be generated. 
+• Selection of proper Mark VIe electronics must be application driven in many cases.  
+Available options are documented in “Mark VIe Control System Guide” web locations:  
+http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_I.pdf  and 
+http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_II.pdf  
+5.9 The Mechanical Designer is responsible for the following 
+• Analyzing the Design Inputs to determine if mechanical packaging options exist 
+• Develop alternative mechanical packaging options for Mark VIe Control hardware, 
+typically involving panel and or case layouts 
+• Developing or coordinating the development of the Design documentation for the 
+approved concept 
+• Validating the Design Input Requirements are met 
+• Issuing or coordinating the issue of the Design outputs 
+ 
+ 
+===== PAGE 18 =====
+Mark VIe Mechanical Design Practice Output 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+6. Design Output 
+6.1 Specific Design Outputs  
+Design outputs with specific details for each receiving organization in sections that follow: 
+• Outputs from the CAD model of the mechanical design 
+• Wiring Documentation 
+• Bill of Materials data 
+6.2 Outputs to Manufacturing 
+• Outputs from the CAD model of the mechanical design: 
+o CAD output to Sheet Metal Manufacturing (SGF) 
+o Manufacturing Assembly Drawings (Pro Process) 
+6.3 Outputs to Fulfillment/Standards Automation Groups 
+• Data from the CAD model of the mechanical design: 
+o Outline Drawing information 
+• Wiring Documentation: 
+o Cut Charts documenting purchased cables 
+o MRP cut chart catalog number listings via ADDPART function 
+o Updated Mark VIe cable listing, Web link:  
+http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp ,document 
+221 
+o Wire lists defining From/To wiring points and cable or wire type 
+o Wire path documentation 
+• Bill of Materials data 
+o Spreadsheet of material catalog numbers & quantities organized by Panel, Case, 
+Lineup 
+o MRP bills of material for fixed design structures 
+ 
+===== PAGE 19 =====
+Mark VIe Mechanical Design Practice Verification / Validation / Risk 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+7. Design Verification, Validation, and Risk Assessment 
+7.1 Define Technical Risk Assessment Guidelines 
+• When unsure of the correct information, consult the technical expert in the area of 
+concern 
+• Utilize the documented resources available, for example Cadence PWA documentation 
+storage, Mark VIe Systems Guides, MRP 
+7.2 Identified Possible Failure Modes 
+• Design footprint too large 
+• Equipment in enclosure exceeds operating temperature 
+• Mechanical interferences within the enclosure 
+• Insufficient interior space allowance for installation 
+• Vibration/Shock 
+7.3 Identify Risk Management Guidelines 
+• Identify potential design problems or errors as early in the Design cycle as possible to 
+help in correcting the situation using alternative ideas. 
+7.4 Identify Verification Requirements/Recommendations (RAM & Safety) 
+• See Safety Checklist.  http://pdweb.salem.ge.com/mechanical/design_tools/design.htm 
+7.5 Define Validation Process 
+The main validation of the design takes place in two steps.  The first is a review of the concept 
+with the Internal Customer (requestor).  The second is a review of the design prior to releasing 
+the Bill of Material data for Requisition ordering that takes place with the Internal Customer to 
+confirm that the Design Requirements submitted are all met.  During the Development Cycle, 
+the following reviews and validations are also performed by the Mechanical Designer and the 
+CAD Designer: 
+• CAD model of the mechanical design: 
+o Review 3-D model for any mechanical interference points 
+o Assure SGF, 3D Cad Tool Output to Manufacturing, submittal acceptance 
+notification received 
+o Compare output Design meets the Design Requirements Inputs 
+• Wiring Documentation: 
+o Compare One Line diagram to the wire lists created for accuracy and 
+completeness 
+===== PAGE 20 =====
+Mark VIe Mechanical Design Practice Verification / Validation / Risk 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-2 
+CTLDP 202                    Revision 1                    11 December 2007 
+• Bill of Materials data: 
+o Review bill of materials against Pro Process assembly drawings 
+• When first order is for multiple units, propose Manufacturing 1st unit early to validate there 
+are no unforeseen problems 
+• The following are the mechanical specifications that apply to the Mark VIe validated 
+designs.  Panel layout activity addressed in this Design Practice assumes the principles 
+and concepts used in the established, tested controls are carried over into the new 
+design configurations resulting from this DP activity.  In the event new mechanical 
+construction concepts are employed, then a Mechanical Engineer would be involved and 
+the rigor of analysis or testing would be applied as part of a new NPI. 
+o Operational and Transportation Vibration: 
+ Equipment is to be vibrated according to IEC 60068-2-6 Issue 2, April 2002, 
+sections 4.4.4 and 5.4.3.  The unit under test is not to be powered when 
+tested. 
+ The unit under test will be vibrated at the following conditions in each of the 
+three mutual perpendicular directions: 
+• Amplitude:  0.15 mm peak  
+• Sweep frequency range:  10Hz-55Hz-10Hz 
+• Sweep rate:  1 octave per minute  
+• Duration:  50 Minutes 
+ Minimum acceptability: (after vibration test) 
+• The equipment shall be able to perform its intended function. 
+• No PWA or module is to loose from its fixing point. 
+• The enclosure should exhibit any structural damage. 
+• Equipment safety shall not be compromised. 
+o Optional Seismic Qualification: 
+ Universal Building Code (UBC) - Seismic Code section 2312 Zone 4 or 
+International Building Code (IBC) 125 %g 
+ The following is an acceptable earthquake time history simulation test; 
+• The unit under test is to be subject to a 30-second duration tri-axial, 
+multi-frequency random motion that is amplitude controlled in one-
+third octave bandwidths spaced one-third octave apart over the 
+frequency range of 1 to 100 Hz.  Three simultaneous, but 
+independent, random signals are to be used as the excitation to 
+produce phase-incoherent motions in the vertical and horizontal 
+axes.  No power is to be applied during the test. 
+===== PAGE 21 =====
+Mark VIe Mechanical Design Practice Verification / Validation / Risk 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-3 
+CTLDP 202                    Revision 1                    11 December 2007 
+    Minimum acceptability:  
+• The unit under test must maintain structural integrity.  Minimum 
+functional requirement is independent of the UBC, therefore it is to 
+be determined by GE Salem. 
+• During the test no part of the unit under test is to become a missile 
+that can cause bodily harm.
+===== PAGE 22 =====
+Mark VIe Mechanical Design Practice Checklist 
+ 
+ 
+8. Design Practice Checklist 
+The following checklist is used by the Mechanical Designer to assure all required steps are 
+completed in providing the New Hardware to Fulfillment Engineering in support of Design 
+Change QH50737.1.1.  This Design Practice does not align with the NPI Tollgate Process.  It is 
+aligned with the Requisition/Fulfillment Design Change Procedure. 
+8.1 Include Design Phase Specific DP Checklist  
+               (kept as “icon” – so it can be downloaded) 
+Microsoft Word 
+Document
+ 
+Mark VIe Mechanical Design Checklist 
+ 
+Project ID: 
+ 
+ Design Inputs Complete 
+ 
+ Components identified by Catalog number 
+ 
+ Layout Concept approved by Internal Customer (Review Milestone) 
+ 
+ CAD Layout Complete and Approved 
+ 
+ New parts developed and released for Manufacture 
+ 
+ Ethernet and Power wire lists Complete 
+ 
+ Bill of material listings Complete 
+ 
+ Factory Assembly Pro Process Drawings Complete 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+===== PAGE 23 =====
+Mark VIe Mechanical Design Practice Checklist 
+ Outline Drawing Inputs Complete 
+ 
+ Design Validation items Complete – Re viewed with Internal Customer (Review 
+Milestone) 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-2 
+CTLDP 202                    Revision 1                    11 December 2007 
+===== PAGE 24 =====
+Mark VIe Mechanical Design Practice Field Experience / Lessons Learned 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+9. Field Experiences/Lessons Learned 
+9.1 Feedback 
+Typically the feedback to the Mechanical Designer is from the Internal Customer and not directly 
+from the Field.  The following is the extent of the feedback on Mark VIe Designs to date: 
+• In ICS panels, put all panel wiring in Panduit wire trough to improve the look of the panel 
+• Why do we put French Warning and Danger Nameplates on the doors in addition to 
+English when the panels are going to Saudi Arabia? 
+• Cannot see LEDs on the layer 1 Mark VIe Packs when cards are stacked above them on 
+Layer 2. 
+9.2 Corrective actions 
+• Added Panduit wire trough in the areas where there were exposed bundled and wire 
+cleated wires 
+• As a Standard Practice, both French and English Warning and Danger Nameplates are 
+applied to the front doors, as the two most universally accepted languages in the world.  
+This is done when the specification does not dictate a specific language in an attempt to 
+communicate with whomever may work on the panels. 
+• The LEDs do not have to be visible after startup period when the top cards, which are 
+hinged, can be left in the open position.  To satisfy customers that insist on seeing the 
+LEDs, those designs employ only Layer 1 cards without using a second layer. 
+9.3 Lessons Learned 
+Lessons learned during the Engineering and Manufacturing cycles include the following: 
+• Given the level of detail inherent in the Ethernet and power wiring lists/reports, double 
+checking each column of data for numerical accuracy as well as verifying with the one 
+line connection diagrams is required. 
+• Given the many options available to the user in applying and interconnecting the Mark 
+VIe components, keep reference documents “book Marked” for easy access during all 
+phases of the development work 
+• Take the time to assure the completion of the design outputs are not rushed and are 
+correct.  This helps prevent time consuming questions, changes, and corrections during 
+the build cycle. 
+ 
+ 
+===== PAGE 25 =====
+Mark VIe Mechanical Design Practice References 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+10. References 
+• Mark VIe Component Panel Location Designation Scheme, Appendix 14.1 
+• Wiring Spreadsheet Template, Appendix 14.2 
+• QH40751.04.1 Electro-Mechanical Development Procedure, 
+\\Vasalf10misge.salem.ge.com\FolioViews\nfo4\ISO9001\DCQH4000\QH4000.doc  
+• QH50737.1.1 Design Change Procedure, 
+\\Vasalf10misge.salem.ge.com\FolioViews\nfo4\ISO9001\DCQH5000\QH5000.doc 
+• CTLDP203, Specification for Rigid Multi-layer Printed Wire Boards 
+• CTLDP204, Power Electronics Grounding Practices 
+• Safety Checklist, http://pdweb.salem.ge.com/mechanical/
+ 
+• Mark VIe Control System Guide, 
+<http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_I.pdf
+> 
+• Mark VIe Control System Guide, 
+<http://techpubs.salem.ge.com/docs/gedocs/geh/6721/GEH-6721_vol_II.pdf
+> 
+• Cadence Reference Drawings, <http://tdcpwa2.salem.ge.com/proj2.html> 
+• Document 221, Mark VIe Cable Catalog Numbers, 
+http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp> 
+• Document 222, Mark VIe Control Power Calculator Revision 2, 
+<http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp> 
+• Document 223, Mark VIe PDM Application Guide, 
+<http://pdweb.salem.ge.com/BOP_NPI/Analysis/0_DocumentIndex.asp> 
+• ISS501-09 General Wiring Practices, 
+<http://pdweb.salem.ge.com/mechanical/design_tools/SI_index.htm
+> 
+• Duct Wire Calculator, 
+<<\\Varoafc01psge\NPI-Projects\Platform\Mechanical\DESIGN TOOLS\PANDUIT WIRE 
+DUCT SIZE CALCULATOR\DuctWireCalculatorV3.xls>> 
+ 
+ 
+ 
+===== PAGE 26 =====
+Mark VIe Mechanical Design Practice Contributors 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+John R. Walton Controls NPI Author 
+Bob Grubbs Controls NPI Coordination and Reviewer 
+Wayne Jamison Controls NPI Reviewer 
+Fred Boettner Controls NPI Reviewer 
+Scott Wilmer Controls NPI Reviewer 
+   
+Steve Parker Fulfillment Reviewer 
+David Bowers Fulfillment Reviewer 
+   
+===== PAGE 27 =====
+Mark VIe Mechanical Design Practice Revisions 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/07/2005    Bob Walton                
+Description:  Initial Release 
+1 12/11/2007 Bob Walton     X X     X X    
+Description:  Revised to include guidelines on sizing wire trough and information on IO card mounting options. 
+2                   
+Description: 
+3                    
+Description: 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 28 =====
+Mark VIe Mechanical Design Practice Recommendations 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1 
+CTLDP 202                    Revision 1                    11 December 2007 
+ 
+13. Recommendations 
+13.1 Continuous Improvement 
+This Design Practice addresses the fact that Mechanical NPI Resource talent is a critical need 
+for the Requisition/Fulfillment Organization.  Staff originally intended for NPI Development work 
+is siphoned off to develop RTS variations of Designs for the Requisition Group.  Going forward, 
+this DP should be used as a tool in developing Fulfillment resources, while applying continuous 
+improvement concepts to further enhance the content of this DP. 
+13.2 Improved Requirements 
+It is recommended that an additional Design Practice be considered to address the process of 
+generating a Design Requirements Document.  It should address the fundamentals of what 
+information to include, where the information should come from, what type of talent is necessary 
+to properly investigate and interpret what the requirements should be and what supporting cast 
+should be in place to complete all the information that should be included in the document. 
+13.3 Improved thermal load ratings for enclosures 
+Develop and publish to the Fulfillment team, thermal load ratings for the approved Mark VIe 
+enclosure types and sizes.  This information would be used to verify that the thermal rise inside 
+the enclosure does not exceed the ratings of the electronics inside the enclosure. 
+13.4 Common repository for Mechanical Design Process outputs 
+Establish server location for Mechanical Design to use as an official residence for release 
+design documentation supplied to Fulfillment for ordering Mark VIe panels.  This will provide a 
+central location for the Design Outputs for finding existing designs.
+===== PAGE 29 =====
+Mark VIe Mechanical Design Practice Appendices 
+ 
+14. Appendices 
+14.1 Mark VIe Component Panel Location Designation Scheme: 
+Microsoft Word 
+Document
+ 
+14.2 Wiring Spreadsheet Template: 
+Microsoft Excel 
+Worksheet
+ 
+14.3 Design Process Map 
+Visio_design_process_map_vsd.pdf
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1 
+CTLDP 202                    Revision 1                    11 December 2007 

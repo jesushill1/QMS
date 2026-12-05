@@ -1,0 +1,1097 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 217 
+Redundancy and IO Landing 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. i
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 2 =====
+Redundancy and IO Landing Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii
+CTLDP 217                    Revision 0                    20 November 2007 
+Attributes 
+DP TITLE: Redundancy and IO Landing 
+DP NUMBER: CTLDP217 
+ORIGINAL ISSUED DATE: 11/20/2007  
+LATEST REVISION:  11/20/2007            Revision 0 
+HIERARCHY LEVEL: 0 
+TECHNOLOGY ROADMAP: Reliability/Safety 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 S COPE II N 
+2.0 C ONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 PROCEDURES II N 
+6.0 O UTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Joseph Law 11/20/2007 
+APPROVING FM:  Sebastien Bertrand                                 11/20/2007 
+ORGANIZATIONAL GM:  Rob Garry  
+DP AUTHOR:  Rainer Hanisch                                        11/20/2007 
+DP COORDINATOR:  Allen Ritter  
+DP TEAM MEMBERS: 
+Christian Anghel Solacolu 
+Ashish Devgan 
+Kevin Bergeron 
+ 
+RELATED DESIGN PRACTICES: 
+  
+CTLDP003, CTLDP016 
+  
+ 
+===== PAGE 3 =====
+Redundancy and IO Landing Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii
+CTLDP 217                    Revision 0                    20 November 2007 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP U EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY U GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE U 
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE U 
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE U PPSD (PPE) U 
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  R EPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS U OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE  ENERGY SERVICES – REPAIR 
+AND PARTS  
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Redundancy and IO Landing Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv
+CTLDP 217                    Revision 0                    20 November 2007 
+Table of Contents 
+Attributes ii 
+List of Figures iv 
+List of Tables iv 
+1. Scope 1-1 
+2. Design Concept 2-1  
+3. Design Requirements and Criteria 3-1  
+4. Design Input 4-1  
+5. Design and Optimization Procedures 5-1  
+6. Design Output 6-1  
+7. Design Verification, Validation and Risk Assessment 7-1  
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+13. Recommendations 12-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+ 
+List of Figures 
+ 
+Figure 4-1 Single Sensor & Dual Controllers 4-1  
+Figure 4-2 Two Sensors & Dual Controllers 4-2  
+Figure 4-3 Fanned Inputs to 2 Controllers 4-3  
+Figure 4-4 Single Sensor with Two I/O Packs & Dual Controllers 4-3  
+Figure 4-5 Dual Outputs to a Single I/O Pack 4-4  
+Figure 4-6 Dual Outputs to Three I/O Packs 4-4  
+Figure 4-7 Fanned Inputs to Three Controllers 4-5  
+Figure 4-8 Non-Fanned Inputs to Three Controllers 4-6  
+Figure 4-9 Voting at Termination Board 4-7  
+Figure 4-10 Extended Voting at Field Device 4-7  
+===== PAGE 5 =====
+Redundancy and IO Landing Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v
+CTLDP 217                    Revision 0                    20 November 2007 
+Figure 5-1 DUALSEL 5-2 
+Figure 5-2 MEDSEL 5-3 
+Figure 5-3 QUADSEL 5-5 
+Figure 9-1 Mark*VIe Power Distribution 9-2  
+List of Tables 
+Table 1 Relay Redundancy 5-1  
+ 
+===== PAGE 6 =====
+Redundancy and IO Landing Scope 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1
+CTLDP 217                    Revision 0                    20 November 2007 
+1. Scope 
+This DP addresses the issue of redundancy as it applies to control systems, specifically Mark*VIe 
+based systems. Until the arrival of Mark*VIe the choice of redundancy was limited to none (Simplex) or 
+TMR (triple modular redundancy). The addition of dual redundancy opens new opportunities for the 
+design of reliable and cost effective systems. 
+Supplying a redundant control system holds the prom ise of preventing a single point failure from 
+disrupting plant operation. While disruption of operation used to be narrowly defined as tripping 
+(shutting down) the process, today’s customers demand that any disruption of operation by a single 
+failure is to be prevented. Therefore, load rejections and load runbacks need to be included. To provide 
+this immunity to failure, a thorough analysis of the total system is required. Simply adding a second or a 
+third controller is not sufficient. Consideration of signal flows from input to output, interaction between 
+signals and total processor channel failures, such as an individual controller break down, need to be 
+analyzed.  
+In subsequent chapters, the DP will outline the different choices for redundancy.  Controls Engineers 
+should use this document as guidance for determining the I/O and controller requirements. 
+This DP will not address the newer systems cu rrently under development, such as redundancy based 
+on modeling algorithms or adaptive controls, whic h permit replacement of hardware redundancy with 
+virtual redundancy. 
+While this DP makes recommendations for applying different types of redundancies, it can only do this 
+in a generic fashion. Specific applications may require different approaches and expert studies need to 
+be performed to determine if the recommendations from this DP are applicable. 
+In designing a redundant control system, tradeoffs between cost and reliability will need to be made. A 
+system redundant in all aspects may be required for super critical missions (such as in the nuclear 
+industry), but such a system may be prohibitively expensive to compete in the market place for 
+everyday industrial applications. This DP does not address details of how to make these marketing 
+decisions.
+===== PAGE 7 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1
+CTLDP 217                    Revision 0                    20 November 2007 
+2. Design Concept 
+Most discussions of redundancy focus on its contributions to starting / running reliability. However, 
+tripping reliability is the most important safety aspect of all control systems, and there is usually some 
+compromise between the two objectives, though safety should never be compromised. 
+ 
+Redundancy applies to IO, which is considered critical to operation. An IO point used for display only (a 
+monitoring point), in general does not require any redundancy. 
+ 
+While the recommendations of this DP will seem quite intuitive, field experience repeatedly shows that 
+inexperience of programmers can often lead to IO assignments, which defeat the redundancy principal. 
+A good understanding of common cause failures (CCF) is paramount in reducing unreliability of a 
+redundant system. 
+ 
+Another important point to make is the following: a redundant control system can only protect against a 
+single failure. Any subsequent failure occurring prior to correction of the first failure cannot be protected 
+against. It is therefore a must that the controllers alert the operator of the existence of a failure.  
+ 
+In summary, a successful design will include the following steps: 
+A) Itemize critical IO. 
+B) Determine acceptable redundancy for critical IO. 
+C) Prevent common mode failures. 
+D) Avoid undetected faults. 
+E) Prevent false trips. 
+ 
+ 
+3. Design Requirements and Criteria 
+Before redundancy requirements can be defined, a clear definition of IO categories is in order: 
+Non-critical IO 
+This refers to an IO point, which will not affect steady state operation when it fails. Typically, more IO is 
+required to successfully start a turbine than to maintain steady state operation. While starting reliability 
+may warrant adding redundancy, this type of IO is not considered critical in the context of this DP. Non-
+critical IO points usually use simplex sensors and are landed on simplex boards. 
+Critical IO 
+Critical IO has one of two characteristics: it is critical to safety and, or it is critical to maintaining steady 
+state operation, the customer’s primary CTQ. In a redundant control system, this type of IO will always 
+call for some form of redundancy.  
+To successfully apply redundancy, requirements need to be imposed on both the software and the 
+hardware.  Both components contribute to a control system that exhibits high reliability and high 
+controllability. 
+CTQs for Control Application Software: 
+Protect personnel from harm. 
+Protect equipment from damage.  
+===== PAGE 8 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-2
+CTLDP 217                    Revision 0                    20 November 2007 
+Provide a standard approach to sensor processing.  
+Provide methods of sensor failure detection.  
+Provide information to facilitate root-cause determination for abnormal events.  
+Be structured for ease of requisition feature selection or integration into fleet software.  
+Be easily understood by GE field services, plant engineering and maintenance personnel. 
+Software implementation to carry out the design intent of the control requirements. 
+Consult design practices CTLDP003 and CTLDP016 for additional information. 
+Avoidance of Common Cause Failures (CCF): 
+Avoid similarity. 
+Provide physical separation. 
+Reduce complexity. 
+Analyze and apply lessons learned. 
+Provide clear procedures for control modifications and maintenance.
+===== PAGE 9 =====
+Redundancy and IO Landing Procedures 
+4. Design Input 
+Redundancy Options 
+ 
+When selecting redundancy, the following 2 choices will have to be made: 
+a) How many controllers (central processing units) will be applied. 
+b) How many IO sensors will be chosen to measure a particular critical IO point. 
+ 
+Depending on these choices, different levels of redundancy can be achieved.  
+ 
+Dual Redundant Controllers: 
+ 
+Dual Redundant Controllers with a Single Sensor Input 
+ 
+A basic dual redundant control has a sensor connected to a terminal board with one I/O Pack that 
+communicates data to two IONet switches (Figure 4. 1). Each IONet switch transmits the data to both 
+controllers, which are on-line and running the same application software. This configuration has the 
+advantage of network and controller redundancy but no redundancy for the sensor or I/O electronics. 
+ 
+Figure 4-1 Single Sensor & Dual Controllers 
+ 
+Dual Redundant Controllers with Dual Redundant Sensor Inputs 
+ 
+This option adds a second sensor and a second I/O Pack on a second termination board. This 
+increases the fault tolerance and the ability to perform on-line repair at least to the terminal blocks and 
+possibly to the sensor. Note that on-line repair is at the I/O Pack level. Therefore, replacement of I/O 
+has minimal impact on monitoring and control of the overall control system.  
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 10 =====
+Redundancy and IO Landing Procedures 
+ 
+Figure 4-2 Two Sensors & Dual Controllers 
+ 
+Dual Redundant Controllers with Triple Redundant Sensor Inputs 
+ 
+An extension of this is to add a third sensor whose value can be voted in the application software. This 
+implementation uses triple redundant sensors and I/O electronics with dual networks and dual 
+Controllers. 
+ 
+An example of this could be a heat recovery steam generator (HRSG) control that has minimal critical 
+I/O except for the drum level. Triple redundant sensors could be added just for the drum level control to 
+optimize system availability for the least cost. 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-2
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 11 =====
+Redundancy and IO Landing Procedures 
+Triple
+Monitoring VotingSwitchesSensor
+Group TB "Fanned"
+Inputs
+Fanned Inputs to Two Controllers
+Sensor - A Switch Controller
+IONet
+Switch Controller
+IONet
+Sensor - B
+Sensor - C
+Exchange
+ 
+Figure 4-3 Fanned Inputs to 2 Controllers 
+Dual Redundant Controllers with Dual I/O Packs per Sensor Input 
+ 
+In some cases, redundant sensors may not be desirable, but dual redundancy throughout the 
+electronics is a priority. In these cases, a second I/O Pack can be added to the terminal board and the 
+signal is connected in parallel to both I/O Packs and both IONets. Connecting inputs in parallel to 
+multiple networks in known as “fanning.” Whereas, c onnecting inputs individually is known as “discrete” 
+connections. 
+ 
+Figure 4-4 Single Sensor with Two I/O Packs & Dual Controllers 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-3
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 12 =====
+Redundancy and IO Landing Procedures 
+ 
+Dual Redundant Controllers with a Single I/O PAC per Sensor Output 
+ 
+Data outputs from dual redundant Controllers are normally implemented with each Controller sending 
+its signal to its switch and each switch forwarding the signal to one of the two ports on an I/O Pack. The 
+Pack uses the first healthy reference that it sees and continues to use it until it is not available or the 
+Pack determines that the signal is unhealthy. This results in a transfer to the second reference with no 
+latency in driving outputs. In the unlikely event that an output Pack loses communication with both 
+IONets, it defaults to one of three pre-configured states: 0 = Power Down State, 1 = Preset Value State, 
+2 = Last Value State. 
+ 
+ 
+Figure 4-5 Dual Outputs to a Single I/O Pack 
+Dual Redundant Controllers with Triple Redundant I/O PACs per Sensor Output 
+ 
+If redundancy is required for the I/O Pack, three (not two) I/O Packs can be mounted on the terminal 
+board to provide a reliable two-out-of-three refe rence for each driven device. For general-purpose 4-
+20ma outputs, the three I/O Packs drive a common, passive, current-sharing circuit on the terminal 
+board that produces a single 4-20ma output. Current sharing is a more correct term, since in reality, for 
+a 4-20ma output all three packs may not be contributing current, but the sum of the current will meet 
+the called for demand from the controller. The +24Vdc supply for the transducers comes from a high 
+select of the +28Vdc from the three I/O Packs that is reduced to +24Vdc and current limited for each IO 
+point. 0-200ma outputs are also available to drive valve positioners. 
+ 
+ 
+Figure 4-6 Dual Outputs to Three I/O Packs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-4
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 13 =====
+Redundancy and IO Landing Procedures 
+ 
+Triple Redundant Controllers: 
+ 
+Triple redundant controls offer a higher degree of fault tolerance than dual redundant controls. The 
+primary advantages are the ability to ride-through a soft (partial) failure of a Controller, network, or I/O 
+device with an unexpected failure mode, and the ability to identify the origin of the fault with greater 
+precision.  
+ 
+Controllers, power supplies, networks, and I/O are physically separate, which is the origin of the term 
+Triple Modular Redundant (TMR) that is often used when describing the control system. Since triple 
+redundant controls are applied in a wide variety of applications, the I/O is flexible and can be 
+implemented with single, dual, or triple sensors that are connected to one or multiple terminal boards. 
+Identical application software in each Controller calculates data values for the sensors and compares 
+the data for diagnostics. These sensor diagnostics are reported as system / process alarms. 
+ 
+Fanned Inputs
+ 
+ 
+Each sensor can be connected in parallel to the three IONets (fanned) or connected individually. 
+Fanned inputs are communicated to the IONet with three I/O Packs on the terminal board. Therefore, a 
+failure of an I/O Pack does not inhibit any Controller from seeing all of the sensors. In addition, any 
+disagreement between the data values for the “same sensor” in the three Controllers is identified as an 
+internal diagnostic fault. The fanning of triple sensors is not a recommended practice due to cost and 
+complexity for little value gained. 
+ 
+ 
+Figure 4-7 Fanned Inputs to Three Controllers 
+Non-Fanned Inputs 
+ 
+Non-fanned inputs have less electronics (slightly higher MTBF) but also less diagnostic precision, 
+because there is only one I/O Pack per sensor. Sinc e the precision of the diagnostics impacts the 
+mean-time-to-repair (MTTR), it also impacts the availability of the control system and the process. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-5
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 14 =====
+Redundancy and IO Landing Procedures 
+ 
+ 
+Figure 4-8 Non-Fanned Inputs to Three Controllers 
+ 
+Non-critical data that is being used for non-ess ential monitoring is usually implemented without 
+redundancy. Redundant and non-redundant I/O can coexist on the same terminal board in most control 
+systems. 
+ 
+Software Voting
+ 
+ 
+The overall scheme of software voting, diagnostics, and on-line repair capability is known as Software 
+Implemented Fault Tolerance (SIFT). Its significance is that software in each of the three control 
+sections performs the voting rather than a single hardware “voter” that would be subject to a single 
+point failure. 
+ 
+A good redundant control system has a solution for handling faults all the way to the control valves and 
+trip solenoids. Any compromise in fault tolerance prior to the final output devices seriously degrades the 
+MTBFO of the entire system. Therefore, outputs are voted in hardware and preferably as close as 
+possible to the final output device that is being controlled. 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-6
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 15 =====
+Redundancy and IO Landing Procedures 
+ 
+Figure 4-9 Voting at Termination Board 
+ 
+An example of extending the voting to the field devic e is driving three-coil servo valve actuators (see 
+Figure 10). The flux from the three coils moves the valve and LVDTs provide feedback to the valve 
+regulators that are located in each I/O Pack. In normal operation, each current driver is slightly off null, 
+and in the event of a fault, the remaining two current drivers compensate for the loss. This is hardware 
+voting of the current outputs at the control valves. 
+ 
+Figure 4-10 Extended Voting at Field Device 
+ 
+Similarly, a triple redundant control system uses thr ee relays to vote each output to each hydraulic trip 
+solenoid. In some cases, even the trip solenoids themselves may be triple redundant. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-7
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 16 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1
+CTLDP 217                    Revision 0                    20 November 2007 
+5. Design and Optimization Procedures 
+When designing a redundant control system, the correct hardware and software will need to be chosen. 
+Both components have to work together to achieve the highest reliability. The following paragraphs 
+provide tools for accomplishing this task. 
+5.1 IO Landing 
+Redundant sensors, measuring the same input, need to be landed on different terminal boards (this 
+implies also different Ioop-backs, if this feature is available). This will reduce considerably the chance of 
+common cause faults. 
+The power supplies for redundant sensors, measuring the same input, need to be either independent of 
+each other or a high select of independent dual or TMR power sources. 
+Redundant actuators (e.g. motors) should be controlled from different relay output boards. 
+A customized (application-specific) implementation of current outputs is used for servos. These terminal 
+boards are similar to the 4-20ma outputs and can have one or three I/O Packs, for redundancy, that 
+drive three bi-polar servo coils on the same control valve actuator. The advantage of three coil servos is 
+that there is no single device in the electronics that selects between the redundant valve commands, 
+avoiding single point failure. The 2oo3 function is done in this case at the end actuator device level, not 
+in the Mark*VIe controller. 
+Relay outputs are available in three redundancy levels: 
+Table 1 Relay Redundancy 
+Redundancy Level I/O Packs Relays 
+Level #1: Controllers, IONet 1 1 
+Level #2: Controllers, IONet, I/O Packs 3 1 
+Level #3: Controllers, IONet, I/O Packs, Relays 3 3 
+ 
+Level #1 - Provides redundancy from the controllers to the dual IONet drivers on the single I/O Pack 
+Level #2 - Extends redundancy to the three I/O Packs that contain the active electronics 
+Level #3 – Extends redundancy to three redundant relays 
+Many other factors should be considered when choosing the proper contact output circuit for reliability. 
+For example, magnetic relays and solid-state output s are available. Magnetic relays have form “C” 
+contacts (1 open & 1 closed with a common point). This allows preplanning for the most common failure 
+===== PAGE 17 =====
+Redundancy and IO Landing Procedures 
+mode, de-energize, for a magnetic relay. In this scenario, a normally-closed contact can energize a 
+MCC starter, which is not available on solid-state outputs.  
+5.2 Software building blocks 
+Standard software libraries provide building blocks to implement redundant IO processing in a clear and 
+consistent manner. 
+DUALSEL:  
+The DUALSEL block handles 2 redundant transmitters. Typically the 2 transmitters are partitioned so 
+that they land on different terminal boards. DUALSEL selects the average, minimum or maximum of 2 
+transmitters based on the options selected by input (DS) and transfers the selection to the output, 
+(OUT).  The type of selection is dependent on the function desired. The selection made needs to be 
+based on failsafe criteria for the unit/process and NOT the sensor. Averaging should NOT be used 
+because of the effect an undetected failed sensor could have on the value of the parameter used in the 
+control. For example, for active power measurement, the maximum signal between the 2 sensors would 
+be selected.  
+ 
+ 
+DUALSELINPUT
+A
+B
+OUTPUT
+OUT
+MODE
+ALARM
+AD
+BD
+DH
+ABQ
+BBQ
+OBQ
+DEVICE NAMECONTROL
+AU_EN_P
+DF
+DL
+DLDB
+DS
+CTL
+RATE
+SCREEN NAME
+MODE
+ 
+Figure 5-1 DUALSEL 
+Disabling Transmitters 
+If there is a bad quality detected on a particular transmitter a transmitter bad quality alarm is generated 
+and the transmitter is automatically disabled. In such a case the output (OUT) of the block is the value 
+of the other transmitter. If both transmitters are in bad quality then the output of the block is a 
+configurable default value (DF) and output bad quality alarm (OBQ) is generated. 
+The user also has the option to disable one transmitter, in such case the output of the block is the value 
+of the remaining transmitter. 
+The block also has the feature to automatically enable the transmitter when its quality goes into the 
+good region and its value is within deviation limits. This feature can be enabled by selecting auto 
+enable property (AU_EN_P) to true.  If AU_EN_P is false the transmitter continues to be disabled and 
+the system waits for operator intervention to re-enable the transmitter.  
+ 
+Deviation alarms
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 18 =====
+Redundancy and IO Landing Procedures 
+Each transmitter value is compared with the output of the block to determine if it is outside of the 
+deviation limit, DL. If so, the deviation high alarm, DH, becomes TRUE. The deviation alarm will not 
+become FALSE until the absolute difference between the deviating input and the block output is less 
+than the value of DL minus DLDB (deviation limit dead band) or the input is disabled.  
+The deviation alarms indicate an abnormal situation and allow the operator to choose to continue using 
+the deviating transmitter or manually disable the transmitter. 
+ 
+Rate of Change Restriction 
+ 
+The rate of change of the output is only restricted by the value of RATE when the block operating mode 
+changes.  
+RATE is in engineering units per second. For example, if RATE = 1, transmitter A = 10 (enabled), and 
+transmitter B = 25 (disabled), so MODE = A, and the mode of the block is changed by enabling input B 
+and disabling input A.  Now, MODE = B and OUT will increase from 10 to 25 engineering units in 15 
+seconds. At this point, OUT equals B, the block operating mode transition from “A” to “B” is complete 
+and the rate of change restriction on OUT is removed until the block operating mode changes again. 
+ 
+MEDSEL: 
+ 
+The MEDSEL block handles triple redundant transmitters. Typically, the 3 transmitters are partitioned to 
+land on 3 different terminal boards. Examples from the gas turbine controls are: ambient pressure 
+(barometric) transmitters, compressor exhaust pressure transmitters, gas fuel intermediate pressure 
+transmitters, etc. MEDSEL selects the median or average of three transmitters based on the options 
+selected by input TS and transfers the selection to the output, OUT. Using the average is not 
+recommended due to the effects an undetected faulty sensor will have on the output. 
+  
+MEDSELINPUT
+A
+C
+OUTPUT
+OUT
+MODE
+ALARM
+AD
+DB
+DH
+ABQ
+BBQ
+CBQ
+DEVICE NAMECONTROL
+AU_EN_P
+DF
+DL
+DLDB
+DS
+CTL
+RATE
+B
+1XMTR_P
+TS
+BD
+CD
+DA
+DC
+OBQ
+SCREEN NAME
+MODE
+ 
+Figure 5-2 MEDSEL 
+Disabling Transmitters 
+If there is a bad quality detected on a particular transmitter, a transmitter bad quality alarm is generated 
+and the transmitter is automatically disabled. In such a case the output (OUT) of the block is based on 
+one of the following selected options defined by the input pin (DS). 
+ 
+• Average of remaining 2 transmitters 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 19 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-4
+CTLDP 217                    Revision 0                    20 November 2007 
+• Minimum of remaining 2 transmitters 
+• Maximum of remaining 2 transmitters 
+ 
+ If there are 2 transmitters indicating bad quality, then the output of the block is a configurable default 
+value (DF) and output bad quality alarm (OBQ) is generated. 
+The user also has the option to continue using one transmitter by setting the one transmitter property 
+(1XMTR_P) to true. In such a case, if a bad quality indication exists on 2 transmitters then the output of 
+the block is the value of the 3
+rd transmitter. If 1XMTR_P is true and all transmitters are indicating bad 
+quality then the output of the block is the default value (DF). 
+The operator can manually disable 1 transmitter if the 1XTMR_P is false. If 1 1XTMR_P is true the 
+operator can disable up to 2 transmitters. 
+ 
+The block also has the feature to automatically enable the transmitter when its quality goes into the 
+good region and its value is within deviation limits. This feature can be enabled by selecting auto 
+enable property (AU_EN_P) to true.  If AU_EN_P is false the transmitter continues to be disabled and 
+the system waits for operator intervention to re-enable the transmitter. 
+ 
+Deviation alarms
+ 
+Each transmitter value is compared with OUT to determine if it is outside of the deviation limit, DL. If so, 
+the deviation high alarm for the deviating input either DA, DB, or DC, for transmitters A, B, or C 
+respectively, and DH, become TRUE. The deviation alarms will not become FALSE until the absolute 
+difference between the deviating input and OUT is less than the value of DL minus DLDB (deviation 
+limit dead band) or the deviating input is disabled.  Note that the deviation high output, DH, becomes 
+TRUE when at least one transmitter is deviating.  Also, if a transmitter input is disabled, the deviation 
+alarm for that transmitter is disabled. 
+The deviation alarms indicate an abnormal situation and allow the operator to choose to continue using 
+the deviating transmitter or manually disable the transmitter. 
+ 
+Rate of Change Restriction 
+ 
+The rate of change of OUT is only restricted by the value of RATE when the block operating mode 
+changes.  
+RATE is in engineering units per second. For example, if 1XMTR_P = TRUE, RATE = 1, A = 10 
+(enabled), B = 25 (disabled), and C = 50 (disabled), so MODE = A, and the mode of the block is 
+changed by enabling input B and disabling input A.  Now, MODE = B and OUT will increase from 10 to 
+25 engineering units in 15 seconds. At this point, OUT equals B, the block operating mode transition 
+from “A” to “B” is complete and the rate of change restriction on OUT is removed until the block 
+operating mode changes, again. 
+ 
+QUADSEL: 
+ 
+The QUADSEL block handles four redundant transmitters. Typically the four transmitters are partitioned 
+to land on 4 different terminal boards. 
+QUADSEL selects the median of four transmitters and transfers the selection to output (OUT).  
+===== PAGE 20 =====
+Redundancy and IO Landing Procedures 
+QUADSELINPUT
+A
+C
+OUTPUT
+OUT
+MODE
+ALARM
+AD
+DBH
+DH
+ABQ
+BBQ
+CBQ
+DEVICE NAMECONTROL
+AU_EN_P
+DF
+DL
+DLDB
+DS
+CTL
+RATE
+B
+1XMTR_P
+TS
+BD
+CD
+DAH
+DCH
+DBQ
+SCREEN NAME
+D
+DD
+DDH
+OBQ
+MODE
+ 
+Figure 5-3 QUADSEL 
+   
+Disabling transmitters 
+If there is a bad quality detected on a particular transmitter, a transmitter bad quality alarm is generated 
+and the transmitter is automatically disabled. 
+ 
+If bad quality is detected on one transmitter then the output (OUT) of the block is based on one of the 
+following selected options defined by the input pin (TS). 
+ 
+• Average of remaining 3 transmitters 
+• Median of remaining 3 transmitters 
+ 
+If bad quality is detected on two transmitter then the output (OUT) of the block is based on one of the 
+following selected options defined by the input pin (DS). 
+ 
+• Average of remaining 2 transmitter 
+• Minimum of remaining 2 transmitters 
+• Maximum of remaining 2 transmitters 
+ 
+If there are 3 transmitters indicating bad quality, then the output of the block is a configurable default 
+value (DF) and output bad quality alarm (OBQ) is generated. 
+The user also has the option to select to continue using one transmitter by setting the one transmitter 
+property (1XMTR_P) to true. In such a case, if there exists bad quality indication on 3 transmitters then 
+the output of the block is the value of the 4th transmitter. If 1XMTR_P is true and all transmitters are 
+indicating bad quality then the output of the block is the default value (DF). 
+The operator can manually disable 2 transmitters if the 1XTMR_P is false. If 1XTMR_P is true the 
+operator can disable up to 3 transmitters. 
+ 
+The block also has the feature to automatically enable the transmitter when its quality goes into the 
+good region and its value falls within deviation limits. This feature can be enabled by selecting auto 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-5
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 21 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-6
+CTLDP 217                    Revision 0                    20 November 2007 
+enable property (AU_EN_P) to true.  If AU_EN_P is false the transmitter continues to be disabled and 
+system waits for operator intervention to enable the transmitter. 
+ 
+Deviation alarms  
+Each transmitter value is compared with OUT, to determine if it is outside of the deviation limit, DL. If 
+so, the deviation high alarm for the deviating input, either DAH, DBH, DCH, or DDH for transmitters A, 
+B, C, or D respectively, and DH, become TRUE. The deviation alarms will not become FALSE until the 
+absolute difference between the deviating input and OUT is less than the value of DL minus DLDB 
+(deviation limit dead band) or the deviating input is disabled.  Note that the deviation high output, DH, 
+becomes TRUE when at least one transmitter is in deviation. Also, if a transmitter input is disabled, the 
+deviation alarm for that transmitter is disabled. The deviation alarms indicate an abnormal situation and 
+allow the operator to choose to continue using the deviating transmitter or manually disable the 
+transmitter. 
+ 
+Rate of Change Restriction 
+ 
+The rate of change of OUT is only restricted by the value of RATE when the block operating mode 
+changes.  
+RATE is in engineering units per second. For example, if 1XMTR_P = TRUE, RATE = 1, A = 10 
+(enabled), B = 25 (disabled), C = 50 (disabled) and D = 50 (disabled), so MODE = A, and the mode of 
+the block is changed by enabling input B and disabling input A.  Now, MODE = B and OUT will increase 
+from 10 to 25 engineering units in 15 seconds. At this point, OUT equals B, the block operating mode 
+transition from “A” to “B” is complete and the rate of change restriction on OUT is removed until the 
+block operating mode changes, again. 
+There are many other implementations of redundant IO selection blocks available and the point to be 
+made is the importance of using a consistent set of software library blocks to avoid confusion on part of 
+the users. 
+ 
+5.3 I/O Interaction 
+It is very often not evident what affects a signal failure will have on the different parts of the 
+controls. Frequently, I/O signals are process ed in one set of algorithms, producing 
+intermediate signals, which are s ubsequently used in other parts of  the controller. While these 
+I/O signals may not seem critical to operation in  the first set of algorithms, the intermediate 
+signals produced may very well be critical to turbine operati on in the second set of algorithms. 
+Therefore, each I/O point will need to be thor oughly investigated to determine criticality. 
+Typically, each application has a protection matrix, which lists every signal that will cause a 
+disruption in operation (trip or  load runback). All IO points, wh ich affect these protection 
+signals, will need to be analyzed for proper application of redundancy. 
+ 
+5.4 Fault Selection 
+For a TMR analog sensor the typical voting algorithm is median select. This algorithm is less exposed 
+to sensor faults than the mean (average) algorithm. 
+When maximum or minimum selection is chosen as voting algorithm, additional care is necessary to 
+place this algorithm after the plausibility check of the signals. Dual redundant IO will need to be voted 
+via Minimum or Maximum Selection. If “smart” sensor s can be programmed to fail in a single direction, 
+then the selection of choosing the minimum or the maximum should be in the opposite direction. 
+Typically, sensors are programmed to fail low (as in wire has been cut). Therefore, the maximum of the 
+two sensors should be chosen as voted signal to be passed on to the controller. 
+===== PAGE 22 =====
+Redundancy and IO Landing Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-7
+CTLDP 217                    Revision 0                    20 November 2007 
+Another consideration is the “safer” operation of the equipment. If for example the minimum of dual 
+sensors will put the turbine into a more dangerous operating mode (such as overfiring), then the 
+opposite direction, the maximum, should be chosen. This will prevent a failed sensor from driving the 
+turbine into an unsafe condition. 
+With the advent of Mark*VI controllers, the concept of “health of sensor” (signal quality) was made 
+available. Each IO point has a logic value associated with it indicating if the value can be trusted. For 
+example, if the IO processing of that particular point has been compromised (is unhealthy), then the 
+value of this signal cannot be trusted (it may be stale). Any prudent programming will need to include 
+this health flag to determine if an IO signal should be used for further processing. 
+ 
+===== PAGE 23 =====
+Redundancy and IO Landing Outputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1
+CTLDP 217                    Revision 0                    20 November 2007 
+6. Design Output 
+To select the proper level of redundancy and the correct point of landing the signal for “critical IO”, the 
+following guidelines can be formulated: 
+1. Redundancy due to safety concerns (tripping reliab ility) should always have priority over either 
+cost issues or running reliability concerns. 
+2. Critical inputs with unpredictable fault modes require TMR sensing. 
+3. Physical separation of redundant sensors is required to avoid  common mode failures. 
+4. Dual sensors are acceptable if: 
+a) the fault mode of the sensor is predictable or 
+b) the concern for running reliability can be separated from the concern for tripping reliability. 
+5. The criteria for selecting the minimum or maximum value of dual sensors should be made in 
+such a way that the selection will favor a safer operation of the turbine. 
+6. Only healthy signals should participate in the voting process. Use of signal quality, as reflected 
+by the health flag associated with the signal, is necessary to avoid misoperation of 
+turbine/process. 
+7. No redundancy is required for monitoring only signals. Monitoring only signals should always be 
+scrutinized for the possibility of elimination. Nevertheless, prolonged running of the process 
+without the monitoring capability could mask degradations in the process performance over 
+time. 
+8. The capability to change Mark*VIe IO-packs on line (hot plug-in) makes the choice of simplex 
+input  boards an attractive choice for long term monitoring only signals. Board failures can be 
+repaired online without disrupting the process. 
+9. When using dual or TMR sensors, which are voted in software, it is critical to physically mount 
+the sensors at the same point in the process so that they truly measure the same physical 
+quantity.  
+10. In most cases, averaging should not be used for selecting the output because of the effect an 
+undetected failed sensor could have on the operation of the unit. 
+ 
+ 
+===== PAGE 24 =====
+Redundancy and IO Landing Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1
+CTLDP 217                    Revision 0                    20 November 2007 
+7. Design Verification, Validation and Risk Assessment 
+As part of the standardization effort, engine software is typically controlled by product engineers (EPIC), 
+who are tasked to perform code verification and validation. Modifications are regression tested to 
+assure compatibility with existing code. Often though, job customization requires “on the fly” 
+programming. It is then when validation often is neglected.  
+Since job customization is often dictated by the customer, redundancy choices may be limited. Adding 
+new IO and associated code should always be followed by simulation to verify the design. 
+Unfortunately, table top simulation does not provide insights into actual sensor behavior; only code 
+verification can be performed. Using standard software building blocks and proper redundancy 
+assignments will mitigate chances of introducing errors. 
+Another problem of “in the field” modification is the fact that hardware separation may not be possible 
+due to lack of spare IO. If redundant sensors cannot be physically separated, the customer will need to 
+be made aware of this fact. In such a case, online repair of controllers may not be possible without 
+process interruption. 
+ 
+ 
+ 
+===== PAGE 25 =====
+Redundancy and IO Landing Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1
+CTLDP 217                    Revision 0                    20 November 2007 
+8. Design Practice Checklist 
+When implementing redundancy, follow these procedural steps: 
+A. Itemize critical IO: 
+Generate a complete list of IO considered critical (Protection Matrix will be required to 
+determine critical I/O).  
+B. Determine acceptable redundancy for critical IO: 
+Follow guidelines provided in chapter 6 to determine appropriate redundancy strategy. 
+C. Prevent common mode failures: 
+When landing critical IO, follow physical separation. 
+D. Avoid undetected faults: 
+Analyze diagnostic capabilities and add necessary alarms to prevent hidden faults. 
+ 
+ 
+ 
+ 
+===== PAGE 26 =====
+Redundancy and IO Landing Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1
+CTLDP 217                    Revision 0                    20 November 2007 
+9. Experiences and Lessons Learned 
+Example Lube Oil Pressure Sensing: 
+A typical practice is to have 1 pressure transducer sensing lube oil header pressure and 2 separate 
+pressure switches sensing minimum pressure at the generator bearing drains (at points furthest away 
+from the lube oil header). A form of TMR voting is applied which produces a trip if 2 of 3 sensors 
+indicate low pressure. The flaw with this arrangem ent stems from the fact that measurement of 
+pressure is performed at different physical locati ons. While the header pressure as measured by the 
+transducer may very well be within operating range, a leak further downstream may not produce 
+enough pressure at the generator bearings. A stuck pressure switch, indicating sufficient pressure at 
+the generator bearing and the sufficient header pressure measurement will outvote the healthy second 
+sensor at the generator bearing, which may indicate insufficient pressure for safe operation. It is 
+important to measure the same physical quantity when using TMR voting. 
+Example of improper IO landing: 
+Three customer trip contact inputs are being added. Requisition engineer lands them on 3 different IO 
+contact input boards. What he is overlooking is the fact that 2 of the three contact input boards are 
+powered by the same fused power source (for example JPDF, J8A in below picture). A fuse fault will 
+cause 2 of the trip inputs to indicate erroneously that a trip condition exists. 
+ 
+ 
+===== PAGE 27 =====
+Redundancy and IO Landing Experience 
+ 
+Figure 9-1 Mark*VIe Power Distribution 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-2
+CTLDP 217                    Revision 0                    20 November 2007 
+===== PAGE 28 =====
+Redundancy and IO Landing Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1
+CTLDP 217                    Revision 0                    20 November 2007 
+10. References 
+Mark*VIe Redundancy, An Overview of System Options, 28Jan04 GE Publication 
+CTLDP003 
+CTLDP016 
+===== PAGE 29 =====
+Redundancy and IO Landing Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1
+CTLDP 217                    Revision 0                    20 November 2007 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Christian-Anghel 
+Solacolu EPE  
+Ashish Devgan HTC  
+Kevin Bergeron C&PE  
+   
+ 
+ 
+===== PAGE 30 =====
+Redundancy and IO Landing Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1
+CTLDP 217                    Revision 0                    20 November 2007 
+12. Revision History 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0  1 1 / 2 0 / 2 0 0 7  R a i n e r  H a n i s c h  I n i t i a l  i s s u e  x xxxx  x  x  x  x  x xxx x
+Description: In itial issuance. 
+1                   
+Description:  
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+5                   
+Description:  
+6                   
+Description:  
+===== PAGE 31 =====
+Redundancy and IO Landing Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1
+CTLDP 217                    Revision 0                    20 November 2007 
+13. Recommendations 
+As newer methods of redundancy become available and have been proven in the field, this DP should 
+be revised to include these methods. Recommendations for applicability should be provided, which will 
+permit reduction of hardware and associated cost savings. 
+ 
+===== PAGE 32 =====
+Redundancy and IO Landing Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1
+CTLDP 217                    Revision 0                    20 November 2007 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Basic reliability acronyms: 
+• MTBF: Mean Time Between Failure 
+• MTBFO: Mean Time Between Forced Outage 
+• MTTR: Mean Time To Repair 
+• Availability = MTBFO / (MTBFO + MTTR) x 100% 
+• Common cause failures (CCF) 
+• CTQ: Critical To Quality 
+• IONET: Communication link between processor and remote IO 
+• IO pack: IO Processing and distribution 
+• EPIC: GE Standard Software Libraries 
+• SIMPLEX: Single IO 
+• TMR: Triple IO 
+ 

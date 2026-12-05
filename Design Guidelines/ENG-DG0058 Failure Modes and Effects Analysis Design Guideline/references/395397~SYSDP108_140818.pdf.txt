@@ -1,0 +1,1504 @@
+
+===== PAGE 1 =====
+ 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+i 
+ 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+ 
+SYSDP 108 
+Failure Modes and Effects Analysis Guidelines 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Failure Modes and Effects Analysis Guidelines Attributes 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+ii 
+ 
+Attributes 
+DP TITLE: Failure Modes and Effects Analysis Guidelines 
+DP NUMBER: SYSDP 108 
+ORIGINAL ISSUED DATE: 10/25/2010  
+LATEST REVISION 8/18/2014                    Revision 0.3 
+HIERARCHY LEVEL: 2 – System/Subsystem 
+TECHNOLOGY ROADMAP: Reliability/Safety 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) LIST OF FIGURES, TABLES II N 1.0 DP SCOPE II N 
+2.0 DESIGN CONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 INPUTS II N 5.0 PROCEDURES II N 
+6.0 OUTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 CHECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 REFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 REVISION HISTORY II N 13.0 RECOMMENDATIONS II N 
+14.0 APPENDICES II N    
+Compliance to EEDP-230 Required 
+DP Leadership Team: 
+APPROVING CE: Meng-Ling Hsiao 08/18/2014 
+APPROVING FM:  Benjamin Lagrange 08/18/2014 
+ORGANIZATIONAL GM:  Dalero Berkeley                                      08/18/2014  
+DP AUTHOR:  Preston Kemp                                         08/18/2014  
+DP COORDINATOR:  Bradford Foulkes 08/18/2014 
+DP TEAM MEMBERS: 
+Bradford Foulkes 
+Preston Kemp                                          08/18/2014 
+Sunitha Vijay 
+ 
+RELATED DESIGN PRACTICES:    
+ 
+===== PAGE 3 =====
+Failure Modes and Effects Analysis Guidelines Attributes 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+iii 
+ 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS U AERO ENERGY U CONTROLS COE U 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS U ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES U ENERGY SERVICES - 
+HARDWARE U 
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP U EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY U GASIFICATION & IGCC 
+TECHNOLOGY U GENERATOR AND ELECTRICAL 
+COE U 
+HYBRID POWER GEN. SYSTEMS U MATERIALS ENGINEERING U OIL & GAS STEAM TURBINE U 
+JENBACHER U OIL & GAS CONMEC U OIL & GAS RC COMPRESSORS U 
+OIL & GAS CC COMPRESSORS U OIL & GAS PII U OIL & GAS GAS TURBINE U 
+OIL & GAS INDUSTRIAL PLANT U OIL & GAS CASE U PPSD (PPE) U 
+RELIABILITY / SAFETY X PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING U REPAIR TECHNOLOGY U 
+SOLAR U WIND TURBINE CCOE U WIND SYSTEMS U 
+STEAM TURBINE TECHNOLOGY U THERMAL SYSTEMS U OTHER U 
+HYDRO BOP AND SYSTEMS U HYDRO TURBINE COE U   
+ 
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+X X X X X X X 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Failure Modes and Effects Analysis Guidelines Contents 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+iv 
+ 
+Table of Contents 
+Attributes ii 
+List of Figures vi 
+List of Tables vi 
+1. DP Scope 1-1 
+2. Design Concept 2-1 
+2.1 Objectives of FMEA 2-1 
+2.2 History of FMEA 2-1 
+2.3 Applications of FMEA 2-1 
+2.4 FMEA Approach 2-1 
+2.5 Product FMEA 2-2 
+2.6 FMEA Execution Process 2-2 
+3. Design Requirements and Criteria 3-1 
+3.1 FMEA Lifecycle 3-1 
+4. Design Input 4-1 
+4.1 Design Information 4-1 
+4.2 Historical Data 4-1 
+4.3 System Diagrams 4-1 
+4.3.1 Functional Block Diagrams (FBDs) 4-2 
+4.3.2 Piping & Instrumentation Diagrams (P&ID) 4-2 
+4.3.3 Parameter diagrams (P-diagrams) 4-2 
+4.3.4 Process Maps 4-2 
+5. Design and Optimization Procedures 5-1 
+5.1 Pre-work 5-1 
+5.1.1 Team Identification 5-1 
+5.1.2 Establish FMEA Objectives, Scope, and Execution Details 5-1 
+5.1.3 Data Collection and Review 5-2 
+5.2 FMEA Execution 5-2 
+5.2.1 Assembly/ Part/ Function/ Process 5-2 
+5.2.2 FAILURE MODE 5-3 
+5.2.3 FAILURE EFFECTS 5-3 
+5.2.4 SEVERITY and SAFETY / EHS / COMPLIANCE CLASSIFICATIONS 5-4 
+5.2.4.1 Severity 5-4 
+5.2.4.2 Potential Safety / EHS / Compliance Concerns 5-4 
+5.2.5 FAILURE CAUSE 5-5 
+5.2.6 PREVENTION CONTROLS 5-5 
+===== PAGE 5 =====
+Failure Modes and Effects Analysis Guidelines Contents 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+v 
+ 
+5.2.7 OCCURRENCE 5-5 
+5.2.8 DETECTION CONTROLS 5-6 
+5.2.9 DETECTION 5-6 
+5.2.10 RISK PRIORITY NUMBER (RPN) 5-7 
+5.2.11 MITIGATION ACTIONS 5-7 
+5.2.12 ACTION OWNER AND DUE DATE 5-8 
+5.2.13 REVISED RATINGS 5-8 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+9.1 Identification of team 9-1 
+9.2 Success factors 9-1 
+9.3 Process flow for complex system analysis 9-1 
+9.4 FMEA effect on RCA cycle time 9-1 
+9.5 Numbering Systems 9-1 
+9.6 Combustion FMEA Guidelines       9-12 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+12.1 Revision History for Template and Content Guide 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 FMEA Template and Example 14-1 
+14.2 Occurrence Rating Conversions 14-2 
+ 
+===== PAGE 6 =====
+Failure Modes and Effects Analysis Guidelines Contents 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+vi 
+ 
+ List of Figures 
+Figure 1: FMEA Process Map 2-3 
+ 
+List of Tables 
+Table 1: FMEA Lifecycle 3-2 
+Table 2: Function/Item Examples 5-3 
+Table 3: Failure Mode Examples 5-3 
+Table 4: Product FMEA Severity Scale 5-4 
+Table 5: Examples of Failure Mechanisms 5-5 
+Table 6: Product FMEA Occurrence Scale 5-6 
+Table 7: Product FMEA Detection Scale 5-7 
+Table 8: Approximate calendar time equivalent (continuous operation) 14-2 
+ 
+ 
+ 
+===== PAGE 7 =====
+Failure Modes and Effects Analysis Guidelines Scope 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+1-1 
+ 
+1. DP Scope 
+This Design Practice (DP) provides guidance on performing Product Failure Modes and Effects 
+Analysis.  The purpose of a Failure Modes and Effects Analysis (FMEA) is to systematically: identify 
+and evaluate the potential failure of an item or function and its effect on the overall system operation; 
+prioritize the identified risks; and track risk mitigation plans. 
+This DP provides guidance on the Product FMEA process and risk mitigation of high impact failure 
+modes, as well as Severity, Occurrence, & Detectability ratings. Use of this DP will lead to enhanced 
+quality of the FMEAs created, consistency across various product lines, and improved communication 
+and tracking of mitigation actions for high impact failure modes.  
+The FMEA process was previously described within EEDI-180 Design for Reliability Instructions.  To 
+improve implementation consistency of the FMEA process, additional process details are being 
+provided in this DP. 
+This DP is applicable to NPI programs during the design phase and supports GEEQMS 7.0.2 New 
+Product Introduction, EEDI-120 Technical Review Instructions, and EEDI-180 Design for Reliability 
+Instructions.  The process is also applicable to RCA, NTI, Requisition, DMP, CM&U and other design 
+initiatives as appropriate and/or requested by a Chief Consulting Engineer, SIL, or Program Manager.  
+The depth of analysis depends on the risk and benefit for each individual program/design.    
+The benefits of performing FMEAs are: 
+ Improved quality, reliability, serviceability, and safety 
+ Reduced development time and cost  
+ Lower warranty and Cost of Failure 
+ Improved documentation of actions to be taken to reduce overall risk 
+ Increased customer satisfaction 
+ Improved risk assessment capability 
+ Improved communication of risk during design process 
+===== PAGE 8 =====
+Failure Modes and Effects Analysis Guidelines Concept 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+2-1 
+ 
+2. Design Concept 
+The FMEA is a critical tool for risk management.  It is a flexible analysis method that can be used to 
+identify and track technical risk across the product life cycle.  FMEA is a preferred method for 
+identifying and prioritizing technical risk during the design process and may be used as a stand-alone 
+identification and tracking system, or may output to a risk communication tool that also includes other 
+types of risk (i.e. cost or schedule) to the project.  The analysis is best implemented in the early stages 
+of the design, with increased depth and resolution in subsystems and components as the design detail 
+is developed. The FMEA is a living document and should be updated throughout the design lifecycle, 
+whenever new information is available.   
+2.1 Objectives of FMEA  
+The general objectives of FMEA are  
+ To identify failure modes, causes and effects of a system/ subsystem/ component  
+ To identify and prioritize risk mitigation actions 
+ To document and track mitigation plans for high risk failures   
+2.2 History of FMEA  
+FMEA was first introduced in 1940’s for use by the US military.  In the 1960’s, the aerospace industry 
+advanced FMEA usage during the Apollo missions.  In 1974, the US Navy developed MIL-STD-1629, 
+the Procedure for Performing A Failure Mode, Effects, and Criticality Analysis, which is still the most 
+widely used FMEA procedure. In the early 1980’s, the U.S. automotive companies began to incorporate 
+FMEAs into their product development process. FMEAs are now used in a variety of industries like 
+semiconductor processing, food service, plastics, software, and healthcare.  
+2.3 Applications of FMEA 
+FMEA is a widely applicable tool for risk assessment.  When developed and updated as intended 
+during the design process, the FMEA facilitates good engineering decisions and trade-offs.  However, 
+the FMEA requires a significant investment in time and resources, and thus the decision to conduct a 
+particular FMEA should also be based on the risk presented by a particular S/S/C and the cost-benefit 
+analysis.  System and subsystem level FMEAs are often expected, but component FMEAs may be 
+completed only on those components that present a certain level of risk to the business.  The FMEAs to 
+be completed for a project should be discussed and agreed between the design functions, the Chief 
+Consulting Engineer, and program leadership.   
+2.4 FMEA Approach  
+There are two primary methods for approaching an FMEA, functionally or from a hardware perspective.  
+The scope and content of the FMEA should determine whether the team selects a functional or a 
+hardware approach, or some combination.  A combination of functional and hardware approaches can 
+be utilized for analyzing a complex system.  Note that a functional failure mode can become a hardware 
+failure effect in a hardware-approach FMEA, or vice versa, depending on the hierarchy level and 
+structure.   
+Hardware approach (as per MIL-STD-1629A) – A Hardware FMEA analyzes failure modes of each 
+individual hardware item in a system or subsystem.  The hardware approach is normally used when 
+===== PAGE 9 =====
+Failure Modes and Effects Analysis Guidelines Concept 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+2-2 
+ 
+hardware items can be uniquely identified from schematics, drawings, and other engineering and 
+design data. The hardware approach typically progresses from the component level upward to the 
+system level, but can be initiated at any level (system, subsystem, component) and progress in either 
+direction. 
+Functional approach (as per MIL-STD-1629A) – A Functional FMEA analyzes the functional outputs of 
+a component or system and the related failure modes.  It is normally used when hardware items cannot 
+be uniquely identified or when system complexity requires analysis from the top design level downward 
+through lower levels. It can be initiated at any level of indenture and progress in either direction. 
+2.5 Product FMEA 
+There are several types of FMEAs that can be used to evaluate potential failures in different types of 
+design projects and their stages of development.  This DP focuses on the use of the Product FMEA, 
+which examines the ways a product can fail and affect product operation in the field.   
+Product FMEAs assess the failure modes and effects from the perspective of the product during design 
+and field operation.  The key benefits of conducting this type of FMEA include: 
+ Identifying potential design weaknesses that can be addressed, prior to hardware production  
+ Identifying failure modes and effects as a key input to diagnostics and control strategy design 
+ Identifying needs for preventative maintenance, field inspection and test  
+ Providing future reference for addressing field issues, evaluating design changes and 
+developing more advanced designs 
+2.6 FMEA Execution Process 
+For critical design activities, an independent FMEA facilitator may be considered.  The FMEA process 
+begins prior to the formal FMEA session – good preparation and information gathering leading up to the 
+FMEA is essential for the effort.  Depending on the scope and depth of detail required, the meeting may 
+consist of one session, or several.  The outputs of the FMEA are the prioritized risks and the mitigation 
+plans for those risks that are unacceptable. 
+Many FMEAs may be conducted at various levels as part of a development effort.  In order for the 
+resulting Risk Priority Numbers (RPNs) to be compared, the rating scales and assumptions used for the 
+FMEA must be consistent.  To facilitate this comparison, standard scales for Severity, Occurrence, and 
+Detection are provided in Tables 4, 6, and 7.  
+The steps included in an FMEA are shown in the Process Ma p in Figure 1 .  A template is provided in 
+Appendix 14.1. 
+ 
+===== PAGE 10 =====
+Failure Modes and Effects Analysis Guidelines Concept 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+2-3 
+ 
+ 
+Figure 1: FMEA Process Map 
+   
+The FMEA is a living document and should be updated throughout the design lifecycle, whenever new 
+information is available.  New information may come from completed mitigation actions, test results, 
+field data, or other sources.  
+===== PAGE 11 =====
+Failure Modes and Effects Analysis Guidelines Requirements 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+3-1 
+ 
+3. Design Requirements and Criteria 
+Requirements for FMEAs may originate from EEDI-120 Technical Review Instructions, as indicated by 
+the Chief Consulting Engineer, or may be required by the DFR Plan (EEDI-180 Design for Reliability 
+Instructions).  This DP shall be used as a guideline for all FMEAs required in support of EEDI-120 
+Technical Review Instructions, EEDI-180 Design for Reliability Instructions, or other Engineering 
+Design Practices.  FMEAs may also be requested by Project or Program Management.   
+Based on guidelines provided in EEDI-120 and EEDI-180, the FMEA development process over the 
+product lifecycle is described in Section 3.1.   
+3.1 FMEA Lifecycle 
+The FMEA for a design should be initiated as early as possible during the design process and may be 
+used as a risk assessment tool for concept down-selection.  An initial FMEA is frequently system level 
+and conceptual in nature and may be reviewed as early as the Product Requirements Review or 
+Conceptual Design Review.   As the design details are developed moving into the Preliminary Design 
+and Detailed Design stages, additional technical details are added to the system FMEA.  Subsystem 
+and component level FMEAs are developed as appropriate.  As testing and design development 
+continue to progress, the FMEA should be updated to include new information in order to accurately 
+assess the current risk.  The FMEA is a living document and should be updated throughout the design 
+lifecycle, whenever new information is available.   
+Although this DP focuses on the Product FMEA, multiple FMEAs may be developed for a product in 
+order to adequately evaluate areas of perceived or potential risk.  A Process FMEA may also be 
+developed to evaluate failure modes and effects in manufacturing of the product, as well as controls in 
+manufacturing that reduce the chance of a failure occurring at the customer site.      
+The journey of the FMEA and its expected outcome over the product development lifecycle is shown in 
+Table 1.   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 12 =====
+Failure Modes and Effects Analysis Guidelines Requirements 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+3-2 
+ 
+ 
+Technical 
+Review 
+Information 
+Available 
+FMEA Scope and Objectives 
+                                
+PRR  
+Prelim concept 
+Customer needs 
+Market analysis 
+Conceptual level FMEA, includes (at a minimum) field failures and 
+lessons learned.  FMEA may provide input to concept down-
+selection.  FMEA high-risk issues will be part of the overall project 
+risk assessment.  Risks to meeting functional CTQs are identified 
+and mitigation plans are implemented as needed (determined by 
+Business and Review Teams). 
+CDR Conceptual design 
+Conceptual 
+drawings 
+Marketing input 
+Conceptual level FMEA, includes (at a minimum) field failures and 
+lessons learned.   FMEA may provide input to concept down-
+selection.  FMEA high-risk issues will be part of the overall project 
+risk assessment.  Risks to meeting functional CTQs are identified 
+and compared between product options and mitigation plans are 
+implemented as needed (determined by Business and Review 
+Teams). 
+PDR Preliminary design 
+Preliminary 
+drawings 
+Preliminary 
+analysis results 
+Lower level FMEAs may be initiated as appropriate.  FMEAs are 
+expanded to include potential failure modes for the new design.  
+Mitigation actions may include testing to be included in the design 
+validation.  Ongoing risks to meeting functional CTQs are identified 
+and mitigation plans are implemented as needed (determined by 
+Business and Review Teams). 
+DDR Detailed design 
+Detailed drawings 
+Final analysis 
+results 
+Update FMEAs with completed mitigation actions and other new 
+information (testing results, additional failure modes, new design 
+data, etc.).  Ongoing risks to meeting functional CTQs are 
+identified and mitigation plans are implemented as needed 
+(determined by Business and Review Teams). 
+DVR Final design 
+Final drawings 
+Testing results 
+Update FMEAs with completed mitigation actions and other new 
+information (testing results, additional failure modes, new design 
+data, etc.).  Ongoing risks to meeting functional CTQs are 
+identified and final mitigation plans prior to release are 
+implemented as needed (determined by Business and Review 
+Teams). 
+Ongoing 
+Product 
+Support 
+Final design 
+Final drawings 
+Testing results 
+Field operation 
+data 
+Failure information 
+Update FMEAs with new information (post-launch testing or design 
+changes, observed field failure modes and frequency).  FMEAs 
+may be utilized to understand and identify root cause for field 
+failures.  FMEAs for the current fielded product should also be 
+referenced when developing modifications or the next generation 
+of the product. 
+Table 1: FMEA Lifecycle 
+===== PAGE 13 =====
+Failure Modes and Effects Analysis Guidelines Inputs 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+4-1 
+ 
+4. Design Input 
+Prior to conducting the formal FMEA session, appropriate preparation should be completed by the 
+FMEA team to ensure that the task is properly scoped and the key functions are represented during the 
+analysis.  The specific items required and depth of detail should be agreed upon prior to the FMEA 
+session.  System diagrams, design information, and historical data that may be relevant to the 
+discussions should be available for reference.  
+4.1 Design Information 
+Any relevant design detail currently available should be accessible during the FMEA.  The data needed 
+for an effective FMEA will depend on the specific scope of the FMEA.  This may include:  
+ Latest design drawings  
+ Functional specifications 
+ Environmental profiles  
+ Application data 
+ Data from supplier 
+ Applicable design practices 
+ Any deviations from design practices 
+ Design margin erosion as compared to previous design 
+4.2 Historical Data 
+Historical failure data, field information, and lessons learned are a valuable source of information for 
+FMEA activities.  This should include information from subject matter experts, lessons learned 
+databases, or other sources.  Data from the same or similar configurations should be collected and 
+reviewed to ensure that applicable failures are included in the FMEA and to provide a basis for 
+evaluation of the failure occurrence.  Previous FMEAs from earlier design iterations or similar products 
+should also be available and can be used as a starting point for the FMEA if appropriate. 
+4.3 System Diagrams 
+A system diagram is a graphical representation consisting of a set of building blocks and relevant 
+relationships and interactions between them.  It allows the team to define a common vision of the 
+system scope and interactions.  The diagram(s) can be used to methodically assess the various 
+functions of systems, subsystems, components, and interfaces.  The system diagrams are also utilized 
+to identify potential failure modes and effects during the FMEA.  System diagrams should be completed 
+prior to the FMEA meeting and be reviewed and concurred by the FMEA team in advance.  Any 
+discussion or change proposals should be concluded prior to the FMEA meeting.  The system diagrams 
+should be available to all meeting participants for reference during the meeting. The system diagrams 
+should be updated to reflect the latest design status.  Some commonly used types of system diagrams 
+are: 
+ Functional Block Diagrams (FBDs, 4.3.1) 
+ Piping and Interface Diagrams (P&IDs, 4.3.2) 
+===== PAGE 14 =====
+Failure Modes and Effects Analysis Guidelines Inputs 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+4-2 
+ 
+ Parameter Diagrams (P-diagrams, 4.3.3) 
+ Process Maps (4.3.4) 
+4.3.1 Functional Block Diagrams (FBDs) 
+A Functional Block Diagram is a graphical representation of the system.  It defines the operating 
+system, which contains all of the subsystem and component functions that must be accomplished in 
+order for the system to perform as intended.  The purpose of an FBD is to indicate the sequential 
+relationships between the functions; the diagram shows the functional characteristics of the system,. 
+4.3.2 Piping & Instrumentation Diagrams (P&ID) 
+A P&ID is a schematic illustration of a system with components, piping/wiring, and instrumentation 
+clearly identified.   Interconnection of equipment and instrumentation is indicated to facilitate 
+communication and understanding of system operation.  P&IDs are commonly used in mechanical and 
+electrical systems. 
+4.3.3 Parameter diagrams (P-diagrams) 
+A P-Diagram is a form of system diagram that defines the operation of a system/component.  It 
+identifies clearly the signal (input) and response (output) associated with the design concept.  The Key 
+Noise Parameters (KNPs) are a list of factors that may affect system performance and are difficult, or 
+expensive to control.  These typically include stresses, voltage spikes, and environmental conditions.  
+The Key Control Parameters (KCPs) are factors that are specified by the engineering team including 
+materials, dimensions, and processing controls.  A P-Diagram facilitates a more disciplined approach to 
+FMEAs, DOEs, transfer function development and analysis and test planning. 
+4.3.4 Process Maps 
+Process maps provide a visual representation of the steps being performed during the process being 
+evaluated.  Process maps can be used to understand manufacturing, administrative, project 
+management, data flow, or other processes.  The sequential flow of a part or information through the 
+operations is mapped. 
+===== PAGE 15 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-1 
+ 
+5. Design and Optimization Procedures 
+The FMEA process begins before the FMEA meeting.  A number of critical pieces must be pulled 
+together in order to effectively conduct an FMEA.  Once pre-work (Section 5.1) is complete, the FMEA 
+team can proceed with the analysis (Section 5.2), evaluating the potential failure from the failure mode 
+and effects, through the causes, controls, and mitigation actions.  
+5.1 Pre-work 
+Preparation for the FMEA session includes identifying the FMEA team, establishing the scope and 
+objectives of the FMEA, gathering design data, and completing the relevant system diagrams (refer to 
+Section 4).  
+5.1.1 Team Identification 
+Active participation from all stakeholders is critical to the success of the FMEA.  Although items can be 
+followed up after the FMEA meeting as necessary, the lack of a key function may result in too many 
+open questions to perform the analysis.  The ideal FMEA team size is generally considered to be 
+between six and ten individuals, which can provide adequate diversity without becoming difficult to 
+facilitate.  The stakeholders should represent a variety of perspectives, which may include: 
+ System Integration Leader / Project Manager 
+ Design Engineer (hardware/software/systems, S/S/C) 
+ Test Engineer 
+ Safety Engineer 
+ Reliability Engineer 
+ Quality Engineer 
+ Maintenance Engineer 
+ Field Service Engineer 
+ Manufacturing/Process Engineer 
+ Independent Facilitator 
+ Other Subject Experts 
+5.1.2 Establish FMEA Objectives, Scope, and Execution Details  
+Establish the scope of FMEA and specific goals to be met by performing the FMEA.  Record sufficient 
+detail to allow others who may refer to the document to understand the intent of the analysis and any 
+applicable assumptions. The following information should be agreed, recorded, and stored with the 
+FMEA:   
+ FMEA objective 
+ Scope based on the design phase and depth of analysis required 
+ System definition (the end-user product, e.g. a turbine) 
+ FMEA approach (functional or hardware based)  
+===== PAGE 16 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-2 
+ 
+ Design information available (system diagrams, specifications, etc.) 
+ Design level FMEA to be performed (system/subsystem/component) 
+ Rating scales (any clarifications or elaboration on standard scales) 
+ Assumptions such as operational conditions, human factors, and environment  
+ Any unique questions to be answered by the analysis 
+5.1.3 Data Collection and Review 
+The relevant system diagrams discussed in Section 4 should be completed prior to conducting the 
+formal FMEA session.  All other relevant design and historical information should be gathered to assist 
+in the FMEA.  Once this task is completed, all system diagrams and other materials should be sent to 
+the FMEA team for review prior to the meeting. 
+5.2 FMEA Execution 
+Once the pre-work is completed the team is ready to go through the FMEA process. The FMEA 
+includes: 
+ Assembly/ Part/ Function/ Process (5.2.1) 
+ Failure Mode (5.2.2) 
+ Failure Effects (5.2.3) 
+ Severity, Safety, EHS, and Compliance (5.2.4) 
+ Failure Cause (5.2.5) 
+ Design Controls (5.2.6) 
+ Occurrence (5.2.7) 
+ Current Controls (5.2.8) 
+ Detection (5.2.9) 
+ Risk Priority Number (5.2.10) 
+ Mitigation Actions (5.2.11) 
+ Action Owner and Due Date (5.2.12) 
+ Revised Ratings (5.2.13) 
+5.2.1 Assembly/ Part/ Function/ Process 
+The first step of the process is to list each assembly, part, function or process on the FMEA template.  
+There are two approaches to this step, functional and/or hardware-based. 
+Functional Approach - For a functional approach FMEA, select the method for identifying Functions.  
+This might be accomplished by utilizing a Functional Block Diagram or other system diagram.  
+Completing this step methodically reduces the likelihood of inadvertently omitting functions.  This step 
+may be completed as part of the pre-work if desired, but must be agreed by the FMEA team.  
+===== PAGE 17 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-3 
+ 
+Hardware Approach - For hardware approach FMEA, list the assembly or parts whose failure modes 
+will be analyzed by utilizing the bill of materials or applicable drawings.   
+For a system level FMEA, it is often beneficial to combine both functional and hardware elements to 
+encompass both the subsystem/component blocks and the interface functions. 
+Table 2 provides examples for each approach. 
+ 
+Functions (Functional Approach) 
+ Generate electricity (System level) 
+ Lubricate journal bearings (component level) 
+ Maintain operating pressure (component level) 
+ Indicate liquid level (component level) 
+Items (Hardware Approach) 
+ Valves, Actuators 
+ Pressure transmitters 
+ Compressor airfoils 
+ Turbine buckets 
+ 
+Table 2: Function/Item Examples 
+5.2.2 FAILURE MODE 
+The next step is to identify failure modes for each item or function identified in the previous step.  The 
+Failure Mode is the way in which the item or function might fail or not be met – this could include 
+complete failure, intermittent operation, reduced performance, or unintended operation.   
+Failure modes should not be limited to failures already observed in the field; potential failure modes 
+based on the design should also be considered.  Examples of Failure Modes are given in Table 3. 
+ 
+Functional Failure Modes          
+ 
+ Failed to operate at a 
+prescribed time 
+ Loss of output during 
+operation 
+Component Hardware 
+Failure Modes (Mechanical) 
+ Stuck open (valve) 
+ Leakage (seal) 
+ Slippage (motor) 
+Component Hardware 
+Failure Modes (Electrical) 
+ Short 
+ Open 
+ 
+Table 3: Failure Mode Examples 
+5.2.3 FAILURE EFFECTS 
+Based upon functional analysis, determine the local and system/customer failure effects of each failure 
+mode.  Failure effects include customer observable symptoms such as noise, reduced system 
+performance, or total system failure.  When different end effects are possible as a result of the failure 
+mode, each may be captured separately.  This allows the occurrence of each cause to be evaluated 
+based on that specific effect (5.2.7).   
+If the failure results in the potential for a hazardous condition (Safety/EHS) or noncompliance to a 
+regulatory requirement, it should be indicated appropriately (see Section 5.2.4.2). 
+===== PAGE 18 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-4 
+ 
+5.2.4 SEVERITY and SAFETY / EHS / COMPLIANCE CLASSIFICATIONS 
+5.2.4.1 Severity 
+Next, identify the severity of each effect.  The severity rating gauges the impact of the failure on the 
+customer and will be the same for each failure cause/mechanism of an effect.  The Severity evaluation 
+is based on the system level hardware effects with 10 being the most serious effect and 1 being lowest 
+impact; a rating scale is provided in Table 4.   
+ 
+Table 4: Product FMEA Severity Scale 
+5.2.4.2 Potential Safety / EHS / Compliance Concerns 
+In addition to rating the severity, any failure effect that could result in a potential safety, EHS, or 
+compliance (Technical Regulations & Standards) concern is identified and elevated to the appropriate 
+team for further investigation.   Traceability to the issue shall be provided in the FMEA (for example, the 
+SAFER or Gensuite case number). 
+ Safety –Information is communicated to Product Safety for inclusion in the GEEQMS 7.3.8 
+review process 
+ EHS – Information is communicated to the Human Factors Leader within Product Safety & Life 
+Cycle Reliability  
+ Compliance – Information is communicated to the Technical Regulations and Standards / 
+Compliance team for review (GEEQMS 7.0.1) 
+===== PAGE 19 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-5 
+ 
+5.2.5 FAILURE CAUSE 
+Identify the potential causes or mechanisms that lead to the failure effect.  The failure mechanism is the 
+physics of nature that results in the failure mode, and the failure cause is the design process failure that 
+allows the mechanism to occur (e.g. “brittle fracture due to improper material selection”).  Each cause 
+or mechanism of a failure effect should be included in the analysis on a separate line.  This results in a 
+unique RPN for each cause and therefore improved resolution in risk prioritization.  Typical Failure 
+Mechanisms are provided in Table 5. 
+Distortion (Bend)
+Buckling
+Yielding
+Creep
+Creep Buckling
+Warping
+Plastic Deformation
+(Permanent)
+Elastic Deformation
+(Temporary)
+Thermal Relaxation
+Brinnelling
+Fracture (Break)
+Ductile Fracture
+Brittle Fracture
+Fatigue Fracture
+High-Cycle Fatigue
+Low-Cycle Fatigue
+Residual Stress
+Fracture
+Embrittlement-
+Fracture
+Thermal Fatigue
+Fracture
+Torsional Fatigue
+Fretting Fatigue
+Corrosion
+Corrosion Fatigue
+Stress Corrosion
+Galvanic Corrosion
+Crevice Corrosion
+Pitting Corrosion
+Biological Corrosion
+Chemical Attack
+Fretting Corrosion
+Subsurface - Origin
+Wear
+Abrasive Wear
+(Erosive,
+Grinding,
+Gouging)
+Adhesive Wear
+(Galling)
+Fatigue
+Surface - Origin
+Fatigue (Pitting)
+Subcase-Origin
+Cavitation
+Fretting Wear
+Scoring
+Distortion (Bend)
+Buckling
+Yielding
+Creep
+Creep Buckling
+Warping
+Plastic Deformation
+(Permanent)
+Elastic Deformation
+(Temporary)
+Thermal Relaxation
+Brinnelling
+Distortion (Bend)
+Buckling
+Yielding
+Creep
+Creep Buckling
+Warping
+Plastic Deformation
+(Permanent)
+Elastic Deformation
+(Temporary)
+Thermal Relaxation
+Brinnelling
+Fracture (Break)
+Ductile Fracture
+Brittle Fracture
+Fatigue Fracture
+High-Cycle Fatigue
+Low-Cycle Fatigue
+Residual Stress
+Fracture
+Embrittlement-
+Fracture
+Thermal Fatigue
+Fracture
+Torsional Fatigue
+Fretting Fatigue
+Fracture (Break)
+Ductile Fracture
+Brittle Fracture
+Fatigue Fracture
+High-Cycle Fatigue
+Low-Cycle Fatigue
+Residual Stress
+Fracture
+Embrittlement-
+Fracture
+Thermal Fatigue
+Fracture
+Torsional Fatigue
+Fretting Fatigue
+Corrosion
+Corrosion Fatigue
+Stress Corrosion
+Galvanic Corrosion
+Crevice Corrosion
+Pitting Corrosion
+Biological Corrosion
+Chemical Attack
+Fretting Corrosion
+Corrosion
+Corrosion Fatigue
+Stress Corrosion
+Galvanic Corrosion
+Crevice Corrosion
+Pitting Corrosion
+Biological Corrosion
+Chemical Attack
+Fretting Corrosion
+Subsurface - Origin
+Wear
+Abrasive Wear
+(Erosive,
+Grinding,
+Gouging)
+Adhesive Wear
+(Galling)
+Fatigue
+Surface - Origin
+Fatigue (Pitting)
+Subcase-Origin
+Cavitation
+Fretting Wear
+Scoring
+Subsurface - Origin
+Wear
+Abrasive Wear
+(Erosive,
+Grinding,
+Gouging)
+Adhesive Wear
+(Galling)
+Fatigue
+Surface - Origin
+Fatigue (Pitting)
+Subcase-Origin
+Cavitation
+Fretting Wear
+Scoring
+ 
+Table 5: Examples of Failure Mechanisms 
+5.2.6 PREVENTION CONTROLS 
+Prevention controls are the actions that reduce the likelihood of a failure occurring.  These include 
+controls in the design process – specifications, analysis, and design validation testing that reduce the 
+chance of the failure mode occurring in the released product.  These controls may be used to modify 
+failure predictions (Occurrence ratings) if the process is more robust than it was with the baseline 
+design (e.g. incorporation of lessons learned, an accelerated test introduced), but are not considered 
+when rating Detection.   
+5.2.7 OCCURRENCE 
+Indicate the likelihood or probability of each failure cause occurring, resulting in the effect, during 
+operation with the existing controls in place.  It is recommended that the FMEA team compile existing 
+failure data at the appropriate system/ subsystem/ component (S/S/C) level as part of the preparation 
+for the FMEA to aid in the rating process.  The ratings should be based on field failure data for each 
+unique cause and effect whenever relevant data is available.  The Occurrence scale is shown in Table 
+6.  Additional information on converting the table to other frames of reference is provided in Appendix 
+14.2.  If the product has a specified life (for example, a filter that has an annual replacement schedule, 
+or a valve that is overhauled every 3 years), then the failure rates are assessed over that specified life.  
+===== PAGE 20 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-6 
+ 
+If there is no planned maintenance or replacement, the failure rate is evaluated over the system level 
+expected life.  
+ 
+ Table 6: Product FMEA Occurrence Scale 
+5.2.8 DETECTION CONTROLS  
+Identify the Detection Controls in place to mitigate the failure and its effects.  The detectability of a 
+failure is based on the detection controls in place.  Detection controls are in place to identify the failure 
+mode prior to the effect being realized.  In the case of a Product FMEA, these controls are field 
+inspections, tests, maintenance, and mitigation strategies that reduce the likelihood of a customer 
+impact due to the failure mode. 
+5.2.9 DETECTION 
+The detection rating is selected based on the detection controls identified.  The suggested detection 
+rating scale for a Product FMEA is shown in Table 7.   
+The detection rating is identified for each detection control in place.  The best Detection Control (i.e. the 
+lowest numerical Detection value) is documented as the overall Detection for the Failure Cause.     
+ 
+===== PAGE 21 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-7 
+ 
+ 
+Table 7: Product FMEA Detection Scale 
+5.2.10 RISK PRIORITY NUMBER (RPN) 
+The Risk Priority Number is a calculated value (Severity x Occurrence x Detection).   The RPN is used 
+in the FMEA process to establish relative priorities for the various failure causes.   
+If multiple detection controls are identified, the detection rating for the best control (the lowest detection 
+rating) will be used for the RPN calculation. 
+5.2.11 MITIGATION ACTIONS  
+Mitigation Actions are proposals for design changes, testing, or other actions that could accomplish one 
+or more of the following: 
+ Reduce severity by elimination of the failure mode or mitigation of the effects 
+===== PAGE 22 =====
+Failure Modes and Effects Analysis Guidelines Procedures 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+5-8 
+ 
+ Reduce the occurrence by design changes that remove or control a cause or mechanism 
+ Improve detection in the design through improved diagnostic capability 
+The method for identifying high-risk items for mitigation must be defined (see Section 6).  The goal is 
+not for all RPNs to approach ‘1’, but for the right level of investment to be made in mitigations to 
+achieve an acceptable level of risk. Mitigations should be evaluated on a cost-benefit basis considering 
+the level of risk identified.    
+ 
+5.2.12 ACTION OWNER AND DUE DATE 
+If a Mitigation Action is required, an action owner and due date must be assigned to the item.  If the 
+item must be referred outside of the core team, a responsible person must be identified from the FMEA 
+team to facilitate communication and ensure that the concern is adequately addressed. 
+5.2.13 REVISED RATINGS 
+Once mitigations have been taken, the revised ratings should be completed.  If the revised risk is still 
+unacceptable based on program criteria, addition mitigations should be identified.  Once all items 
+requiring action have been effectively mitigated to acceptable risk levels, the highest remaining RPNs 
+can be identified for continued improvement as time and resources permit. 
+===== PAGE 23 =====
+Failure Modes and Effects Analysis Guidelines Output 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+6-1 
+ 
+6. Design Output 
+At a high level, the output of the FMEA is an assessment of the risk and a set of actions to mitigate high 
+risk items. 
+RPNs are often utilized to evaluate risk in the FMEA process, but many assessment methods may be 
+appropriate depending on system scope, criticality, and other factors.  Identification of high-risk items 
+may include some or all of the following, as agreed with the appropriate reviewers: 
+ Although it is not always practical or cost-effective to reduce an RPN below a particular 
+threshold, detailed review of RPNs above a certain number is an effective way to ensure that 
+trade-offs have been evaluated and appropriate actions are identified for these items.  Often, 
+natural separations in RPN groupings may provide logical break-points for identifying risks 
+which should be addressed.  In some cases, high RPNs may be the result of trade-offs made to 
+avoid a higher severity or safety event (e.g. a more frequent trip, rather than a less frequent 
+major sub-system replacement, may yield a higher RPN for the mitigation than for the original 
+concern).   
+ Top severity issues – High severities cannot be lowered without a design or strategy change.  
+However, review of the high severity items to evaluate possible mitigations may identify 
+opportunities to lower the overall risk for these items. 
+ Top occurrence issues – Issues that occur more often, even if they are lower severity, irritate 
+and/or inconvenience the customer.  Understanding the highest occurrence issues for the S/S/C 
+identifies areas for improvements that extend lifetime and/or improve customer experience. 
+ Safety/EHS/Compliance issues must be evaluated by the appropriate teams to determine 
+whether action is necessary. 
+ Other top customer-centric issues – Cost and Mean Time to Repair (MTTR) are critical to the 
+customer, although they are not included explicitly in the S/O/D scales.  One or both of these 
+may be captured as part of the FMEA; top issues in these categories should also be 
+investigated for potential improvements, if known. 
+Mitigations should be considered for each high-risk item identified, but the decision to pursue the 
+potential mitigation action should be based on cost and benefit.  The criteria used to identify high-risk 
+items may change as a design develops and risks are mitigated; these changes should also be 
+discussed and agreed with appropriate reviewers. 
+ 
+The following are outputs of the FMEA process: 
+High-risk issues list – High RPN and other identified high-risk issues.  This list may change as actions 
+are taken and the risks are re-evaluated.   
+Common Cause List – There maybe common causes for multiple failure effects.  These multiple failure 
+effects may not have the highest RPN scores and therefore be overlooked if the high RPN items are 
+presented alone.  Therefore, it is useful to review the risk list for common cause failures for mitigation.   
+List of Mitigation actions (including responsible individuals and dates) – This may include analyses, 
+testing, or design changes to be completed.   
+ 
+When completed, the FMEA output should be reviewed during a regularly scheduled Technical Review 
+or special purpose FMEA review, per EEDI-120.  The FMEA should be archived in an appropriate 
+design record (i.e. eDRB) at each Review stage. 
+===== PAGE 24 =====
+Failure Modes and Effects Analysis Guidelines Validation 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+7-1 
+ 
+7. Design Verification, Validation and Risk Assessment 
+The FMEA is a living document and should be updated throughout the design life cycle in preparation 
+for any formal design reviews that requires FMEA as a deliverable.  The FMEA should also be updated 
+after completion of validation testing.  Revisions to the FMEA at key intervals should be archived as 
+part of the design record.   
+After the initial FMEA, the status of the Recommended Actions should be tracked at subsequent design 
+reviews until closure. If design analyses have been identified as a recommended action or current 
+control, the failure mode disposition should be re-evaluated to determine if the failure mode is mitigated 
+or if the risk is increased in order to make necessary changes to the reliability assessment.  If testing is 
+identified as a recommended action or current control, results should be evaluated to determine if the 
+desired goals are achieved.  Any new failure modes observed during testing should be documented in 
+the FMEA.  The program risk assessment is updated based on the updated FMEA. 
+Once continuous data is available from the field, Weibull curves may be generated for failure modes 
+observed in the field.  This serves as continuous feedback to the engineering teams to improve the 
+fielded design and to incorporate field lessons learned during new product design.  The Weibull curves 
+also serve as verification of the occurrence rating of a particular failure mode.
+===== PAGE 25 =====
+Failure Modes and Effects Analysis Guidelines Checklist 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+8-1 
+ 
+8. Design Practice Checklist 
+ 
+No. 
+Question 
+All questions must be written so that the 
+correct answer is Yes. 
+DP Paragraph 
+Reference 
+Applicability 
+C = CDR 
+P = PDR 
+D = DDR 
+V = DVR 
+If other, list 
+review type 
+Comply? 
+Put an X in the 
+appropriate box Explain (if no 
+or NA) Yes No NA 
+1 Were the FMEA objectives, 
+scope, and assumptions set and 
+documented?  If clarifications to 
+the rating scales were made, 
+were they documented as part 
+of the assumptions? 
+5.1.2 All 
+        
+2 Were any changes or 
+clarifications to the standard 
+rating scales approved by the 
+cognizant Chief Consulting 
+Engineer? 
+5.1.2 All 
+     
+3 Have any existing FMEAs and/or 
+lessons learned been reviewed 
+and considered?  
+5.2.2 All 
+        
+4 Has each failure mode listed in 
+the FMEA been reviewed to 
+identify any potential 
+Safety/EHS/Compliance 
+concerns? 
+5.2.4.2 All 
+        
+5 Do all flagged Safety/EHS/ 
+Compliance concerns have 
+dispositions identified by DDR? 
+5.2.4.2 DDR 
+      
+  
+ 
+6 Does the FMEA team have an 
+agreed upon method to 
+prioritize risk? Is this method 
+documented? 
+5.2.11 All 
+       
+===== PAGE 26 =====
+Failure Modes and Effects Analysis Guidelines  Lessons Learned 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+9-1 
+ 
+9. Experiences and Lessons Learned 
+9.1 Identification of team 
+The inclusion of the appropriate experts and functional areas is critical to the success of the FMEA.  
+Although action items can be taken from the meeting to answer questions, if this occurs too frequently, 
+the meeting will not be able to reach the level of detail required to accurately assess risk.   
+The ideal size of an FMEA team is six to ten members.  These should be a mix of design team 
+members, system and component experts, and independent reviewers.  Design Engineering, Systems 
+Engineering, Manufacturing / Assembly, Service, Quality (Field, Supplier, Manufacturing), Reliability, 
+Suppliers, Material Specialists, and Chief Engineers should be included as applicable. 
+Fewer than six members of an FMEA team frequently results in insufficient expertise or too narrow of a 
+perspective; more than ten may cause the meeting to be difficult to facilitate. 
+9.2 Success factors  
+The success of an FMEA is based on many factors.  Some of these include: 
+ Definition of the appropriate scope 
+ Participation from the right experts and functional groups 
+ Completion of pre-work 
+ Initiation early in the design process 
+ Continuous updates to the FMEA based on new information 
+ Clearly defined action items with follow-up 
+ Checks and balances throughout the process 
+9.3 Process flow for complex system analysis 
+Completing the FMEA template can be done in many ways.  Particularly for complex systems or 
+subsystems being carried out with a functional approach, completing the Item/Function column prior to 
+proceeding to the following columns may reduce the chance of inadvertent omissions and improve the 
+continuity of the Functions.  Once the Functions are complete, the Failure Modes, Effects, and 
+Severities should be populated for all functions prior to moving to the Causes and Current Controls. 
+9.4 FMEA effect on RCA cycle time 
+A thorough FMEA can dramatically reduce RCA cycle time.  Properly completed and documented, the 
+RCA team can leverage failure modes and supporting documentation.  Possible root causes and 
+mitigation actions can provide valuable direction to an RCA team. 
+9.5 Numbering Systems 
+Particularly in larger scope FMEAs, it may be beneficial to create a numbering system for Failure 
+Modes, Effects, or Causes.  This allows easy reference in a larger document, and creates a more user-
+friendly system for downstream processes that may reference the FMEA. 
+===== PAGE 27 =====
+Failure Modes and Effects Analysis Guidelines  Lessons Learned 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+9-2 
+ 
+ 
+9.6  Combustion FMEA Guidelines 
+DRB Article GTT -61933 documents specific application of this DP to heavy duty gas turbine 
+combustion systems.   
+The content of this article Includes: 
+a) Detailed application of rating scales in this DP to combustion systems. 
+b) Detectability rating scale for Design FMEAs, which are not within the scope of this DP 
+c) Examples of calculating FPMH (failures per million hours) based on % probability per year and service 
+factors. 
+===== PAGE 28 =====
+Failure Modes and Effects Analysis Guidelines References 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+10-1 
+ 
+10. References 
+EEDI-120 Technical Review Instructions 
+EEDI-170 Product Safety Process Instructions 
+EEDI-180 Design For Reliability Instructions 
+MIL-STD-1629A  Procedures for Performing a Failure Mode, Effects and Criticality Analysis
+===== PAGE 29 =====
+Failure Modes and Effects Analysis Guidelines Contributors 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+11-1 
+ 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Sunitha Vijay 
+Energy Life Cycle 
+Reliability, Chief 
+Engineers Office  
+Co-Author (R 0, 0.1, 0.2) 
+Valerie Booden 
+Energy Life Cycle 
+Reliability, Chief 
+Engineers Office  
+Co-Author (R 0, 0.1, 0.2) 
+Preston Kemp Life Cycle Reliability, 
+PGSE Author (R 0.3) 
+   
+   
+   
+   
+ 
+ 
+===== PAGE 30 =====
+Failure Modes and Effects Analysis Guidelines Revisions 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+12-1 
+ 
+12. Revision History  
+12.1 Revision History for Template and Content Guide 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 10/25/2010 Sunitha Vijay 
+Valerie Booden  X X X X X X X X X X X X X X 
+Description: Initial Issue 
+0.1 05/17/2011 Sunitha Vijay 
+Valerie Booden                
+Description: Included the link to FMEA template in section 14.1, correct Rev. 0 date (above), terminology 
+change in Figure 1 to match text. 
+0.2 07/06/2011 Sunitha Vijay 
+Valerie Booden                
+Description: Clarification of 5.2.4, template modification 
+0.3 8/18/2014 Preston Kemp          X      
+Description: Added paragraph 9.6 (Detailed application of SYSDP108 to combustion system FMEAs)  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+ 
+ 
+===== PAGE 31 =====
+Failure Modes and Effects Analysis Guidelines Recommendations 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+13-1 
+ 
+13. Recommendations 
+Future revisions of this design practice should include additional information on Design and Process 
+FMEAs.  
+===== PAGE 32 =====
+Failure Modes and Effects Analysis Guidelines Appendices 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+14-1 
+ 
+14. Appendices 
+14.1 FMEA Template and Example 
+http://libraries.ge.com/download?fileid=144264793101&entity_id=2765119101&sid=101%20  
+
+===== PAGE 33 =====
+Failure Modes and Effects Analysis Guidelines Appendices 
+ 
+ 
+©  2014  GENERAL 
+ELECTRIC COMPANY 
+GE proprietary information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may 
+not be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically. 
+ 
+SYSDP108          Revision 0.3          18 August 2014 
+14-2 
+ 
+14.2 Occurrence Rating Conversions 
+Failures per million operating hours may be used directly as a failure rate, or a translation can be made 
+to allow other ways of evaluation that may be more appropriate for a particular area.  For example, the 
+failures per million hours table can be converted to approximate calendar time (Table 8).  Assuming 
+continuous operation, this is: 
+ 
+Table 8: Approximate calendar time equivalent (continuous operation) 
+ 
+ 

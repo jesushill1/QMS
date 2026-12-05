@@ -1,0 +1,3863 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP 213          Revision 1          16 December 2009 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP 213 
+Fuse Selection and Qualification for Power Electronics 
+ 
+ 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+FUSE SELECTION AND QUALIFICATION   Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+ii 
+CTLDP 213          Revision 1          16 December 2009 
+Attributes 
+DP TITLE: FUSE SELECTION AND QUALIFICATION FOR POWER 
+ELECTRONICS   
+DP NUMBER: CTLDP213  
+ORIGINAL ISSUED DATE: 07/10/2007 
+LATEST REVISION 08/14/2009                    Revision  1 
+HIERARCHY LEVEL: 3 - COMPONENT DP 
+TECHNOLOGY ROADMAP: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) A TTRIBUTES   B) TABLE OF CONTENTS   
+C) L IST OF FIGURES, TABLES   1.0 S COPE   
+2.0 C ONCEPT   3.0 REQUIREMENTS   
+4.0 I NPUTS   5.0 PROCEDURES   
+6.0 O UTPUTS   7.0 VERIFY, VALIDATE, ASSESS RISK   
+8.0 C HECKLISTS   9.0 EXPERIENCE, LESSONS LEARNED   
+10.0 R EFERENCES   11.0 CONTRIBUTORS   
+12.0 R EVISION HISTORY   13.0 R ECOMMENDATIONS   
+14.0 A PPENDICES      
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Allen Ritter 12/16/2009 
+APPROVING FM:  William Collard 12/16/2009 
+ORGANIZATIONAL GM:  Robert Garry  
+DP AUTHOR:  R. Greg Wagoner 12/16/2009 
+DP COORDINATOR:  Allen Ritter 12/16/2009  
+DP TEAM MEMBERS: C. Harbourt, A. Klodowski, A. Ritter, M. Shepard, S. Sutherland 
+ 
+RELATED DESIGN PRACTICES:   
+ 
+ 
+===== PAGE 3 =====
+FUSE SELECTION AND QUALIFICATION   Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iii 
+CTLDP 213          Revision 1          16 December 2009 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  M ATERIALS ENGINEERING  O IL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  O IL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  O IL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  O IL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM DESIGN  R EPAIR TECHNOLOGY  
+SOLAR  WIND ENERGY  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  T HERMAL SYSTEMS  OTHER  
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 P OST TG 6 O THER  
+ X x x x x   
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+FUSE SELECTION AND QUALIFICATION   Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iv 
+CTLDP 213          Revision 1          16 December 2009 
+Table of Contents 
+Attributes ii 
+List of Figures vi 
+List of Tables vi 
+List of Equations vii 
+1. Scope 1-1 
+1.1 Overview: What This DP Covers 1-1 
+1.2 Probabilistic Methods Included 1-1 
+1.3 History or Background of DP 1-1 
+1.4 General Guidance for Use of DP 1-2 
+1.4.1 Glossary of Terms 1-2 
+2. Design Co ncept 2-1 
+2.1 General Function of Application 2-1 
+2.2 Philosophy of DP to Meet Function 2-1 
+2.3 Functional Block Diagram to Show Interfacing Components and Systems 2-1 
+3. Design Requirements and Criteria 3-1 
+3.1 Specific, Quantitative Requirements of Limits 3-1 
+3.2 Design Constraints 3-1 
+3.3 Standardized QFD's and Generic CTQ's 3-1 
+3.4 Specify Reliability/Availability/Maintainability Requirements 3-1 
+3.5 Applicable Codes & Standards 3-2 
+4. Design Input 4-1 
+4.1 Operational Input Requirements 4-1 
+4.2 Inputs From Other Design Groups 4-1 
+4.3 Process Capability Data Requirements 4-1 
+5. Design and Optimiza tion Procedures 5-2 
+5.1 Analysis/Modeling Best Practices 5-2 
+5.1.1 EasyPower Software 5-2 
+5.2 DFR & Safety DPs Outlining Procedures Assessing Design Uncertainty 5-2 
+5.3 Baseline Analytical Capability 5-2 
+5.4 Basic Assumption Guidelines 5-3 
+5.4.1 Conductor Protection 5-3 
+5.4.2 Motor Protection 5-9 
+5.4.3 Transformer Protection 5-10 
+5.4.4 Substation Bus and Switchgear Protection 5-11 
+5.4.5 Service Supply Line Protection 5-11 
+5.4.6 Generator Protection 5-11 
+===== PAGE 5 =====
+FUSE SELECTION AND QUALIFICATION   Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+v 
+CTLDP 213          Revision 1          16 December 2009 
+5.4.7 Limited Range and Full Range Fuses 5-12 
+5.5 Nominal Analytical Method (average, worst case, probabilistic) 13 
+5.6 Specific Design and Evaluation Process 13 
+5.6.1 IGBT Protection 13 
+5.6.2 Fuse Current Rating 15 
+5.6.3 Skin Effect and Proximity Effect 20 
+5.6.4 i2t Rating 25 
+5.6.5 Fuse Voltage Rating 30 
+5.6.6 Interrupting Fault Current 30 
+5.6.7 Fuse Inductance 31 
+5.6.8 Fuse Blown Indicators 31 
+5.6.9 Occasional Overloads 32 
+5.6.10 Short Circuit Current Calculation 32 
+5.6.11 Arc Flash Analysis 33 
+5.6.12 Coordination of Protective Devices 37 
+5.6.13 Fuse Paralleling 5-1 
+5.6.14 Fuse Reliability and Life 5-5 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Asses sment 7-1 
+7.1 General 7-1 
+7.2 Qualification Tests 7-1 
+7.2.1 Temperature Tests 7-2 
+7.2.2 Life Tests 7-2 
+7.2.3 Testing to Insure Manufacturing Process Control 7-2 
+7.3 Part Qualification 7-3 
+7.4 Supplier Qualification 7-3 
+8. Design Pr actice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+9.1 Corus Fuse Rupture Example 9-1 
+9.2 EX2100 100mm Warm Backup Fuse Replacement 9-2 
+9.3 Mechanical analysis of 72 Bussman fuses 9-3 
+9.4 Static Starter Load Profile Fuse Selection to avoid fuse fatigue  9-3 
+9.5 HEC 2800A Fuse Short Circuit Calculation 9-3 
+9.6 Fuse rupture in static starter for 9FA single shaft gas turbine 9-3 
+ 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision Histor y 12-1 
+12.1 Revision History for Template and Content Guide 12-1 
+===== PAGE 6 =====
+FUSE SELECTION AND QUALIFICATION   Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vi 
+CTLDP 213          Revision 1          16 December 2009 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+ 
+List of Figures 
+Figure 1 Functional Block Diagram. Interfacing Components and Systems 2-2 
+Figure 2 Diagrams of the three cases for Example Finite Element Analysis. 22 
+Figure 3 Current Sharing 24 
+Figure 4 Fuse Failure Plot: Green trace = Current ; Red trace = Total Energy 27 
+Figure 5 Electrical Connection Diagram 28 
+Figure 6 Capacitor Current Capacity Plots 29 
+Figure 7 Capacitor Current during Fault 29 
+Figure 8 Example Short Circuit Current Calculation 33 
+Figure 9 Example Arc Flash Analysis 36 
+Figure 10. Example Coordination of Protective Devices 38 
+Figure 11 Crystal Ball analysis of fuse resistance 5-3 
+Figure 12 Fuse Resistances vs. Load Current 5-4 
+Figure 13 Fuse Resistance Ratio vs. Load Current 5-5 
+Figure 14 Photograph of Failed Fuse 9-1 
+Figure 15 Analysis of Bussman Fuse 9-3 
+Figure 16 Photograph 1 of Bussman Fuse failure 9-4 
+Figure 17 Photograph 2 of Bussman Fuse failure 9-4 
+Figure 18 Photograph 3 of Fuse failure 9-5 
+Figure 19 Photograph 4 of Fuse failure 9-5 
+ 
+List of Tables 
+Table 1 Fuse Life Example: Number of Cycles 18 
+Table 2 Example Life Calculation Table 19 
+Table 3. Rac/Rdc for three cases for Example Finite Element Analysis 22 
+Table 4 Average current vs. Return Current path 24 
+Table 5 Example of Fuse Calculations 26 
+Table 6 Fuse Energy 27 
+Table 7 PPE Rating 34 
+Table 8 Example Arc Flash Analysis 35 
+Table 9 Statistical analysis of the fuse resistance 5-1 
+Table 10 Example: time to Fuse Failure 7-2 
+Table 11 CTLDP213 Checklist 8-1 
+===== PAGE 7 =====
+FUSE SELECTION AND QUALIFICATION   Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vii 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+ 
+List of Equations 
+Equation 1  Conductor Temperature Calculation Equation 5-3 
+Equation 2 Quantifiable Life Equation 17 
+Equation 3 Life Measured in Thermal Cycles 17 
+Equation 4 Cycle Equation 19 
+Equation 5 Life Prediction Formula 19 
+Equation 6 Skin Depth Equation 20 
+Equation 7 Ratio of AC resistance to DC resistance 21 
+ 
+ 
+===== PAGE 8 =====
+FUSE SELECTION AND QUALIFICATION   Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-1 
+CTLDP 213          Revision 1          16 December 2009 
+1. Scope 
+1.1 Overview: What This DP Covers 
+ 
+While fuses are simple devices, making proper choices of fuses is very complicated, and requires a 
+thorough understanding of many aspects of the system. Hence, this DP is extensive in detail, intended 
+as a guideline for the experienced NPI Power Electronics Design Engineer.  
+ 
+This DP focuses on fuse selection and qualification, where such fuses are used in a power system for 
+protection of wiring and components. When there are numerous fuses and other protective devices 
+such as circuit breakers in a system, coordination of protective devices is very important. Protection of 
+personnel is critical, leading to the requirement for an Arc-Flash analysis, per IEEE, OSHA, and NFPA 
+standards. Fuse life based on application requirements is also an important consideration. These topics 
+are all included in this DP. Finally, fuse qualification is discussed in detail.   
+ 
+Fuse selection must be based on applicable codes and standards such as UL, IEC, and NEC. Between 
+the first two references listed at the end of this DP (IEEE STD 242 and NFPA 70), there are over 1000 
+pages of valuable information. In order to keep the size of this DP to a reasonable level, this DP has 
+only included a small portion of the information in these references. The Design Engineer who selects 
+fuses will need to have access to these references, to be used in conjunction with this DP.  
+ 
+The Design Engineer who selects fuses must keep up-to-date on the applicable codes and standards, 
+which are constantly changing.  For this reason, when codes and standards are discussed in this DP, 
+the Design Engineer should reference the latest version. In this DP, references to specific dates are 
+omitted from these documents for this very reason. If there is a conflict in this DP and an Industry Code 
+or Standard, the Industry Codes and Standards shall override the direction provided in this DP, and this 
+shall trigger a review of this DP. This should be a Checklist Item during Engineering Review. 
+ 
+1.2 Probabilistic Methods Included 
+ 
+Probabilisti
+c methods including Weibull analysis are described in this DP for fuse life and reliability 
+analysis.  See sections 5.4 and 5.6 for details. 
+ 
+1.3 History or Background of DP 
+ 
+Fuses are very importa
+nt in a power system for protection of wiring and components, and protection of 
+personnel. This DP was created to document previous design experience on fuse selection, 
+qualification, and life. Derating is required to increase the margin between the operating stress level 
+and fuse capability. This reduces the probability of failure. 
+===== PAGE 9 =====
+FUSE SELECTION AND QUALIFICATION   Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-2 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+ 
+1.4 General Guidance for Use of DP 
+ 
+Numerous topics must 
+be considered when selecting a fuse for a particular application. The fuse must 
+operate with high reliability when carrying the normal operating current of the circuit. However, when an 
+overload or short circuit occurs, the fuse must interrupt the current and withstand the fault current while
+ 
+extinguishing the arc in the fuse. When selecting a fuse, the Design Engineer must consider the 
+following items, discussed in detail in section 5.6. 
+• Standards requirements 
+• Normal operating current and fuse current rating 
+• Ambient air temperature and airflow 
+• Overload conditions and opening times 
+• Available short circuit current 
+• Melting Integral (I
+2T) 
+• Load in-rush characteristics 
+• Voltage rating  
+• Optimal locations in a circuit for fuses 
+ 
+This DP fits into the hardware development process as part of the NPI activities.  This may be subject 
+to  a higher-tier DP to define the overall power electronics design process to identify the fuse selection 
+and qualification portion as a segment of the design effort.  
+ 
+ 
+1.4.1 Glossary of Terms 
+Fuse 
+A fuse is a
+n over-current protective device with a fusible link that melts when an overload or short 
+circuit occurs. Fuses cannot be reset; hence they permanently open the circuit when a fault occurs. 
+ 
+Melting time 
+Melting time is the amount of time it takes for the fuse element to melt when an overload or short circuit 
+occurs. Melting Time and Arcing Time are not constants.  They are functions of the actual fault current.   
+ 
+Arcing time 
+Arcing time is the amount of time from the instant the fuse link has melted until the fault is cleared 
+(interrupted). Melting Time and Arcing Time are not constants.  They are functions of the actual fault 
+current.   
+ 
+Clearing time 
+Clearing time is the total time between the beginning of the overload until the fault is cleared 
+(interrupted). Clearing time is the sum of the melting time and the arcing time. 
+ 
+Melting Integral (I
+2T) in Ampere squared seconds 
+The melting integral of a fuse, termed melting i 2t, is the thermal energy required to melt the element 
+when an overload occurs. After the time it takes the element to melt, this is followed by the arcing time. 
+ 
+Arcing Integral (I
+2T) in Ampere squared seconds 
+The arcing integral of a fuse, termed arcing i 2t, is the thermal energy that flows while the element is 
+arcing when the fuse blows. This happens after the fuse element melting time. 
+ 
+===== PAGE 10 =====
+FUSE SELECTION AND QUALIFICATION   Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-3 
+CTLDP 213          Revision 1          16 December 2009 
+Clearing Integral (I2T) in Ampere squared seconds 
+The clearing integral of a fuse, termed clearing i 2t, is the total thermal energy required to clear a fault 
+when an overload occurs. This is the sum of the melting integral and the arcing integral. 
+ 
+Fast acting fuse 
+A fast acting fuse opens very quickly during overload and short circuits. Fast acting fuses are typically 
+not designed to break overload currents associated with moderate overloads. IEC splits fast acting 
+fuses into two categories: 
+• type “F” opens 10x rated current within 0.001 seconds to 0.01 seconds 
+• type “FF” opens 10x rated current in less than 0.001 seconds 
+ 
+Time delay fuse 
+A time delay fuse will open on sustained overloads and short circuits, but has a built-in time delay that 
+allows temporary inrush currents to pass without opening. IEC splits time delay fuses into two 
+categories: 
+• type “T” opens 10x rated current within 0.01 seconds to 0.1 seconds 
+• type “TT” opens 10x rated current within 0.1 seconds to 1 second 
+ 
+Short-circuit breaking capacity 
+Maximum current (RMS) that the fuse is designed to break under specified conditions. 
+ 
+ 
+ 
+ 
+===== PAGE 11 =====
+FUSE SELECTION AND QUALIFICATION   Concepts 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-1 
+CTLDP 213          Revision 1          16 December 2009 
+2. Design Concept 
+2.1 General Function of Application  
+ 
+The primary goal should
+ be electrical safety: preventing fires, explosions, and arc flashes. A secondary 
+goal is to select fuses that have the inherent capability to perform the required functions reliably at 
+minimum cost.  
+ 
+2.2 Philosophy of DP to Meet Function 
+ 
+Selection of
+ the correct fuses for a particular application requires consideration of the voltage, current, 
+cyclic loads, single-surge overloads, protection r equirements, and life requirements. This process is 
+complicated and time-consuming. Beyond selection of a fuse for an application, qualification of the fuse 
+is also very important, to ensure the fuse manufacturer has their processes in control. Detailed 
+calculations backed by testing will be required to insure the fuse will meet the application requirements 
+with high reliability. Derating is required to insure the applied electrical and thermal stresses are below 
+the ultimate strength of the fuse. This will reduce the probability of failure and extend the life of the fuse.  
+ 
+The Fuse Qualification process is jointly owned and maintained by the NPI Power Electronics Engineer 
+as well as a Sourcing Quality Engineer.  The Sourcing Quality Engineer is responsible for the task of 
+monitoring a fuse manufacturer to determine whether the process is in control.  Various analytical 
+methods are used in this DP, including average, worst case, and probabilistic, depending upon the 
+particular topic.  The particular analytical method used is described in detail in the particular section on 
+that topic. 
+ 
+2.3 Functional Block Diagram to Show Interfacing Components and Systems 
+ 
+A block diag
+ram of the “Engineering Evaluation for New Component Qualification Process” is shown on 
+the following page.  This process applies to fuses as well as other critical electrical components. 
+===== PAGE 12 =====
+FUSE SELECTION AND QUALIFICATION   Concepts 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-2 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+Figure 1 Functional Block Diagram. Interfacing Components and Systems
+An engineer from GE who
+is an expert on both the
+application and the type of
+component must create a
+list of critical requirements
+(CTQs with limits) and test
+plans for the component as
+used in this particular GE
+product, based on
+simulations, lab tests, and/
+or FMEA RPN. These
+CTQs include electrical
+and/or mechanical and/or
+reliability requirements.
+Does
+vendor have catalog
+component that meets
+all of the GE
+CTQs?
+Can
+vendor make a
+special component that
+meets all GE
+CTQs?
+yes
+no
+yes
+no
+Are
+GE CTQ limits
+met, and is process
+capability of this component
+high enough for this
+application?
+Create component drawing.
+Obtain samples of the
+component and test them at
+the component level to
+verify they meet all of the
+GE CTQs.  This testing
+may include destructive
+testing to find the failure
+modes and limits.  This
+testing may include HALT
+testing, environmental
+testing, thermal cycling,
+and/or life testing. This
+testing can be done by
+either the vendor or in the
+GE lab, or more likely a
+combination of the two.
+The output of this testing is
+process capability and
+sigma level as compared to
+the GE CTQs.
+yes
+no
+Are
+GE CTQ limits
+met? Is process capability
+of this new component
+high enough for this
+application?
+Get samples of the component
+for testing in the GE product to
+verify they meet all of the GE
+CTQs in the actual application. It
+is preferred that this testing be
+done in the GE lab, but if lab
+resources are not available, it
+can be done in the field.  The
+output of this testing is process
+capability and sigma level as
+compared to the GE CTQs.
+yes
+no
+Vendor process control is
+assured by FMEAs,
+process maps, process
+control plans, as part of the
+"Part Qualification
+Process",  (PPAP and/or
+eSMS), to insure the GE
+CTQs are met consistently
+when the part goes into
+production.  These
+qualification activities over
+lap with some of the
+evaluation activities.
+start
+end,
+part qualified
+Select a vendor that
+manufactures this type
+of component within
+their ordinary process
+capability.  If the
+supplier is new,
+approve the supplier
+per "Supplier
+Selection and
+Approval Process".
+Note 1:  When choosing CTQs and intensity of tests, consideration shall be given to the selection criteria for component type, defined in the Energy Sourcing Quality Manual, and outlined  below:
+Type A are components where failure may cause great bodily harm, significant equipment damage, or high degree of customer dissa tisfaction
+Type B (B1, B2) are components with critical requirements, special processes, complex manufacturing plan, complex system, or nu merous mating interface points
+Type C are components that are catalog items, with no critical GE requirements (CTQs)
+Change control:
+For component
+types A and B1,
+changes to the
+component or
+processes must
+be submitted to
+GE via eSDR for
+review. Changes
+may require
+component
+requalification.
+Clasify part.
+See note 1.
+A or B
+C
+Is there
+another
+potential
+vendor?
+end,
+no part found
+noyes
+Put new
+component
+into
+production
+and monitor
+for any field
+problems.
+===== PAGE 13 =====
+FUSE SELECTION AND QUALIFICATION   Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-1 
+CTLDP 213          Revision 1          16 December 2009 
+3. Design Requirements and Criteria 
+3.1 Specific, Quantitative Requirements of Limits 
+This information is de
+scribed in detail in sections 5.4 and 5.6 of this DP. 
+ 
+ 
+3.2 Design Constraints 
+This information is de
+scribed in detail in sections 5.4 and 5.6 of this DP. 
+ 
+ 
+3.3 Standardized QFD's and Generic CTQ's 
+Specific CTQs for eac
+h fuse should be developed on a case-by-case basis, depending upon the 
+specific application requirements.  Certain CTQs are likely to be important to any fuse selection, such 
+as the list shown below.  
+• Clearing Time 
+• Short Circuit Energy 
+• Circuit Location 
+• Range 
+• Fault Type Considerations 
+• Lessons Learned 
+ 
+Some CTQs may only be applicable for particular applications. For example, if fuses are to be placed in 
+parallel, this may lead to additional mechanical and/or  electrical CTQs.  Various examples are given 
+throughout this document of CTQs that may apply to fuse paralleling.  Note, fuse paralleling is only one 
+example of a application condition that will add CTQs.  This example was mentioned to demonstrate 
+that specific CTQs for each fuse should be developed on a case-by-case basis, depending upon the 
+specific application requirements.   
+ 
+3.4 Specify Reliability/Availability/Maintainability Requirements 
+This information is de
+scribed in detail in sections 5.4 and 5.6 of this DP. 
+ 
+Fuses are more reliable than mechanical overcurrent protective devices such as circuit breakers.  
+Fuses operate by a very simple and reliable mechanism. Fuses do not have to be maintained, 
+calibrated, adjusted or lubricated. In contrast, circuit breakers are mechanical devices with moving 
+parts, which are inherently less reliable than a fuse. Also, circuit breakers require periodic maintenance, 
+as specified in NFPA 70B and NEMA AB4. If a circuit breaker is not properly maintained, its protection 
+capability may be compromised. Clearly, in terms of reliability and maintenance, fuses are preferred 
+over mechanical overcurrent protective devices. 
+ 
+It is important that fuse life be considered when selecting a fuse for a particular application. Fuse life 
+calculations are directly tied with fuse current rating and actual operating current, as well as 
+temperature and various other factors. A Weibull analysis can be used to predict fuse life. Fuse life 
+calculations can be found in section 5.6.2.5 of this DP, “Thermal cycling, power cycling, and life 
+expectancy”.  For one particular example given, specific test data was taken to simulate the actual 
+application and a burn-in test, and an Excel spreadsheet was created to calculate fuse life expectancy. 
+ 
+ 
+ 
+===== PAGE 14 =====
+FUSE SELECTION AND QUALIFICATION   Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-2 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+3.5 Applicable Codes & Standards 
+ 
+Year/revision for some of the follo
+wing documents is purposely omitted.  Please refer to the latest 
+version of the following documents. 
+ 
+ANSI/IEEE STD 242-2001, IEEE Recommended Practice for Protection and Coordination of Industrial 
+and Commercial Power Systems 
+ 
+ANSI/IEEE STD 1584-2002 Guide for Performing Arc Flash Hazard Calculations 
+ 
+ANSI/NFPA 70-2002, National Electric Code 
+ 
+ 
+ANSI/NFPA 70E, Standard for Electrical Safety in the Workplace  
+ 
+ICEA S-61-402, NEMA WC 5, “Thermoplastic-Insulated Wire and Cable for the Transmission and 
+Distribution of Electrical Energy”  
+ 
+ICEA S-66-524, NEMA WC 7, “Cross-Linked-Thermosetting Polyethylene Insulated Wire and Cable for 
+the Transmission and Distribution of Electrical Energy”  
+ 
+ICEA S-68-516, NEMA WC 8, “Ethylene-Propylene-Rubber-Insulated Wire and Cable for the 
+Transmission and Distribution of Electrical Energy”  
+ 
+OSHA Standards 29-CFR, Part 1910, “Occupational Safety and Health Standards”  
+ Standard Number: 1901.333, “Selection and use of work practices” -  
+===== PAGE 15 =====
+FUSE SELECTION AND QUALIFICATION   Inputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-1 
+CTLDP 213          Revision 1          16 December 2009 
+4. Design Input 
+4.1 Operational Input Requirements 
+ 
+This information is de
+scribed in detail in sections 5.4 and 5.6 of this DP. 
+ 
+ 
+ 
+4.2 Inputs From Other Design Groups 
+ 
+See section
+s 5.4 and 5.6 of this DP. 
+ 
+ 
+ 
+4.3 Process Capability Data Requirements 
+ 
+This information is de
+scribed in detail in sections 5.4 and 5.6 of this DP. 
+ 
+===== PAGE 16 =====
+FUSE SELECTION AND QUALIFICATION   DESIGN AND OPTIMIZATION PROCEDURES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 213          Revision 1          16 December 2009 
+5. Design and Optimization Procedures 
+5.1 Analysis/Modeling Best Practices 
+ 
+5.1.1 EasyPower Software 
+ 
+The EasyPower software package includes 
+a full lineup of Windows®-based tools for analyzing 
+electrical power systems. It includes a library of devices for circuit breakers, fuses, and other common 
+devices in a power system. The Design Engineer st arts by creating a one-line diagram. This one-line 
+is first used to verify equipment duty settings for ANSI-standard compliance. This is used to perform 
+short-circuit calculations of the system to determi ne system response to short circuits, and to verify 
+protective-device and equipment ratings for ANSI, NEC, IEC, and NFPA compliance. The software 
+makes it easy to verify that specified equipment has  proper short-circuit ratings for various switching 
+conditions, including emergency generator and UPS switching, double-ended substation operation, 
+and paralleling transformers. The Design Engineer checks coordination between devices next. Finally 
+this software package also does the Arc Flash Hazard Analysis in accordance with the requirements of 
+OSHA, IEEE STD 1584, and NFPA 70E.  The use of this software is described in more detail later in 
+this document, including representative examples of its use. 
+ 
+ 
+ 
+5.2 DFR & Safety DPs Outlining Procedures Assessing Design Uncertainty 
+ 
+This section
+ left intentionally blank. 
+ 
+ 
+ 
+5.3 Baseline Analytical Capability 
+ 
+This section
+ left intentionally blank. 
+===== PAGE 17 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 213          Revision 1          16 December 2009 
+5.4 Basic Assumption Guidelines 
+Fuse sizing 
+basic guidelines are given by the App licable Codes & Standards listed in section 3.6 of 
+this DP.  To give an overview of the information av ailable, some of the important details from these 
+Applicable Codes & Standards are copied here in section 5.4 of this DP.  The Design Engineer 
+responsible for selecting fuses should reference the latest versions of these Codes & Standards. 
+ 
+5.4.1 Conductor Protection 
+Power cables and busways require protection
+ against short-circuits and overloads, as defined by the 
+agency requirements such as ANSI, NFPA, and NEC. NEC Section 240-1 describes the primary 
+purpose of the fuse is to open the circuit so that the over-current will not cause an excessive or 
+dangerous temperature in the conductor, or conductor insulation. According to IEC 60364-4-43, fuses 
+(protective devices) shall be provi ded to break any overload current flowing in the circuit conductors 
+before such a current could cause a temperature rise  detrimental to conductor insulation. Similarly, 
+according to IEC 60364 protective devices shall be pr ovided to break any short-circuit current flowing 
+in the circuit conductors before such a current could cause danger due to thermal and mechanical 
+effects produced in conductors and connections. Conductor life will be decreased by high 
+temperatures from overloads and short-circuits .  Therefore proper fuse selection can increase 
+conductor life.  The clearing time of the fuse must be short enough to stop the current before the cable 
+temperature exceeds the insulation capability. 
+ 
+Methods for calculating the short circuit current are given later in this document. Based on the short 
+circuit current, the short circuit energy should be limited to insure the conductor temperature does not 
+damage the insulation materials. Short circuit currents are very high, and fuse protection of cables will 
+result in very short trip times during short circuits.  Therefore the heat from the I2R loss will have 
+almost no time to dissipate, and this results in the entire amount of heat from the I2R loss being 
+directly attributed to conductor temperature rise.  If the conductor material absorbs all of the heat, and 
+there is no heat transmitted to the insulation, the conductor temperature can be calculated by the 
+following formulas [1]:  
+ 
+⎟⎠
+⎞⎜⎝
+⎛
++
++= ⋅ ⋅⎟⎠
+⎞⎜⎝
+⎛
+234
+234log 0297 . 010
+2
+To
+TfFac tCM
+I
+ for copper 
+ 
+⎟⎠
+⎞⎜⎝
+⎛
++
++= ⋅ ⋅⎟⎠
+⎞⎜⎝
+⎛
+228
+228log 0125 . 010
+2
+To
+TfFac tCM
+I
+  for aluminum 
+Equation 1  Conductor Temperature Calculation Equation 
+where 
+ I = current flowing in cable 
+ CM = conductor size in circular mils 
+ t = time  
+ Fac = skin effect ratio (Rac/Rdc) 
+ To = initial temperature 
+ Tf = final temperature 
+ 
+A formula to calculate skin effect ratio ( Fac) can be found in 5.6.3.3 of this document.  The skin effect 
+ratio is dependent upon frequency. If the short-circuit time is greater than a single cycle of the 
+fundamental frequency, then the fundamental frequency should be used. If the short-circuit time is less 
+than a full cycle of a sine wave, the frequency should be approximated as 1/ t. 
+ 
+Graphs with maximum short circuit current for insulated conductors are given in reference [1]. Tables 
+===== PAGE 18 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 213          Revision 1          16 December 2009 
+of the current capability of conductors are given in reference [2]. Fuse current rating and trip 
+characteristics need to be selected to protect the cables based on these tables. Also the NEMA 
+standards listed in section 3.6 of this DP include tables for cable current capability. 
+ 
+When considering ground faults, fuse selection for protection of cables has an extra criterion for 
+consideration. A ground fault causes higher voltage on the cables without a ground fault. Power cables 
+have a rating called “percent insulation level” (%IL).  The fuse trip curve should be coordinated with 
+the %IL rating of the cable.  %IL is grouped into three different levels: 
+• 100% IL – cables required to operate with a ground fault for not longer than one minute  
+• 133% IL – cables required to operate with a ground fault for not longer than one hour 
+• 173% IL – cables required to operate with a ground fault for longer than one hour 
+ 
+Details of fusing requirements for conductors are found in Section 240.4 of NFPA70, NEC, 2002, 
+reference [2].  Fuse protection of conductors should be based on the conductor ampacity, which is 
+specified in 310.15 of NFPA70. Note, conductor ampacity is based on multiple factors, such as 
+conductor cross-section area, insulation material, conductor material, ambient temperature, etc. 
+ 
+For reference, section 240.4 of NFPA70, NEC, 2002, reference [2] states that conductors, other than 
+flexible cords, flexible cables, and fixture wires,  shall be protected against overcurrent in accordance 
+with their ampacities specified in 310.15, except for the following 
+(A) Power Loss Hazard. Conductor overload protection shall not be required where the 
+interruption of the circuit would create a hazard, such as in a material-handling magnet circuit 
+or fire pump circuit. Short-circuit protection shall be provided. 
+(B) Devices Rated 800 Amperes or Less. The next higher standard overcurrent device rating (above 
+the ampacity of the conductors being protected) shall be permitted to be used, provided all of the 
+following conditions are met: 
+(1) The conductors being protected are not part of a multi-outlet branch circuit supplying receptacles 
+for cord-and-plug-connected portable loads. 
+(2) The ampacity of the conductors does not correspond with the standard ampere rating of a fuse or a 
+circuit breaker without overload trip adjustments above its rating (but that shall be permitted to have 
+other trip or rating adjustments). 
+(3) The next higher standard rating selected does not exceed 800 amperes. 
+(C) Devices Rated Over 800 Amperes. Where the ov ercurrent device is rated over 800 amperes, the 
+ampacity of the conductors it protects shall be equal to or greater than the rating of the overcurrent 
+device defined in 240.6. 
+(D) Small Conductors. Unless specifically permitted in 240.4(E) through (G), the overcurrent protection 
+shall not exceed 15 amperes for 14 AWG, 20 amperes for 12 AWG, and 30  amperes for 10 AWG 
+copper; or 15 amperes for 12 AWG and 25 amperes for 10 AWG aluminum and copper-clad aluminum 
+after any correction factors for ambient temperature and number of conductors have been applied. 
+(E) Tap Conductors. Tap conductors shall be permitted to be protected against overcurrent in 
+accordance with 210.19(A)(3) and (4), 240.5(B)(2), 240.21, 368.11, 368.12, and 430.53(D). 
+(F) Transformer Secondary Conductors. Single-phase (other than 2-wire) and multiphase (other than 
+delta-delta, 3-wire) transformer secondary conductors shall not be considered to be protected by the 
+primary overcurrent protective device. Conductors supplied by the secondary side of a single-phase 
+transformer having a 2-wire (single-voltage)  
+ 
+For reference, section 240.6 of NFPA70, NEC, 2002, reference [2] states that the standard ampere 
+ratings for fuses and inverse time circuit breakers shall be considered 15, 20, 25, 30, 35, 40, 45, 50, 
+60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 
+1200, 1600, 2000, 2500, 3000, 4000, 5000, and 6000 amperes. Additional standard ampere ratings for 
+fuses shall be 1, 3, 6, 10, and 601. The use of fuses and inverse time circuit breakers with 
+nonstandard ampere ratings shall be permitted. 
+ 
+===== PAGE 19 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP 213          Revision 1          16 December 2009 
+For reference, section 310.4 of NFPA70, NEC, 2002, reference [2] discusses Conductors in Parallel. 
+Aluminum, copper-clad aluminum, or copper conductors of size 1/0 AWG and larger, comprising each 
+phase, neutral, or grounded circuit conductor, shall be permitted to be connected in parallel 
+(electrically joined at both ends to form a single conductor). 
+Exception No. 1: As permitted in 620.12(A)(1). Exception No. 2: Conductors in sizes smaller than 1/0 
+AWG shall be permitted to be run in parallel to supply control power to indicating instruments, 
+contactors, relays, solenoids, and similar control devices provided (a) They are contained within the 
+same raceway or cable, (b) The ampacity of each individual conductor is sufficient to carry the entire 
+load current shared by the parallel conductors, and (c) The overcurrent protection is such that the 
+ampacity of each individual conductor will not be exceeded if one or more of the parallel conductors 
+become inadvertently disconnected. 
+Exception No. 3: Conductors in sizes smaller than 1/0 AWG shall be permitted to be run in 
+parallel for frequencies of 360 Hz and higher where conditions (a), (b), and (c) of Exception 
+No. 2 are met. Exception No. 4: Under engineering supervision, grounded neutral conductors 
+in sizes 2 AWG and larger shall be permitted to be run in parallel for existing installations. 
+ 
+For reference, section 240.21 of NFPA70, NEC, 2002, reference [2] discusses Location in Circuit. 
+Overcurrent protection shall be provided in each ungrounded circuit conductor and shall be located at 
+the point where the conductors receive their supply except as specified in 240.21(A) through (G). No 
+conductor supplied under the provisions of 240.21(A) through (G) shall supply another conductor 
+under those provisions, except through an overcurrent protective device meeting the requirements of 
+240.4. 
+(A) Branch-Circuit Conductors. Branch-circuit tap conductors meeting the requirements specified in 
+210.19 shall be permitted to have overcurrent protection located as specified in that section. 
+(B) Feeder Taps. Conductors shall be permitted to be tapped, without overcurrent protection at the 
+tap, to a feeder as specified in 240.21(B)(1) through (5). 
+(1) Taps Not Over 3 m (10 ft) Long. Where the length of the tap conductors does not exceed 3 m (10 
+ft) and the tap conductors comply with all of the following: 
+(1) The ampacity of the tap conductors is a. Not less than the combined computed loads on the 
+circuits supplied by the tap conductors, and b. Not less than the rating of the device supplied by 
+the tap conductors or not less than the rating of the overcurrent-protective device at the 
+termination of the tap conductors. 
+(2) The tap conductors do not extend beyond the switchboard, panelboard, 
+disconnecting means, or control devices they supply. 
+(3) Except at the point of connection to the feeder, the tap conductors are enclosed in a 
+raceway, which shall extend from the tap to the enclosure of an enclosed switchboard, 
+panelboard, or control devices, or to the back of an open switchboard. 
+(4) For field installations where the tap conductors leave the enclosure or vault in which 
+the tap is made, the rating of the overcurrent device on the line side of the tap 
+conductors shall not exceed 10 times the ampacity of the tap conductor. 
+FPN: For overcurrent protection requirements for lighting and appliance branch-circuit 
+panelboards and certain power panelboards, see 408.16(A), (B), and (E). 
+(2) Taps Not Over 7.5 m (25 ft) Long. Where the length of the tap conductors does not exceed 7.5 m 
+(25 ft) and the tap conductors comply with all the following: 
+(1) The ampacity of the tap conductors is not less than one-third of the rating of the overcurrent 
+device protecting the feeder conductors. 
+(2) The tap conductors terminate in a single circuit breaker or a single set of fuses that will limit 
+the load to the ampacity of the tap conductors. This device shall be permitted to supply any 
+number of additional overcurrent devices on its load side. 
+(3) The tap conductors are suitably protected from physical damage or are enclosed in a 
+raceway. 
+(3) Taps Supplying a Transformer [Primary Plus Secondary Not Over 7.5 m (25 ft) Long]. Where the 
+tap conductors supply a transformer and comply with all the following conditions: 
+===== PAGE 20 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-6 
+CTLDP 213          Revision 1          16 December 2009 
+(1) The conductors supplying the primary of a transformer have an ampacity at least one-third 
+the rating of the overcurrent device protecting the feeder conductors. 
+(2) The conductors supplied by the secondary of the transformer shall have an 
+ampacity that, when multiplied by the ratio of the secondary-to-primary voltage, is at 
+least one-third of the rating of the overcurrent device protecting the feeder conductors. 
+(3) The total length of one primary plus one secondary conductor, excluding any 
+portion of the primary conductor that is protected at its ampacity, is not over 7.5 m (25 
+ft). 
+(4) The primary and secondary conductors are suitably protected from physical damage. 
+(5) The secondary conductors terminate in a single circuit breaker or set of fuses that limit the 
+load current to not more than the conductor ampacity that is permitted by 310.15. 
+(4) Taps Over 7.5 m (25 ft) Long. Where the feeder is in a high bay manufacturing building over 11 m 
+(35 ft) high at walls and the installation complies with all the following conditions: 
+(1) Conditions of maintenance and supervision ensure that only qualified persons service the 
+systems. 
+(2) The tap conductors are not over 7.5 m (25 ft) long horizontally and not over 30 m (100 ft) 
+total length. 
+(3) The ampacity of the tap conductors is not less than one-third the rating of the 
+overcurrent device protecting the feeder conductors. 
+(4) The tap conductors terminate at a single circuit breaker or a single set of fuses that limit the 
+load to the ampacity 
+of the tap conductors. This single overcurrent device shall be permitted to supply any number 
+of additional overcurrent devices on its load side. 
+(5) The tap conductors are suitably protected from physical damage or are enclosed in a 
+raceway. 
+(6) The tap conductors are continuous from end-to-end and contain no splices. 
+(7) The tap conductors are sized 6 AWG copper or 4 AWG aluminum or larger. 
+(8) The tap conductors do not penetrate walls, floors, or ceilings. 
+(9) The tap is made no less than 9 m (30 ft) from the floor. 
+(5) Outside Taps of Unlimited Length. Where the conductors are located outdoors of a building or 
+structure, except at the point of load termination, and comply with all of the following conditions: 
+(1) The conductors are suitably protected from physical damage. 
+(2) The conductors terminate at a single circuit breaker or a single set of fuses that limit the 
+load to the ampacity of the conductors. This single overcurrent device shall be permitted to 
+supply any number of additional overcurrent devices on its load side. 
+(3) The overcurrent device for the conductors is an integral part of a disconnecting 
+means or shall be located immediately 
+adjacent thereto. 
+(4) The disconnecting means for the conductors is installed at a readily accessible location 
+complying with one of the following: 
+a. Outside of a building or structure  
+b. Inside, nearest the point of entrance of the conductors 
+c. Where installed in accordance with 230.6, nearest the point of entrance of the conductors 
+(C) Transformer Secondary Conductors. Conductors shall be permitted to be connected to a 
+transformer secondary, without overcurrent protection at the secondary, as specified in 240.21(C)(1) 
+through (6). 
+FPN: For overcurrent protection requirements for transformers, see 450.3. 
+(1) Protection by Primary Overcurrent Device. 
+Conductors supplied by the secondary side of a single-phase transformer having a 2-wire (single-
+voltage) secondary, or a three-phase, delta-delta connected transformer having a 3-wire (single-
+voltage) secondary, shall be permitted to be protected by overcurrent protection provided on the 
+primary (supply) side of the transformer, provided this protection is in accordance with 450.3 and does 
+not exceed the value determined by multiplying the secondary conductor ampacity by the secondary to 
+primary transformer voltage ratio. 
+===== PAGE 21 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-7 
+CTLDP 213          Revision 1          16 December 2009 
+Single-phase (other than 2-wire) and multiphase (other than delta-delta, 3-wire) transformer secondary 
+conductors are not considered to be protected by the primary overcurrent protective device. 
+(2) Transformer Secondary Conductors Not Over 3 m (10 ft) Long. Where the length of secondary 
+conductor does not exceed 3 m (10 ft) and complies with all of the following: 
+(1) The ampacity of the secondary conductors is a. Not less than the combined computed 
+loads on the circuits supplied by the secondary conductors, and b. Not less than the rating of 
+the device supplied by the secondary conductors or not less than the rating of the overcurrent-
+protective device at the termination of the secondary conductors 
+(2) The secondary conductors do not extend beyond the switchboard, panelboard, 
+disconnecting means, or control devices they supply. 
+(3) The secondary conductors are enclosed in a raceway, which shall extend from the 
+transformer to the enclosure of an enclosed switchboard, panelboard, or control devices or to 
+the back of an open switchboard. 
+FPN: For overcurrent protection requirements for lighting and appliance branch-circuit 
+panelboards and certain power panelboards, see 408.16(A), (B), and (E). 
+(3) Industrial Installation Secondary Conductors Not Over 7.5 m (25 ft) Long. For industrial 
+installations only, where the length of the secondary conductors does not exceed 7.5 m (25 ft) 
+and complies with all of the following: 
+(1) The ampacity of the secondary conductors is not less than the secondary current rating of 
+the transformer, and the sum of the ratings of the overcurrent devices does not exceed the 
+ampacity of the secondary conductors. 
+(2) All overcurrent devices are grouped. 
+(3) The secondary conductors are suitably protected from physical damage. 
+(4) Outside Secondary of Building or Structure Conductors. Where the conductors are located 
+outdoors of a building or structure, except at the point of load termination, and comply with all 
+of the following conditions: 
+(1) The conductors are suitably protected from physical damage. 
+(2) The conductors terminate at a single circuit breaker or a single set of fuses that limit the 
+load to the ampacity of the conductors. This single overcurrent device shall be permitted to 
+supply any number of additional overcurrent devices on its load side. 
+(3) The overcurrent device for the conductors is  an integral part of a disconnecting means or 
+shall be located immediately adjacent thereto. 
+(4) The disconnecting means for the conductors is installed at a readily accessible location 
+complying with one of the following: 
+a. Outside of a building or structure 
+b. Inside, nearest the point of entrance of the conductors 
+c. Where installed in accordance with 230.6, nearest the point of entrance of the conductors 
+(5) Secondary Conductors from a Feeder Tapped Transformer. Transformer secondary conductors 
+installed in accordance with 240.21(B)(3) shall be permitted to have overcurrent protection as 
+specified in that section. 
+(6) Secondary Conductors Not Over 7.5 m (25 ft) Long. Where the length of secondary conductor 
+does not exceed 7.5 m (25 ft) and complies with all of the following: 
+(1) The secondary conductors shall have an ampacity that, when multiplied by the ratio of the 
+secondary-to primary voltage, is at least one-third of the rating of the overcurrent device 
+protecting the primary of the transformer. 
+(2) The secondary conductors terminate in a single circuit breaker or set of fuses that 
+limit the load current to not more than the conductor ampacity that is permitted by 
+310.15. 
+(3) The secondary conductors are suitably protected from physical damage. 
+(D) Service Conductors. Service-entrance conductors shall be permitted to be protected by 
+overcurrent devices in accordance with 230.91. 
+(E) Busway Taps. Busways and busway taps shall be permitted to be protected against overcurrent in 
+accordance with 368.10 through 368.13. 
+===== PAGE 22 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-8 
+CTLDP 213          Revision 1          16 December 2009 
+(F) Motor Circuit Taps. Motor-feeder and branch-circuit conductors shall be permitted to be protected 
+against overcurrent in accordance with 430.28 and 430.53, respectively. 
+(G) Conductors from Generator Terminals. Conductors from generator terminals that meet the size 
+requirement in 445.13 shall be permitted to be protected against overload by the generator overload 
+protective device(s) required by 445.12. 
+240.22 Grounded Conductor. No overcurrent device shall be connected in series with any conductor 
+that is intentionally grounded, unless one of the following two conditions is met: 
+(1) The overcurrent device opens all conductors of the circuit, including the grounded conductor, and 
+is designed so that no pole can operate independently. 
+(2) Where required by 430.36 or 430.37 for motor overload protection. 
+ 
+For reference, section 240.100 discusses: Feeders and Branch Circuits. 
+(A) Location and Type of Protection. Feeder and branch circuit conductors shall have overcurrent 
+protection in each ungrounded conductor located at the point where the conductor receives its supply 
+or at an alternative location in the circuit when designed under engineering supervision that includes 
+but is not limited to considering the appropriate f ault studies and time–current coordination analysis of 
+the protective devices and the conductor damage curves. The overcurrent protection shall be 
+permitted to be provided by either 240.100(A)(1) or (A)(2). 
+(1) Overcurrent Relays and Current Transformers. Circuit breakers used for overcurrent protection of 
+3-phase circuits shall have a minimum of three overcurrent relay elements operated from three current 
+transformers. The separate overcurrent relay elements (or protective functions) shall be permitted to 
+be part of a single electronic protective relay unit. On 3-phase, 3-wire circuits, an overcurrent relay 
+element in the residual circuit of the current transformers shall be permitted to replace one of the 
+phase relay elements. An overcurrent relay element, operated from a current transformer that links all 
+phases of a 3-phase, 3-wire circuit, shall be permitted to replace the residual relay element and one of 
+the phase-conductor current transformers. 
+Where the neutral is not re-grounded on the load side of the circuit as permitted in 250.184(B), the 
+current transformer shall be permitted to link all 3-phase conductors and the grounded circuit 
+conductor (neutral). 
+(2) Fuses. A fuse shall be connected in series with each ungrounded conductor. 
+(B) Protective Devices. The protective device(s) shall be capable of detecting and interrupting all 
+values of current that can occur at their location in excess of their trip-setting or melting point. 
+(C) Conductor Protection. The operating time of the protective device, the available short-circuit 
+current, and the conductor used shall be coordinated to prevent damaging or dangerous temperatures 
+in conductors or conductor insulation under short-circuit conditions. 
+ 
+For reference, section 240.101 discusses Additional Requirements for Feeders. 
+(A) Rating or Setting of Overcurrent Protective Devices. The continuous ampere rating of a fuse shall 
+not exceed three times the ampacity of the conductors. The long-time trip element setting of a breaker 
+or the minimum trip setting of an electronically actuated fuse shall not exceed six times the ampacity of 
+the conductor. For fire pumps, conductors shall be permitted to be protected for overcurrent in 
+accordance with 695.4(B). 
+(B) Feeder Taps. Conductors tapped to a feeder shall be permitted to be protected by the feeder 
+overcurrent device where that overcurrent device also protects the tap conductor. 
+ 
+===== PAGE 23 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-9 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+5.4.2 Motor Protection 
+NEC Section 430-53 giv
+es information on the maximum size over-current protection for several motors 
+on one branch circuit. Refer to Section 430.53 of NFPA70, NEC, 2002, reference [2] for details.   
+ 
+NEC Section 430-52, “Rating or Setting for Individual Motor Circuits”, gives information on the 
+maximum size over-current protection for individual motor circuits. This includes motor starters and 
+circuit breakers as well as fuses.  While this DP is limited to fuse selection, the protection of motors is 
+commonly done with other devices, and therefore this information is included here for reference. 
+Details of fusing requirements for motors are copied below, directly from Section 430.52 of NFPA70, 
+NEC, 2002, reference [2].   
+ 
+430.52 Rating or Setting for Individual Motor Circuit. 
+(A) General. The motor branch-circuit short-circuit and ground-fault protective device shall comply with 
+430.52(B) and either 430.52(C) or (D), as applicable. 
+(B) All Motors. The motor branch-circuit short-circuit and ground-fault protective device shall be 
+capable of carrying the starting current of the motor. 
+(C) Rating or Setting. 
+(1) In Accordance with Table 430.52. A protective device that has a rating or setting not exceeding the 
+value calculated according to the values given in Table 430.52 shall be used. 
+Exception No. 1: Where the values for branch-circuit short-circuit and ground-fault protective 
+devices determined by Table 430.52 do not correspond to the standard sizes or ratings of 
+fuses, nonadjustable circuit breakers, thermal protective devices, or possible settings of 
+adjustable circuit breakers, a higher size, rating, or possible setting that does not exceed the 
+next higher standard ampere rating shall be permitted. 
+Exception No. 2: Where the rating specified in Table 430.52, as modified by Exception No. 1, is not 
+sufficient for the starting current of the motor: 
+(a) The rating of a non-time-delay fuse not exceeding 600 amperes or a time-delay Class CC fuse 
+shall be permitted to be increased but shall in no case exceed 400 percent of the full-load current. 
+(b) The rating of a time-delay (dual-element) fuse shall be permitted to be increased but shall in no 
+case exceed 225 percent of the full-load current. 
+(c) The rating of an inverse time circuit breaker shall be permitted to be increased but shall in no case 
+exceed 400 percent for full-load currents of 100 amperes or less or 300 percent for full-load currents 
+greater than 100 amperes. 
+(d) The rating of a fuse of 601–6000 ampere classification shall be permitted to be increased but shall 
+in no case exceed 300 percent of the full-load current. 
+ 
+(2) Overload Relay Table. Where maximum branch circuit short-circuit and ground-fault 
+protective device ratings are shown in the manufacturer’s overload relay table for use with a 
+motor controller or are otherwise marked on the equipment, they shall not be exceeded even 
+if higher values are allowed as shown above. 
+(3) Instantaneous Trip Circuit Breaker. An instantaneous trip circuit breaker shall be used only if 
+adjustable and if part of a listed combination motor controller having coordinated motor overload and 
+short-circuit and ground fault protection in each conductor, and the setting is adjusted to no more than 
+the value specified in Table 430.52. 
+Exception No. 1: Where the setting specified in Table 430.52 is not sufficient for the starting current of 
+the motor, the setting of an instantaneous trip circuit breaker shall be permitted to be increased but 
+shall in no case exceed 1300 percent of the motor full-load current for other than Design E motors or 
+Design B energy efficient motors and no more than 1700 percent of full-load motor current for Design 
+E motors or Design B energy efficient motors. Trip settings above 800 percent for other than Design E 
+motors or Design B energy efficient motors and above 1100 percent for Design E motors or Design B 
+energy efficient motors shall be permitted where the need has been demonstrated by engineering 
+===== PAGE 24 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-10 
+CTLDP 213          Revision 1          16 December 2009 
+evaluation. In such cases, it shall not be necessary to first apply an instantaneous-trip circuit breaker 
+at 800 percent or 1100 percent. 
+Exception No. 2: Where the motor full-load current is 8 amperes or less, the setting of the 
+instantaneous-trip circuit breaker with a continuous current rating of 15 amperes or less in a listed 
+combination motor controller that provides coordinated motor branch-circuit overload and short circuit 
+and ground-fault protection shall be permitted to be increased to the value marked on the controller. 
+(4) Multispeed Motor. For a multispeed motor, a single short-circuit and ground-fault protective device 
+shall be permitted for two or more windings of the motor, provided the rating of the protective device 
+does not exceed the above applicable percentage of the nameplate rating of the smallest winding 
+protected. 
+Exception: For a multispeed motor, a single short-circuit and ground-fault protective device shall be 
+permitted to be used and sized according to the full-load current of the highest current winding, where 
+all of the following conditions are met: 
+(a) Each winding is equipped with individual overload protection sized according to its full-load current. 
+(b) The branch-circuit conductors supplying each winding are sized according to the full-load current of 
+the highest full-load current winding. 
+(c) The controller for each winding has a horsepower rating not less than that required for the winding 
+having the highest horsepower rating. 
+(5) Power Electronic Devices. Suitable fuses shall be permitted in lieu of devices listed in Table 430.52 
+for power electronic devices in a solid state motor controller system, provided that the marking for 
+replacement fuses is provided adjacent to the fuses. 
+(6) Self-Protected Combination Controller. A listed self-protected combination controller shall be 
+permitted in lieu of the devices specified in Table 430.52. Adjustable instantaneous-trip settings shall 
+not exceed 1300 percent of full-load motor current for other than Design E motors or Design B energy 
+efficient motors and not more than 1700 percent of full-load motor current for Design E motors or 
+Design B energy efficient motors. 
+(7) Motor Short-Circuit Protector. A motor short-ci rcuit protector shall be permitted in lieu of devices 
+listed in Table 430.52 if the motor short-circuit protector is part of a listed combination motor controller 
+having coordinated motor overload protection and short-circuit and ground-fault protection in each 
+conductor and it will open the circuit at currents exceeding 1300 percent of motor full-load current for 
+other than Design E motors or Design B energy efficient motors and 1700 percent of motor full-load 
+motor current for Design E motors or Design B energy efficient motors. 
+(D) Torque Motors. Torque motor branch circuits shall be protected at the motor nameplate current 
+rating in accordance with 240.4(B). 
+ 
+ 
+5.4.3 Transformer Protection 
+Fuses must 
+be selected to avoid fatigue with the inrush current. 
+Details of fusing requirements can be found in Section 450.3 of NFPA70, NEC, 2002, reference [2].  
+As used in this section, the word transformer s hall mean a transformer or polyphase bank of two or 
+more single-phase transformers operating as a unit.  
+ 
+ (C) Voltage (Potential) Transformers. Voltage transformers installed indoors or enclosed shall be 
+protected with primary fuses. 
+FPN: For protection of instrument circuits including voltage transformers, see 408.32. 
+Where the required fuse rating or circuit breaker setting does not correspond to a standard rating or 
+setting, a higher rating or setting that does not exceed the next higher standard rating or setting shall 
+be permitted. 
+ 
+450.4 Autotransformers 600 Volts, Nominal, or Less. 
+(A) Overcurrent Protection. Each autotransformer 600 volts, nominal, or less shall be protected by an 
+individual overcurrent device installed in series with each ungrounded input conductor. Such 
+overcurrent device shall be rated or set at not more than 125 percent of the rated full-load input current 
+of the autotransformer. Where this calculation does not correspond to a standard rating of a fuse or 
+===== PAGE 25 =====
+FUSE SELECTION AND QUALIFICATION   BUS AND SWITCHGEAR PROTECTION 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-11 
+CTLDP 213          Revision 1          16 December 2009 
+nonadjustable circuit breaker and the rated input current is 9 amperes or more, the next higher 
+standard rating described in 240.6 shall be permitted. An overcurrent device shall not be installed in 
+series with the shunt winding (the winding common to both the input and the output circuits) of the 
+autotransformer between Points A and B as shown in Figure 450.4. 
+Exception: Where the rated input current of the autotransformer is less than 9 amperes, an overcurrent 
+device rated or set at not more than 167 percent of the input current shall be permitted 
+ 
+5.4.4 Substation Bus and Switchgear Protection 
+ 
+The substat
+ion bus and switchgear is used to direct the flow of power and isolate circuits in a power 
+distribution system.  Reliability of the power system is very important, and overcurrent protection at this 
+point in the system must be selected to insure it only operates when absolutely necessary.  Fuse 
+protection at this level should be sized so that it operates only during faults of the local bus between 
+the fuse and the next overcurrent protection device downstream. See section 5.6.12 of this DP, 
+“Coordination of Protective Devices”, for more information about selection of fuses to insure they are 
+coordinated with the downstream overcurrent protection.  Fuses are only practical in this application 
+with a grounded system.  If the system is ungrounded, or if it has a resistance ground, a fuse will not 
+operate during a ground fault.   
+ 
+ 
+5.4.5 Service Supply Line Protection 
+ 
+There are special requir
+ements for overcurrent protection between the supplier of electricity and the 
+consumer.  Overcurrent protection at this point in the system must be selected to insure a reliable 
+system.  It must be sized and coordinated with the downstream overcurrent protection so that it only 
+opens in the event of a problem in the wiring between this overcurrent protection and the downstream 
+overcurrent protection.  It is very important in 3 phase systems that this overcurrent protection device 
+must not allow a single phase to blow, but that all 3 phases must open at the same time, to avoid 
+single-phasing.  Primarily for this reason, mechanical overcurrent protection devices are preferred over 
+fuses for this application.  Since this DP focuses on fuses, the recommendation is that fuses not be 
+used in this application.  If a particular application can allow the possibility of a single-phasing, the 
+comments in the previous section about Bus and Switchgear Protection should be applicable. 
+ 
+ 
+5.4.6 Generator Protection 
+ 
+Generators require protection again
+st short-circuits and overloads, to open the circuit so that the over-
+current will not cause an excessive or dangerous temperature in the generator insulation. Generator 
+life will be decreased by high temperatures from ov erloads and short-circuits.  Therefore proper fuse 
+selection can increase generator life.  ANSI/IEEE Std 242 has an entire chapter devoted to this 
+subject.  The most recent version of that standard should be reviewed for the latest information.  Fuse 
+selection for this application can be determined as described in sections 5.6.2 and 5.6.4 of this DP.
+===== PAGE 26 =====
+FUSE SELECTION AND QUALIFICATION   LIMITED RANGE & FULL RANGE FUSES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-12 
+CTLDP 213          Revision 1          16 December 2009 
+5.4.7 Limited Range and Full Range Fuses 
+ 
+In some ap
+plications a single fuse cannot provide the desired protection over the entire range of 
+operating points for a particular load. Sometimes a second fuse must be added in series, to allow one 
+fuse to operate during overloads, and the other fuse to operate during short circuits. Fuses can be 
+broken up into two groups, “full-range” fuses, those that can clear any range of trip times, and “limited 
+range” fuses, those that can clear only a limited range of trip times. Limited range current-limiting fuses 
+as defined in IEEE Standard C37.40 (ANSI), must never be allowed to operate in a range where the 
+overload current is below its capability to safely break the fault current, less than its rated minimum 
+interrupting current. Limited range current-limiting fuses must always be used in series with a full 
+range fuse or other protective device capable of clearing lower current overloads. With these two fuses 
+used together, the fast limited range current-limiting fuse will operate in the event of a high current 
+short circuit, and the full range fuse will operate in the event of an overload.  Hence, the limited range 
+fuse has back-up protection of the full range fuse. This combination of fuses is sometimes referred to 
+as being “associated”.  With the two fuses connected in series, the limited range current-limiting fuse 
+will operate faster than the full range time delay fuse to more quickly remove faulted equipment from 
+the rest of the system to protect distribution equipment and minimize the duration of voltage dips 
+caused by these faults. 
+ 
+It is important to carefully select the full range fuse (or circuit breaker) that will protect a limited range 
+fuse, so that their trip curves are coordinated.  They should be chosen such that when one fuse fails, it 
+will not damage the other fuse.  There should be only a small overlap of area where the fuse curves 
+cross, in order to keep each fuse operating independently for most overload and short circuit 
+conditions.  The total-clearing curve of the full range fuse must cross the minimum melting curve of the 
+limited range fuse at a point corresponding to a current that is greater than the rated minimum 
+interrupting current of the limited range fuse. If the full range fuse is not rated for the full short circuit 
+current available, then the curves must also cross at a point less than the rated maximum interrupting 
+current of the full range fuse. Of course the limited range fuse as well as the full range fuse must be 
+sized so they are not damaged by surges such as transformer inrush currents. 
+ 
+A damaged limited range current-limiting fuse could later melt at a current below its rated level.  To 
+avoid damaging the limited range current-limiting fuse during overloads covered by the full range fuse, 
+the fuses must be coordinated with some margin in the overload range. This will insure the limited 
+range current-limiting fuse does not melt and is not damaged during an overload. A reasonable 
+amount of margin to insure the limited range current-limiting fuse does not melt during an overload is a 
+factor of 1.25 between the limited range fuse’s minimum melt current and the full range fuse’s total 
+clearing time in the overload current range. 
+ 
+Similarly, a damaged full range fuse could later melt at a current below its rated level.  To avoid 
+damaging the full range fuse during short circuits covered by the current-limiting fuse, the fuses must 
+be coordinated with some margin in the short circuit range. Here again, a reasonable amount of 
+margin to insure the full range fuse does not melt during a short circuit is a factor of 1.25 between the 
+full range fuse’s minimum melt current and the limited range fuse’s total clearing time in the expected 
+range of short circuit currents. 
+ 
+Note, generally, overcurrent protection devices in se ries must all have an interrupting rating that is 
+greater than the available fault current.  The problem can be that if the insufficiently rated device starts 
+to interrupt a fault, it can put enough impedance into the circuit to prevent the fully rated device from 
+operating properly.  The rules for the series rating of circuit breakers can be found in NEC 240.86 and 
+240.93.  There is nothing in the NEC that allows the series rating of fuses as described in 5.4.7.
+===== PAGE 27 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13 
+CTLDP 213          Revision 1          16 December 2009 
+5.5 Nominal Analytical Method (average, worst case, probabilistic)  
+Various analytical methods are used in this DP, including average, 
+worst case, and probabilistic, 
+depending upon the particular topic.  The particular analytical method used is described in detail in the 
+particular section on that topic. 
+ 
+5.6 Specific Design and Evaluation Process  
+ 
+Various topics related t
+o fuse selection are addressed in this section. Most of these topics are 
+interrelated in a way so that they must all be considered together.  
+ 
+5.6.1 IGBT Protection 
+A DC link voltage source converter 
+utilizing IGBTs will have two sources of energy: a large DC-link 
+capacitor bank, and an AC source. These energy sources have a potential to cause an IGBT case to 
+rupture when a circuit failure condition occurs. Besides the extra time for cleanup, the IGBT case 
+rupture can damage other parts of the converter, and is  a potential safety risk as well. Many failures 
+can be caught by electronic means in the control circ uit, which turns off all of the IGBTs when a fault is 
+detected. However, there are cases where the control circuit is not capable of protecting the IGBTs.  In 
+those cases, fuses can be added to reduce the energy to a level that keeps the IGBT case from 
+rupturing. Note that fuses to be used in DC circuits must be rated by the manufacturer to be able to 
+break DC current. The AC and DC current breaking capacity of a fuse is not the same. 
+ 
+Fast acting semiconductor protection fuses can be used to protect IGBT inverters. The goal of adding 
+these fuses is to avoid the rupture of the IGBT module in the event of failure of an IGBT or diode 
+inside the IGBT module. When selecting a fuse for the protection of IGBT inverters, coordination of 
+fuse let-through energy with IGBT capability will conflict with the desired continuous fuse current 
+rating. Ambient temperature, forced-air cooling, repetitive cyclic loads, high-frequency skin and 
+proximity effects, as well as other factors will affe ct the continuous fuse current rating.  These topics 
+are covered in detail in other sections in this DP. 
+ 
+In the end, the fuses should be chosen to limit the energy delivered to the IGBT to a level less than the 
+I
+2T rating of the IGBT module.  The IGBT module has two sources of energy when a fault occurs. The 
+first source is the DC Link capacitor bank. A typica l IGBT based power converter/inverter includes a 
+DC Link capacitor bank with a large energy storage capacity, and the inductance between the DC Link 
+capacitor bank and the IGBT module will be very low.  The second source of energy is from the AC 
+Line attached to the IGBT module.  Fuses may be installed in the DC Link and/or the AC Line to limit 
+the energy provided to the IGBT module in the event of failure of an IGBT or diode inside the IGBT 
+module. 
+ 
+Adding a fuse to a circuit will add inductance, which is an important consideration in choosing the best 
+location in the circuit for the new fuse.  Fuse inductance and minimizing fuse inductance are covered 
+in more detail in section 5.6.7 of this DP.  In an IGBT circuit, the choice of fuse location will be driven 
+by the inductance requirements. Ordinarily adding a fuse to the AC line will not be a problem, because 
+the AC line will already have much higher inductance than the fuse will add. Hence, the additional 
+inductance of the fuse in the AC line will not adversely effect the operation of the IGBT converter.  
+However, the DC side of the IGBT converter is des igned to have very low inductance, to minimize 
+voltage overshoots across the IGBT modules during switching events. Therefore it may be difficult, 
+perhaps even impossible, to add fuses to the DC side of the IGBT module.  A detailed analysis must 
+===== PAGE 28 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14 
+CTLDP 213          Revision 1          16 December 2009 
+be performed in advance, backed by testing of the IGBT switching behavior, to determine if fuses can 
+be added to the DC side of the IGBT module.  If the IGBT converter includes desat protection, this 
+protection can stop the IGBT from being subjected to the energy from the DC link. 
+ 
+If it becomes necessary to add fuses in the DC link, they can be located in various locations. These 
+are outlined below, along with some advantages/disadvantages of each location. 
+ 
+1. Using 2 fuses in the DC link, one positive and one negative, in series with all IGBTs. Fuses in 
+series with IGBTs will have to carry current associated with the load power as well as ripple 
+current. This has the advantage of fewer fuses than option 2 below.  It has the disadvantages 
+that these fuses must carry all of the DC link current, so they will have a relatively high current 
+rating, and i
+2t rating. They will also add more inductance to the DC link path than option 2 
+below. 
+2. Using 6 total fuses in the DC link, 2 in series with each phase leg of IGBTs. It has the 
+advantages that these fuses carry less current than those in option 1 above, so they will have a 
+lower current rating, and lower i 2t rating. They will also add less inductance to the DC link path 
+than option 1 below, because there are a number of paths in parallel. This has the 
+disadvantage of more fuses, hence more cost.   
+3. Using a single fuse in the DC link, in series with the capacitor bank. This has the advantage of 
+a minimum number of fuses.  It has the advantage that fuses in series with the capacitor carry 
+only ac-current, and not the active power producing current.  Therefore this fuse will have a 
+lower current rating than option 1 above, and also a lower i
+2t rating. However, this option has a 
+significant problem that when this fuse blows, the DC link voltage will rise quickly, possibly 
+causing an over-voltage condition for all of the IGBTs. Careful attention to control strategy may 
+be able to overcome this problem. 
+ 
+If it becomes necessary to add fuses in the DC link, another consideration is that the fuse peak arc 
+voltage must not exceed the specified peak inverse voltage of the switching devices. 
+ 
+Each new converter design must be evaluated, based on IGBT ratings, available fuses, capacitor bank 
+size, controls protection strategies, etc. to determine if fuses are required to protect IGBTs, and where 
+those fuses should be located.  For reference an example is given below, of the fuses selected to 
+protect line converter IGBTs in the 1.5MW wind converter. 
+ 
+Example: Choice of Fuse Locations to Protect IGBTs in the 1.5MW Wind Converter 
+ 
+For two primary reasons DC link fuses were not included in the 1.5MW Wind Converter. First, this 
+converter includes desat protection, which turns off all of the IGBTs when an IGBT or diode fails. This 
+significantly reduces the amount of energy delivered to the IGBT from the DC link. Second, laboratory 
+testing showed that the additional inductance of the fuses would also make it necessary to add 
+snubber capacitors across each IGBT module.  These additional fuses and capacitors would increase 
+cost and reduce reliability. Based on these two primary considerations, along with some other less 
+important reasons, it was decided to trust the desat protection and not to add the extra components. 
+ 
+The line converter of the 1.5MW Wind Converter has a source of a significant amount of energy.  
+When an IGBT fails, it ordinarily fails shorted.  From the AC line side, this allows a short circuit path 
+between phases, through the diodes of the remaining “good” IGBT modules, through the shorted IGBT 
+module.  If this energy is not limited by AC fuses, the failure of one IGBT module can propagate to 
+other phases, by destroying the diodes in the IGBT modules of other phases.  Therefore fuses were 
+added to the AC line input to the converter, coordinated with the i
+2t capability of the diodes inside of 
+===== PAGE 29 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+15 
+CTLDP 213          Revision 1          16 December 2009 
+the IGBT modules.  The calculation of the i 2t capability of these fuses is shown in an example in the i 2t 
+section of this DP. 
+ 
+End of example. 
+ 
+ 
+5.6.2 Fuse Current Rating 
+Each fuse is marked with its rated
+ current. The current rating of a fuse is its current carrying capacity 
+at a controlled set of test conditions.  The nominal continuous current rating of a fuse ( In ) is 
+established in accordance with UL or IEC standards. Testing is performed at a particular set of 
+conditions, including a particular ambient air temperature, airflow, cable or busbar size.  However the 
+operating ambient temperature applied to the fuse in real applications is usually higher than the 
+reference temperature used in the type tests.  Many other factors, such as forced-air cooling, also 
+influence the fuse temperature. These factors will also influence the current rating of the fuse.   
+ 
+Many references will give a generic guideline for fuse selection, such as: the normal operating current 
+should be no more than 80% of rated fuse current. Such general references should be ignored. 
+Detailed calculations must be performed on each fuse to insure it will operate properly in its particular 
+application.  
+ 
+Fuse manufacturers publish tables, formulas, and computer programs that can be used to calculate 
+the continuous current rating for different ambient temperatures and cooling air speeds.  The 
+information from the manufacturer is valuable in many ordinary applications.  It is important to verify 
+the application conditions match the conditions of the manufacturer’s data.  In many cases there are 
+other factors that will influence the fuse temperature, which are not considered in the computer 
+programs from the fuse manufacturer. 
+ 
+ 
+5.6.2.1 Time vs. Current Curves 
+A time 
+vs. current curve shows the relationship between a fuse’s melting or clearing time at any 
+particular current. Most published graphs indicate a fuse’s average melting time when subjected to a 
+certain level of current. Time vs. current curves are a good reference for the Design Engineer when 
+specifying a fuse type or rating for an application. However, these curves are set up to show the time 
+for a single square pulse of current, with the fuse starting at some nominal low temperature, and with 
+the current starting from zero and stepping up to the current level shown in the graph.  These graphs 
+are useful as a tool to understand the fuse’s capability, but many other factors must also be 
+considered when selecting fuse current rating. 
+ 
+ 
+5.6.2.2 Skin and Proximity Effect 
+Standard fuse tests ar
+e done at 50 or 60Hz, but current may be applied to the fuse at a higher 
+frequency in a converter. For example, in IGBT converters, a significant amount of current may be 
+flowing at frequencies between 1kHz and 10kHz, where sk in and proximity effects can cause a fuse to 
+run hotter than expected. Skin and proximity effects increase the resistance of the fuse, because at 
+high frequency the current tends to flow more in the outside of the fuse element. Skin depth is the 
+thickness of the material on the outside edge where the bulk of the current flows at high frequency. 
+The skin depth is dependent upon frequency and the conductivity of the material. Fuse elements are 
+===== PAGE 30 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+16 
+CTLDP 213          Revision 1          16 December 2009 
+very thin, so skin effect will have little influence on the distribution of current through the thickness of 
+the strip. However elements are relatively wide, usually much wider than the skin depth at these high 
+frequencies, which causes the current flow primarily in the edges of the strip (skin effect). Proximity 
+effect is the tendency for current to flow more on the return path side of a conductor. Proximity effect 
+increases with frequency, and it is affected by the orientation of the fuse elements and their distance 
+from the current return path. These are described in more detail in section 5.6.3 of this DP. Even when 
+the exact current/frequency spectrum is known, the ex act increase in fuse temperature from skin and 
+proximity effects is difficult to calculate at all,  and impossible to calculate accurately. A method of 
+making a rough calculation of skin effect is shown below, but the actual fuse temperature must be 
+measured, as described in the section 7.7.1 of this DP about fuse temperature testing. De-rating for 
+harmonic currents based on skin and proximity effects is only one of the factors that must be 
+considered when selecting a semiconductor fuse for a power electronic application. Other factors must 
+also be considered, such as the influence of ambient temperature, size of connecting cables or 
+busbars, cooling method, etc. 
+ 
+ 
+5.6.2.3 Ambient Temperature 
+For fuse 
+calculations, ambient temperature is t he temperature of the air immediately surrounding the 
+fuse, which may be significantly different from room temperature. Fuses are rated and validated at a 
+particular ambient temperature such as 25°C. Adju sting ambient temperature will affect the fuse’s 
+current carrying and opening characteristics. This effect is taken into account in most programs 
+provided by fuse manufacturers, and in temperature re-rating curves provided by fuse manufacturers.  
+ 
+ 
+5.6.2.4 Airflow 
+Airflow effects fuse temperature, and should be considered in
+ fuse current rating calculations and fuse 
+life calculations. Fuses are typically rated with no forced airflow. Ignoring forced airflow will lead to an 
+error in the calculations. Airflow is taken into account in some programs provided by fuse 
+manufacturers, but not always. Test the programs by adjusting the airflow, and verify both the fuse 
+current capability and fuse life are improved by increasing airflow. 
+ 
+ 
+5.6.2.5 Thermal cycling, power cycling, and life expectancy 
+Thermal cycling and
+ power cycling cause temperature swings of the fuse elements. It would be rare 
+indeed to find a fuse in an application where it was not exposed to Thermal cycling and power cycling. 
+The temperature swings cause expansion and contraction of the fuse elements, leading to mechanical 
+fatigue. Eventually the fuse will wear out and fail.  Semiconductor fuses are particularly sensitive to 
+thermal cycling and power cycling because their elem ents have very small dimension notch zones in 
+order to obtain the required fast trip characteristics.  Ultimately fuse life will determine the fuse current 
+rating, and this is primarily driven by these temperature swings.  
+ 
+If a material is subjected to severe cyclic stress, a fatigue crack will develop, leading to failure of the 
+material. These failures are plotted on Stress-Life curves. When plotted on log-log scales, Stress-Life 
+curves for materials are typically straight lines, in the range where the stress is high enough to cause 
+plastic strain (permanent deformation).  The Inverse Power Law (IPL) is used to plot these curves. The 
+mathematical relationship for IPL can be stated as: 
+  
+===== PAGE 31 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+17 
+CTLDP 213          Revision 1          16 December 2009 
+L(V) = C/Vn 
+Equation 2 Quantifiable Life Equation 
+Where:  
+• L(V) represents a quantifiable life measure, such as mean life 
+• V represents the stress level, such as cyclic strain 
+• C is a constant, based on the characteristics of the metal 
+• n is another constant, based on the characteristics of the metal 
+ 
+The Coffin-Manson relationship relates the fatigue life of a metal to the plastic strain the 
+material experiences during loading. The primary stress is the temperature difference from 
+high to low temperature extremes, ΔT. The Coffin-Manson relationship can be stated as:  
+ 
+N = C/( ΔT)n 
+Equation 3 Life Measured in Thermal Cycles 
+Where:  
+• N represents the life, in number of thermal cycles 
+• ΔT represents the stress level, in temperature changes 
+• C is a constant, based on the characteristics of the metal 
+• n is another constant, based on the characteristics of the metal 
+ 
+Both the Coffin-Manson relationship and the IPL appear  as a straight line when plotted on a log-log 
+paper. Actual test data shows that a straight line, IPL life-stress relationship, does not exist over the 
+full range of applied stresses. The slope above the threshold of plastic strain is higher than the slope 
+below that level.  Fatigue life is also influenced by strain rates and dwell times, due to the occurrence 
+of creep. For these fuse life calculations, only the worst-case slope will be used, based on high stress 
+levels, leading to conservative predictions with low applied stress levels. 
+ 
+After a survey of available software from fuse vendors to calculate fuse life, none were found that were 
+deemed detailed enough to predict fuse life with the desired accuracy. One primary important factor 
+that influences life is airflow, and none of the software available at the time this DP was written 
+consider airflow in the life calculations. Also, the available software from fuse vendors calculates a 
+“minimum” life, which has an unknown level of margin to the actual fuse life.  It was desired to 
+understand the fuse life in statistical terms, with mean, standard deviation.  Life tests were performed 
+in the lab in order to obtain the missing data, and this data was combined with trends in life calculated 
+in the software provided by the fuse manufacturers.  This exercise is described in the examples below.  
+This level of detail may or may not be required in other new development programs, depending upon 
+the accuracy of results desired on any particular new development program.  It may be acceptable to 
+utilize the software from fuse vendors to calculate fuse life, instead of going through this extra step in 
+the examples below. 
+ 
+ 
+Example: Fuse Life Test  
+ 
+Lab testing was performed as part of a qualification program for 250A fuses for use in the 2.x Wind 
+Converter. This fuse qualification included thermal cycle wear-out tests for the semiconductor fuses 
+used to protect the IGBTs in the 2.x Wind Converter.  Details of this testing can be found in a separate 
+===== PAGE 32 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+18 
+CTLDP 213          Revision 1          16 December 2009 
+report, “Fuse Thermal Cycle Wear-out Test for 2x Wind Converter.DOC”. To summarize, originally 6 
+parallel 125A fuses were used, GE part number 151X1227CF01PC0125. Three parallel of 250A fuses 
+were qualified for use in this application to reduce cost and increase reliability.  The four types of fuses 
+tested are listed below. 
+ 
+· Ferraz Shawmut, 6,9URD30TTF0125, 125A fuses, 6 in parallel 
+· Ferraz Shawmut, 6,9URD31TTF0250, 250A fuses, 3 in parallel 
+· Siba, SQB1 690V 20 661 32.250, 250A fuses, 3 in parallel 
+· Bussmann, 170M4409, 250A fuses, 3 in parallel 
+ 
+A lab test setup was built to get thermal cycling test results for these fuses. The fuses were installed 
+with the fans and the bus structure from the PDP in the 2.x Wind Converter. The current is 800A DC, 
+which is 106.7% of the fuse rating, cycled on for 30 minutes, and off for 30 minutes, for a total of 24 
+thermal cycles per day.  Fifteen sets of fuses are tested simultaneously, and the various positions 
+have different amounts of airflow.  This test provided statistical data at a particular reference point 
+(106.7% load), as well as the effect of airflow.  The tables below summarize the lab test data from the 
+thermal cycle wear-out testing at 106.7% of rated current. 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 1 Fuse Life Example: Number of Cycles 
+Note the test results are similar for the different manufacturers and for the different fuse sizes.  
+Therefore the overall average of all fuses will be used in the subsequent calculations. 
+ 
+End of example. 
+ 
+ 
+Example: Excel Spreadsheet for Life Calculation 
+ 
+Coupling the test data above with the Coffin-Manson relationship allows making predictions about fuse 
+life at other operating points. The acceleration factors were found from the Ferraz Shawmut “Select A 
+Fuse PE, v4.2”. Occasionally this software produces some unexpected results depending upon its 
+inputs.  Also it has a serious problem, that it completely omits airflow in the life calculations, such that 
+airflow has no effect on calculated life. Upon discussion with the technical experts at Ferraz Shawmut, 
+they disclosed that this software is intended to give very conservative predictions, what they would 
+consider to be minimum life predictions. It is not capable of making life predictions that are as accurate 
+as desired for this project.  Therefore an Excel spreadsheet was created based on the Coffin-Manson 
+relationship to predict fuse life, as described below. 
+ 
+The following life prediction formula was created to duplicate results in Ferraz Shawmut “Select A 
+Fuse Power Electronics” or SAFPE, version 4.2. This formula is valid for PSC-31-URD 250, under the 
+condition that the fuse has time to reach steady state temp in an environment with no forced airflow. It 
+is also conservative by some unknown factor, used by Ferraz Shawmut to predict a minimum life. 
+ 
+N=0.9*{[(puRMS*Bv')^.5]*(A1+0.367)}^13.35/[(Irms/Irated)^2]^9 
+ave stdev
+716.9 240.0 under fan
+454.3 160.8 not under fan
+ave stdev
+579.9 238.9 all fuses
+ave stdev
+519.7 204.2 bussmann
+660.3 260.2 ferraz 125
+672.8 303.2 ferraz 250
+506.0 202.9 siba
+===== PAGE 33 =====
+FUSE SELECTION AND QUALIFICATION   FUSE CURRENT RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+19 
+CTLDP 213          Revision 1          16 December 2009 
+Equation 4 Cycle Equation 
+Where: 
+A1 = [(130-Tamb)/(130-30)]^.5  
+Bv =1+MIN(airflow*0.25/5,0.25) 
+Inom = Irated*A1*Bv*C1*Cpe * A2’ 
+cyc_RMS_cur = [i1^2/(t1/t_tot)+i2^2/(t2/t_tot)+…]^.5  
+puRMS = cyc_RMS_cur / Inom  
+C1, Cpe, and A2’ are all specified by Ferraz. No formulas were found to predict these. 
+ 
+The following life prediction formula was created based on a combination of Coffin-Manson 
+relationship, our lab test data, and the Ferraz Shawmut SAFPE 4.2 acceleration factors.  This is based 
+on the temperature of the fuse element, which is calculated based on the fuse curve for the Ferraz 
+250A fuse. 
+ 
+N=6.1168e37/[Temp_at_T1]^12.32 
+Equation 5 Life Prediction Formula 
+As a specific example of the use of this equation, the formula will be used to determine how much the 
+2.X factory burn-in test reduces the fuse life. As shown below, plugging the burn-in test conditions into 
+the formula leads to N= 280.  A single burn-in takes away 1/280 of the fuse life. This leads to a 
+conclusion that multiple burn-in tests could be performed on a set of fuses without significantly 
+reducing the fuse life. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 2 Example Life Calculation Table 
+End of example. 
+fuse 
+rating
+air 
+flow 
+(m/s)
+air 
+(degC)
+cyclic 
+current 
+at T1
+cyclic 
+duration 
+T1
+air flow 
+factor 
+Bv
+melt 
+cur at 
+T1
+Temp at 
+T1 (deg 
+C)
+delta T 
+(deg C) life # cycles (N)
+750 2.03 35 800 36000 1.10 960 738.59 703.59 280
+===== PAGE 34 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+20 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.3 Skin Effect and Proximity Effect 
+Fast fuse
+s designed for protecting semiconductors have elements made from multiple thin silver strips. 
+At higher frequencies skin effect causes crowding of the current at the edges of the strips. Proximity 
+effect is the tendency for current to flow more on the return path side of a conductor. Skin and 
+proximity effects effectively increase the resistance of the fuse, because at high frequency the current 
+tends to flow more in the outside of the fuse element. Skin and proximity effects can cause a fuse to 
+run hotter than expected. These effects are calculated as described below. 
+ 
+5.6.3.1 Skin Effect  
+Skin Effect is the tendency of alterna
+ting current to flow near the surface of a conductor, restricting the 
+current to a small part of the total cross-sectional area, which increases the resistance to the flow of 
+current. The skin effect is caused by the self-inductance of the conductor, which forces the electrons 
+toward the surface of the conductor. Skin effect is a function of skin depth, which is dependent upon 
+the frequency of the AC signal.  
+ 
+5.6.3.2 Skin Depth  
+Skin depth is the thickn
+ess of the material on the outside edge where the bulk of the current flows at 
+high frequency. The Skin depth is dependent upon frequency and the conductivity of the material. 
+Fuse elements are very thin, so skin effect will have little influence on the distribution of current 
+through the thickness of the strip. However elements are relatively wide, usually much wider than the 
+skin depth at these high frequencies, which causes the current flow primarily in the edges of the strip 
+(skin effect). The skin depth is defined as the depth below the surface of the conductor at which the 
+current density decays to 1/e (about 0.37) of the current density at the surface, where e is the base of 
+the natural logarithm . Derivation of skin depth is beyond the scope of this paper.   The skin depth, δ, 
+can be calculated as follows: 
+ 
+ r oμ ωμ
+ρδ ⋅= 2
+ 
+Equation 6 Skin Depth Equation 
+where  
+ω = angular frequency of current = 2π × frequency 
+μo = 
+710 4−⋅π  
+μr = relative magnetic permeability of conductor  
+ ( μr = 1.0 for copper and aluminum, 100 to 5000 for iron/steel) 
+ρ = electrical resistivity of conductor (measured in ohm meters)   
+ 
+ 
+ ρ = RA/l 
+where 
+R is the electrical resistance of a uniform specimen of the material (measured in ohms) 
+l is the length of the specimen (measured in meters) 
+A is the cross-sectional area of the specimen (measured in square meters) 
+===== PAGE 35 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+21 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+Example: for aluminium, the resistivity is 810 82 . 2−⋅  and the relative permeability is 1. At a frequency of 
+60 Hz, the skin depth is  
+ 
+1 10 4 60 2
+ 10 2.82 2
+7
+-8
+⋅ ⋅ ⋅ ⋅ ⋅ ⋅
+⋅ ⋅= −π πδ  = 0.0109 m at 60 Hz. 
+ 
+For reference, the skin depth for copper wire, δ = 0.00857 m at 60 Hz. 
+ 
+5.6.3.3 Skin Effect Ratio, Rac/Rdc 
+Because of 
+Skin Effect, the AC to DC resistance of round wire is dependent on the ratio of the wire 
+diameter to skin depth.  The ratio of Rac/Rdc can be calculated per the equation 7 below:  
+ 
+ 22
+2
+) (δ π π
+π
+− ⋅ − ⋅
+⋅= = r r
+r
+Rdc
+RacFac  
+Equation 7 Ratio of AC resistance to DC resistance 
+ 
+This equation will give the ratio of AC resistance to DC resistance at any frequency.  This is a 
+calculation of skin effect only, but it does not include proximity effects. The formula calculates Rac/Rdc  
+at one specific frequency.  If the current has components at various frequencies, the skin effect ratio 
+must be calculated for each frequency, and the effect of the high frequency resistance must be 
+analyzed individually for each frequency. If a detailed spectrum analysis of the current is available, the 
+calculations may be more easily accomplished using Excel than by hand. 
+ 
+5.6.3.4 Proximity Effect  
+Proximit
+y effect is the tendency for current to flow more on the return path side of a conductor. When 
+multiple conductors are placed in parallel, proximit y effect causes the current sharing between them to 
+not be equal. Proximity effect is dependent upon the distance between conductors, and direction and 
+magnitude of current in each conductor. Proximity effect increases with frequency, and it is affected by 
+the orientation of the fuse elements and their distanc e from the current return path. Proximity effect 
+can be calculated by using finite element analysis . An example is given below. However, these 
+calculations can only give rough estimates, and the actual fuse temperature must be measured, as 
+described in the section 7.7.1 of this DP about fuse temperature testing. 
+ 
+Example: Calculating Rac/Rdc of Fuses based on Finite Element Analysis 
+ 
+The goal of this study was to determine the amount of skin effect and proximity effect for the 250A 
+fuses. A finite element analysis was performed to calculate the effect of frequency on Rac/Rdc, as well 
+as the effect of positions of fuse elements with respect to return current paths.  In summary, for these 
+250A fuses, the location of the return current path has only a small effect on Rac/Rdc, whereas the 
+shape and positions of the elements themselves have a more significant effect on Rac/Rdc.  The 
+physical layout and size of the fuse elements in the Bussmann fuse work better at high frequencies 
+than those of the Siba and Ferraz fuses. 
+ 
+===== PAGE 36 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+22 
+CTLDP 213          Revision 1          16 December 2009 
+Case 1: In a DC bus application to minimize inductance, the fuse will be placed as close as possible to 
+the return current path for DC bus. This is modeled here. This model includes a single fuse with 2 
+elements laid out like those in Siba and Ferraz fuses, placed close to busbar with return current.  
+ 
+Case 2: In an AC bus application the inductance is not as important, and the fuse(s) will be placed 
+further from the return current path for DC bus. This modeled has 2 parallel fuses, each with 2 
+elements like Siba and Ferraz, placed close together, but far from the busbar with return current. 
+ 
+Case 3: Similar to Case 2, except fuse element arrangement changed to Bussmann.  
+ 
+Diagrams of the three cases are shown below. 
+ 
+ 
+ 
+ 
+ 
+Case 1 
+ 
+ 
+Case 2 
+ 
+Case 3 
+Figure 2 Diagrams of the three cases for Example Finite Element Analysis. 
+ 
+frequency Rac/Rdc, case 1 Rac/Rdc, case 2 Rac/Rdc, case 3 
+10 Hz 1.000 1.000 1.000 
+60 Hz 1.002 1.002 1.000 
+3kHz 1.652 1.696 1.371 
+10kHz 2.563 2.679 2.122 
+Table 3. Rac/Rdc for three cases for Example Finite Element Analysis 
+ 
+When considering Rac/Rdc, case 3 is the best. However, Rac/Rdc does not tell the whole story.  In 
+case 3, the fuse elements do not carry equal currents because they are not spaced equally from the 
+return current path (proximity effect). In cases 1 and 2 the fuse elements do carry equal currents, 
+because they are equally spaced from the return current path. 
+ 
+End of example. 
+ 
+This method of finite element analysis gives results that include both skin effect and proximity effect.  It 
+is a good check to compare the results of the finite element analysis with the hand calculations of skin 
+return 
+current  
+fuse  
+elements fuse 
+elements
+fuse 
+elements
+return 
+current  
+return 
+current 
+===== PAGE 37 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+23 
+CTLDP 213          Revision 1          16 December 2009 
+effect alone, per the previous section of this DP. One would expect that the calculation of Rac/Rdc 
+should be higher when proximity effect is also incl uded, as compared to the hand calculations of skin 
+effect alone.  
+ 
+To calculate the effect on fuse average temperature, the extra power loss in the fuse elements caused 
+by Rac/Rdc must be considered in the fuse temperature calculations. Common waveshapes found in 
+power electronic applications have a complicated spec trum of current harmonics. If the current has 
+components at various frequencies, the skin effect ratio must be calculated for each frequency, and 
+the effect of the high frequency resistance must be analyzed individually for each frequency. If a 
+detailed spectrum analysis of the current is available, the calculations may be more easily 
+accomplished using Excel than by hand. 
+ 
+If the currents between the parallel fuse elements are significantly unbalanced, it is best to consider 
+the element with the highest current individually when doing the calculations.  This will be the case 
+when the return current path is closer to one fuse element than the other fuse elements. In the 
+example above, the fuses were oriented so that the two parallel elements are evenly spaced from the 
+busbar with return current.  However, if that same fuse were rotated 90 degrees, one of the elements 
+would be closer to the busbar with return current than the other fuse element. When parallel fuse 
+elements are have an uneven current distribution due to proximity effect, considering only average 
+temperature rise will not give the most accurate answer. The most heavily loaded fuse element will be 
+the one that fails first. 
+ 
+ 
+Fuse element temperature will be dependent upon load current, and if the load currents are not 
+equally balanced, some fuse elements will be hotter than others. The resistance of these hotter fuse 
+elements will be higher, due to the positive temperature coefficient of resistivity of silver.  This thermal 
+effect will cause a shift of current away from the hotter fuse elements to the parallel-connected cooler 
+fuse elements, particularly at low frequencies. This thermal effect is beneficial, because it has a 
+tendency to balance the currents in the fuse elements.   However at high frequencies the sharing of 
+current is dominated by the magnetic field distribution (proximity effect), which is a much more 
+significant factor than the thermal effect. 
+ 
+Example: Tests of Bus Location on Current Sharing between Parallel Fuses 
+ 
+A test was conducted to determine the current sharing behavior between multiple fuses in parallel, in 
+the presence of a return current path running in close proximity to the fuse network.  For this test six 
+125 Amp fuses were placed in parallel with each other.  The six fuses were placed in parallel by 
+mounting them between two pieces of bus bar.  The current through each of the fuses was measured 
+using Rogowski current probes, with the return path both close to the fuse network, and far away from 
+the fuse network. Finally similar tests were conducted with the same physical arrangement, with the 
+fuses bypassed with low resistance jumpers. 
+ 
+The result of this test is that the return current path does have an effect on a parallel network; however 
+the resistance of each branch plays a larger role in determining how the current is shared in a parallel 
+network.  When the test was conducted on a low resistance network the return path was a main factor 
+in the current sharing.  However when the test was conducted on a fuse network, with higher 
+resistance in each branch, the return path had little effect on the current sharing.  For a parallel 
+network with significant resistance in each branch current sharing is determined by the resistance  
+values for each branch.  The plots below show the difference in current sharing as the return current 
+path is moved, with fuses (left) and with low resistance jumpers (right). 
+===== PAGE 38 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+24 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+Current Sharing with Fuses
+0.0500
+0.1000
+0.1500
+0.2000
+0.2500
+0.3000
+123456
+% of total current
+Theoretical
+Baseline
+CH1 Bus
+CH4 Bus
+Current Sharing with Low reistance
+0.0500
+0.1000
+0.1500
+0.2000
+0.2500
+0.3000
+123456
+Branch
+% of total current
+Baseline
+CH1 Bus
+CH4 Bus
+ 
+ 
+Figure 3 Current Sharing 
+The graphs above show there is no significant relationship between the current sharing and the 
+placement of the return path for the fuse network, but there is a relationship between the current 
+sharing and the placement of the return path for the low resistance network.  The table below shows 
+the average increase in current for each half of the network under all conditions of the return path. 
+   
+Fuse Network   
+ Average for top 3 fuses Average for bottom 3 fuses 
+Return Current Path far away 16.9% 16.5% 
+Return Current Path near top 16.6% 16.8% 
+Return Current Path near bottom 16.7% 16.6% 
+   
+Low Resistance Network  
+ Average for top 3 fuses Average for bottom 3 fuses 
+Return Current Path far away 16.5% 16.8% 
+Return Current Path near top 24.2% 9.1% 
+Return Current Path near bottom 9.0% 24.4% 
+ 
+Table 4 Average current vs. Return Current path 
+From this data it can be seen that there is no significant change in the current sharing in the fuse 
+network as the return current path is moved.  However there is a 50% increase in the current sharing 
+in the branches near the return path for the low resistance network.  From this it is concluded that the 
+resistance of the fuses has a much larger influence on the current sharing than the position of the 
+return path.  Therefore, in designing a parallel fuse network the main thing to consider is not network 
+geometry, but more important is low variance in values of the individual fuse resistances.   
+ 
+End of Example 
+ 
+===== PAGE 39 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+25 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.4 i2t Rating 
+Melting Integral (I2T) in Ampere squared seconds 
+The melting integral of a fuse, termed melting i 2t, is the thermal energy required to melt the element 
+when an overload occurs. After the time it takes the element to melt, this is followed by the arcing time. 
+ 
+Arcing Integral (I
+2T) in Ampere squared seconds 
+The arcing integral of a fuse, termed arcing i 2t, is the thermal energy that flows while the element is 
+arcing when the fuse blows. This happens after the fuse element melting time. 
+ 
+Clearing Integral (I
+2T) in Ampere squared seconds 
+The clearing integral of a fuse, termed clearing i 2t, is the total thermal energy required to clear a fault 
+when an overload occurs. This is the sum of the melting integral and the arcing integral. 
+ 
+These values are important when properly sizing a fuse for a specific application. The physical 
+dimensions and materials of the fuse element will determine the i
+2t values. Each fuse manufacturer will 
+build their fuses differently, and therefore it is necessary to study the i 2t value for each fuse. The 
+manufacturer performs tests to determine the i 2t of each fuse type.  Note, when multiple fuses are in 
+parallel, the calculations are slightly more complicated (see the second example below). 
+ 
+ 
+5.6.4.1 IGBT Protection 
+The total i
+2t integral let through by the fuse when an IGBT fails must be limited to a level that protects 
+one or both of the following:  
+• less than the i2t which produces damage to other components.  
+• less than the i2t which causes the IGBT case to rupture.  
+ 
+An FMEA should be performed to determine what fa ilure modes lead to what type of damage, and if 
+extra hardware (such as fuses) should be added to eliminate each type of damage. Each new 
+converter design must be evaluated, based on IGBT ratings, available fuses, capacitor bank size, 
+controls protection strategies, etc. to determine if fuses are required to protect IGBTs, and where 
+those fuses should be located.   
+ 
+Example: Calculation of Parallel Fuse i2t to Protect IGBTs in the 2.x MW Wind Converter 
+ 
+The purpose of these fuses is to protect the Eupec FS450R17KE3 IGBTs. The surge capability of 
+three parallel sections of this IGBT module is dependent upon the time of the fault: 172,800 A
+2s   at 8 
+mS according to Eupec. This is a conservative rating, because in tests of FS450R17KE3 IGBTs by 
+Ferraz Shawmut, the three parallel diodes passed at 240,000 A 2s at 8 mS. Their tests results verify 
+that 3 parallel of their 250 Amp fuses will protect the IGBT module. 
+ 
+In the 2.x MW Wind Converter, fuses were used in the AC lines to the IGBT for the same reasons they 
+were used in the 1.5 MW Wind Converter. However, the continuous current rating of this converter is 
+higher, such that no single fuse could carry the continuous current and still have a low enough i
+2t to 
+protect the IGBTs, which makes fuse selection slightly more complicated. In this case it is necessary to 
+use multiple parallel fuses. The calculation of the i
+2t capability of these fuses is shown below. 
+ 
+In this application, a line-to-line fault causes 2 fuses in series to blow.  The two series fuses split the 
+arc voltage, such that the applied source voltage across each fuse is 345 VAC.  This is not the worst-
+===== PAGE 40 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+26 
+CTLDP 213          Revision 1          16 December 2009 
+case condition. The worst-case condition for fuse voltage is when either a single phase is shorted to 
+ground, or a three phase line-to-line fault.  In either of these cases, the applied source voltage across 
+each fuse is 398 VAC.  That is the value used in the calculations below. No known fault condition 
+involving the IGBT module will apply rated voltage to a single fuse. 
+ 
+mfg P/N qty Total clearing I 2t 
+per fuse {mfg 
+data} (A2s)  
+Total clearing I2t per 
+fuse {scaled to 
+389VAC} (A
+2s) 
+Total clearing I2t  of 
+parallel group of 
+fuses (A
+2s) 
+Ferraz 
+Shawmut 
+6,9URD30TTF0125 6 4500 @ 660V 4500 x 0.58 = 2610 2842 x 6
+2 = 93960 
+Siba SQB1 690V 20 661 
+32.125 
+6 3100 @ 660V 3100 x 0.58 = 1798 1798 x 6 2 = 64728 
+Bussmann 170M3513 6 3700 @ 660V 3700 x 0.62 = 2294 2294 x 6 2 = 82584 
+Eswari 6.9A40IT8/125 6 4700 @ 660V 4700 x 0.6 = 2820 2820 x 6 2 = 101520 
+Ferraz 
+Shawmut 
+6,9URD31TTF0250 3 25000 @ 660V 25000 x 0.58 = 14500 14500 x 3
+2 = 130500 
+Siba SQB1 690V 20 661 
+32.250 
+3 21000 @ 660V 21000 x 0.58 = 12180 12180 x 3 2 = 109620 
+Bussmann 170M4409 3 21000 @ 660V 21000 x 0.62 = 13020 13020 x 3 2 = 117180 
+ 
+Table 5 Example of Fuse Calculations 
+End of example. 
+===== PAGE 41 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+27 
+CTLDP 213          Revision 1          16 December 2009 
+Example: Tests conducted to verify i2t of fuses proposed for 2.x Wind Converter 
+ 
+This example includes test results of let-through energy for the fuses used in the 2.x Wind Converter.  
+In order to for this test to show the worst-case let-thru energy, the fuses are tested at room 
+temperature, without running the converter long enough to let the fuses warm up. A single phase of 
+the line converter was shorted to ground in the 2.x Wind Converter ETU and the fuse let-through 
+current was measured.  The voltage that the fuse breaks is 398VAC. This particular test was selected 
+for comparison because of the ability to measure the capability of a single fuse without interaction from 
+other fuses blowing simultaneously.  This is also the fault with the highest energy that the fuse can 
+place on the IGBT module, such as in the event of a ground fault to the DC bus.  The upper limit in 
+these tests is 172,800 A
+2s. The let-through energy for the fuses was calculated for each type of fuse 
+tested, shown in the table below. 
+ 
+mfg P/N Qty 
+parallel 
+Peak let-
+thru current 
+I2t Fault 
+time 
+Pass/ 
+Fail 
+Ferraz Shawmut 6,9URD30TTF0125 6 11.7 KA 140,920 A 2s 9.2 mS Pass 
+Siba SQB1 690V 20 661 32.125 6 10.0 KA 109,490 A 2s 8.4 mS Pass 
+Ferraz Shawmut 6,9URD31TTF 0250 3 12.5 KA 169,140 A 2s 9.8 mS Pass 
+Siba SQB1 690V 20 661 32.250 3 11.9 KA 155,100 A 2s 8.4 mS Pass 
+Bussmann 170M4509 3 11.2 KA 152,930 A 2s 8.8 mS Pass 
+Siba SQB1 690V 20 637 31.375 2 12.0 KA 180,320 A 2s 8.8 mS Fail 
+       
+ 
+Table 6 Fuse Energy  
+ 
+Typical oscilloscope waveforms from this test are shown below.  
+ 
+ 
+ 
+Figure 4 Fuse Failure Plot: Green trace = Current ; Red trace = Total Energy 
+End of example. 
+===== PAGE 42 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+28 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.4.2 Capacitor Protection 
+ 
+When a fuse needs to p
+rotect a capacitor from rupturing after the capacitor fails, the total i 2t integral let 
+through by the fuse must be limited to a level below the level for capacitor case rupture with some 
+significant margin.  This is shown in the example below. 
+ 
+Example: Line Fuse in the 1.5 MW Wind Converter 
+ 
+The line fuses for the 1.5MW Wind Converter were chosen to protect the IGBTs as described in 
+section 5.6.4.1 above. These same fuses were also coordinated with the i
+2t capability of the filter 
+capacitor.  The line filter capacitor in this converter is a film-foil type in a delta connection.  When this 
+type of capacitor fails, it fails with a short circuit from line-to-line.  Both line-to-line short and line-to-
+ground failure modes were simulated. The line-to-line short circuit is the worst case for fuse 
+coordination with the line filter capacitor, which is shown below. The conclusion of this analysis is that 
+the fuses and the converter software trip are coordinated with the line filter capacitor capability to 
+protect the line filter capacitor from case rupture. 
+ 
+The electrical connection for the line filter capacitor in the GE 1.5MW Wind Converter is shown in the 
+figure below. 
+ 
+LINE 1
+LINE 2
+LINE 3
+Line Filter
+Capacitor
+ACLFU2
+ACLFU3
+.027 >
+ACLFU1
+Line Filter
+Inductor
+150 uH
+.027 >
+.027 >
+ 
+Figure 5 Electrical Connection Diagram 
+ 
+From the electrical diagram above, it  is evident that there are two sources for current into the shorted 
+capacitor: one from the AC line through the fuses, and the other from the IGBT converter.  SABER 
+simulations were performed to find the worst case current in the capacitor in the event of a capacitor 
+failure. The chart below shows the capacitor capability, which is significantly higher than the actual 
+capacitor current. 
+ 
+===== PAGE 43 =====
+FUSE SELECTION AND QUALIFICATION   I2T RATING 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+29 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+Figure 6 Capacitor Current Capacity Plots 
+ 
+SABER simulations were performed to find the worst case current in the capacitor in the event of a 
+capacitor failure.  The SABER fuse model used is conservative by letting through much higher energy 
+than the actual fuse.  This causes the total energy in the SABER simulation to be higher than it will be 
+in the actual converter.  Therefore the SABER model gives worse than worst-case results. 
+ 
+The actual capacitor current from the fault is shown below.  The total event takes 0.025 seconds.  
+After the first 0.008 seconds, the fuse blows.  The total i
+2t supplied by the fuse is 127KA 2s. At the 
+moment the capacitor fails, the total capacitor current is 3993 Amps RMS for 0.008 seconds, until the 
+fuse blows.  After the fuse blows, then the current is 1994 Amps RMS for the next 0.017 seconds, at 
+which time the converter trips and shuts off.  These RMS values of current are shown in the previous 
+chart.   
+ 
+ 
+Figure 7 Capacitor Current during Fault 
+End of example. 
+Actual Capacitor Current
+Capacitor Capability 
+===== PAGE 44 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+30 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.5 Fuse Voltage Rating 
+The fuse vo
+ltage rating is the maximum open circuit voltage in which a fuse can be used and safely 
+interrupt an overcurrent. Exceeding the voltage rating of a fuse could cause the fuse to explode when 
+it attempts to clear an overload or short circuit. The voltage rating of the fuse must be greater than or 
+equal to the maximum open circuit voltage when the fuse is opening. Selecting the proper voltage 
+rating for a fuse in a three-phase application is more difficult than for a single-phase application, 
+because the voltage rating may influenced by factors such as the nature of the source and load 
+(transformer delta or wye).  
+ 
+Although fuses will interrupt at any voltage below their rated voltage, current-limiting fuses can cause 
+an over-voltage condition if a high voltage fuse is used in a low voltage circuit. A current-limiting fuse 
+creates an arc voltage when it is operating in its current-limiting mode. This high voltage spike is the 
+result of the fuse inserting a high resistance (cooling of the arc is proportional to the square of the 
+current) into the circuit to produce the current-limiting action, combined with the inductance of the 
+circuit, which tries to maintain the flow of current. This effect needs to be taken into consideration 
+when a current-limiting fuse is used in a circuit that  is sensitive to an over-voltage spike. Fuses with 
+wire elements exhibit an arc voltage that is almost independent of the supply voltage. Fuses with 
+notched-ribbon elements produce an arc voltage somewhat proportional to supply voltage, so these 
+are better fuses to use in a low voltage circuit.  This phenomenon is a function of the circuit L/R. 
+ 
+5.6.6 Interrupting Fault Current 
+The breakin
+g capacity or interrupting rating of a fuse is the maximum available current, at rated 
+voltage, that the fuse can reliably interrupt the current. The breaking capacity or interrupting rating of a 
+fuse must be greater than the maximum available short circuit current of the circuit. Not only does this 
+make sense, but also it is a requirement. NEC Section 110-9 is copied below for reference. 
+ 
+110.9 Interrupting Rating. Equipment intended to interrupt current at fault levels shall have an 
+interrupting rating sufficient for the nominal circuit voltage and the current that is available at the line 
+terminals of the equipment. Equipment intended to interrupt current at other than fault levels shall have 
+an interrupting rating at nominal circuit voltage sufficient for the current that must be interrupted. 
+ 
+Note it is possible to use a fuse or circuit breaker in circuits that are above their interrupting rating, by 
+using another fuse (fast-acting), properly sized for the available fault current, ahead of these devices, 
+coordinated so the fast-acting fuse breaks the short circuit current. However, the NEC does not allow 
+this for fuses.  See section 5.4.7 of this DP for more details. 
+ 
+5.6.6.1 Interruption of DC Link Faults in Converters 
+Published f
+use i 2t values are obtained from type tests in a 50Hz or 60Hz circuit. In such tests, the 
+current rise time is inductance limited, and these test results will not be the same when the same fuse 
+is used for a short-circuit fault in the DC link of an IGBT converter, which has much lower inductance.  
+The actual i
+2t values a short-circuit fault in the DC link of an IGBT converter may be much different, 
+possibly higher but likely to be much lower, dependent upon di/dt and other factors such as ringing of 
+the RLC circuit formed when the IGBT module fails.  No oscillations are likely to occur because when 
+arcing begins the fuse switches from a low-resistance to a high-resistance state, which dampens out 
+the resonance of the RLC circuit. Since i
+2t is dependent upon the fuse itself, calculations will not be 
+accurate, and only measurements can be trusted. 
+ 
+===== PAGE 45 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+31 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.7 Fuse Inductance 
+Adding a fuse to a circu
+it will add inductance. Ordinarily the additional inductance of the fuse in the AC 
+line will not adversely effect the operation of a circuit, because the AC line will already have much 
+more inductance than that added by the fuse.  However, the DC side of the IGBT converter is 
+designed to have very low inductance, to minimi ze voltage overshoots across the IGBT modules 
+during switching events. If a fuse is added to the DC link circuit, minimizing the extra inductance added 
+by the fuse will be very important.   
+ 
+The inductance of the fuse can be separated into two parts. The internal inductance is due to the flux 
+linkages within the fuse, and the external inductance due to the flux linkage of the loop external to the 
+fuse.  Internal inductance is primarily determined by the fuse construction itself, and is affected by skin 
+effect, such that it decreases as frequency increases.  External inductance is primarily determined by 
+the physical layout of the busbars and the size of the loop created in adding the fuse to the circuit. To 
+minimize the inductance of a circuit containing a fuse, it is important to keep the area of the loop as 
+small as possible. Using a number of small fuses in parallel will result in lower inductance than a single 
+large fuse. This is because the smaller fuses give a smaller loop size and the total inductance is also 
+reduced by a roughly factor of the number of parallel fuses. If the parallel fuses are placed an equal 
+distance from the return busbar, this will minimizes the current sharing variations caused by proximity 
+effect.  With careful layout, the additional inductance of a fuse (or fuses) mounted on the top of a 
+busbar can be as low as 10 nH.  If not careful, it can be much higher than that. It is a good idea to first 
+model the fuse and busbar arrangement with finite element analysis to have an idea of the inductance 
+added by the fuse. It will also be necessary to perform actual lab tests to find the actual inductance of 
+the configuration. 
+ 
+ 
+5.6.8 Fuse Blown Indicators 
+Fuses are often fitted with a button t
+hat pops out when the fuse blows. Some fuses have a weakness 
+where they tend to fail at the location of the fuse blown indicators. Each fuse manufacturer has a 
+different type of fuse blown indicator, and some are better (safer) than others. If it is desired to select a 
+fuse with such an indicator, the fuse physical construction should be carefully studied to insure this 
+hole in the side of the fuse is protected in such a way to insure the arc stays inside when the fuse 
+blows.   
+ 
+Fuses can also be fitted with a micro-switch to provide a remote indication that the fuse has operated. 
+These can also have problems that the Design Engineer should be aware of. For instance, similar to 
+the problem described above, if the arc escapes through the hole in the side of the fuse, it can 
+energize the micro-switch and the control circuit it is hooked to with high voltage. Also, if this fuse is 
+used in an IGBT converter, the wiring from the micro-switch will have a significant amount of electrical 
+noise, which will need to be filtered in the control circuit. 
+ 
+===== PAGE 46 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+32 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+5.6.9 Occasional Overloads 
+Thermal cyc
+ling and power cycling cause temperature swings of the fuse elements. The temperature 
+swings cause expansion and contraction of the fuse elements, leading to mechanical fatigue. 
+Eventually the fuse will wear out and fail.  This is des cribed in more detail, including its effect on fuse 
+life, in section 5.6.2.5 of this DP. If an occa sional overload is severe enough that it does cause 
+element fatigue and decrease the life of the fuse, then it should be considered in those life 
+calculations. 
+ 
+Occasional Overloads, or single, non-repetitive overloads, on the other hand, are overloads that result 
+from any inrush, surge, or transient currents in a circuit, which happen infrequently enough that they 
+are not considered in the fuse life calculations.  If such overloads occur only a few times during the 
+service life of a fuse, they fall into this category.  Or if the overloads occur more frequently, such as 
+during every startup, they can fall into this category as long as the surge does not cause the peak 
+temperature of the fuse element to exceed a level which would cause degradation to the fuse element. 
+In order to insure they have no effect on fuse life, it is important to size the fuse properly to allow these 
+pulses to pass without nuisance openings or degradation of the fuse element.  To properly size a fuse 
+and determine a particular overload is within its surge withstand capability, the overload should be 
+compared to the time current curve and i
+2t rating of the fuse. A simple check is to determine if the 
+pulse i2t is less than the fuse’s melting i 2t value by a significant factor, such as a factor of 50%. With 
+this much margin, the overload will not adversely affect fuse life.  If the pulse is closer than a factor of 
+75% of the fuse curve, then it will most likely affect fuse life, and a more detailed analysis is 
+necessary, similar to that described in the example on fuse life, in section 5.6.2.5 of this DP. 
+ 
+ 
+ 
+5.6.10 Short Circuit Current Calculation 
+ 
+Performing a short 
+circuit study of the power sy stem is necessary. NEC Section 110-10 is copied 
+below for reference. 
+ 
+110.10 Circuit Impedance and Other Characteristics. 
+The overcurrent protective devices, the total impedanc e, the component short-circuit current ratings, 
+and other characteristics of the circuit to be protected shall be selected and coordinated to permit the 
+circuit-protective devices used to clear a fault to do so without extensive damage to the electrical 
+components of the circuit. This fault shall be assumed to be either between two or more of the circuit 
+conductors or between any circuit conductor and the grounding conductor or enclosing metal raceway. 
+Listed products applied in accordance with their listing shall be considered to meet the requirements of 
+this section. 
+ 
+Besides requiring a short circuit study be perform ed, this paragraph from NEC also implies the 
+overcurrent protective devices must be selected so that they will open fast enough to prevent damage 
+to the electrical components on their load side.  Short circuit calculations are necessary to determine 
+the maximum fault current at each node in the system. These calculations can be performed by hand 
+or with software such as “EasyPower”. An understanding of hand calculations for short circuit currents 
+can be gained through a GE training course, “Industrial Power Systems Engineering / Device 
+Coordination”.  The automatic software such as “EasyPower” is preferred because this saves much 
+time over the hand calculations. Short circuit curr ents for every node in the system are calculated and 
+===== PAGE 47 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+33 
+CTLDP 213          Revision 1          16 December 2009 
+shown, circled in red in the example below. 
+ 
+ 
+Figure 8 Example Short Circuit Current Calculation 
+ 
+5.6.11 Arc Flash Analysis 
+An accident
+al arc flash has the potential of injuring personnel.  An arc flash can be caused many 
+ways, including improper work procedures or tools dropped on energized parts, as well as random 
+events like corrosion or dust on energized parts. When this happens, the arc faults produce large 
+amounts of heat and molten metal that can severely burn human skin.  Three basic types of Burns 
+from electrical accidents: 
+ 
+• Electrical burns — tissue damage occurs because the body is unable to dissipate the heat from the 
+current flow. A person receives a second degree burn when exposed to an arc-flash with incident 
+energy level greater than 1.2 cal/cm
+2. 
+• Arc burns — caused by electric arcs and are similar to heat burns from high temperature sources. 
+Temperatures generated by electric arcs can melt near-by material, vaporize metal in close vicinity, 
+and burn flesh and ignite clothing at distances of 10 ft or more. 
+• Thermal contact burns — experienced from skin cont act with the hot surfaces of overheated electric 
+conductors or clothing once ignited. 
+ 
+Arc flash energy can be limited by appropriate selection of fuses.  In particular, current-limiting fuses 
+clear a short circuit current in less than one half cycle, which reduces both the magnitude and duration 
+of a fault current.  
+ 
+ 
+NFPA 70, The NEC, addresses the arc flash hazard in Article 110.16.  OSHA requirements for arc 
+flash can be found in OSHA Standards 29-CFR, Part 1910.333.  An arc flash hazard analysis is 
+===== PAGE 48 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+34 
+CTLDP 213          Revision 1          16 December 2009 
+required to determine the arc flash energy potential at every node in a system. NFPA 70E, reference 
+[3], requires that an electrical hazard analysis be performed to ensure that workers are properly 
+protected whenever they work on or near energi zed equipment. NFPA 70E focuses on protecting 
+people and identifies requirements that are considered necessary to provide a workplace that is 
+generally free from electrical hazards.  NFPA 70E provides 3 methods for determining flash protection 
+boundary, based on voltage, available current, and predicted fault duration. If a person must get closer 
+than the flash protection boundary, then that person must wear the appropriate PPE (personal 
+protective equipment). 
+ 
+The goal of the arc flash hazard analysis, according to NFPA 70E, is to identify: 
+• The arc flash-protection boundary, which is "an approach limit at a distance from exposed live 
+parts within which a person could receive a second degree burn if an electrical arc flash were 
+to occur." 
+• The proper personal protective equipment (PPE) and protective clothing necessary, to protect 
+a person from the available energy present. 
+• Appropriate safety-related work practices. 
+ 
+The PPE rating table from NFPA 70E is reprinted below for reference. 
+ 
+Min Rating of PPE  
+(cal/cm^2 @ 18") 
+Max Rating of PPE 
+(cal/cm^2 @ 18") Risk Category 
+0 1.2 0 
+1.2 5 1 
+5 8 2 
+8 25 3 
+25 40 4 
+40 No maximum X 
+  
+Table 7 PPE Rating   
+IEEE STD 1584-2002, Guide for Performing Arc Flash Hazard Calculations, provides a spreadsheet 
+type calculator that determines arc current, incident energy, and the arc flash protection boundary, 
+based on standard equations. It includes equations for some current limiting fuses acting within their 
+current limiting range. These calculations can be performed by hand or with software such as 
+“EasyPower”. 
+ 
+In short, an arc flash hazard analysis begins with a short circuit study to determine the available 
+"bolted" fault current at each location in the system. Next arcing fault currents are calculated. Based on 
+the arc fault current and the clearing time of each fuse or other protective device, the incident energy 
+and arc flash boundary distances are calculated. PPE must be selected for the expected incident 
+energy calculated. The PPE level calc ulated by the arc flash hazard an alysis determines the level of 
+protective equipment a worker is required to wear to be within the arc flash boundary. 
+ 
+===== PAGE 49 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+35 
+CTLDP 213          Revision 1          16 December 2009 
+Example arc flash analysis for the prototype 2.x MW Wind Converter System 
+ 
+An Arc-Flash Analysis was performed for the prototype 2.x MW Wind Converter System, with 
+calculations done by EasyPower software.  Two different methods of doing the arc-flash analysis were 
+performed for this study, one in accordance with NFPA 70E, and the other in accordance with 
+IEEE1584. Each different analysis method leads to a different value of arc energy.  The software 
+default method of analysis, “IEEE1584 Enhanced”, was not used, because it is not backed by 
+approved standards. This analysis considers both 3-phase line-to-line faults and also line-to-ground 
+faults. 
+ 
+Partial results: Summary for 3-phase line-to-line fault. 
+ 
+The table below lists the busses analyzed, along with the required level of PPE for each bus.   
+ 
+bus name 
+flash protection 
+boundary {inches 
+for 1.2 cal/cm^2} 
+per NFPA 70E 
+cal/cm^2 
+@ 18" per 
+NFPA 70E
+Risk 
+Category 
+PPE per 
+NFPA 70E
+flash protection 
+boundary {inches 
+for 1.2 cal/cm^2} 
+per IEEE 1584 
+cal/cm^2 
+@ 18" per 
+IEEE 1584 
+Risk 
+Category 
+PPE per 
+IEEE 1584
+PMT LV 174.3 34.1 4 118.4 19.2 3 
+PDP entrance 176.1 34.6 4 119.7 19.5 3 
+TPIC power feed 38.8 4.6 2 42.1 5.2 2 
+conv1 reactor cabinet 10.5 0.7 0 13 0.7 0 
+conv1 IGBT cabinet 8.2 0.5 0 11 0.7 0 
+AEBI card 7.5 0.4 0 9.5 0.6 0 
+filter resistor 10.3 0.7 0 12.9 0.9 0 
+filter capacitor 3.3 0.1 0 3.9 0.2 0 
+master AEAA 3 0.1 0 3.4 0.1 0 
+heating aux 690V 8 0.5 0 10.8 0.7 0 
+heating aux 400V 1.4 0.0 0 1.5 0.0 0 
+Surge Supp 4F1 10.4 0.7 0 13 0.9 0 
+OV Suppr 4F4 10.4 0.7 0 13 0.9 0 
+Voltage Meter 8 0.5 0 10.8 0.7 0 
+Lighting 690V 8 0.5 0 10.8 0.7 0 
+Lighting 400V 3.9 0.1 0 2.7 0.1 0 
+Alternate Control Feed 11.2 0.7 0 14.1 1.0 0 
+ 
+ 
+Table 8 Example Arc Flash Analysis 
+===== PAGE 50 =====
+FUSE SELECTION AND QUALIFICATION   ARC FLASH ANALYSIS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+36 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+Figure 9 Example Arc Flash Analysis
+===== PAGE 51 =====
+FUSE SELECTION AND QUALIFICATION   COORDINATION OF PROTECTIVE DEVICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+37 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.12 Coordination of Protective Devices 
+ 
+A coordination study det
+ermines how to select fuses and  other protective devices in order to minimize 
+the area of an outage. Another common term for coordination is selectivity. The protective device 
+closest to the fault, immediately upstream of the fault point, and only that protective device, should 
+interrupt the fault, minimizing the extent of the power disruption to the smallest area possible.  In order 
+to accomplish this, the let-through energy (I
+2t) of the downstream protective device must be lower than 
+the let-through energy of the upstream protective dev ice. The coordination study should also consider 
+operating times are sufficient not to trip during syst em transient overloads, such as inrush currents 
+from energizing transformers. 
+ 
+Even though this DP is devoted to fuses, a note about mechanical overcurrent protective devices such 
+as circuit breakers is important here.  When a high fault current occurs on a circuit having several 
+circuit breakers in series, if they are not properly coordinated, the smaller downstream breaker or fuse 
+will clear the fault before the fastest trip setting on all upstream breakers starts to operate. When 
+selecting the circuit breakers, a careful look at the instantaneous trips is critical, especially if they do 
+not have an adjustable level for the trip time at high current.  
+ 
+Two methods are most often used to perform a coordination study: 
+Hand plotting time-current curves onto log-log paper, in order to compare the curves of multiple 
+devices in a system. 
+Using a computer program such as EasyPower, which does this automatically, based on a built-in 
+library of time-current curves published by manufacturers.  
+ 
+Between these two methods, the second is much faster and easier.  Explaining the first method is 
+beyond the scope of this DP.  An understanding of the first method can be gained through a GE 
+training course, “Industrial Power Systems Engineering / Device Coordination”.  The second method is 
+preferred, and will be described here by example. 
+ 
+Example of fuse coordination study from the 2.x arc flash analysis 
+ 
+A portion of the power distribution for the 2.X Wind Converter is shown in the following diagram.  This 
+diagram includes numerous fuses and circuit breakers. Coordination between these fuses and circuit 
+breakers is engineered so that the protective device closest to the fault or overload, immediately 
+upstream of the fault point, and only that protective device, interrupts the fault.  This was verified by 
+simulation for every protective device in the system. One example, coordination between the 355A 
+fuse and one of the lower fuses, is shown in the graph. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+===== PAGE 52 =====
+FUSE SELECTION AND QUALIFICATION   COORDINATION OF PROTECTIVE DEVICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+38 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+ 
+ 
+ 
+   
+ 
+Figure 10. Example Coordination of Protective Devices 
+ 
+End of example.
+===== PAGE 53 =====
+FUSE SELECTION AND QUALIFICATION   Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-1 
+CTLDP 213          Revision 1          16 December 2009 
+5.6.13 Fuse Paralleling 
+ 
+In most applications, t
+he fuse resistance is so low that the exact voltage drop across the fuse is not an 
+important factor to the circuit design. In these cases, tolerance on fuse resistance is not important. 
+However, when placing fuses in parallel, the fuse resistance will directly effect the current sharing 
+between fuses. When placing fuses in parallel, tolerance on fuse resistance is very important. 
+ 
+Similarly, fuse mechanical constraints may also be more important when fuses are placed in parallel.  
+For example, if busbars are to be placed directly across parallel fuses, fuse height between the fuses 
+must be carefully controlled to limit the mechanical stress imposed on the fuses by the busbars. 
+ 
+5.6.13.1 Fuse Resistance 
+ 
+Fuse element temperature will be dependent upon load current, and if the load currents are not equally 
+balanced, some fuse elements will be hotter than others. The resistance of these hotter fuse elements 
+will be higher, due to the positive temperature coefficient of resistivity of silver.  This thermal effect will 
+cause a shift of current away from the hotter fuse elements to the parallel-connected cooler fuse 
+elements, particularly at low frequencies. This thermal effect is beneficial, because it has a tendency to 
+balance the currents in the fuse elements.   However, at high frequencies the sharing of current is 
+dominated by the magnetic field distribution (proximity effect), which is a much more significant factor 
+than the thermal effect. See section 5.6.3 of this DP for more information about skin effect and 
+proximity effect. 
+ 
+Example: Summary of Individual Fuse Resistance Statistics 
+ 
+A statistical analysis of the fuse resistance was performed. A portion of the results are shown in the 
+table below. 
+ 
+Resistance mean Resistance Std dev  MFG P/N 
+0.4833 milliohm 0.00451 milliohm  Bussmann 170M4409 (250 amp) 
+1.2117 milliohm 0.03577 milliohm Fe rraz 6.9URD30TTF0125 (125 amp) 
+0.5348 milliohm 0.01566 milliohm Fe rraz 6.9URD31TTF0250 (250 amp) 
+0.4610 milliohm 0.00343 milliohm Siba SQ B1 690V 20 661 32.250 (250 amp) 
+Table 9 Statistical analysis of the fuse resistance 
+Based on this test data, the fuse manufacturers have put controls in place to limit the fuse resistance 
+within a tight tolerance to insure they will share current properly when placed in parallel. No matching of 
+resistance is necessary. 
+ 
+End of example. 
+===== PAGE 54 =====
+FUSE SELECTION AND QUALIFICATION   Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+5.6.13.2 Mechanical Constraints 
+ 
+An exa
+mple of testing to insure process control in electrical characteristics was given in the previous 
+section of this DP.  An example of testing to insure process control in mechanical characteristics is 
+given below.  
+ 
+Example: mechanical analysis of fuses to be placed in parallel 
+ 
+The height of fuses from three different manufactures (Bussman, Ferraz Shawmut, and SIBA) was 
+measured and studied. From each manufacturer, 72 random samples were selected for this analysis. 
+The CTQ dimension, the length of the fuse, was measured in four different positions on each of the 72 
+fuses, one measurement on each one of the four sides, by rotating the fuse 90 degrees between each 
+measurement. The four measurements were averaged, to get a single number for each fuse. 
+ 
+For Bussman, the mean is 1.986 inches and the standard deviation is 0.00602 inches. 
+For Ferraz Shawmut, the mean is 1.996 inches and the standard deviation is 0.00625 inches. 
+For SIBA, the mean is 2.011 inches and the standard deviation is 0.00548 inches. 
+The bus bars were designed to allow for this much variation between parallel fuses.   
+ 
+End of example. 
+===== PAGE 55 =====
+FUSE SELECTION AND QUALIFICATION   Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+5.6.13.3 Effect of paralleling on overall resistance 
+When a number of fuses (or resist
+ors) are placed in parallel, one beneficial effect is that the average 
+resistance tends to be closer to nominal. For a normal distribution (without USL and LSL) as devices 
+are placed in parallel, the ratio of standard deviation / mean is the square root of the number of devices 
+in parallel.  An example is given below to illustrate this effect. 
+ 
+Example, a Crystal Ball analysis of resistance of a single fuse and multiple parallel fuses 
+ 
+  
+  
+      Single fuse, mean = 100, SD=3  Two parallel fuses, mean = 100, SD=3 
+ 
+   
+  
+ 
+  Three parallel fuses, mean = 100, SD=3 Six parallel fuses, mean = 100, SD=3 
+Figure 11 Crystal Ball analysis of fuse resistance 
+End of example. 
+ 
+ 
+===== PAGE 56 =====
+FUSE SELECTION AND QUALIFICATION   Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+5.6.13.4 Fuse Power Loss and Temperature Rise 
+ 
+The fuse rated power lo
+ss is calculated by measuring the voltage drop between the incoming and the 
+outgoing terminals of the fuse at rated current. Fuse resistance is directly proportional to the fuse power 
+loss.  However, fuse resistance changes as the element temperature changes. The fuse manufacturer 
+usually specifies fuse resistance and/or fuse power loss.  Fuse resistance is ordinarily specified at room 
+temperature, whereas fuse power loss is ordinarily specified at rated current, at which point the fuse 
+elements are hot, and the resistance is higher than the room temperature resistance.   Because of this, 
+actual fuse power loss at rated current does not equal a calculation of i
+2r, based on room temperature 
+resistance. It is possible to calculate the fuse element temperature rise, by working backwards from the 
+actual measured power loss at rated current and the measured resistance at room temperature.  An 
+example of measured fuse resistance vs. load current is shown below. 
+ 
+Example Fuse resistance vs. load current 
+ 
+The following curves result from the GE measured test data shown in Appendix F.  The resistance ratio 
+changes less as percent load current is increased for the fuses rated at 250 amps and 375 amps. The 
+resistance ratio changes more between low current and rated current for the fuses rated at 125 amps. 
+This indicates that fuses rated at 250 amps and 375 amps have a lower fuse element temperature at 
+rated current than the fuses rated at 125 amps. 
+ 
+Fuse resistance vs load current
+0
+0.0005
+0.001
+0.0015
+0.002
+0.0025
+0% 50% 100% 150%
+percent of rated fuse load current
+resistance (ohms)
+Ferraz 125A
+Siba 125A
+Bussmann 125A
+Eswari 125A
+Siba 250A
+Ferraz 250A
+Siba 375A
+ 
+ 
+Figure 12 Fuse Resistances vs. Load Current 
+===== PAGE 57 =====
+FUSE SELECTION AND QUALIFICATION   Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP 213          Revision 1          16 December 2009 
+Fuse resistance vs load current, normalized at 100% current
+0.6
+0.7
+0.8
+0.9
+1
+1.1
+1.2
+1.3
+0% 50% 100% 150%
+percent of rated fuse load current
+resistance ratio
+Ferraz 125A
+Siba 125A
+Bussmann 125A
+Eswari 125A
+Siba 250A
+Ferraz 250A
+Siba 375A
+ 
+ 
+Figure 13 Fuse Resistance Ratio vs. Load Current  
+ 
+End of example. 
+ 
+ 
+ 
+ 
+ 
+5.6.14 Fuse Reliability and Life 
+ 
+See section 
+3.4. 
+ 
+===== PAGE 58 =====
+FUSE SELECTION AND QUALIFICATION   Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+6-1 
+CTLDP 213          Revision 1          16 December 2009 
+6. Design Output 
+ 
+The design engineer should document the fuse analysis and qualification. This should be summarized 
+with a spreadsheet scorecard that contains the following information for each fuse:  
+ 
+• Reference designator from schematic  
+• GE part number  
+• Manufacturer’s part number 
+• Description & Ratings 
+• Summary of studies performed (coordination, arc-flash, etc.) 
+• Stress analysis (voltage, current, temperature, etc.): 
+• Manufacturer’s Stress Capability Rating vs. Actual Applied Stress  
+(In all cases, the applied stress must be lower than the capability) 
+ 
+Archive the completed scorecard and supporting analysis along with the rest of the design 
+documentation for the PWA, as required by local ISO procedures.
+===== PAGE 59 =====
+FUSE SELECTION AND QUALIFICATION   Validation 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-1 
+CTLDP 213          Revision 1          16 December 2009 
+7. Design Verification, Validation and Risk Assessment 
+7.1 General 
+The goal of fuse qualification, in g
+eneral, is to insure GE receives a high reliability, high quality fuse, 
+every time. As part of the fuse selection process, it is very important to insure the fuse manufacturer 
+can produce this fuse consistently between fuses and between lots. The fuse should be in the center of 
+their process capability, something they build regularly and at high quantity, preferably not a special.  
+This will require information from the manufacturer and also testing at GE.  The amount of testing at GE 
+will depend upon the amount of reliable data available from the manufacturer.   
+ 
+A block diagram of the “Engineering Evaluation for New Component Qualification Process” is shown in 
+section 2.4 of this DP.  This process applies to fuses as well as other critical electrical components. 
+ 
+Typical data that may be obtained from the vendor includes: 
+ 
+1) Any type of performance test data on these particular fuses. If none is available, test data on 
+similar fuses is valuable.  The design engineer must understand exactly what is different about 
+the “similar” fuse, to make sure the test data is applicable.    
+2) Life test data on these particular fuses. If none is available, test data on similar fuses is 
+valuable.   
+3) Thermal cycling test data on these particular fuses. If none is available, test data on similar 
+fuses is valuable.   
+4) HALT test data or any other type of stress testing that resulted in failures. Refer to CTLDP206 if 
+applicable. 
+5) Verification of GE’s mechanical and electrical CTQs. These CTQs are defined based on the 
+inputs collected for a specific design.  The Vendor shall respond with a written statement noting 
+conformance to the GE CTQs.  Non-conformance is unacceptable.  If a fuse can not be found 
+that meets the GE CTQs, then the GE CTQs should be reviewed and changed. 
+6) Documentation on any changes that have been made to improve or cost reduce the fuse. 
+7) Fielded reliability data based on returns or failures. 
+8) Copies of any RCAs (Root Cause Analysis), Process Control Plans, Process maps, FMEAs and 
+DOEs that have been performed by the manufacturer, both on design and manufacturing 
+processes. 
+ 
+7.2 Qualification Tests 
+ 
+Typical qualification
+ tests for the semiconductor fuses used to protect the IGBTs include tests to find 
+the. The following tests were performed for each fuse: 
+• Room temp fuse resistance test, to determine resistance mean and standard deviation 
+• Fuse body temperature rise at room temperature, with rated current 
+• Ultimate current carrying capability of each group of fuses at room temperature 
+• High current fuse resistance test, to find effect of current on resistance 
+• Factory burn-in test, in thread, with proper air flow, (658 A rms) 
+• Continuous current test, time to fuse failure at 200% current, with no air flow 
+• Measured I2t in ETU with ground fault on line converter 
+ 
+Not all fuse manufacturers are equivalent. Tests must be performed to compare fuses from different 
+manufacturers.  Fuses made by different vendors that are supposed to be equivalent can be quite 
+different. The example below gives a good example. 
+ 
+===== PAGE 60 =====
+FUSE SELECTION AND QUALIFICATION   Validation 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-2 
+CTLDP 213          Revision 1          16 December 2009 
+Example: Time to fuse failure at 200% rated current 
+ 
+This example includes test results of time for the fuses used in the 2.x Wind Converter to blow at 200% 
+load.  This test was performed to compare the Ferraz Shawmut 6,9URD30TTF0125 fuses with the Siba 
+SQB1 690V 20 661 32.125 fuses.  This is a continuous current test with no fans. The fuses start at 
+room temperature.  These tests were performed to verify the repeatability of fuse failure times. The 
+result is that the time it takes for the fuses to blow is very consistent for both types of fuses.  The 
+average time for the Ferraz Shawmut is 50 seconds, and the average time for the Siba is 24 seconds. 
+ 
+mfg P/N 
+Qty 
+tested 
+current Time to failure 
+(seconds) 
+Ave time 
+(seconds)
+Ferraz 
+Shawmut 
+6,9URD30TTF0125 4 250 A rms 53, 51, 44, 52 50 
+Siba SQB1 690V 20 661 32.125 4 250 A rms 25, 23, 23, 25 24 
+ 
+Table 10 Example: time to Fuse Failure 
+End of example. 
+ 
+ 
+7.2.1 Temperature Tests 
+The manufacturer estab
+lishes the fuse nominal current rating as a value of current that the fuse can 
+carry based on a controlled set of test conditions, including a particular nominal ambient temperature, 
+such as 25C. The actual fuse ambient temperature in the application is typically higher than the 
+temperature used for the nominal current rating testing, because it is mounted in an enclosure with 
+other heat producing components.  Testing to determine the actual fuse temperature must be 
+performed in the actual product at the maximum ambient temperature to insure the fuse is derated 
+properly.  This testing will be related to the life tests discussed in the next section, and the results of 
+these tests will directly influence the fuse life calculations. 
+ 
+7.2.2 Life Tests 
+When selecting fuses f
+or a particular application, fuse life is certainly an important criterion. Fuse life 
+testing is important during fuse qualification.  It may be possible to obtain life test data from the fuse 
+manufacturer, but it is unlikely the manufacturer’s test data will cover the specific conditions in the 
+application. If the life test data from the fuse manufacturer is similar to the actual application, it may be 
+possible to adjust it and predict the fuse life in the actual application. Otherwise it may be necessary to 
+perform specific tests with the actual application c onditions.   Section 5.6.15 of this DP discusses Fuse 
+Reliability and Life.   
+ 
+7.2.3 Testing to Insure Manufacturing Process Control 
+Proper man
+ufacturing techniques are essential to insure a consistent, high quality product. A quality 
+control program must be in place to insure proper manufacturing techniques are followed, and also to 
+insure that the manufacturing and test equipment is calibrated and maintained. An example of testing to 
+insure process control in electrical characteristics wa s given previously in section 5.6.13.1 of this DP.  
+An example of testing to insure process control in mechanical characteristics was given previously in 
+section 5.6.13.2 of this DP.   
+ 
+===== PAGE 61 =====
+FUSE SELECTION AND QUALIFICATION   Validation 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-3 
+CTLDP 213          Revision 1          16 December 2009 
+7.3 Part Qualification 
+GE uses the eSMS pr
+ocess and PPAP to qualify new parts.  The part qualification process should 
+include both a first piece, and pilot lot evaluations and an assessment of the suppliers process 
+capability.  In general, the engineering steps to qualify a new part are shown below. 
+ 
+1) An engineer from GE who is an exper t on both the application and the type of 
+component must create a list of critical requirements (CTQs) for the component as used 
+in this particular GE product, based on simulations and lab tests. These CTQs include 
+electrical and/or mechanical and/or reliability requirements. An FMEA may be 
+developed to identify failure modes that should be tested. 
+2) Select a vendor that manufactures this type of component within their ordinary process 
+capability.  If the vendor is new, perform a supplier qualification to approve the vendor. If vendor 
+can not be approved, stop here. 
+3) Look at data sheets from that vendor to see if they have a component that meets all of the GE 
+CTQs.  If so, go to step 5.   
+4) If the vendor does not have a standard component that meets all of the GE CTQs, ask if the 
+vendor can make a special component that meets all of the GE CTQs. If vendor cannot make 
+the component, stop here. 
+5) Get a number of samples of the component and test them at the component level to verify they 
+meet all of the GE CTQs.  This testing may be destructive testing to find the failure modes and 
+limits.  This testing may include HALT testing, environmental testing, thermal cycling, and/or life 
+testing. This testing can be done by either the vendor or in the GE lab, or more likely a 
+combination of the two.  The output of this testing is process capability and sigma level as 
+compared to the GE CTQs. If process capability is high enough, go on to step 5. If not, go back 
+to step 4. 
+6) Get a number of samples of the component and test in the GE product to verify they meet all of 
+the GE CTQs in the actual application. If process capability is high enough, go on to step 7. If 
+not, go back to step 4. 
+7) Utilize the PPAP process to insure the GE CTQs are met consistently when the part goes into 
+production.  This process assures GE that the vendor has the processes under control. 
+ 
+7.4 Supplier Qualification 
+A supplier 
+must demonstrate the ability of its manufacturing and quality inspection processes to 
+produce material, components, or provide services that consistently meet GE Energy 
+engineering and drawing specification requirements. GE cannot give purchase orders to a new supplier 
+until that supplier has gone through the Supplier Approval Process. This supplier qualification includes 
+a Manufacturing Process Plan, a detailed, step-by-step list of operations and requirements by which the 
+Process Controlled or MPP-Controlled component(s), or service(s) are produced, inspected and tested.  
+Supplier qualification includes a study of the Reliability of components from that supplier, an EHS 
+Survey, Site Visits, Risk Mitigation, etc. Supplier qualification is done once for each new supplier.  
+Ordinarily for fuses, existing suppliers are used, and ordinarily this is already done. More information 
+about Supplier Qualification can be found in GE Energy Sourcing Quality Manual # SPS-PSSQM-0310. 
+ 
+===== PAGE 62 =====
+FUSE SELECTION AND QUALIFICATION   Checklists 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8-1 
+CTLDP 213          Revision 1          16 December 2009 
+8. Design Practice Checklist 
+ 
+A design checklist should be developed for each new fuse. This checklist will be dependent upon the 
+particular CTQs for each fuse. Below is a list of some example checklist items that should be 
+considered for each fuse.  
+ 
+Section Checklist Item 
+CDR   
+TG3 
+PDR   
+TG4 
+DDR   
+TG5 
+DVR   
+TG6 
+Yes/ 
+No 
+Explain (if no) 
+3.0 If there is a conflict in this DP and an Industry 
+Code or Standard, the Industry Codes and 
+Standards shall override the direction provided 
+in this DP, and this shall trigger a review of 
+this DP (
+reported on during TG6) 
+   X   
+4.0 Application is defined ( reported on during TG3) X      
+4.0 Operating environment limits are defined 
+(reported on during TG3) 
+X      
+4.0 Fuse maximum ratings are defined ( reported on 
+during TG4) 
+ X     
+5.0 Confirm that fuses mounted in parallel are 
+specified with an appropriate tolerance applied 
+to the length (
+reported on during TG5) 
+  X    
+5.0 Confirm that fuses mounted in parallel are 
+specified with an appropriate tolerance applied 
+to the resistance (
+reported on during TG5) 
+  X    
+6.0 Scorecard and supporting analysis have been 
+properly archived (reported on during TG6) 
+   X   
+7.0 Qualification tests performed ( reported on 
+during TG6) 
+   X   
+7.0 Life calculations performed ( reported on during 
+TG6) 
+   X   
+9.0 Field lessons considered ( reported on during 
+TG6) 
+   X   
+Table 11 CTLDP213 Checklist 
+===== PAGE 63 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-1 
+CTLDP 213          Revision 1          16 December 2009 
+9. Experiences and Lessons Learned 
+9.1 Corus Fuse Rupture Example 
+When fuses do not operate properly, the results 
+can be significant damage to the product. An example 
+is given below. 
+ 
+Example: Corus Fuse Rupture in 6600V IGCT Drive 
+ 
+The Innovation 6600 IGCT controlling the F2 (Finish Mill 2) stand at Corus (Ijmuiden, Netherlands) 
+experienced a destructive fault on September 23, 2006.  The fault occurred after a maintenance stop of 
+several days, during which time the drive was completely shut down.  During the event, two of the four 
+positive leg fuses for phase C of the source bridge ruptured.  This is uncharacteristic of damage that 
+has been seen in previous 6600 IGCT events and is the likely reason for the damage to the DC buses. 
+The other two fuses from the source positive phase C fuse assembly are electrically open but are 
+physically intact.  The escape of ionized plasma from the rupturing fuses bridged the gap between the 
+DC link buses and between phase C input and the upper DC bus in the back of the source bridge.  A 
+photograph of one of the failed fuses is shown below. 
+ 
+ 
+Figure 14 Photograph of Failed Fuse 
+A root-cause-analysis of this failure  leads to the conclusion that the cracked fuses were caused by 
+mechanical stress from the fuses being placed physically in parallel. The corrective action for this 
+failure was that the manufacturer of the fuses would supply fuses that have been matched in sets 
+based on fuse length, so they can be connected in parallel without causing an excess amount of 
+physical stress on the fuses.  
+ 
+End of example. 
+ 
+===== PAGE 64 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-2 
+CTLDP 213          Revision 1          16 December 2009 
+9.2 EX2100 100mm Warm Backup Fuse Replacement  
+An exa
+mple of a Product Service Bulletin based on a fuse application problem is shown below.  For 
+more information about sizing fuses for Exciter applications, see CTLDP212  “Thyristor Power 
+Converter”. 
+Example 
+ 
+Product Service Bulletin # TB25034 
+Issue date: 31st May 2006 
+Supersedes: NEW 
+Prepared by: R. Horne 
+Issued by: J. R.Mixter 
+ 
+Subject: EX2100 100mm Warm Backup Fuse Replacement 
+ 
+Product Affected: EX2100 Excitation Products, Static Excitation Systems 100 mm Warm Backup 
+ 
+Description: Fuses in the dc output legs of EX2100 power conversion units are coordinated with the 
+thyristor (SCR) rating as well as the available short circuit current. This coordination assumes a 
+minimum and maximum available short circuit current. The short circuit current is a function of the input 
+impedance, KVA rating and voltage of the power source supplying voltage and current to the EX2100. 
+In EX2100 100mm warm backup configurations, many units are applied at lower current requirements 
+while fed from an auxiliary bus fed source. This auxiliary bus may have excessively large source 
+impedance. This large source impedance does not allow the parallel 1250 amp dc leg fuses to open if 
+the corresponding SCR fails shorted. If this occurs, the controls will detect the failed SCR and transfer 
+to the backup bridge and control. Since the SCR short circuit still exists on the first power converter 
+unit, the second control will also see this fault and trip the unit. 
+ 
+Recommendation: On EX2100 100mm warm backup control systems applied on units with an Amps 
+Field, Full Load (AFFL) rating of less than 2000 amps, the GE Controls Center of Excellence (COE) 
+recommends the parallel 1250 amp dc leg fuses be replaced with two parallel 800 amp fuses. These 
+fuses will isolate a shorted SCR and keep the redundant  system from tripping the turbine on units fed 
+from an auxiliary bus. A parts kit containing 6 fuse kits for each power converter is required. There are 
+3 left-hand side fuse kits 151x1215dc30sa04 and three right-hand side fuse kits 151x1215dc30sa05. A 
+total of 6 of each kit is required for each warm backup EX2100 100mm system. Three and four bridge 
+EX2100 100mm systems are not affected even if f ed from an auxiliary bus. EX2100 100mm systems 
+fed directly from the generator output are not affected.  
+ 
+ 
+End of example. 
+ 
+ 
+===== PAGE 65 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-3 
+CTLDP 213          Revision 1          16 December 2009 
+9.3 Mechanical analysis of 72 Bussman fuses  
+Below is a real-life example of lessons learned 
+during a mechanical analysis of 72 pieces of Bussmann 
+fuses.  This example illustrates the importance of thorough qualification before approving a new fuse. 
+ 
+Example 
+ 
+This report summarizes the mechanical analysis of 72 Bussman fuses, 170M4409.  Out of 72 samples, 
+6 had mechanical problems.  Four different types of issues are identified below.  For each of the four 
+issues, Root Cause Analysis and Corrective Actions were necessary. 
+ 
+The CTQ dimension, the length of the fuse, was measured in four different positions on each of the 72 
+fuses, one measurement on each of the four sides, by rotating the fuse 90 degrees between each 
+measurement.  The 4 measurements were averaged, to get a single number for every fuse. The data 
+was analyzed, and the following result was found. The mean is 1.986 inches and the standard deviation 
+is 0.00602 inches.  These numbers are acceptable.  However, one outlier was found, shown below in 
+problem A. 
+ 
+ 
+ 
+ 
+Figure 15 Analysis of Bussman Fuse
+===== PAGE 66 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-4 
+CTLDP 213          Revision 1          16 December 2009 
+Problems found with these Bussmann fuses. 
+A.  As shown in the normal distribution graph above, from a sample of 72 there was one outlier (Fuse 
+Sample No. 50). It is shown in the picture below. The red circle shows the problem. The center round 
+copper piece is not pulled up all the way, so that the screws stick up above the center round copper 
+piece.  Root cause analysis showed that loose sand (foreign material) was lodged under the center 
+round copper piece, so that even though the screws are tight, the foreign material keeps the center 
+round copper piece from being pulled completely into place.   
+ 
+Figure 16 Photograph 1 of Bussman Fuse failure 
+B.  Three fuses have broken ceramic near the edges: (Fuse Sample No. 2, 4, and 24).  One example is 
+shown in the picture below. This may be caused by deficient packaging: See problem D. 
+ 
+Figure 17 Photograph 2 of Bussman Fuse failure 
+===== PAGE 67 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-5 
+CTLDP 213          Revision 1          16 December 2009 
+C.  Two of the fuses have a very big crack on them (Fuse Sample No. 64 and 65). These two fuses 
+were shipped in the same box. One example is shown in the picture below. This may be caused by 
+deficient packaging: See problem D. 
+ 
+Figure 18 Photograph 3 of Fuse failure 
+D.  The box the fuses were shipped in has been made of a thin cardboard. Each package contains six 
+fuses and they have been separated with a very thin layer of cardboard as well.  It is quite likely that 
+normal shipping shock and vibration coupled with this poor packaging caused problems B and C above. 
+ 
+Figure 19 Photograph 4 of Fuse failure 
+End of example. 
+===== PAGE 68 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-6 
+CTLDP 213          Revision 1          16 December 2009 
+9.4 Static Starter Load Profile Fuse Selection to avoid fuse fatigue 
+This study was performed to determine which fuse to used for
+ coordination with the applied load of the 
+LCI Static Starter to avoid fuse fatigue. 
+ 
+Prepared by: Joe Rowny 
+ 
+Product Affected: The 9FB multi-shaft gas turbine static starter has a specific duty cycle shown below. 
+ 
+ 
+ 
+The total cycle duration = 1560 seconds. The RMS current = 596.7A. With 15% harmonic contribution, 
+RMS current = 688A.  
+ 
+Description: Semiconductor fuses are placed between the output of the static starter and the stator of 
+the generator. Ferraz Shawmut manufactures A600URB series of fuses that are analyzed in this 
+example. Time-melt curves for a range of applicable fuses and the applied duty cycle for this 
+application are shown on the following page. The dark black line represents a 1400A fuse, the dark 
+green line represents a 1050A fuse and the dark purple line represents a 700A fuse. The light colored 
+lines represent 50% of the time melt curve for their respective fuse. 
+ 
+Recommendation: It is recommended to use the 1050A fuse manufactured by Ferraz Shawmut part # 
+A600URB1050-9FLCI, due to the duty cycle of this particular static starter application and the 
+magnitude and duration overloads the fuse is going to have to withstand. 
+ 
+ 
+===== PAGE 69 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-7 
+CTLDP 213          Revision 1          16 December 2009 
+ 
+ 
+ 
+ 
+End of example. 
+ 
+ 
+===== PAGE 70 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-8 
+CTLDP 213          Revision 1          16 December 2009 
+9.5 HEC 2800A Fuse Short Circuit Calculation 
+This study was performed to determine if 2800A leg fuses co
+uld be used for I2T protection for the SCRs 
+in the HEC Bridge. 
+ 
+Prepared by: Joe Rowny 
+Product Affected: HEC exciter bridge  
+ 
+This is based on a 4-bridge system with the following ratings. 
+4500 Amps DC Continuous 
+Iac = 0.816 x 4500 
+Iac = 3672 Amps 
+Transformer Impedance = 6% 
+Isc = 3672/.06 = 61,200 Amps 
+Use 62,000 Amps 
+Bus fault on a balanced 4 bridge system: 62,000/4 = 15,500 Amps 
+The I
+2T curve from fuse manufacturer for the 2800A fuse is shown below. 
+ 
+Recommendation: The red vertical line indicates a bus fault current of 15,500 Amps. The 2800A fuse 
+curve does not cross the red 15,500 Amp line, and therefore the fuse is not coordinated to protect the 
+SCR. 
+ 
+End of example. 
+===== PAGE 71 =====
+FUSE SELECTION AND QUALIFICATION   Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-9 
+CTLDP 213          Revision 1          16 December 2009 
+9.6  Fuse rupture in static starter for 9FA single shaft gas turbine 
+Prepared by: Joe Rowny 
+ 
+Customer Si
+te: Plana Del Vent 3/3/09. PAC case 20090303-0310 
+ 
+The 9FA single shaft gas turbine static starter contains a fuse assembly A600URB1050-9FLCI that is 
+comprised of (3) 350A fuses connected together to form a 3-barrel assembly. Under fault conditions, all 
+three fuses will open at virtually the same time.  These fuses require careful mounting to insure no 
+mechanical stress is induced on the fuse body. Special mounting instructions are included with these 
+fuses and they must be followed carefully. 
+ 
+As shown in the photograph below, two of the three fuses of in this assembly are cracked but remain 
+intact and the third fuse is almost completely gone. The two fuses that are intact were sent back to 
+Ferraz for analysis and it was deemed by examining the opening pattern of the elements that they 
+opened due to a high level of current. Body cracking is not normal but can be attributed to improper 
+fuse assembly installation and the stresses that are induced onto the individual fuse bodies. 
+ 
+When the fault occurred, the fuses interrupted the fault, but the middle fuse was damaged enough that 
+it could not contain the pressure that was built up while it was opening. 
+ 
+ 
+ 
+ 
+Root Cause: The fuses were cracked before they interrupted the fault due to to improper fuse assembly 
+during the manufacturing process of the fuse assembly. 
+ 
+Recommendation: Extra training is recommended for the assemblers of this fuse assembly.  
+===== PAGE 72 =====
+FUSE SELECTION AND QUALIFICATION   References 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+10-1 
+CTLDP 213          Revision 1          16 December 2009 
+10. References 
+ 
+[1]: ANSI/IEEE STD 242-2001, IEEE Recommended Practice for Protection and Coordination of 
+Industrial and Commercial Power Systems 
+ 
+[2]: NFPA70, National Electric Code (NEC) 2002 
+ 
+[3]: NFPA 70E, Standard for Electrical Safety in the Workplace 
+ 
+[4]: CTLDP206, HALT for Electronic Assemblies, GE 
+ 
+[5]: CTLDP205, Electronic Component Application & Stress Derating 
+[6]: CTLDP212, Thyristor Power Converter 
+ 
+===== PAGE 73 =====
+FUSE SELECTION AND QUALIFICATION   Contributors 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+11-1 
+CTLDP 213          Revision 1          16 December 2009 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Robert Greg Wagoner GE Energy Author 
+Joseph Law GE Energy Review & inputs 
+William Collard GE Energy Review & inputs 
+Cy Harbourt GE Energy Review & inputs 
+Anthony Klodowski GE Energy Review & inputs 
+Steve Sutherland GE Energy Review & inputs 
+Al Ritter GE Energy Review & inputs 
+Mark Shepard GE Energy Review & inputs 
+Daniel Holzhauer GE Energy Review & inputs 
+Melissa Freeman GE Energy Review & inputs 
+Jeff Goldsmith GE Energy Review & inputs 
+Joe Rowny GE Energy Lessons Learned for 2009 update 
+ 
+ 
+===== PAGE 74 =====
+FUSE SELECTION AND QUALIFICATION   Revisions 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12-1 
+CTLDP 213          Revision 1          16 December 2009 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 07/10/2007 Robert Greg Wagoner                
+Description:  Initial Issuance 
+1 12/16/2009 Robert Greg Wagoner DP 2-year update         x  x x   
+Description:  ISO Revision 
+2                   
+Description: 
+3                   
+Description: 
+4                   
+Description: 
+5                   
+Description: 
+6                   
+Description: 
+ 
+ 
+===== PAGE 75 =====
+FUSE SELECTION AND QUALIFICATION   Recommendations 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13-1 
+CTLDP 213          Revision 1          16 December 2009 
+13. Recommendations 
+The design engineer shall follow this DP in its entirity.  See section 2 of this DP for details of 
+applicability. 
+===== PAGE 76 =====
+FUSE SELECTION AND QUALIFICATION   Appendices 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-1 
+CTLDP 213          Revision 1          16 December 2009 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter 
+or Keyword 
+Paragraph 
+first used 
+Unit of 
+Measure Description 
+AC 0 Contents  Alternating Current 
+ANSI 3 Reqmts  American National Standards Institute  
+CTQ 3 Reqmts  Critical To Quality 
+DC 0 Contents  Direct Current 
+DFR 5 Design  Design For Reliability 
+DOE 7 Qualification  Design Of Experiments 
+DP 0 Contents  Design Practice 
+FMEA 7 Qualification  Failure Mode and Effects Analysis 
+ICEA 3 Reqmts  Insulated Cable Engineers Association 
+IEC 1 Scope  International Electrotechnical Commission 
+IEEE 1 Scope  Institute of Electrical and Electronics Engineers 
+IGBT 5 Design  Insulated Gate Bipolar Transistor 
+IGCT 9 Field  Insulated Gate Commutated Thyristor 
+Inom, In 5 Design  nominal continuous current rating of a fuse 
+ISO 6 Output  International Organization for Standardization 
+MFG 5 Design  Manufacturer 
+NEC 1 Scope  National Electric Code 
+NEMA 3 Reqmts  National Electrical Manufacturers Association  
+NFPA 0 Contents  National Fire Protection Association 
+NPI 1 Scope  New Product Introduction 
+OSHA 1 Scope  Occupational Safety and Health Administration ... 
+PPAP 7 Qualification  Production Part Approval Process 
+QFD 3 Reqmts  Quality Functional Deployment 
+Rac 0 Contents  Resistance (AC) 
+RCA 7 Qualification   
+Rdc 0 Contents  Resistance (DC) 
+UL 1 Scope  Underwriters Laboratories Inc. 
+    
+ 

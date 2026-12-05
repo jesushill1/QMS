@@ -1,0 +1,2134 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 033 
+Grid Code Compliance 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 2 =====
+Grid Code Compliance Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+Attributes 
+DP TITLE: Grid Code Compliance 
+DP NUMBER: CTLDP 033 
+ORIGINAL ISSUED DATE: 03/23/2007 
+LATEST REVISION 04/03/2009             Revision 1 
+HIERARCHY LEVEL: 2 - System/Sub-system DP 
+TECHNOLOGY CATEGORY: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES II N B) T ABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 S COPE II N 
+2.0 C ONCEPT II N 3.0 R EQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 P ROCEDURES II N 
+6.0 O UTPUTS II N 7.0 V ERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 E XPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 C ONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to PG220 Required
+Approvals 
+APPROVING CE: Joe Law 04/03/2009 
+APPROVING FM:  Bryan Sweet 04/03/2009 
+ORGANIZATIONAL GM:  Rob Garry  
+APPROVING DP AUTHOR:  John Warren 04/03/2009 
+APPROVING DP COORDINATOR:  Dan Holzhauer  
+DP TEAM MEMBERS:  Matt Mosley  
+ 
+RELATED DESIGN PRACTICES: SYSDP042 (GT Operability Assessment for Grid Code 
+Compliance).   
+ 
+===== PAGE 3 =====
+Grid Code Compliance Attributes 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+AERO ENERGY PACKAGING  ADVANCED TECHNOLOGY 
+OPERATIONS  AERODYNAMICS ENGINEERING  
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - ES 
+HARDWARE  ENERGY SERVICES-ES 
+SOFTWARE SOLUTIONS  
+ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES-
+OPTIMIZATION SERVICES  GASIFICATION & IGCC 
+TECHNOLOGY  
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  PPSD (PPE)  
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  CONTROLS COE X 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  RELIABILITY / SAFETY  
+EPE ENGINEERING  OIL & GAS INDUSTRIAL PLANT  THERMAL SYSTEMS  
+MATERIALS ENGINEERING  OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+WIND SYSTEMS  OIL & GAS CASE  HYDRO BOP AND SYSTEMS  
+WIND ENERGY  OIL & GAS CONMEC  JENBACHER  
+REPAIR TECHNOLOGY  OIL & GAS PII  SOLAR  
+PLANT AND ACCESSORIES SYSTEM 
+DESIGN  O THER  HYBRID POWER GEN. 
+SYSTEMS  
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iii 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 4 =====
+Grid Code Compliance Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+Table of Contents 
+Attributes ii 
+List of Figures vi 
+List of Tables vi 
+1. Scope 1-1 
+1.1 Content and Applicability 1-1  
+1.2 Background 1-3 
+2. Design Concept 2-1  
+2.1 General Function of Application 2-1  
+2.2 Philosophy of DP 2-1  
+2.3 Functional Block Diagram to Show Interfacing Components and Systems 2-1  
+3. Design Requirements and Criteria 3-1  
+3.1 Identify Applicable Grid Codes 3-1  
+3.2 General overview of Requirements 3-1  
+3.2.1 Control Engineering Requirements Document 3-2  
+3.2.2 Control Engineering DDR Document 3-3  
+3.2.3 Maintenance of 9FA Software within EPIC. 3-3  
+3.2.4 Pegasus Picks for supporting Grid Code Requirements 3-4  
+3.2.5 Custom Mark VI Software for Grid Code Requirements 3-4  
+4. Design Input 4-1  
+4.1 Background of Component Inputs for Primary Frequency Response (PFR) 4-1  
+4.2 Background of Component Inputs for Reserve Margin Control (RMC) 4-1  
+4.3 Background of Component Inputs for Maintenance of Base Load (MBL) 4-1  
+4.3.1 Mark VI Component Inputs for Maintenance of Base Load (MBL) 4-2  
+5. Design and Optimization Procedures 5-1  
+5.1 Design for Primary Frequency Response (PFR) 5-1  
+5.1.1 PFR Field Experience 5-1  
+5.1.2 Mark VI On-site PFR  and RMC Testing 5-1  
+5.1.3 Transient Part Load Droop Response Improvements 5-1  
+5.1.3.1 Speed Regulator Constants 5-2  
+5.1.3.2 Fuel Transient Limiter (FTL) 5-2  
+5.1.3.3 Coordinated Air Fuel Control (CAF) 5-4  
+5.1.3.4 Non-Linear Speed Filter (NLF) 5-6  
+5.1.3.5 Part Load IGV Exhaust Temperature Control Bias 5-6  
+===== PAGE 5 =====
+Grid Code Compliance Contents 
+5.1.3.6 Transient Fuel Split Biases 5-6  
+5.2 Design for Reserve Margin Control (RMC) 5-6  
+5.2.1.1 Exhaust Temperature Bias for Reserve Margin Control (RMC) 5-7  
+5.3 Design for Maintenance of Base Load (MBL) 5-1  
+5.3.1 Power Augmentation Mechanisms 5-1  
+5.3.1.1 Overfiring 5-1 
+5.3.1.2 Inlet Guide Vanes 5-1  
+5.3.1.3 Online Water Wash 5-2  
+5.3.2 Power Augmentation Strategy 5-2  
+5.3.3 Mark VI Controls Implementation 5-2  
+5.3.3.1 Exhaust Temperature Bias for MBL 5-3  
+6. Design Output 6-1  
+6.1 Define Review Requirements 6-1  
+6.1.1 Control Specification Documentation 6-1  
+6.1.2 General Compliance Capability 6-1  
+6.1.3 Specific Compliance Capability 6-2  
+6.2 Design Standards 6-2  
+7. Design Verification, Validation and Risk Assessment 7-1  
+7.1 Technical Risk Assessment Guidelines 7-1  
+7.2 Possible Failure Modes 7-1  
+7.3 Risk Management Guidelines 7-1  
+7.4 Safety Engineering Quantitative Risk Estimate Report 7-2  
+7.5 Test Instrumentation Requirements 7-2  
+7.6 Validation Process 7-2  
+7.6.1 Component Testing 7-2  
+7.6.2 Gas Turbine Characterization Testing 7-2  
+7.6.2.1 Characterization Testing for PFR Transient Response 7-2  
+7.6.2.2 Characterization Testing for Power Augmentation 7-3  
+7.6.3 Compliance Testing 7-4  
+8. Design Practice Checklist 8-1  
+9. Field Experiences and Lessons Learned 9-1  
+9.1 Field Experience 9-1 
+9.2 Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+v 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 6 =====
+Grid Code Compliance Contents 
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations 13-1  
+13.1 Recommendations for Future Study 13-1  
+13.2 DP Improvement Strategy 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+ 
+List of Figures 
+Figure 1: Interfacing Components and Systems 2-1  
+Figure 5: RMC Exhaust Temperature Biases 5-7  
+Figure 6: Normal Frequency Max Exhaust Temperature Biases 5-7  
+Figure 7: RMC Simplified Exhaust Temperature Biases 5-8  
+Figure 3: Typical IGV Evaluation 5-1  
+Figure 4: EUR Exhaust Temperature Biases 5-3  
+ 
+List of Tables 
+Table 1: 9FA Mark VI Control Software Functions 1-1  
+Table 2: Fuel Transient Limiter Settings 5-3  
+Table 3: MBL Exhaust Temperature Biases 5-3  
+Table 4: Typical UK Exhaust Temperature Biases 5-4  
+Table 5: County Specific Compliance Compatibility 6-1  
+Table 6: Typical Test Plan for PFR Transient Response 7-3  
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vi 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 7 =====
+Grid Code Compliance Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+1. Scope 
+1.1 Content and Applicability 
+An electrical grid is a network of devices that generate, transmit, distribute, and consume electricity. 
+Grids vary in size considerably. An isolated grid like that for Bermuda might contain only a few 
+generators. At the other extreme, the grid for mainland Western Europe contains enough generators to 
+produce 2533 TWh of electrical energy over the course of a year. No matter the size of the grid, in 
+order to ensure its stability and robustness, devices connecting to it must exhibit specific 
+characteristics. These Mark VI control software (MKVe, MKVI, & MKVIe) requirements are documented 
+in “grid codes” established by the authorities that operate the grids. 
+ 
+This Design Practice (DP) defines the control engineering practices to establish robust Mark VI gas 
+turbine control software that insures a gas turbine’s ability to comply with grid codes (actually only those 
+elements of the codes to which the gas turbine is the main contributor). The current scope is further 
+limited to those elements that have been the focus of recent grid code compliance efforts, which can be 
+described as “those driven by grid frequency variations while the unit is already online.” Other gas 
+turbine elements may be added to the DP as good design practices are established. Table 1 shows the 
+elements covered by various grid codes and the criteria for determining whether this DP covers them. 
+ 
+Table 1: 9FA Mark VI Control Software Functions 
+Grid Code Element 
+Gas turbine 
+main 
+contributor? Covered by this DP 
+Black Start   
+Block Loading 9  
+Droop Setting Range 9 9 
+Excitation   
+Extreme Underfrequency Response 9 9 
+Frequency Variation Tolerance 9 9 
+Islanding 9  
+Load Rejection 9  
+Loading Time 9  
+Minimum Load 9  
+Power Factor   
+Primary Frequency Response 9 9 
+Primary Frequency Response at Base Load 9 9 
+Secondary Frequency Response 9 9 
+Starting Time 9  
+Synchronizing Conditions   
+Voltage Quality   
+Voltage Variation Tolerance   
+ 
+===== PAGE 8 =====
+Grid Code Compliance Scope 
+ 
+Specific requirements for these categories are documented in Reference 1 which is a product of DP 
+SYSDP042 (GT Operability Assessment for Grid Code Compliance). 
+ 
+The latest revision of this top-level document can be located by: 
+       1) Visiting the “Design Practices & Process (eDP)” intranet home page. 
+       2) From this page click on the “e-Design Practice (eDP)” link 
+       3) Click on “Search” button 
+       4) Under “Design Practice Number” enter SYSDP042 in “ID” field 
+       5) Click on “FIND” Button  
+ 
+ 
+Of these, the elements meeting both criteria, and therefore covered by this DP, are combined into 
+several distinct categories of Mark VI control software: 
+• Primary Frequency Response (PFR) 
+1) Includes On-site Demonstration Frequency Injection test 
+2) Includes Fuel Transient Limiter 
+3) Includes Non-linear Speed Filter 
+4) Includes speed sensitive Coordinated Air-Fuel (CAF) function 
+5) Includes speed sensitive fuel gas inter-valve pressure reference modification 
+6) Includes modifications to part load IGV temperature control temperature control bias. 
+ 
+• Optional - Reserve Margin Control (RMC) 
+1) Includes PFR (above) 
+2) Includes Fired-hour over-firing and frequency deviation accumulators 
+ 
+• Optional - Maintenance of Base Load (MBL) 
+1) Includes PFR (above) 
+2) Includes Fired-hour over-firing and frequency deviation accumulators 
+ 
+ 
+Primary Frequency Response
+ (PFR) is a revision to the controller’s automatic load control function that 
+will add a megawatt bias (which is equal to the steady state change in output that results from normal 
+droop response to a frequency deviation) to the automatic load control megawatt setpoint. If the 
+frequency deviation is outside of a specified range of frequency variations then this bias is added so 
+that the additional output from droop response is not eliminated by automatic load control keeping the 
+turbine at a fixed output level. The specified frequency range for this bias is incorporated into the 
+control software as a new control constant. A Frequency related inhibit on automatic load control 
+raise/lower commands have been added. The specified frequency at which the inhibit is active is 
+incorporated into the control software as a new control constant. The speed-sensitive fuel gas inter-
+valve pressure reference has been modified to minimize pressure reduction associated with large 
+negative frequency excursions.  Modification to part load IGV temperature has also been made to 
+support PFR.  Demonstration Frequency Injection Testing software has been revised to filter out all grid 
+frequency deviations to droop control during while doing an actual injection test. This is to insure that 
+the fuel control droop response is only to the injected frequency step or ramp.     
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 9 =====
+Grid Code Compliance Scope 
+Reserve Margin Control (RMC) is a new pre-selected automatic load control option that is a selectable 
+command-state function like Base load, External load control, or Pre-Selected load control. This version 
+of pre-selected load control has a setpoint expressed as “Percent Below Base Load Megawatts” 
+instead of just “Megawatts”. For this function to work correctly the operator must first operate the gas 
+turbine at base load output for a short period of time to establish the current base load megawatt value. 
+An offset is then determined between a predicted base load megawatt vs. base load megawatts in an 
+automatic RMC calibration function. The predicted base load megawatt value is from a lookup table of 
+megawatts vs. ambient temperature and is corrected by the offset determined during calibration so that 
+the RMC software will continuously compute the actual megawatt setpoint for automatic load control as 
+the ambient temperature changes. Another corrective term for this megawatt setpoint is used to correct 
+for site ambient pressure changes that occur since last RMC calibration. 
+ 
+To be compliant with grid codes in certain countries RMC must provide a certain reserve output 
+capability regardless of the RMC setpoint. If the operator selects 0.0 % below base load megawatts (i.e. 
+operate at base load megawatts) then the gas turbine must over-fire during frequency dips to remain 
+compliant. This is accomplished by biasing the tem perature control curve by enough to allow for this 
+needed additional output reserve. Fired-hour over-f iring and frequency deviation accumulators have 
+been added to support maintenance factor calculations when RMC is configured to overfire the turbine. 
+ 
+  
+Maintenance of Base Load
+ (MBL) is a revision to exhaust temperature control that allows over-firing to 
+occur as the frequency declines by adding a bias to t he original base load temperature control curve. 
+This is configured to deliver certain levels of base  load output according to certain grid codes. Under 
+severe long-term low frequency events the turbine may require shutdown and inspection to insure that 
+no damage occurred to this level of over-firing. Fired-hour over-firing and frequency deviation 
+accumulators have been added to support maintenance factor calculations. 
+ 
+The DP is based on practices that have been established for heavy-duty 9FA/9FB gas turbines in the 
+50 Hz market. It is likely that similar adjustments will be necessary for other applications. 
+ 
+1.2 Background 
+Starting in the mid-1990’s, grid codes have been growi ng in many ways – in the number of countries 
+that maintain them, in their technical content, and in the vigilance given to them by grid authorities and 
+customers. Before 2003, GE handled grid code issues on an individual project basis, with a lot of effort 
+expended on making 9FA and 9H machines compliant in the UK. With varying requirements coming in 
+from a number of countries, and multiple machines being subject to them, the first NPI program 
+dedicated to grid code compliance (for the 9FA+e) began in 2003. In 2004, grid code requirements 
+were first included in a machine Product Specification (for the 9FB Block 1A), with the assumption that 
+grid code compliance would be accomplished as part of the normal NPI program for that machine. A 
+second dedicated program, for the 6FA+e, began in 2005. 
+ 
+Both the 9FA+e and 9FB efforts have struggled, with the main difficulty being determining the 
+machines’ ability to operate at the abnormal conditions required by the codes. This Design Practice 
+establishes the best practices for grid code compliance based on the 9H, 9FA, and 9FB efforts to date. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-3 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 10 =====
+Grid Code Compliance Requirements 
+2. Design Concept 
+2.1 General Function of Application 
+For this DP, “Design” is the process required to define and configure gas turbine control software so 
+that the gas turbine’s capability will meet grid code requirements for a given region or country. At the 
+highest level, this process includes the interpretation of grid code requirements, the establishment of 
+gas turbine operating limits, and the development of quoting and operating strategies to reconcile the 
+two. 
+ 
+2.2 Philosophy of DP 
+This DP documents the best practices that have been established in grid code Mark VI control software 
+grid code compliance efforts to date. The expectation is that these practices will be followed in 
+subsequent programs unless a strong case is made to deviate from them.  
+ 
+2.3 Functional Block Diagram to Show Interfacing Components and Systems 
+Figure 1 below is a high-level diagram of how internal groups interact in grid code compliance 
+programs. 
+ 
+ 
+SDR-
+Controller 
+Software
+Require-
+ments
+Mainte - 
+nance 
+Effects 
+Compo - 
+nent 
+Limits 
+Opera - 
+ting 
+Condi - 
+tions 
+GT
+Compli-
+ance
+Capa-
+bility
+GT
+Require-
+ments
+Product 
+Line 
+Mgmt 
+Grid Code 
+Chief 
+Engineer Components
+Compressor 
+Combustion
+Turbine
+Exhaust 
+HRS
+Steam Generator 
+Accessories
+Tech 
+Regulation
+& 
+Standard
+Grid 
+Codes 
+Grid 
+Codes 
+Applic - 
+able  
+Coun - 
+tries/ 
+Grids 
+Application   Engineering 
+PEGASUS Control  EngineeringPicks and
+The Focus 
+of This DP 
+Special
+Require
+ments  software 
+ 
+Figure 1: Interfacing Components and Systems 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 11 =====
+Grid Code Compliance Requirements 
+3. Design Requirements and Criteria 
+3.1 Identify Applicable Grid Codes 
+The Product Line Management team must identify the countries that comprise the market for a 
+particular gas turbine. With this information Technical Regulations & Standards (within Chief Engineers 
+Office) obtains the applicable grid code documents and extracts from them specific, quantifiable 
+requirements as described in section 3.2. 
+ 
+3.2 General overview of Requirements 
+Each grid code document shown if Figure 1 is uni que and makes use of its own concepts and terms to 
+define requirements. It is important to manage the interpretation of the codes so that: 
+• A single interpretation is established for use by all within the business. 
+• The interpretations of the different codes are harmonized as much as possible.  
+• Consistent assumptions are made when a new code revision is received and interpreted. 
+ 
+At least two different methods have been used to try to maintain the interpretations of grid codes. The 
+method that has the most up-to-date information at this time is a spreadsheet with these features: 
+• A list of grid code parameters, most of which are quantifiable. The list includes parameters both 
+within and outside the scope of this DP. 
+• A list of assumptions related to each parameter. 
+• For each grid code: 
+o USL, LSL, and/or target values for each parameter. 
+o A comment for each parameter, typically referencing the applicable section of the code. 
+o The reference documents comprising the code. 
+• A revision history. 
+ 
+The following sections address how actual requirements, delivered to control engineering via the SDR 
+document are maintained and are satisfied by this DP (see Figure 2). 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-1 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 12 =====
+Grid Code Compliance Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-2 
+CTLDP 033               Revision 1               03 April 2009 
+ 
+SDR:  
+Grid Code 
+Controls
+ 
+Require- 
+ments
+ what
+DDR: 
+Controls 
+Software 
+ 
+that meets 
+Require 
+ments
+ 
+Controls 
+Design 
+Standards 
+ 
+PFR, RMC, 
+& MBL
+ 
+Design 
+Standard 
+ 
+Controller 
+Software 
+File
+Site 
+Controller 
+Software 
+File
+Verify DDR matches 
+latest revision of SDR  
+Verify Design Standard 
+(or EPIC) controller 
+software file matches 
+latest revision of DDR 
+Controller Software. 
+PFR, RMC, and MBL 
+sections of this file are 
+also to be verified on a 
+simulator. 
+Verify Design 
+Standards match the 
+latest revision of DDR 
+  
+Prior to demonstration 
+testing in commissioning 
+cycle - 
+Audit the Site controller 
+software file to verify that 
+it matches latest revision 
+of SDR/DDR  
+Custom:  
+Grid Code 
+Controls
+From Sales 
+Contract 
+Agreement
+Pegasus:  
+Picks
+Determines
+ is active
+May require 
+simulation 
+and review 
+Pegasus codes 
+for PFR, RMC, 
+and  MBL 
+ 
+Figure 2: Meeting Grid Code Requirements Strategy 
+ 
+3.2.1 Control Engineering Requirements Document 
+The current control engineering requirement specifications document “9FA e Grid Code System 
+Requirements Document, e-DRB PGTP-564” is maintained by the operability team and is the driver for 
+grid code related MARK VI software revisions and new functions.  
+ 
+The latest revision of this top-level document can be located by: 
+1) Visiting the “e-Design Record Book” intranet web page. 
+2) From “DRB Volumes” page click on the “PGT Programs” link 
+3) Click on “DRB Search” 
+4) Under “Simple Search” enter PGTP-623 in “Article Number” field 
+5) Click on Search Button 
+ 
+Mark VI controls being configured for new 9FA+e units must satisfy the requirements specified in this 
+document prior to grid code testing at the end of a commissioning cycle of each new plant. Although 
+this requirements document was first introduced for the 9FA+e gas turbines it also applies to the 9FB 
+and the PFR specifications section applies to all new units.  
+ 
+Review of this document is required to ensure that latest grid code Mark VI software is in place prior to 
+on-site demonstration testing during the final phase of the commissioning cycle.  
+ 
+ 
+ 
+===== PAGE 13 =====
+Grid Code Compliance Requirements 
+ 
+ 
+3.2.2 Control Engineering DDR Document 
+Taking the document in Section 3.2.1 and inserting actual controller software code with a brief 
+description after each requirement created this document (9FA+e Grid Code Compliance Mark VI 
+Controller Application Software Document, PGTP-608.A) .   
+ 
+A revision to this document is to be reissued whenever new controller software is developed that meets 
+any of the new or revised requirements in section 3.2.1. 
+ 
+The latest revision of this top-level document can be located by: 
+       1) Visiting the “e-Design Record Book” intranet web page. 
+       2) From “DRB Volumes” page click on the “PGT Programs” link 
+       3) Click on “DRB Search” 
+       4) Under “Simple Search” enter PGTP-608 in “Article Number” field 
+       5) Click on Search Button 
+ 
+ 
+Design standards documents for PFR, RMC, and MBL must be revised whenever the DDR is revised. 
+A companion Design Standard controller software file must also be revised to the software presented in 
+the DDR and verified on a simulator.  
+ 
+It is very possible that a requirement specified in Section 3.2.1 is so new that it has not been completely 
+developed, tested, and reviewed enough to be incorporated into this level of software documentation. 
+  
+Review of this document is always required. A com parison of this document to the document in Section 
+3.2.1 is also required to ensure that latest grid code controller software is in place prior to on-site grid 
+code demonstration testing (see Figure 2). If it is discovered that a requirement has been revised or a 
+new requirement has been added into the documentation of Section 3.2.1 but has not yet been 
+addressed in Section 3.2.2 then a review with the authors of these documents (or with the Chief 
+engineers office) is required to determine actions that are needed to resolve the missing Mark VI 
+software. 
+ 
+ 
+3.2.3 Maintenance of 9FA Software within EPIC.  
+Mark VI control software for 9FA+e gas turbines is maintained by a configuration system called EPIC. 
+All grid code related Mark VI software currently configured in EPIC will be updated according to that 
+specified by the documentation in Section 3.2.2 as soon as possible after each revision. The process of 
+updating grid related Mark VI control code within EPIC is no different than updating any other control 
+function.  
+ 
+EPIC control options will be set such that all new units in all countries will have PFR software even 
+though certain countries may have PFR disabled by control constant settings (see Section 6).  
+Additional EPIC control options (based on a country code) will determine if RMC or MBL software is to 
+be included for the site being configured. 
+ 
+By the time that the commissioning cycle is underway at a given site the Mark VI control software 
+produced by EPIC is generally out of date relative to Sections 3.2.1 and Sections 3.2.2. An audit will 
+always be required to will insure that the requirement  specifications of Section 3.2.1 are met. Review 
+and approval of Control’s Chief Engineer is required if a requirement specification cannot be met for 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-3 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 14 =====
+Grid Code Compliance Requirements 
+some reason. 
+ 
+If Mark VI control software is configured outside of the EPIC system (9FB for example) this audit is still 
+required. 
+ 
+ 
+ 
+ 
+ 
+ 
+3.2.4 Pegasus Picks for supporting Grid Code Requirements   
+Application Engineer is responsible to assign Pegasus codes to each project where certain codes are 
+known to support the meeting of grid code requirem ents of a given country. The control engineer will 
+use these Pegasus codes for proper configuration of the site’s controller software. Pegasus codes will 
+determine if PFR, RMC, and MBL are to be active.  
+ 
+PFR, RMC and MBL controller grid code software is made active or inactive via control constant 
+settings. EPIC control options can also be used to configure various options associated with meeting 
+grid code requirements. 
+ 
+ 
+ 
+3.2.5 Custom Mark VI Software for Grid Code Requirements  
+At the time of sale certain grid code related requirements might have been written into the sales 
+contract. Application Engineer is responsible to determine if any custom Mark VI software needs to be 
+scheduled for development and/or verification test ing by the Control Engineer. This custom code 
+generally will require design review and approval especially if overfiring of the turbine is required.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-4 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 15 =====
+Grid Code Compliance Inputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+4. Design Input 
+For this DP, “Design Input” is all the information required for compliance to the requirements described 
+in section 3.  
+ 
+4.1 Background of Component Inputs for Primary Frequency Response (PFR) 
+For Primary Frequency Response (within base load limits), the first component limit of concern is that 
+for combustor lean blowout. In 1999, during the first test of a 9FA+e for UK grid code compliance, the 
+simulation of a large frequency step up induced a combustor blowout on the gas turbine. Subsequent 
+control system improvements resolved the problem. To address this concern proactively, Combustion 
+should define the lean blowout limit (typically as fuel/air ratio vs. severity parameter).  
+ 
+Combustor mode transfers are also a concern for primary frequency response.  
+ 
+Another component limit of concern is the compressor operating limit line (OLL). For the 9FB, much of 
+part load operation occurs with inlet bleed heating on to keep the compressor at its OLL. There has 
+been concern that a fast loading transient for PFR will make the compressor cross the OLL, to the 
+extent that fuel is cut back, defeating the power response. However, in the first 9FB tests, which 
+included simulated frequency deviations of up to 0.2 Hz, no such OLL crossing occurred. There 
+remains a risk that larger deviations (0.5 Hz in the UK) could induce this situation. 
+ 
+4.2 Background of Component Inputs for Reserve Margin Control (RMC) 
+With regard to effects on components, operation with Reserve Margin Control (i.e. Primary Frequency 
+Response at Base Load megawatts) is equivalent to part load operation at moderately elevated 
+temperatures. The expectation is that this mode of operation will accelerate life consumption without 
+introducing new failure modes. 
+ 
+Additional fired-hour accumulators/counters have been added for inputs to the assessment of the 
+acceleration of life consumption.  
+ 
+4.3 Background of Component Inputs for Maintenance of Base Load (MBL) 
+With regard to effects on components, operation with Extreme Underfrequency Response is a rare 
+event of limited duration, but one that can involve highly elevated temperatures. The expectation is that 
+this mode of operation may introduce new failure modes and risk of immediate hardware damage. 
+ 
+IGV Part-Speed Schedule Adjustment Limit
+ 
+Extreme underfrequencies on hot days can produce corrected speeds so low (< 95%) that the part-
+speed IGV schedule will close the IGV’s. This is a severe detriment to power capability under these 
+conditions. For the 9FA+e and 9FB programs, Compressor Aero modified the part-speed schedule to 
+improve hot day underfrequency power. It is likely that other machines will encounter this same 
+circumstance, so Compressor Aero should assess whether a comparable schedule can be applied.  
+ 
+Combustor Inputs
+ 
+Combustion inputs for Extreme Underfrequency Response include the operating limit(s), a post-event 
+inspection threshold, and the potential damage to be the focus of inspection. 
+ 
+As for PFR at Base Load, the combustor operating limits for this function (one for 10-minute operation, 
+another for 20-second operation) have been defined as limits on combustor temperature rise. The post-
+event inspection threshold should likewise be defined as a limit on combustor temperature rise (to date 
+===== PAGE 16 =====
+Grid Code Compliance Inputs 
+no inspection threshold has been defined). 
+ 
+Potential damage to be inspected for has included increased oxidation rate, reduced Low Cycle Fatigue 
+(LCF) life, increased creep rate, reduced HCF life, and increased spallation of thermal barrier coating. 
+ 
+Requests for the above information should state clearly that neither emissions guarantees nor 
+estimates are required for this mode of operation. 
+ 
+Hot Gas Path Inputs
+ 
+Hot gas path inputs for Extreme Underfrequency Response include the operating limit(s), a post-event 
+inspection threshold, and the potential damage to be the focus of inspection. 
+ 
+As for PFR at Base Load, the HGP operating limits for this function (one for 10-minute operation, 
+another for 20-second operation) have been defined as limits on firing temperature. The post-event 
+inspection threshold has likewise been defined as a firing temperature level. 
+ 
+Potential damage to be inspected for has included exponential airfoil creep damage accumulation, tip 
+shroud defection/cracks due to creep, thermal mechanical fatigue cracks, and airfoil coating distress. 
+ 
+Exhaust Frame, Exhaust Diffuser, & HRSG Inputs
+ 
+Exhaust temperature is the main driver of concern for the exhaust frame, exhaust diffuser, and the 
+HRSG. The 10-minute and 20-second limits on exhaust temperature are the key component inputs. To 
+date no maintenance factor functions or anticipated modes of accelerated life consumption have been 
+provided. 
+ 
+Compressor Operating Line Inputs
+ 
+Capability to provide Extreme Underfrequency Response may be restricted by normal compressor 
+operating line protection. In this case considerati on should be given to relaxing the operating limit line 
+and/or changing the protection scheme, in collaboration with Compressor Aero and Integrated 
+Performance. That consideration should take into account the low likelihood of experiencing extreme 
+underfrequency events.  
+ 
+ 
+4.3.1 Mark VI Component Inputs for Maintenance of Base Load (MBL) 
+Additional fired-hour accumulators have been added for inputs to the assessment of the acceleration of 
+life consumption during the times MBL is active.  
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 17 =====
+Grid Code Compliance Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+5. Design and Optimization Procedures 
+This section addresses how to determine the gas turbine’s capability to meet grid code requirements, 
+once those requirements (section 3) and other inputs (section 4) have been defined. 
+ 
+ 
+5.1 Design for Primary Frequency Response (PFR) 
+The “design” process for PFR is to establish droop response capability based on the requirements 
+(section 3.2.1). PFR is mostly a revision to automatic load control logic so that changing of the speed 
+reference to maintain the turbine at constant output is mostly inhibited when the frequency deviations 
+become larger than a given threshold value. The load controller function should not change the speed 
+reference during larger grid frequency deviations, as the droop control fuel reference is responsible for 
+responding to this.  Finally under some part load conditions PFR droop response can be limited by 
+temperature control. To avoid this possibility t he part load temperature control exhaust temperature 
+bias has been increased and time dependant transient exhaust temperature limits added. 
+ 
+Some country grid code requirements also focus on the transient response of droop control itself. In 
+these cases certain existing control functions (non-linear speed filter, fuel transient limiter, droop 
+control) can have certain control constant values optimized to meet specific transient requirements.    
+ 
+5.1.1 PFR Field Experience 
+Previous field experience has been the primary sour ce of data for this process. Several frame 9 
+machines went through challenging grid code compliance efforts in the UK, ahead of any formal 
+capability assessment program. These efforts generated a lot of data about transient response, and 
+also led to the development of new control functions (section 5.1.3). 
+ 
+Valuable information can also be extracted from real grid events that induce a fast frequency change. 
+Finally, it is relatively simple to simulate grid frequency changes on existing units (see section 7.6.2.1) 
+and this has been done in the early phases of an assessment program (for the 6FA+e). 
+ 
+5.1.2 Mark VI On-site PFR  and RMC Testing 
+The requirements for this MARK VI function are defined per section 3.2.2. This testing is to be 
+completed at the end of the commissioning cycle after DLN tuning and Performance.  
+ 
+For a brief period of time the Gas Turbine fuel droop controls are made insensitive to actual grid 
+frequency fluctuations and respond only an artificial step  or ramp in turbine speed that is provided to 
+simulate a grid event.  
+ 
+Transient megawatt data recorded during this test can then be used to demonstrate that PFR and/or 
+RMC grid code requirements have been met.   
+ 
+5.1.3 Transient Part Load Droop Response Improvements 
+In recent years several control software changes or new control functions illustrated in Figure 3 have 
+been identified to improve transient droop response. This is typical droop configuration for constant 
+settable droop. Single shaft applications will be configured with normal droop where the DWATT outer 
+loop is removed.  
+===== PAGE 18 =====
+Grid Code Compliance Procedures 
+ 
+Figure 3: Constant Settable Droop Configuration 
+ 
+ 
+5.1.3.1 Speed Regulator Constants 
+The simplest way to speed up the primary frequency response with constant settable droop is to make 
+the speed regulator more aggressive by increasing the gain or reducing the time constant in the FSRN 
+block. This comes at the expense of increased sensitivity to small frequency perturbations, which can 
+lead to accelerated wear of actuator components. For this reason, changes to these speed regulator 
+constants should be avoided. Normal Droop control (used with single shaft applications) does not have 
+a time constant and it’s gain is used to establish the actual droop therefore nothing is adjustable. 
+ 
+5.1.3.2 Fuel Transient Limiter (FTL) 
+While grid codes do require that steady-state pow er responses be proportional to frequency deviations, 
+grid codes in certain countries do not make the same requirement for transient power responses. In 
+other words, transient power requirements usually specify a particular frequency deviation, and do not 
+extend the requirement to larger deviations. The f uel transient limiter takes advantage of this by 
+restricting the rate of grid frequency deviation that goes into the load/speed regulator. 
+ 
+The limiter has two configurable elements. The first is the rate limit on the grid frequency. In the UK this 
+has been set to 0.1%/sec (0.05 Hz/sec) corresponding to the “1% over 10 seconds” ramp to which the 
+transient power requirement applies. With this 0.1%/sec rate limit, any faster ramp will have no faster 
+effect on power. The second configurable element is  an allowable deviation from the rate-limited 
+frequency. This allows some portion of a frequency step to go directly into the load/speed regulator, 
+while the remainder of the step follows the rate limit. This can be set to produce a very fast response to 
+a particular step while producing nothing faster for a larger step. 
+ 
+The fuel transient limiter is a fundamental means for providing an appropriate but limited response to 
+grid frequency deviations. It should be always be used. Furthermore, the configurable ramp rate and 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 19 =====
+Grid Code Compliance Procedures 
+allowable deviation should be customized to the transient response requirements and normal frequency 
+variation of the applicable grid. Additional details about the FTL are described in latest version of the 
+BP1G_TLMT Design Standard. 
+ 
+ 
+Table 2  shows recommended settings for the UK grid and for grids affiliated with the UCTE 
+(www.ucte.org). 
+Table 2: Fuel Transient Limiter Settings 
+Grid Transient response requirement Ramp rate 
+[%/sec] 
+Allowable 
+deviation [%] 
+UK In response to a 1% frequency ramp over 10 seconds, the plant 
+power response must be 10% of registered capacity at the 
+instant the frequency ramp ends 
+0.1 0.5 
+UCTE In response to a 0.4% frequency step, the plant power response 
+must be 1.5-2.5% 30 seconds after the step, and half of that 15 
+seconds after the step 
+0.025 0.25 
+ 
+With these settings, the limiter has no effect on a 1% frequency ramp in the UK: 
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+0 5 10 15
+elapsed time [sec]
+frequency change [%]
+raw  frequency change
+limited frequency change
+ 
+ 
+but limits a 1% step as shown: 
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+0 5 10 15
+elapsed time [sec]
+frequency change [%]
+raw  frequency change
+limited frequency change
+ 
+ 
+In the UCTE, the filter has this effect on a 0.4% frequency step: 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 20 =====
+Grid Code Compliance Procedures 
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+0 5 10 15
+elapsed time [sec]
+frequency change [%]
+raw  frequency change
+limited frequency change
+ 
+ 
+ 
+ 
+5.1.3.3 Coordinated Air Fuel Control (CAF) 
+The response to a rapid grid frequency change consists of rapid change in fuel flow and airflow into the 
+combustor. The fuel flow changes are driven directly  by the load/speed regulator in response to the 
+turbine speed change, and are thereby very fast. However, the airflow changes, effected by IGV 
+moves, are driven by the exhaust temperature regul ator, and are therefore dependent on the relatively 
+slow response of measured exhaust temperature. The result is that the cycle goes off the steady-state 
+path and can approach component boundaries. On a grid frequency rise, the fuel-to-air ratio in the 
+combustor dips, inducing a risk of lean blowout, especially on DLN combustors. On a grid frequency 
+drop, both the compressor operating line and exhaust temperature rise towards their limits.  If the 
+control must take action to observe the limits, the action will very likely cut back on the power response. 
+ 
+Coordinated Air Fuel Control (CAF) is a remedy to this situation. CAF anticipates the IGV movement 
+that will be required to control exhaust temperature, and drives the IGV’s in that direction before the 
+exhaust temperature regulator can do so. To be more specific, CAF uses the speed error of the 
+load/speed regulator to drive a temperature error adder that goes into the exhaust temperature 
+regulator. For example, in response to a grid frequency step of +0.4%, CAF might calculate a +30 F 
+adder to the exhaust temperature error. This adder anticipates the exhaust temperature drop that would 
+occur when fuel is cut back faster than IGV’s are clos ed. In other words the 30 F adder drives the IGV’s 
+in the direction that they will eventually move when the exhaust temperature responds to the fuel 
+cutback. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 21 =====
+Grid Code Compliance Procedures 
+4, taken from the Controls Design Standard, illustrates how CAF works (CAF is the CROSS CHANNEL 
+CONTROL, H2(s) in the figure): 
+ 
+Figure 4: Coordinated Air Fuel Control 
+Two versions of CAF are in use. The original is in use on 9FA and 9FB multi-shaft units (those that 
+have constant settable droop). This version is unidi rectional – it kicks the IGV’s closed on frequency 
+rises but does nothing on frequency drops. The “kick open” functionality was disabled because of a field 
+event in which grid frequency dropped and then quickly restored – and a combustor blowout occurred. 
+Disabling the “kick open” was a quick fix. The problem with  this fix is that it removes the coordination of 
+fuel and air on a frequency drop. Without this coordination, there is a risk of a power response cutback 
+if the machine approaches compressor operating line or exhaust temperature limits. The single shaft 
+9FA applications have no CAF at all and unfortunately these plants have tripped on LBO during large 
+fast frequency deviations. 
+ 
+The second version of CAF is in use on 9H machines, which are single-shaft, and use “standard” 
+droop. This version is bidirectional. It addressed the concern about kicks open by making the exhaust 
+temperature error move away from 0 quickly but move back more slowly. 
+ 
+Both versions of CAF have shortcomings. The firs t works only on constant-settable droop machines 
+and has no “kick open” functionality. The second works only with standard droop. 
+ 
+A new version of CAF is needed, and must have these features: 
+• It must work with both standard and constant settable droop. 
+• It must be bidirectional and symmetric. The transient deviations in fuel-to-air ratio should be 
+similar during frequency deviations in either direction. 
+ 
+A properly engineered CAF should have no drawbacks and should therefore always be used. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 22 =====
+Grid Code Compliance Procedures 
+ 
+5.1.3.4 Non-Linear Speed Filter (NLF) 
+The Non-linear Speed Filter (NLF) is another control function has been identified to modify the droop 
+response to meet grid codes in certain countries. This would come into play when droop response is to 
+be made insensitive to certain grid frequency events while operating the plant under certain conditions. 
+This software is always installed but is made inactive when not required by having it’s lookup table 
+configured with a straight line (unity slope) so that speed passes unmodified. 
+ 
+ 
+Additional details about the NLF are described in latest version of the Bp5b_nlf Design Standard. 
+ 
+ 
+5.1.3.5 Part Load IGV Exhaust Temperature Control Bias 
+Transient droop response is controlled by FSRN, whic h is the speed sensitive fuel control reference. 
+The actual fuel reference FSR however is the minimum of FSRN and several other calculated fuel 
+references. The Exhaust Temperature Control fuel reference FSRT can limit transient droop response 
+(FSRN) during certain rapid reductions in grid frequency. This typically happens when the gas turbine is 
+operating on part load IGV temperature control and while also on the Exhaust Temperature Isotherm 
+(1200 Deg F for 9FA).  At this time FSRT is in close proximity to FSRN and will become limiting during 
+these events (especially with the unidirectional CAF de scribed in section 5.1.3.3 or with a single shaft 
+9FA application that has no CAF at all.  
+ 
+This can mostly be solved by increasing the part l oad IGV exhaust temperature Control bias from 30 
+Deg F to 45 Deg F so that FSRT is further away from FSRN under normal conditions. When this 
+approach is taken additional transient Exhaust Temperature alarms and trips must be provided. 
+ 
+ 
+5.1.3.6 Transient Fuel Split Biases 
+Another control function has been identified to improve primary frequency response transient capability. 
+This would come into play when combustor lean blowout is limiting the transient capability. In that case, 
+a fuel split bias to enrich the anchor circuit could be applied to mitigate the risk of blowout. This bias 
+would be applied only during the transient response so that it does not affect steady-state combustor 
+operation (dynamics and emissions). The short-term effect on dynamics and emissions is considered to 
+be negligible. 
+ 
+Such a bias has been used to improve load rejection capability on the 7FA+e. To date it has not been 
+necessary to apply such a bias for droop response on 9FA applications. 
+ 
+5.2 Design for Reserve Margin Control (RMC) 
+Reserve Margin Control allows for overfiring by adding a bias to the Base Load exhaust Temperature 
+Control Curve and then operating at part load at Base Load megawatts. To achieve this the unit must 
+first be Base Loaded for a short period of time so that the value of Base Load megawatts is known and 
+can then become the automatic load controller setpoint. This automatic load control RMC setpoint is 
+then corrected for ambient temperature and pressure as the turbine continues to operate. The setpoint 
+can also be adjusted as the percentage below base load megawatts (0% percent  results in largest bias 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-6 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 23 =====
+Grid Code Compliance Procedures 
+and most overfiring). Reducing this setpoint reduces overfiring at expense of slightly derating the 
+turbine output. 
+ 
+5.2.1.1 Exhaust Temperature Bias for Reserve Margin Control (RMC) 
+For RMC, the calculated biases are displayed as in Figure 2: 
+0
+5
+10
+15
+20
+25
+30
+49.5 49.6 49.7 49.8 49.9 50
+grid frequency [Hz]
+Tx bias [F]
+-22 F
+-13 F
+-4 F
+5 F
+14 F
+23 F
+32 F
+41 F
+50 F
+59 F
+68 F
+77 F
+86 F
+95 F
+104 F
+113 F
+122 F
+131 F
+140 F
+ 
+Figure 2: RMC Exhaust Temperature Biases 
+In the original conception for these biases, they would have been applied via a bi-variant table. But 
+Figure 2 shows that the representation of the required bias can be greatly simplified. First of all, the 
+steep lines close to 50 Hz are intended to produce a power vs. frequency characteristic that matches 
+the droop characteristic. Why not just let the normal droop regulator produce this? Then all that is 
+required is to clamp the droop response at a level that meets the power requirement or reaches the 
+nearest component limit. 
+ 
+Two other simplifications are also made: 
+• The maximum exhaust temperature bias for each ambient temperature is calculated and shown 
+as in Figure 3: 
+0
+5
+10
+15
+20
+25
+30
+-22 -4 14 32 50 68 86 104 122 140
+ambient temperature [F]
+Tx bias [F]
+ 
+Figure 3: Normal Frequency Max Exhaust Temperature Biases 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-7 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 24 =====
+Grid Code Compliance Procedures 
+• This maximum bias is applied across the frequency range, eliminating the small variations in the 
+bias shown in Figure 2. 
+• The ramping of the biases towards zero as fr equency falls is defined by a minimum frequency 
+constant (49.8 Hz for the data shown in Figure 2) and a frequency range constant (0.1 Hz). 
+ 
+With these simplifications the data shown in Figure 2 is reduced to that shown in Figure 4: 
+0
+5
+10
+15
+20
+25
+30
+49.5 49.6 49.7 49.8 49.9 50
+grid frequency [Hz]
+Tx bias [F]
+-22
+-13
+-4
+5
+14
+23
+32
+41
+50
+59
+68
+77
+86
+95
+104
+113
+122
+131
+140
+ 
+Figure 4: RMC Simplified Exhaust Temperature Biases 
+These simplifications will cause the gas turbine to exceed the power requirement (or the nearest 
+component limit) at some particular grid frequencies. To date these exceedances have been ignored. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-8 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 25 =====
+Grid Code Compliance Procedures 
+ 
+5.3 Design for Maintenance of Base Load (MBL) 
+MBL Response requires power augmentation under some circumstances, so the design procedures for 
+these are described together as follows. 
+ 
+5.3.1 Power Augmentation Mechanisms 
+Various mechanisms to increase power above base load should be evaluated. The following sections 
+summarize the evaluations to date. Section 5.3.2 addresses how these mechanisms are prioritized. 
+ 
+5.3.1.1 Overfiring 
+The most obvious mechanism for power augmentation is to overfire the gas turbine. This has a direct 
+and strong effect on delivered power. It is accomplished simply by biasing the exhaust temperature 
+control curve and, if necessary, the exhaust temperature isotherm. It can be counted on to increase 
+power in almost all conditions. 
+ 
+The drawbacks of overfiring are in accelerated life consumption of combustor, hot gas path, and 
+exhaust parts. Extreme levels of overfiring may introduce new failure modes and could lead to 
+catastrophic machine failure. Much of the design input from other groups is to bound the extent and 
+assess the risks and costs of overfiring. 
+ 
+5.3.1.2 Inlet Guide Vanes 
+Opening the IGV’s to increase power is another mechanism to consider. This increases compressor 
+airflow, and may increase power as a result. It is important to evaluate any IGV opening at constant 
+firing temperature. If instead the evaluation is done with the machine moving on the normal exhaust 
+temperature control curve, the power will almost always decrease, because the increased airflow drives 
+up the compressor pressure ratio, which in turn lowers the scheduled exhaust temperature. 
+ 
+Figure 5 shows an evaluation of the IGV’s for the 9FA+e at three different ambient temperatures: 
+0.99
+0.992
+0.994
+0.996
+0.998
+1
+1.002
+84 85 86 87 88 89 90
+IGV angle [deg]
+normalized power [-]
+32 F
+59 F
+86 F
+ 
+Figure 5: Typical IGV Evaluation 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 26 =====
+Grid Code Compliance Procedures 
+Figure 5 shows that this machine has no additional power capability with opening the IGV’s beyond the 
+nominal 88 deg. In fact for all machines evaluated to date the IGV’s show very little power benefit. In 
+considering any future biasing of the IGV’s for power augmentation, take into account that any such 
+bias changes the relationship between firing temperature and exhaust temperature.  
+ 
+5.3.1.3 Online Water Wash 
+Activating online water wash is another mechanism to consider for power augmentation. Several field 
+tests have demonstrated this as a viable way to increase power while operating on normal control 
+curves. Both a 9FA+e and a 6FA+e showed a 2% increase in power at their nominal water flow level 
+(36 and 13 gpm, respectively). These nominal flow levels produce about the same inlet water-to-air 
+ratio. 
+ 
+The best practice would be to create a physics-based model of how water wash affects the gas turbine 
+cycle and power output, and adapt it to the field data. Until that is done, an empirical model can be 
+used. In the empirical model the power increase is proportional to the water-to-air ratio. This model 
+increases the power effect when compressor airflow falls with frequency, and if higher-than-nominal 
+water wash flow is used. With this approach, the 9FA+e, which is using a modified water wash system 
+to inject 58 gpm instead of the nominal 36, and with compressor airflow reduced by a high ambient 
+temperature (77 F) and a low grid frequency (47 Hz), the expected power increase due to water wash is 
+4%. 
+ 
+A key prerequisite for using online water wash is that the compressor inlet temperature must exceed 50 
+F. 
+ 
+Because of the risk of erosion on compressor blades, water wash should be used only during extreme 
+events, not while grid frequency is in the normal range. A maximum grid frequency of 49.2 Hz is the de 
+facto standard to date. 
+ 
+5.3.2 Power Augmentation Strategy 
+Given a particular operating condition, including ambient temperature and grid frequency, and starting 
+from the intrinsic power level, the power augmentation strategy defines how the various augmentation 
+mechanisms are applied to increase the power level, until the power requirement or a component limit 
+is reached. The strategy is a design choice based on the advantages and disadvantages of the 
+available power augmentation mechanisms. 
+ 
+The strategy that has been used to date is: 
+1. Online water wash (if prerequisites are met) 
+2. Overfiring 
+ 
+ 
+5.3.3 Mark VI Controls Implementation 
+The power capability is based on an ideal control system that is able to run exactly to the power 
+requirement or to the nearest component limit. But a real control system is not able to do so. In fact, the 
+practice to date has been that neither the power r equirement nor the component limits are explicitly 
+represented in the control. Rather, power augmentation is applied in an open-loop manner, driven only 
+by ambient temperature and grid frequency. With these inputs, the control determines which power 
+augmentation mechanisms to apply and to what extent. 
+ 
+Determining whether online water wash is to be activated is a simple matter of checking the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 27 =====
+Grid Code Compliance Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 033               Revision 1               03 April 2009 
+compressor inlet temperature and grid frequency permissives described in section 5.3.1.3. Determining 
+whether and how much to overfire is more complicated. Overfiring is effected by biasing up the exhaust 
+temperature control curves. The procedure for calculating the exhaust temperature biases is as follows. 
+ 
+In the cycle deck data that is tabulated for the assessment tool , the data at each ambient temperature, 
+grid frequency, and augmentation level includes the exhaust temperature bias that would be required to 
+run at this condition. Likewise, when the assessment tool determines the augmentation level for each 
+operating point, it also calculates the corresponding exhaust temperature bias. 
+ 
+5.3.3.1 Exhaust Temperature Bias for MBL 
+For Extreme Underfrequency Response, the calculated biases are displayed as in Figure 6: 
+0
+50
+100
+150
+200
+47 48 49 50
+grid frequency [Hz]
+Tx bias [F]
+-22 F
+-13 F
+-4 F
+5 F
+14 F
+23 F
+32 F
+41 F
+50 F
+59 F
+68 F
+77 F
+86 F
+95 F
+104 F
+113 F
+122 F
+131 F
+140 F
+ 
+Figure 6: EUR Exhaust Temperature Biases 
+Table 3 shows the same data in the form of a bi-variant table: 
+Table 3: MBL Exhaust Temperature Biases 
+23 32 41 50 59 68 77 86 95 104
+47 0 0 0 0 26 61 87 123 152 165
+47.5 0 0 0 0 3 25 59 83 106 139
+48 0 0 0 0 0 6 22 53 74 86
+4 8 . 50000007 1 9 4 3 6
+4 900000006 1 4 3
+4 9 . 5 0 1 3 4 81 01 31 51 82
+5 0000000000
+Tx bias
+ambient temperature [F]
+grid frequency [Hz]
+1
+0
+3
+0  
+ 
+This is the format in which the biases are stored in the control system. It is appropriate to reduce the 
+amount of data in the table if that will not significantly alter the calculated biases. For example, in Table 
+3, the data for ambient temperatures of 32 and 50 F could probably be deleted. 
+ 
+===== PAGE 28 =====
+Grid Code Compliance Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 033               Revision 1               03 April 2009 
+If a grid code’s Extreme Underfrequency Response requirement is limited to a maximum ambient 
+temperature (for example, 77 F for the UK), the “letter” of the code would allow for no biases to be 
+applied when ambient temperature is above the limit. But the “spirit” of the code is that the plant should 
+respond to support the grid as much as possible. Accordingly, GE’s practice is to hold the exhaust 
+temperature bias constant as ambient temperature ri ses above the limit, as long as this does not lead 
+to an exceedance of component boundaries. So the biases for the UK might look like those in Table 4: 
+Table 4: Typical UK Exhaust Temperature Biases 
+23 41 59 68 77 95
+47 0 0 26 61 87 87
+4 7 . 5003 2 5 5 9 5
+4 80006 2 2 2
+4 8 . 5000077
+4 9000000
+4 9 . 5038 1 0 1 3 1
+5 0000000
+Tx bias
+ambient temperature [F]
+grid frequency [Hz]
+9
+2
+3
+ 
+ 
+ 
+===== PAGE 29 =====
+Grid Code Compliance Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+6. Design Output 
+The configuration of Mark VI gas turbine software with active PFR, RMC or MBL functionality to achieve 
+grid code compliance is shown in Table 5. This table is likely to change as new countries are added or 
+if existing grid codes undergo change.  
+ 
+Table 5: County Specific Compliance Compatibility 
+Grid PFR 
+Required 
+RMC Required MBL Required 
+UK        Yes       No       Yes 
+Italy        Yes      Yes      No 
+Spain        Yes      Yes      No 
+Greece        Yes      No      Yes 
+Germany        Yes      Yes      Yes 
+Ireland        Yes      TBE      TBE 
+N. Ireland        Yes      TBE      TBE 
+Thailand        Yes      TBE      TBE 
+Abu Dabi        Yes      TBE      TBE 
+China        Yes      TBE      TBE 
+Vietnam        Yes      TBE      TBE 
+India        No      TBE      TBE 
+Chile        Yes      TBE      TBE 
+Argentina        Yes      TBE      TBE 
+Luxembourg        Yes      TBE      TBE 
+Norway        Yes      TBE      TBE 
+ 
+ 
+6.1 Define Review Requirements 
+The DP checklist  of Section 8 lists the required steps that a control engineer is required to complete to 
+insure that the gas turbine Mark VI control software is grid code compliant. 
+ 
+6.1.1 Control Specification Documentation 
+The Mark VI Control Specification Documentation shall have adequate descriptions of PFR, RMC, and 
+MBL when those functions are configured into the controller software. 
+ 
+6.1.2 General Compliance Capability 
+This DP ensures that the intent of DP SYSDP042 (GT Operability Assessment for Grid Code 
+Compliance) has been met from a controls perspective: 
+• leverage existing control functions, particularly those developed in earlier grid code compliance 
+efforts (for example, fuel transient limiter (5.1.3.2), coordinated air fuel control (5.1.3.3)) 
+• observe established component limits 
+• enable the gas turbine to operate in the off-frequency ranges as stated 
+• monitor off-frequency operation as necessary to determine maintenance effects 
+• enable the gas turbine to meet the transient requirements for primary frequency response 
+===== PAGE 30 =====
+Grid Code Compliance Outputs 
+• actuate the established power augmentation mechanisms (for example: open a valve to activate 
+water wash; bias the exhaust temperature reference to overfire) 
+• execute the power augmentation strategy 
+• monitor overfiring to determine maintenance effects. 
+ 
+ 
+6.1.3 Specific Compliance Capability 
+It is also appropriate to establish standard statements of compliance capability relative to specific grid 
+codes. The main difficulty with this is that the grid codes are frequently being updated, and it requires 
+dedicated personnel to monitor the updates and make comparisons of the requirements to the general 
+capabilities. Application Engineering has made the most progress towards this goal. 
+ 
+6.2 Design Standards 
+Another key output of the program is the design standards for PFR, RMC, and MBL.  
+ 
+Mark VI design standards for PFR, RMC, and MBL should be created, approved, maintained relative to 
+being kept consistent with section 3.2.2, made available, and should use the Mark VI software 
+documented in Section 3.2.2 prior to upgrading a site where a customer has purchased such an 
+upgrade or if a new site has not been not configured by EPIC. 
+ 
+The latest revision of these documents can currently be located by 
+visiting the Controls COE Library (http://library.ps.ge.com/controls
+) 
+and browsing to:  
+Controls CoE Library  >  Design Standards  >  New Unit Design Standards  >  9FA  >  SPDLDGRID 
+Controls CoE Library  >  Design Standards  >  New Unit Design Standards  >  9FB  >  SPDLDGRID 
+Controls CoE Library  >  Design Standards  >  Aftermarket Design Standards  >  Grid Compliance 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+6-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 31 =====
+Grid Code Compliance Verification / Validation / Risk Assessment 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Technical Risk Assessment Guidelines 
+The technical risk assessment should focus on the risk of the gas turbine being less capable of 
+compliance than the compliance assessment indicates. Errors in any of the inputs to the compliance 
+assessment create such a risk. The list of inputs described in sections 3 and 4  can be used as a 
+framework for the risk assessment. Mitigations for these risks generally focus on validating the inputs to 
+the compliance assessment. 
+ 
+A secondary technical risk is that compliance with a particular grid code requirement is either 
+impossible or restrictive on other plant CTQ’s. This would be the case, for example, if a plant had to be 
+operated at 95% load or below in order to meet the UK’s extreme underfrequency response 
+requirement. This kind of risk must be communicated to Product Line Management and Application 
+Engineering as soon as possible. 
+ 
+7.2 Possible Failure Modes 
+The compliance assessment has failed when the machine proves to be less capable of compliance 
+than established by the assessment. There are possible failures associated with each grid code 
+element, as follows: 
+• The gas turbine cannot operate in the off-frequency ranges as established. 
+The most likely cause of this is a component vulnerability not previously recognized, for 
+example, a turbine airfoil resonant response to a particular underfrequency. 
+• The gas turbine cannot deliver Primary Frequency Response at part load as established. 
+In the easiest case the response is simply  too slow and might be remedied by controls 
+changes. In a far worse case the combustor blows out and the gas turbine trips. 
+• The gas turbine cannot deliver Primary Frequency Response at Base Load as established. 
+The most likely cause of this is higher maintenance factors for overfiring, for example, due 
+to combustor dynamics. 
+• The gas turbine cannot deliver Extreme Underfrequency Response for the plant as established. 
+The failure of most concern is that the gas turbine trips off during the underfrequency event 
+and exacerbates the grid power imbalance. 
+ 
+7.3 Risk Management Guidelines 
+Risk mitigations that have been identified to date include: 
+• Increasing airfoil tip clearances to reduce risk of damage due to tip modes during off-frequency 
+operation (for 9FA+e/9FB operation in India) 
+• Tracking off-frequency operation to correlate it to hardware damage 
+• Validating dynamic simulation models against field data 
+• Making controls enhancements to improve PFR transient response 
+• Conducting combustor lab tests to examine effects of elevated firing temperature and to 
+establish strategies to mitigate dynamics 
+• Enabling the steam turbine to take up part of the primary frequency response at base load to 
+reduce maintenance factors on the gas turbine 
+• Validating power augmentation mechanism models against field data 
+• Changing component designs to increase correspondi ng limits (for example, exhaust frame 
+insulation). 
+ 
+===== PAGE 32 =====
+Grid Code Compliance Verification / Validation / Risk Assessment 
+7.4 Safety Engineering Quantitative Risk Estimate Report  
+In the 9FA+e compliance assessment program, sa fety reviews were done ahead of each formal design 
+review. The reviews identified no additional controls or required actions. The results are stored in the 
+SAFER database under ID EP-SP-100200. 
+ 
+7.5 Test Instrumentation Requirements 
+Most of the validation testing requires no special instrumentation, although available performance 
+instrumentation will improve the assessment of power augmentation capabilities. Component groups 
+should define special instrumentation to evaluate component limits and maintenance factor functions, 
+both in component testing and gas turbine characterization testing. 
+ 
+7.6 Validation Process 
+7.6.1 Component Testing 
+The input from other design groups may include the need for component tests to validate the limits or 
+maintenance factor functions. These tests should be executed in the preliminary or detailed design 
+phases, depending on the risk induced by the invalidated inputs. The tests should be executed 
+according to the design group’s Design Practices. 
+ 
+7.6.2 Gas Turbine Characterization Testing 
+Gas turbine characterization testing is used to validate transient response and power augmentation 
+capabilities. The testing typically involves a single unit whose steady-state performance level is well 
+established. 
+ 
+7.6.2.1 Characterization Testing for PFR Transient Response 
+The purpose of this testing is to validate the tran sient response capability established per section 5.1. 
+This includes validating lessons learned from previous field experience, component boundaries 
+affecting the response, the transient models used in dynamic simulation tests, and any new control 
+functions used to improve transient response. 
+ 
+Each test involves simulating a grid frequency deviation and recording the resulting response of gas 
+turbine power and other parameters indicative of the margin to component boundaries (for example, 
+fuel flow and IGV angle are recorded to examine the effect on combustor lean blowout margin). Various 
+grid frequency deviations (up/down, small/large, ramped/stepped) should be used. 
+ 
+Test points should span the emissions-compliant load range to ensure the consistency of the response. 
+Additional test points near the bottom of this range should induce a combustor mode transfer during the 
+response. Transfers both out of and into emissions-compliant mode should be tested. The purpose of 
+these tests is to ensure that the gas turbine can execute the mode transfers while responding to 
+frequency deviation. Typically a specific transient response is not required when a combustor mode 
+transfer is involved. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 33 =====
+Grid Code Compliance Verification / Validation / Risk Assessment 
+Table  shows a typical test plan: 
+Table 6: Typical Test Plan for PFR Transient Response 
+ Te
+st Test Pt Event Mode 
+GT Load 
+(MW)
+Tfire deg 
+F Data Type
+Duration 
+(min)
+Total Time 
+(min)
+Total  
+Time (Hrs) Comment 
+Part Load Transient Response 
+1 1 
+75% Load 
+PM 193 2372 steady state 30 30 0.5 
+All loads and Tfire's are set per ISO 
+conditions. 
+1 2 
+  + 10% (-0.2 Hz frequency ramp over 5 sec) 
+PM 193 2372 Transient 20 50 0.8 
+Confirm performance of frequency 
+injection software.
+1 3   + 10% (-0.2 Hz frequency step) PM 193 2372 Transient 10 60 1.0 
+1 4 
+  - 10% (+0.2 Hz frequency ramp over 5 sec) 
+PM 193 2372 Transient 20 80 1.3 
+Confirm performance of Coordinated Air 
+Fuel control.
+ 
+1 5   - 10% (+0.2 Hz frequency step) PM 193 2372 Transient 10 90 1.5 
+1 6 
+  + 25% (-0.5 Hz frequency ramp over 10 sec) 
+PM 193 2372 Transient 20 110 1.8 
+Confirm power change against UK 
+requirement. 
+1 7 
+  + 25% (-0.5 Hz frequency step) 
+PM 193 2372 Transient 20 130 2.2 
+Set TNKLD & TNKLI to 0.25% prior to 
+test.  After test, confirm performance of 
+Fuel Transient Limiter.
+1 8 
+  + 25% (-0.5 Hz frequency step) 
+PM 193 2372 Transient 20 150 2.5 
+Restore TNKLD & TNKLI to standard 
+value (0.5%) prior to test.
+1 9 
+  - 25% (+0.5 Hz frequency ramp over 10 sec) 
+PM 193 2372 Transient 20 170 2.8 
+Confirm power change against UK 
+requirement. 
+1 10 
+  - 25% (+0.5 Hz frequency step) 
+PM 193 2372 Transient 20 190 3.2 
+Set TNKLD & TNKLI to 0.25% prior to 
+test. 
+1 11 
+  - 25% (+0.5 Hz frequency step) 
+PM 193 2372 Transient 20 210 3.5 
+Restore TNKLD & TNKLI to standard 
+value (0.5%) prior to test.
+1
+ 12 90% Load PM 231 2399 steady state 20 230 3.8 
+1 13   + 10% (-0.2 Hz frequency step) PM 231 2399 Transient 10 240 4.0 
+1 14   - 10% (+0.2 Hz frequency step) PM 231 2399 Transient 10 250 4.2 
+1 15 60% Load PM 154 2348 steady state 20 270 4.5 
+1 16   + 10% (-0.2 Hz frequency step) PM 154 2348 Transient 10 280 4.7 
+1 17   - 10% (+0.2 Hz frequency step) PM 154 2348 Transient 10 290 4.8 
+1 18 
+38% Load 
+SubPM 98 2205 steady state 20 310 5.2 
+This load point should be set so that a 
+10% increase in load induces a transfer 
+from Sub Premix to Premix.
+1 19   + 10% (-0.2 Hz frequency ramp over 5 sec) SubPM to PM 98 2205 Transient 20 330 5.5 
+1 20 
+48% Load 
+PM 123 2281 steady state 10 340 5.7 
+This load point should be set so that a 
+10% decrease in load induces a transfer 
+from Premix to Sub Premix.
+1
+ 21   - 10% (+0.2 Hz frequency ramp over 5 sec) PM to SubPM 123 2281 Transient 20 360 6.0  
+ 
+The results of all of this testing should be compared to pre-test predictions. Differences should be used 
+to improve the transient models and the assessment of transient response capability. Iterative tests 
+may be used to tune control functions and improve the transient response. 
+ 
+Details of preparing the controller and initiating a PFR Transient Response test is described in latest 
+version of the BP1G_TST Design Standard. 
+ 
+7.6.2.2 Characterization Testing for Power Augmentation 
+The purpose of this testing is to validate the power augmentation capabilities. The testing can also 
+validate component limits and maintenance factor functions associated with power augmentation. 
+ 
+Each test involves activating one or more power augmentation mechanisms and recording the resulting 
+response of gas turbine power. The results should be compared to pre-test predictions. Differences 
+should be used to improve the assessments of t he power augmentation mechanisms and the overall 
+power augmentation capability. 
+ 
+Testing for Extreme Underfrequency Response is hindered by two factors. First, it is impossible to 
+induce real grid frequency drops of the magnitude typically of interest (1-6%). Without these, there is no 
+reduction in compressor airflow or IGV angle, and these reductions are uncertain and challenging 
+characteristics of the real response to an extreme underfrequency. Second, some power augmentation 
+actions (like extreme overfiring) induce a high technical risk, which is accepted only because the driving 
+event is expected to be extremely rare. Testing such an action likewise induces a high risk to the 
+subject machine, which is typically unacceptable. For  example, testing of overfiring has to date been 
+limited to 100 F even though as much as 300 F has been considered for Extreme Underfrequency 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-3 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 34 =====
+Grid Code Compliance Verification / Validation / Risk Assessment 
+Response. 
+ 
+7.6.3 Compliance Testing 
+Some grid codes specify testing required to demonstrate compliance. This testing is done on each plant 
+as part of the commissioning process. It is not part of the general compliance capability assessment 
+process covered by this DP. However, the procedures for this testing (for example, grid frequency 
+deviations) should inform the characterization tests described above. And the results of compliance 
+testing can certainly be used in the assessment process (section 5). 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-4 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 35 =====
+Grid Code Compliance Checklist 
+8. Design Practice Checklist 
+Microsoft Excel 
+Worksheet  
+ 
+or listed out here: 
+ DP Number: CTLDP033  
+ Design Review Title:   
+ Design Review Number: Rxxxxxx  
+ Completed by:   
+    
+No. Question DP Section 
+Ref. 
+Yes/No Explain(if no) 
+1 Ensure that latest grid code Mark 
+VI requirements are in place prior 
+to on-site demonstration testing 
+during the final phase of the 
+commissioning cycle 
+3.2.1  
+2 Ensure that latest grid code Mark 
+VI software has been defined prior 
+to on-site demonstration testing 
+during the final phase of the 
+commissioning cycle 
+3.2.2  
+3 Is EPIC software up-to-date with 
+section 3.2.2 Mark VI Software 
+3.2.3  
+4 Audit Mark VI software to ensure 
+that latest grid code Mark VI 
+software is in place prior to on-site 
+demonstration testing during the 
+final phase of the commissioning 
+cycle 
+3.2.3  
+5 Determine if any custom Mark VI 
+software needs to be scheduled 
+for development and/or verification 
+testing 
+3.2.4  
+6 Does Control Specification 
+Documentation have adequate 
+descriptions of PFR, RMC, and 
+MBL when those functions are 
+configured into the Mark VI 
+software? 
+6.1.1  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 36 =====
+Grid Code Compliance Checklist 
+7 Has GT characterization testing 
+been done? 
+7.6.2.1  
+8 Have any suggested changes to 
+this Design Practice or checklist 
+been communicated to the owner? 
+8.  
+9 Have field experiences and 
+lessons learned been captured 
+and communicated to the owner of 
+this Design Practice? 
+9.  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8-2 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 37 =====
+Grid Code Compliance Lessons Learned 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-1 
+CTLDP 033               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+9. Field Experiences and Lessons Learned 
+9.1 Field Experience  
+Several 9FA's have been made compliant with the UK's grid code, demonstrating the "10% in 10 
+seconds" Primary Frequency Response, and having controls programmed to meet the Extreme 
+Underfrequency Response requirement. The 9H at Baglan Bay has done the same. 
+ 
+The 9FA at Sutton Bridge experienced a combustor blowout on the first test of a 1% frequency step up. 
+Subsequent controls changes enabled the machine to survive this test. These are captured in section 
+5.1.3. 
+ 
+Both 9FA's and 9FB's have demonstrated the ability to provide Primary Frequency Response at Base 
+Load in Italy and Spain. 
+ 
+9.2 Lessons Learned 
+Component groups typically do not have formal De sign Practices for defining limits grid code 
+compliance. Operability should provide as much guidance as possible on the probabilities and expected 
+durations of the operating conditions, along with limits and approaches that have been used on other 
+programs. Operability should also quantify the limits that are necessary to meet strategic grid code 
+compliance requirements. 
+ 
+Product Line Management cannot always predict the market for a particular gas turbine, so there's a 
+good chance that a grid code requirement will be missed (for example, France was not included in the 
+expected market for the 9FA/B, yet there have been m any such proposals). It is prudent to consider 
+grid codes that are thought to be outside the market, but might be inside in the future. 
+ 
+Hardware changes might be made that will significantly improve capability without a lot of additional 
+cost. This is the case for both the exhaust frame insulation and water wash flow capacity changes 
+identified in the 9FA+e program. 
+ 
+Grid frequency data is hard to come by if GE does not have a unit running in the country. 
+ 
+There are a lot of ambiguities in the subject of grid code compliance. After a reasonable effort to clarify 
+an issue, it is best to make an assumption and carry on. Assumptions can be modified later. 
+===== PAGE 38 =====
+Grid Code Compliance References 
+10. References 
+ID Title 
+e- DP SYSDP042 GT Operability Assessment for Grid Code Compliance) 
+e-DRB PGTP-623.A 9FA e Grid Code System Requirements Document 
+e-DRB PGTP-608.A 9FA+e Grid Code Compliance Mark VI Controller Application 
+Software Document 
+BP5B_NLF NON-LINEAR GRID FREQUENCY FILTER 
+Controls Design Standards (Mark V) 
+BP1G_TLMT SPEED CONTROL FUEL TRANSIENT LIMITER FOR MARK V 
+Controls Design Standards (Mark V) 
+BP1G_TST Demonstration Software for Governor Response Testing 
+Controls Design Standard (Mark V) 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+10-1 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 39 =====
+Grid Code Compliance Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+John Warren Controls Author 
+Matthew Mosley Operability Contributor 
+Bryan Sweet Controls Reviewer 
+Joe Law Chief Engineers 
+Office 
+Reviewer/Approver 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+11-1 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 40 =====
+Grid Code Compliance Revision History 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 03/23/2007 Warren Initial Release X X X X X X X X X X X X X X
+Description: Initial Issuance 
+1 04/03/2009 Warren 2009 Update  X    X     X    
+Description: ISO Revision 
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12-1 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 41 =====
+Grid Code Compliance Recommendations 
+13. Recommendations 
+13.1 Recommendations for Future Study 
+Engage the grid authorities directly to influence grid code revisions in line with the intrinsic capabilities 
+of gas turbine-based combined cycle plants. 
+ 
+Take advantage of steam turbine power by assuming a reasonable time profile for extreme 
+underfrequency events, and modeling the increase in ST power to be expected because of overfiring 
+the gas turbine. This might be helpful for Extreme Underfrequency Response. 
+ 
+Consider running the steam turbine with one or more throttled inlet valves, and then opening the valves 
+to produce a short-term power boost. This might be helpful for either Primary Frequency Response at 
+Base Load or Extreme Underfrequency Response. 
+ 
+Relax the compressor operating limit line to gain additional power augmentation capability at the 
+expense of additional compressor surge risk. 
+ 
+Make use of model-based control to provide better representations of component boundaries. 
+ 
+Expand the power capability assessment tool so that it can assess the effects of a particular set of 
+exhaust temperature biases as implemented in the controls. 
+ 
+13.2 DP Improvement Strategy 
+Significant progress on any of the above should trigger an update to this DP. Also, as stated in the 
+Design Practice Checklist, every grid code compliance program should include identification of possible 
+improvements to this DP. 
+Every DP update should include a re-examination of the standard inputs and assumptions used in the 
+deisgn. For example, the models of grid frequency variation should be validated against recent field 
+data. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13-1 
+CTLDP 033               Revision 1               03 April 2009 
+===== PAGE 42 =====
+Grid Code Compliance Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+CAF 5.1.3.3 N/A Coordinated Air Fuel Control 
+CTQ 7.1 N/A Critical-to-Quality characteristic 
+DLN 5.1.3.3 N/A Dry low NOx 
+DM 4.3 N/A Design Memo 
+DP 1.1 N/A Design Practice 
+Droop 1.1 % Steady-state ratio of grid frequency change to power change that 
+opposes it 
+e-DRB 3.2.1 N/A e-Design Record Book 
+EUR 5.2.3.1 N/A Extreme Underfrequency Response 
+GT Various N/A Gas turbine 
+HCF 4.2 N/A High cycle fatigue 
+HGP 4.2 N/A Hot gas path 
+HRSG 4.2 N/A Heat recovery steam generator 
+IGV 4.3 N/A Inlet guide vane 
+LCF 4.2 N/A Low cycle fatigue 
+LSL 3.2 Various Lower spec limit 
+OLL 4.1 N/A Compressor operating limit line 
+PFR 1.1 N/A Primary Frequency Response 
+ST Various N/A Steam turbine 
+TIM 6.1.2 N/A Technical Information Memorandum 
+USL 3.2 Various Upper spec limit 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-1 
+CTLDP 033               Revision 1               03 April 2009 

@@ -1,0 +1,1328 @@
+
+===== PAGE 1 =====
+ 
+ 
+g
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 017 
+ 
+Digital Sensor Fault Detection 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 2 =====
+Digital Sensor Fault Detection Attributes 
+Attributes 
+DP Title: DIGITAL SENSOR FAULT DETECTION 
+DP Number: CTLDP017 
+Original Issued Date: 06/23/2006  
+LATEST REVISION 0 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+SECTION TITLE STL EXPORT SECTION TITLE STL EXPORT 
+A) A TTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 SCOPE II N 
+2.0 C ONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 PROCEDURES II N 
+6.0 O UTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 RECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to PG220 Required
+Approvals 
+APPROVING CE: Joseph Law 06/23/2006 
+APPROVING FM:  Eric Butterfield 06/23/2006 
+CURRENT ORGANIZATIONAL GM:  James Maughan 06/23/2006 
+APPROVING DP AUTHOR:  Robert Iasillo 06/23/2006 
+APPROVING DP COORDINATOR:  Robert Arnold 06/23/2006 
+DP TEAM MEMBERS:  
+ 
+RELATED DESIGN PRACTICES: 
+Reference Section 10 of this document.  
+  
+  
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 3 =====
+Digital Sensor Fault Detection Attributes 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES  
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES-ES 
+SOFTWARE  
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  PST COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  OIL & GAS INDUSTRIAL PLANT  
+ENERGY SERVICES-
+NETWORK RELIABILITY 
+PRODUCTS AND SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+GTI  OIL & GAS THERMODYN    
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY  EPE ENGINEERING U JENBACHER  
+MATERIALS ENGINEERING  ES  WIND ENERGY U 
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  HYBRID POWER GEN. 
+SYSTEMS  
+OIL & GAS U ENERGY SERVICES - ES 
+HARDWARE  OTHER  
+ 
+ 
+Tollgate Association 
+TG 1 TG 2 TG 3 TG 4 TG 5 TG 6 TG 7 OTHER  
+ X X X
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCIAL 
+RISK REVIEWS 
+PRODUCT 
+REQUIREMENTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION 
+REVIEW 
+REQUISITION 
+OR SERVICES
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 4 =====
+Digital Sensor Fault Detection Contents 
+Table of Contents 
+Attributes ii 
+List of Figures vi 
+List of Tables vi 
+List of Equations vi 
+1. Scope 1-1 
+1.1 Describes What DP Covers 1-1 
+1.2 Background 1-1 
+1.3 Give General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+2.1 General Function of Application 2-1 
+2.2 Philosophy of DP to Meet Function 2-1 
+2.3 This DP is Needed to prevent errors and create some standardization. 2-1 
+3. Design Requirements and Criteria 3-1 
+3.1 Specific, Quantitative Requirements of Limits 3-1 
+4. Design Input 4-1 
+4.1 Operational Input Requirements 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 Identify Analysis/Modeling Best Practices 5-1 
+5.2 Basic Assumption Guidelines 5-2 
+5.3 Define Nominal Analytical Method (average, worst case, probabilistic) 5-4 
+5.3.1 Rules of thumb for setting the time delay values (constant). 5-13 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+7.1 Technical Risk Assessment Guidelines 7-1 
+7.2 Validation Process 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Future study or work. 13-1 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 5 =====
+Digital Sensor Fault Detection Contents 
+13.2 Improvement Strategy 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 6 =====
+Digital Sensor Fault Detection Contents 
+List of Figures 
+Figure 5-1 Examples A-D System Layout. 5-5 
+Figure 5-2 Timeline Plot of Examples A & B 5-6 
+ 
+List of Tables 
+Table 4-1 Operational Inputs 4-1 
+ 
+List of Equations 
+Error! No table of figures entries found. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. vi
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 7 =====
+Digital Sensor Fault Detection Scope 
+1. Scope 
+1.1 Describes What DP Covers 
+• This design practice de fines application softwa re coding pr actices for digital inputs (outputs t o 
+some extent) for heavy-duty gas turbine and steam turbine.  Examples are based on heavy-duty 
+gas turbine controls, with respect to Sensor Pr ocessing and Fault Det ection.  It is generally 
+applicable to any control system, b ut the exa mples are specific to Mark V, Mark  VI, and Mark  
+VIe control systems.  This DP provides a more detailed explanation a nd set of e xamples for 
+practices defined in CTLDP003 design practice in the area of sensor processing/ fault detection.  
+This DP will cover single and multiple inputs, di screte (digital) inputs.  A separate DP will cove r 
+the analog inputs. 
+• This DP is NOT about sensor sele ction, it assumes that t he type and  number of sensors has 
+been selected correctly, landed corr ectly in control panel, etc.  It is NOT about firmware sensor 
+fault detection, it only covers control & monitoring application code. 
+1.2 Backgroun d 
+• Due to the lack of  documented application  sof tware codin g practice s, software d efects have 
+resulted in  damaging or unnece ssarily tripp ing turbines.  Addition ally, there is a la ck of  
+consistency in approach to a numbe r of common software o perations, resulting in unnecessary 
+confusion when reading the code. 
+• The intent of this design  practice is to formalize common practices to improve  the quality and 
+consistency of turbine control soft ware in the  area of se nsor checking (processing) and fault 
+detection. 
+• This design practice details guidelines for developing application softwa re in the are a of sensor 
+processing and fault detection. This practice su pports the practices ide ntified in CTLDP003, (in 
+greater detail) and is a step in t he overall des ign process defined  in CTLDP002, Controls 
+Software Development Process. 
+ 
+1.3 Give General Guidance for Use of DP  
+• When any output (with feedback) or sensor input is added as part of code development, senso r 
+processing and fault detections must be provided for to provide robustness. 
+With any co de the fir st thing, which needs to  be done, is t o process t he inputs a nd determine if the 
+sensor input is valid.  Decisions in code must be made on valid inputs.   This includes what to do when 
+sensor input is not available (Failed).  Because inputs often correspond to outputs, the outputs can also 
+be checked (tested for failure). 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 8 =====
+Digital Sensor Fault Detection Concepts 
+2. Design Concept 
+2.1 General Function of Application 
+Turbine control application software performs the following three basic functions: 
+1. Protection  reliably take preventative action to avoid operation of the turbine and associate d 
+systems in conditions that will harm personnel or damage equipment. 
+2. Control  robustly and efficiently o perate the turbine and associated systems within physical 
+boundaries defined by the engineering organizations that define the equipment. 
+3. Monitoring  judiciously  process inf ormation for display on Human-Machine Interface (HMI) to  
+facilitate real-time decision-making. 
+To do this the sensor input /output must be processed an d checked for reliable information.  Decisions 
+must not be made with incorrect information.  It i s important to know wh en that information is not valid  
+(faulted input/outputs).  
+2.2 Philosophy of DP to Meet Function 
+Sensor inputs are to  be processed, and che cked for failure s.  Output d evice(s) are also checked, not 
+just feedback devices, a s either/both can fail (see example in 5.3).   Processing m eans, when more  
+than one se nsor is use d, the appr opriate output value is selected. Example: triple  pressure switches 
+processed into a MEDIAN value output by a 2 out of 3 voting system.  
+ 
+This DP will provide guidance on  Monitoring, Control, and Protecti on cases o f input and  output 
+checking, with digital sig nals, software coding approach are shown as examples.  For analog signals,  
+there is a separate DP (CTLDP02 8).  Methods of fault checking will be shown.   This DP cannot 
+possibly cover every co mbination of input/output in existence, but will show enough exa mples with the 
+advantages & disadvantages to guide the user to create software for new systems.  This DP will not go 
+into why failures occur ( such as loo se wires, in correct terminations, overheating, loss of actua tion air, 
+corroded contacts etc), but may use such failures in examples.   
+ 
+2.3 This DP is Needed to prevent errors and create some standardization.  
+Failure to pr operly process sensor inputs can r esult in red uced running performance or a reduction in 
+protection to the unit and or personnel.   Sensors and outputs need to be monitored for faults or failures 
+to properly control and protect the unit.   EXAMPLE:   Ele ctric soleno id provides air to a pne umatic 
+valve, which opens whe n the solen oid is en ergized.  There  is a limit switch on the  open side  of the 
+valve to indicate the valve has in fa ct opened.  The output in this case is the solenoid driver (including 
+board, relay, wiring and  the actual solenoid valve), and the feedback is the posit ion switch (in cluding 
+the switch, wiring, contact input module, board/ wiring).  Failure can occur on the output side or on the 
+input side.  Which cond ition has failed may not always be able to be easily determined.  There are  
+standard code approaches to maximizing the available information for a given system. 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 9 =====
+Digital Sensor Fault Detection Requirements 
+3. Design Requirements and Criteria 
+3.1 Specific, Quantitative Requirements of Limits 
+The CTQs of control application software are as follows: (flowing from CTLDP003 ) 
+• Protect personnel from harm and equipment from damage. 
+• Carry out all details of the soft ware desig n intent de fined by th e control system 
+requirements, collected per CTLDP016.  Specific to this DP: 
+o Provide a standard approach to sensor processing. 
+o Methods of sensor failure detection.   
+o Provide information to facilitate root-cause determination for abnormal events. 
+• Be structured for ease of requisition feature selection or integration into fleet software. 
+• Be easily understood by GE field services, plant engineering and maintenance personnel, 
+and other GE controls engineers. 
+ 
+CTQs for Digital Sensor Fault Detection 
+1. All sensors need to be checked for  faults (false positives & false negatives) Indication of true  
+when false & failing to indicate true when true.   
+2. All sensor faults need to be detected, annunciated and proper control action taken  
+3. No single failure should result in lost of performance, protection or system shutdown 
+4. All redundant sensors are to be wired to independent control cores (I/O to processor) 
+5. When possible all sensors are to have a pre-start check 
+When possible all sensors (systems) should  have a pre-start check  Put through operation to validate 
+outputs as well as feedback inputs. 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 10 =====
+Digital Sensor Fault Detection Inputs 
+4. Design Input 
+4.1 Operational Input Requirements 
+Prior to creating control application software, a detailed understanding of the algorithm is required.  This 
+process is defined in CTLDP002 an d CTLDP016.  In particular, the following inputs are needed.  Each  
+input shall be captured  in the Controls Require ments Document for approval by th e cross-fun ctional 
+design team per CTLDP016.  
+The inputs of most interest will be in the area of Hardware I/O and Application strategy.  
+Table 4-1 Operational Inputs 
+INPUT SOURCE 
+Control algorithm definition  
+ With what existing software will this function interface? Controls Requirements Document 
+ What control modes are required? Controls Requirements Document 
+Protection strategy  
+ What equipment protection actions will be triggered? Controls Requirements Document 
+Control system platform strategy  
+ To what control system platform(s) will this function be applied? Controls Requirements Document 
+Hardware I/O definition  
+ What input sensors are used by this function? Controls Requirements Document 
+& Device summary / Schematics. 
+What effe ctors/actuators are b eing driven o r affected by this 
+function? 
+Controls Requirements Document 
+Application strategy  
+ How will this feature be selected for a requisition? Controls Requirements Document 
+What config uration o ptions ne ed to be defined f or a parti cular 
+requisition? 
+Controls Requirements Document 
+What settings (constants) need to b e modified to tailor the software 
+to a particular requisition or turbine model? 
+Controls Requirements Document 
+What settings (constants) need to b e field adjusted, subject to what 
+acceptable limits? 
+Controls Requirements Document 
+HMI strategy  
+ What alarms are required?   And at what Alarm importance level. Controls Requirements Document 
+ What operator interface commands are required? Controls Requirements Document 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 11 =====
+Digital Sensor Fault Detection Procedures 
+5. Design and Optimization Procedures 
+5.1 Identify Analysis/Modeling Best Practices 
+All devices that interface with the control system  shall be designed with a robust fail-safe philosophy.  
+Control inputs may be b roken down in to three basic funct ional use categories Monitor Alarm/display 
+only, Control , and Protective functions.   
+Defined specifically as follows: 
+Monitor Alarm/Display Only:  Device / instrument is used for annu nciation or display only.  These  
+devices are used to notify an operator that a par ticular system aspect may be malfunctioning or that an 
+operator action is requir ed to verify and/or correct.   Occurrence of nuisance process alarms must be  
+minimized to prevent the operator from becoming desensitized to alarm events.   
+Control Action:  Device / in strument which are used f or annunciation and co ntrol action.  Control 
+Action is th e automatic altering of  the system c ondition /configuration / set point  or operational mode  
+with no operator intervention.  Control action may cause performance degradation, o r inability to utilize 
+a non-criti cal auxiliary system but should not c ause the system to operate out side of the norma l 
+operational envelope.   
+Protective:  Device /  instrument which are  used for annu nciation, control action, and unit  protection.  
+Protection is the auto matic altering of the system condition / configur ation / set point or operational 
+mode that causes the unit to operate outside of the normal operation envelope and may lead to loss of 
+power generation availability.  In general Protective type functions may be satisfa ctorily covered by a 
+combination of two (2) out of three (3) voting devices for reliability and fail-safe actions.  In some cases 
+when the failure method of the device is completely understood, and in one direction, use of Max or Min 
+voting is acceptable.   
+NOTE:  Co nsideration must also b e given to sensors designed to cov er a sing le large area o r volume 
+where differences are  expected or the point-t o-point deviation measurement is the main area of  
+concern.  T hese special cases like, GT exhaust te mperature measurement or generator stat or RTD,  
+may necessitate high densities of i nstrumentation. As such the device s must still meet the rel iability 
+objectives and provide enough overlapping coverage to fulfill the classifi cation requ irement 
+(Monitor/Control/Protect).   Failure detection strategies for these systems are out of the current scope of 
+this DP. 
+Robust Fail-safe philosophy: 
+Fail-safe:Failing in a worst-case sen se physically, in wiring and in logic.   This inclu des device failur e 
+modes in contact sen se (normally open vs. normally cl osed), loss of wiring continuity or inst rument 
+power, as well as the ph ysical system normal operational and fault state (pressure, temperature, level, 
+position).  All devices should be implemented with adequ ate sensor validation to  detect op en wire 
+conditions either through process alarms or controller diagnostics. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1
+CTLDP017       Revision 0       23 June 2006 
+In general, plant systems will be designed to b e fail-safe. Upon loss of the control  signal or, control or 
+motive po wer, the control system and devices will fail to the position  that cannot cause equipment 
+damage or i njury. Fail-safe designs are focused on designing features and structu ring of the product  
+such that in the event of a failure of a particular part, device, controller or wiring the failure is detectable 
+and that the continuing actions of t he assembly or controller are in-lin e with the assumption t hat the 
+failure resulted in a worst case con dition for the process.  Failing in a worst-case sense is co nsidered 
+for control logic and wiring, as well as the other physical components in the loop. 
+===== PAGE 12 =====
+Digital Sensor Fault Detection Procedures 
+Example 1: Temperature switches designed to indicate a high fluid temperature would be wired  to the 
+normally closed contact  position (N.C), to open on high temperature and have a logic inversio n on the 
+control input masking.  Thus either a high temperature or loss of signal would cause a high temperature   
+True indication in the controller.  This is considered fail safe for the process. 
+Example 2: Position switches desig ned to indicate a val ve position (open or closed) would be wired to 
+the normally open conta ct position (N.O) and wi thout inversion masking  (normal), such that lo ss of a  
+wire would not provide an incorrect  valve condition that the  valve was in one position when it may or 
+may not act ually be in that position.   The failure  assumes is no position  information is better th an an 
+incorrect valve position.  
+5.2 Basic Assumption Guidelines 
+Sensors & signals fall into two basic groups   Analog / continuous and Discrete / Boolean. 
+There are preferred approached for each group. 
+Examples of each group typical sensor or signals are shown.  
+Analogs - Not covered in this DP. 
+• Thermocouples (TC & RTD) 
+• 4  20 mA 
+• 0  5 V  
+• Digitally transferred information. 
+• Frequency / pulse input. 
+Discrete / Boolean - Covered in this DP. 
+• Contact input. 
+• Solenoid out. 
+• Relay out. 
+• Digitally transferred information.  
+For Analog Signals - Failures will ty pically be three classes (a nalog & di gitally tran sferred 
+information).  
+• Out of range failures  (Loss of signal being the most common). 
+• In range failures.  
+• Signal frozen, which is a special case of an in range failure.  
+For Digital  Signals - Failures will ty pically be  tw o classes (Contact & d igitally tra nsferred 
+information is also possible).  
+• False Positive Failures  (signal in the reversed state from its true condition). 
+• False Negative Failures  (Loss of signal being the most common). 
+• Signal frozen, which is a special case of an in range failure.  
+In range failures for digital device s is meaningle ss as th ere are only two state s, however,  a signal 
+frozen is possible with digital data transfer.  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 13 =====
+Digital Sensor Fault Detection Procedures 
+How the Fe edback is configured is important:  There are two basic classes of Fe edback DIRECT 
+and INDIRECT.   
+Sensor feedback (syst em fault checking) can  be either direct or in  some cases will be i ndirect.  
+Example of direct:  A solenoid outpu t which moves a valve, having one or more limit  switches directly 
+indicating the valve has  moved, su ch as main gas fuel pur ge valves o r a water injection stop valve.  
+HRSG drum level switch.  
+A less obvious example of direct:  When the atomizing air (AA) motor is commanded to start, there is a 
+breaker feedback (L52) providing indication that the power to the motor has been pr ovided.   This ma y 
+not guarantee the motor has started, but is a useful indication.  
+ Example of indirect:  The 63AD pressure switches measure a pressure rise across t he AA compressor 
+(actually they are in verted, and me asures an absence of pressure rise ) when the AA compre ssor is 
+running.  S econd example would b e the water flow measurement, to confirm the water injection stop  
+valve opened.  Greater care should be taken when dealing with Indirect feedbacks.  
+NOTE: So me systems are arranged such that both direct and indirect indicatio ns are possible .  The  
+direct indications should always be done first, they are generally faster (less system lag).   The example 
+above with the AA motor, at one  time only the indirect  method was used, later b oth were use d.  On  
+early units only the pro cessed output (2 of 3) f rom three 6 3AD switches were us ed to check for AA 
+motor/compressor running.  The switches are calibrated to 7.5 PSID.   During a liquid fuel startup, the  
+AA compressor does not produce enough pressure rise to activate the switches.  T his sensor/system 
+fault check has to be delayed until the unit reached a CPD of 30 psig to  allow the test to be valid.  The 
+breaker feedback (dire ct checkin g) was added as a result of nume rous failure s to start trips (the 
+breakers had been manually racked  out as part of outage), with no indications a s to what the problem 
+might be.  So now direct feedback is done quickly checking to see that p ower has been supplied to the 
+AA motor, b efore the pressure checking is even  possible.   However, this does not guarantee that the 
+motor/compressor actually does start, or continues to run.   The proc ess check i s still use d to as the  
+final check.  
+With the water injection system, the water flow m easurement can be effected by sloshing of  the water 
+in the pipin g, providing a false indication of flow, having both direct (stop valve not close d) with  
+confirmation of water flo w from the meters, provi des better system understanding of how the system is 
+behaving.   Why both direct and indirect?  If  the stop valve is commanded op en, and the direct 
+feedback indicates the valve is not closed, one of many cases could occur:   
+• The valve could be only partway open. 
+• The water meters could fail, and not indicate flow. 
+• The water system maybe blocked not allowing flow. 
+• The source of water may not actually exist (to flow, just provide initial pressure indication). 
+The water meters could be affecte d by air in the syst em (incompressible design which acts like it is 
+compressible), which ca n give an in dication of to much flow, to litt le flow (oscillation or slo shing of the  
+water).  So multiple indications of a system failure direct and indirect are useful. 
+Pre-start checks: 
+Pre-start checks evaluate the condition of any sensor or system in its de-energized state for any faulted 
+condition.   Any detected failure must be alarmed, so the operator is informed of the unit condition prior 
+to attempting to start the unit.  If the condition warrants action, this would then become a Permissive to 
+Start.   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 14 =====
+Digital Sensor Fault Detection Procedures 
+Example:  The ~ zero (with in expected calibr ation error), this should  be true of each switch , and a  
+median selected value from T MR sensors.  A test should b e used at pre-start to determine not only if 
+any single sensor fails, but if 2 of 3  or all 3 have failed, by checking the processed output to see that it  
+also indicates zero.   
+In addition to simple pre-start default checking, when reasonable to do, pre-start/fire system exercise of 
+the system should be done:   
+Stroking valves (testing both command out and  feedbacks) if possible should be p reformed when the  
+unit is attempted to be started, prior to flame in the unit.   It is recommend ed to provide a pre-exercise 
+pushbutton to run the test at the operators discretion.   Examples of this would be:  Gas purge pre-start 
+test, Compressor Bleed Valve (CBV) pre-start test, and gas fuel leak test ing.  Any new system th at can 
+be exercised prior to starting (that does not add risk in the advent of a failure) should be so exercised.    
+Example:  Discrete  Stroking the CBV with t he start command  has on several occasions failed the 
+test, as the instrument / plant a ir source had be en valved out.  This fau lt of the  actuation system was 
+detected and could then be addressed, quickly and easily.  
+NOTE:  Testing must be complet e prior to  at tempting to put fuel into the unit.    Failure of a critica l 
+system should abort th e start.   Critical be ing any system t hat would b ring the unit  back down  after it  
+has started (flame is established in the unit).  
+Recommendation:   Lead/lag -  
+Possibility to do the le ad-lag tests before starting (or as start permissive, requested also by clients or 
+ATEX in EPE), so the actuators AND the sensors are checked. Slew rate checks of the servo valves. 
+NOTE:  Exceptions to  this would  be where starting/switching a  system would reduce the starting 
+reliability not improve it.  Example being any motor which ha s a limited number of start attempts / hour  
+prior lockout for overheating, such as the AA motor.    
+Pre-synchronization checks: 
+Once the unit is at operational speed, many system/sensors can be checked for failure (even some in-
+range) prior to committing the unit to dispatch (closing the generator breaker).    A review of the system 
+should be done at this condition to determine if addition al benefit would be gained from a dding a 
+permissive check prior to allowing the generator breaker to be closed .    This includes the process 
+sensor signal(s) checking the median value for failure.  
+5.3 Define Nominal Analytical Method (average, worst case, probabilistic) 
+Simple cases are sho wn first, with more co mplex syste m and fault detection shown in following 
+examples, building on each other in many examples:   
+Sensor/process lags:  When doing sensor or system or process fault checking, the timing of the system 
+must be considered.  How long a valve takes to actually open and clo se are important in dete rmining 
+how long to  wait until t esting for fa ilure.  The monitoring of the travel time could be useful to  detect 
+leakages or early faults. 
+DIRECT: 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-4
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 15 =====
+Digital Sensor Fault Detection Procedures 
+Starting with the simplest exampl e:  A pneu matically actuated valve (through a solenoid valve) is  
+selected to control the f low to some process.  Direct feedback is provided on the main valve with a 
+closed limit  switch.  In addition a pressure ch eck is adde d down stream to see  if enough flow is  
+provided (a rise in pressure as indication of flow ), the pressure switch is normally closed.   The system 
+must be closed during startup.  It is turned on  at some point after st artup (10% load).  The valve is  
+Normally Closed (N.C.) with a Norm ally Open (N.O.), closed side limit switch.  Open switch is shown, 
+but not used for first examples, See FIGURE 1 Ex amples AD System La yout.   The val ve can be 
+safely tested prior to start up.   
+• L20  is the N.C. solenoid valve (electrically actuated). 
+• L33-C is the N.O. closed main valve position switch. 
+• L33-O is the N.O.  open main valve position switch. 
+• L63L is the N.C. pressure switch.  Located down stream from the main feed valve. 
+ 
+Figure 5-1 Examples A-D System Layout. 
+ 
+N.C.
+N.C.
+N.O.
+N.O.
+N.C.
+L63L
+L20
+L33-O
+L33-C
+air
+ 
+FIGURE 5.1   Examples A-D System Layout 
+The correct method for sensor/process fault te sting would b e to:  Check that the clo sed limit switch is 
+closed prior to starting the unit, and prior to breaker closing  (committing power to th e grid).   When the  
+solenoid is activated, a time delay after the closed lim it switch should no longer indicate CLOSED.  If it 
+does then there is likely a system failure.   Additional check can be done looking for the pressure rise.   
+There are two ways of coding the f ault test, however, one is preferred.   In this example the L20 is the  
+solenoid, the L33-C is the limit switch, the L30_O is the alarm failure to Open, an d TD stands for the 
+pickup time delay, the L30_C is the alarm failure to Close.  
+Example A.      
+        L20        L33-C                                                                   L30_O 
+--------|  |--------|  |-----------------------------------------------------------(TD)--- 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-5
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 16 =====
+Digital Sensor Fault Detection Procedures 
+Example B. 
+          L20                                                                                L20Z 
+--------|  |---------------------------------------------------------------------(TD)--- 
+ 
+        L20Z      L33-C                                                                  L30_O 
+--------|  |--------|  |-----------------------------------------------------------(   )--- 
+ 
+Figure 5-2 Timeline Plot of Examples A & B 
+Example A & B
+Timeline, X, 8/5/2003, TimeLine Input.xls, 
+0
+0.5
+1
+1.5
+2
+2.5
+3
+3.5
+4
+0. 2. 4. 6. 8. 10. 12.
+ETIME(SECONDS)
+L20(LOGIC)
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+L20Z(LOGIC), L33C(LOGIC), L30_O - EXP 
+A(LOGIC), L30_O - EXP B(LOGIC)
+L20 L20Z L33C L30_O - EXP A L30_O - EXP B
+L20
+L20Z
+L33C
+L30_O - EXP A
+L30_O - EXP B
+ 
+Although simpler, with method A, the valve wo uld have the time delay applied ALL  the time, and a limit 
+switch, which was intermittently faulty, might not be detected.  Of more concern would be when toggling 
+of the close d limit swit ch being due  to the valve just  barely being ope n.  The exp ectation is that the 
+valve would  move (wit h a short time delay) and the switch would change state  only once.   The 
+example B is the prefe rred method.   This method only applies the t ime delay when the valve is in  
+transition, the opening a fter the com mand.   See the time line plot be low Example of A & B.  T he plot 
+shows how the alarm lo gic would work for the t wo examples, where L3 0_O  Exp A is the out put of 
+example A, and L30_O  Exp B is the output of the preferred method.    Ti me lines are useful for no t 
+just building  the desired  logic,  but t o check the  validation of the code .  Compare the result s t o the 
+design intent; ask do the time lines look alike.  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-6
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 17 =====
+Digital Sensor Fault Detection Procedures 
+Similarly, when the valve comman d drops out, the valve should clo se, and the closed limit  switch  
+should indicate the valve has actually closed.  Example D is preferred over example C. 
+Example C.      
+        L20        L33-C                                                                   L30_C 
+--------| /|--------| /|-----------------------------------------------------------(TD)--- 
+Example D. 
+          L20                                                                                L20Y 
+--------| /|---------------------------------------------------------------------(TD)--- 
+ 
+        L20Y      L33-C                                                                  L30_C 
+--------| /|--------| /|-----------------------------------------------------------(   )--- 
+ 
+Note:  Both the openin g and the closing of  th e valve with feedback response should be ch ecked.  
+Where the consequences may be dif ferent (actions taken when the alarm go  true) for a failure t o open 
+Vs a failed to close, both are important to understand what is going on with the unit.  
+INDIRECT:  
+Use of indirect feedback:  A pressure switch (L63L) is a co mmon method of indirect feedback o f flow.  
+Flow requires a forcing f unction, the switch indicates that the pressure has increased due to the valve  
+opening, this implies flow is prese nt, the cau se of the p ressure incr ease.   Th e L63L would be a  
+normally closed switch ( closed when pressure is low).  So the L63L would be a 1  when no pressure  
+was present.   Th is way loss of the  switch, wire, I/O board  would indicate a failure  (loss of pre ssure 
+indication) the same as a real loss of pressure.     There are three options in this e xample cases, E, F  
+and G. 
+ 
+Example E.      
+        L20        L63L                                                                   L30_L 
+--------|  |--------|  |-----------------------------------------------------------(TD)--- 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-7
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 18 =====
+Digital Sensor Fault Detection Procedures 
+Example F. 
+          L20                                                                                L20Z 
+--------|  |---------------------------------------------------------------------(TD)--- 
+ 
+        L20Z      L63L                                                                  L30_L 
+--------|  |--------|  |-----------------------------------------------------------(   )--- 
+Example G. 
+          L20                                                                                L20Z 
+--------|  |---------------------------------------------------------------------(TD)--- 
+ 
+        L20Z      L63L                                                                  L30_L 
+--------|  |--------|  |-----------------------------------------------------------(TD_2)--- 
+Where example E is the simplest  option, the  timer in this case wou ld have to be set up f or valve  
+opening time delay, waiting for the pressure in the system to rise.  It would mean  that the pressure 
+could drop below the switch pressure setting  for that same time delay with no a ction required.   This in 
+some cases might be  an acceptable situation. If a tempora ry drop in p ressure for the amount of time 
+the pick up time delay must be set for is not an issue, then this method could be used. 
+The option F would be just like the limit switch case, that a time delay on the turnin g on of the system 
+would be the only time delay allowed.  This should be used when the loss of pressure for any amount of 
+time is a risk not to be taken.  
+The option G would be the best of both worlds.  It allows fo r longer turn on time lag  of the syste m and 
+then uses a much shorter time dela y on the los s of pressur e before alarming (possible action).  This 
+would allow for system transients which could cause an acceptable short term drop in pressure pr otect 
+during the steady state operation, but allow for longer startup checking .  This would typically h ave a 
+longer time delay on th e turn-on (L 20Z), and a  much short er time dela y on the  loss of the pre ssure 
+checking TD_2.     
+Only understanding of the system  which is being monitored will be able to determine which is best 
+approach, however, gen erally option G would meet 100% of the needs by just changing the val ues of 
+the timers.  The TD_2 could be set = to ~ zero and then option G would act like option F.  
+The use of t he null case for pressure switches (de-energize d) would ha ve to be  based on the system 
+being monitored.  If the pressure in  the system remains after the valve  is closed, or raised by some  
+other mean s than the valve actuat ion, then it would be more of a nuisance than  a benefit to put 
+pressure switch fault tracking.  The following is an example of how that would be coded.   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-8
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 19 =====
+Digital Sensor Fault Detection Procedures 
+Example H. 
+          L20                                                                                L20Y 
+--------| /|---------------------------------------------------------------------(TD)--- 
+ 
+        L20Y      L63L                                                                  L30_H 
+--------| /|--------| /|-----------------------------------------------------------(   )--- 
+This example assumes that the pressure goes away with t he valve closed, after some time d elay to 
+close the valve and let t he pressure decay.  The L30_H would be an alarm indication that the pressure 
+switch failed high, or  the system is still fed.    This is ba sically the re verse of example F.  A dditional 
+filtering could be done by a set up similar to Example G, the most flexible method.    
+DIRECT & INDIRECT:  
+When direct feedback is available this logic can be improved.   The following exa mple uses the direct 
+feedback (closed limit switch) to differentiate between the system failure and the valve failure. 
+Example I. 
+          L20                                                                                L20Y 
+--------| /|---------------------------------------------------------------------(TD)--- 
+ 
+        L20Y      L63L     L33-C                                                    L30_H 
+--------| /|--------| /|---------|  |------------------------------------------------(   )--- 
+In this example the alarm is only true if the command ha s dropped o ut (the time delay would still be  
+added in this case not just for the v alve closing time delay, but the system pressure decay) when the 
+closed limit switch confirms the val ve has closed.   This would be preferred, as it would cla rify the 
+failure of the system to failure of the  limit switch.   Again this would ONL Y work for a system wh ere the 
+pressure rise was due solely from the valve being open.  
+The following is a  quick example of the correct  method to code when t here are bot h open and closed 
+limit switches, on multiple valves dri ven from a single solenoid output.  Basically the rules follow the 
+above example with the  addition of a feedback fault case.  L33C1 is from valve 1, L33C2 is from valve  
+2, L33O1 is  the val ve ones open switch, L33O2 w ould be valve # twos open switch.  This example 
+case is based around a NORMALLY open system, where the de-energized state would have the valves 
+open (open switch closed, closed switch open).   It will be assumed that the most important condition to 
+test for is OPEN.    
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-9
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 20 =====
+Digital Sensor Fault Detection Procedures 
+Example J. 
+          L20                                                                                L20Z 
+--------|  |---------------------------------------------------------------------(TD)--- 
+          L20                                                                                L20Y 
+--------| /|---------------------------------------------------------------------(TD)--- 
+ 
+       L33C1   L33O1                                                           L30_FB  (feedback failure) 
+--------|  |--------|  |--------o---------------------------------------------------(   )--- 
+       L33C2   L33O2      |  < Both the open and closed switches can not be true at same time. 
+--------|  |--------|  |---------|   This is clearly a failure of the feedback system.  
+FAILURE TO CLOSE: 
+The following is a case where one or both valves do not  move at all. T he open switch conta ct remains 
+energized, and the closed switch does not close, confirming the valve did not move.  
+        L33O1  L33C1        L20Z                                                       L30_O  (Failure to Close) 
+--------|  |--------| /|-----o------|  |---------------------------------------------------(   )--- 
+        L33O2  L33C2  |      
+--------|  |--------| /|------| 
+The following is a case where one or both val ves moved, but did not reach fully open, or there is an 
+open switch failure. The open switch dropped out but the closed switch does not close, so the valve did 
+move, but how far is unknown.  
+        L33O1  L33C1        L20Z                                                       L30_O1  (Failure to Close) 
+--------| /|--------| /|-----o------|  |---------------------------------------------------(   )--- 
+        L33O2  L33C2  |      
+--------| /|--------| /|------| 
+The alarms being separ ated helps t o understanding the diff erence between a partial failure Vs a full 
+failure, or a feedback failure.   
+FAILURE TO OPEN 
+The following is used for a typical normally ope n syst em (t he likelihoo d of system sticking clo sed is 
+much lower, over the failure of clo sed limit swit ch, though both are possible), whe re Fully open is all 
+that is of interest.  
+        L33O1                L20Y                                                       L30_C  (Failure to Open) 
+--------| /|-------------o------|  |---------------------------------------------------(   )--- 
+        L33O2           |      
+--------| /|--------------| 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-10
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 21 =====
+Digital Sensor Fault Detection Procedures 
+Optional case for where partial opening is an unacceptable condition.   
+        L33O1  L33C1        L20Y                                                       L30_C  (Failure to Open) 
+--------| /|--------|  |-----o------|  |---------------------------------------------------(   )--- 
+        L33O2  L33C2  |       <this would be confirmed of valve close if true.  Full Failure.  
+--------| /|--------|  |------|        A valve failed in the closed position.  
+ 
+        L33O1  L33C1        L20Y                                                       L30_C1  (Failure to Open) 
+--------| /|--------| /|-----o------|  |---------------------------------------------------(   )--- 
+        L33O2  L33C2  |     < This would be either failure of the open switch or part way open. 
+--------| /|--------| /|------|      
+It could also  be a failed closed switch, which is why in some cases it is not used over the simp ler just 
+checking the open switch for confir mation.   If the likely hood of failure  closed was as great as failure 
+open, it would make more sense to use this.   
+Balancing running reliability, failure m odes, consequence of failures with an un derstanding of the  
+system will drive the pr oper selection.   The o ption case above does r equire more rungs b ut provides 
+generally better understanding of what is going on in the system.  
+Note: the following rung would also be needed to detect the system is fully OPEN.   
+        L33O1  L33C1        L20Y                                                       L83_C  ( Valve Open) 
+--------|  |--------| /|-----o------|  |---------------------------------------------------(   )--- 
+        L33O2  L33C2  |       <this would be confirmed of valve Fully OPEN if true.  .  
+--------|  |--------| /|------|         
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-11
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 22 =====
+Digital Sensor Fault Detection Procedures 
+TMR: Digital signals: 
+When three  feedback d evices are used for h igh reliability, then a 2  ou t of 3 votin g is used.  In this 
+example 3 pressure switches will b e used, to show  the preferred method of coding.  Not only is the  
+condition checked, but t he sensor status in the  de-activated state sho uld be checked, based on th e 
+systems design (let the  FMEA be your guide).  L63LA, L63LB and L6 3LC will be the three pressure 
+feedback switches.   
+          L20                                                                                L20Z 
+--------|  |---------------------------------------------------------------------(TD)--- 
+ 
+      L63LA       L63LC      L20Z                                                               L30_L 
+--------|  |-------o---|  |---o-----|  |---------------------------------------------------------(   )--- 
+      L63LB      |            | 
+--------|  |-------o           | 
+     L63LA     L63LB    | 
+--------|  |--------|  |------o   
+This allows for all combinations A & C or B & C or A & C to check that at least two sensors indicate a 
+low pressure condition.   If the condition would result in a un it TRIP, then the output should be latched 
+with a Master Reset (not shown).   
+The following would be how to check for sensor fault (single).  
+      L63LA          L30_L      L20Z                                                               L30_FB 
+--------|  |-------o-----| /|--------|  |-------o--------------------------------------------------(  )--- 
+      L63LB      |                                 |  
+--------|  |-------o                                | 
+     L63LC       |                                 | 
+--------|  |-------o                                | 
+      L63LA              L20Y                 | 
+--------| /|-------o-------| /|----------------o   
+     L63LB       |             
+--------| /|-------o            
+     L63LC       | 
+--------| /|-------o            
+This example would detect the single sensor failure when the system is active or de-activated.  The two 
+functions are merged into a sensor feedback fault alarm.   If the time delay comma nds are not used,  
+then a time delay is required on the L30_FB, but the preferred method would be to have the time delays 
+on the command logics, which wo uld represe nt the time delay of the  systems to  pressurize or de-
+pressurize.   A time delay could b e added to the L30_FB, but this w ould be to patch aroun d some  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-12
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 23 =====
+Digital Sensor Fault Detection Procedures 
+physical issue with why one sensor of the 3 wa s lagging.  The pickup/drop out system timers should  
+allow enough time for ALL sensors to respond.  
+In this example, in the de-activated state, if more than one sensor failed to respond, it would indicate no 
+difference than a single sensor still reading high.   If there is a system requirement for the pressure from 
+2 of 3 sensors is required, this logic can easily be adapted from the 2 of 3 active code layout.  
+NOTE:  TMR is used with digital signals because failures can be both fa lse positive and false ne gative 
+condition.  That is, two switches are actually less reliable then one switch.  If the switches differ, there is 
+no way to determine which is corre ct, so no benefit is gained by the addition of the second switch.  The 
+chances of a failure occurring are greater with two switches, than one switch (2X greater) so the net  
+reliability goes down.  The use of three switches is required for high running reliability.  The onl y 
+exception to this is when a third signal is used to act as the third input to determine the disputed case (1 
+of 2 vote).  Examples being two limit switches, and a pressure switch, or a pressure transducer where a 
+virtual switch can be created.  
+5.3.1 Rules of thumb for setting the time delay values (constant). 
+• Pneumatic systems. 
+• Hydraulic systems.  (oil & water) 
+• Mechanical Systems.  
+Pneumatic Systems.  Air is a very useful, inexpensive and easy medium for actuation of mech anical 
+devices (valves typically).  There are a few things to keep in mind with these systems.  1.  Clean dry air 
+should always be used, however, it is often the case moisture cannot be completely eliminated.  Ma ny 
+systems have continuous bleed blow downs to prevent buildup of water in lines.   2. Air is compressible 
+medium, which is the major source of time dela ys with mechanical systems.  It will often take time for a 
+volume to fill up  to the  required pre ssure to  overcome a spring or val ve friction ( stem packin g &/or  
+seals), prior to actually moving the component.  This also happens on the de-energizing, of a system.    
+Example:  The normally closed solenoid valve  (3-wa y air to vent de-energized) which when opens  
+allows air to  flow to an actuator att ached to a valve stem, which has a  spring to close the valve, the  
+valve opens once the air pressure over comes the spring force + the valve stem packing friction.  When 
+solenoid is powered down, air then flows back to the solen oid and out the vent, allowing the valve to  
+close.  
+Factors affecting the system response: (which time delays must be used to account for).  
+• Length of connecting airline.  
+• Supply pressure. 
+• Valve actuator spring force.  
+• Packing and/or stem friction, friction of any of the moving parts.   
+• Volume of the actuator. 
+• Diameter (o pening area  or CV) of the solenoid valve or any restriction down stream of the 
+solenoid.    
+A remotely located so lenoid (with a  long inter- connected l ine) will incr ease the ti me delay o n the  
+opening and the closing of the valve.   This factor does not change with time, as the volume is fixed.  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-13
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 24 =====
+Digital Sensor Fault Detection Procedures 
+Supply pressure to the solenoid.  This in reference to other factors will determine the rate of opening.  It 
+effects how  fast the  volume is fille d (for any given opening area).  The incoming air pressure with  
+relationship to the spring force is a dominant factor.  A high supply pressure will flo w more air (shorter 
+fill times) and how much greater than the spring force, will compress it faster.  Lower supply pressure 
+takes longer to fill the volume and take longer to compress the spring.   The air suppl y is typically setup 
+by use of a regulator.  T he regulator setting is typi cally 100 +- 5 psi.  W ith many of the systems only 
+needing 40 psi to overcome the spr ing force.  Excessive margins are built in to allow for transient, and 
+low air source events.  This factor changes over time, (low supply pressure, regulator drift etc).  
+The consequence when opening the system with much hig her pressures the time delay opening (for a  
+NC system) is not usually large.  H owever, the  closing time now is oft en delayed or longer th an the 
+opening time.  This is because the volume of air, which has been pumped into the system at a pressure 
+much greater than is needed to move the val ve, must be evaluated to a point below the spring force  
+minus the packing friction.  If the pressure needed to close the valve was 40 psi for the spring and 5 psi 
+for the friction, with the pressure at 100 psi.  The air must bleed off to the point where the pressure is 
+less than 40 less 5 psi (35 psi) before the spring can begin to move the valve.  This is what is t ypically 
+seen, quick opening of the valve, with a delay on the closing.   
+The same is just rever sed with a normally op en (NO) valve, it closes quickly, but  opens with  a time  
+delay.  The returning to the normal state, is a function of the vent CV (diameter of port), volume of air to 
+be vented, and the delt a pressure between supply and spring  frictio n.   This is the reason man y 
+valves have Quick exhausters installed, to increase the CV to speed up the response.    
+• So for NC systems the time delay opening is short, and closing is longer. 
+• For NO systems the time delay closing is short and opening is longer.   
+An estimate is needed prior to site testing.  (Use 1 second for shorter, and 5 seconds for the longer of  
+the time delays unless better information is available ).   
+Once a new system is in the field, with the regulator set, e xercise the system.  Time the opening and 
+closing of the system.   Use the timing of the system to set the time delays as follows: 
+• Minimum of 5 seconds.  For no action (tighter maybe desirable if action required).   
+• 2X slew time (up to 30 second slew). 
+• If slew time longer than 30 seconds, then adjust time delay = slew x 125% of slew.  
+Generally the 5 second minimum and use of 2X slew is to accommodate the factors which change over 
+time.  The a ir supply pr essure, sluggish valve, etc. to avoid  nuisance alarms and a ctions.   Th is is an 
+experience-based evaluation, based on general system.   
+The FMEA should be a guide to help determine if settings need to be made tighter, or if pneumatics are 
+even the best choice.  If  hardware damage is done due to a valve failing to open in 2 seconds, t hen a 
+review of how system requirements should be considered.   
+• Check the relaxed closing time detection if the medium is fuel or flammable 
+• Time delay to check if the motor breaker closed (4 vs. 52  feedback also) 
+• Feedbacks  of motor 52 s  vs. the end/pressure switches. The feedback time constants have to 
+be defined as tuning variable. (with USL and LSL) 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-14
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 25 =====
+Digital Sensor Fault Detection Procedures 
+Hydraulic Systems.   Hydraulics ar e used when faster, str onger, more accurate re sponse is required.  
+They cost more than p neumatics but for a give n size, can provide much greater power (force) due to 
+greater pressures typically used. They more t ypically are used when regulation is required, that is  
+control of a  valve or part with variable posit ion control, b ut are also used with simple open/close d 
+applications. The mediu m is typicall y considered in-compressible, air in the system will a lways reduce 
+performance.  
+Examples would be Trip Oil system, liquid fuel st op valve, water i njection sto p valve (of  on/off  
+applications) as well as gas fuel control valve, liquid fuel control valve, IGV, 2nd stage inlet turbine guide 
+vanes also called 2nd stage variable nozzle, and for the FB class inlet bleed heat (IB H).  Steam turbine 
+inlet flow control valves would also fit into this class of hardware.  
+The liquid fuel stop valve and the water inject ion stop valve (if uses wat er pressure to open valve) are 
+examples of on/off applications, however, the opening times are different from the closing times.  These 
+valves need very fast closing (to avoid overspeed or  loss of flame for water), where fast openings ha s 
+in some cases been shown to have adverse effects, hardware has been added to slow the opening rate 
+down on these two valve actuators.   The time delays for opening theref ore must be different th an that 
+for closing, when doing sensor or system fault tracking.   W ith any new system it is recommen ded to 
+perform system slew timing tests prior to run ning the un it, to adju st constants.   This is strongl y 
+suggested also after inspections to check possible varnishing. 
+Review of current systems is showing the time  delay on opening the liquid fuel st op valve to be 5  
+seconds, where closing times should be less than one second.  
+ 
+Electro-Mechanical S ystems.  Mechanical systems, usually with  electric m otor drives are ve ry 
+repeatable when working properly.  They can  suffer from failure due to high temperature.  Where  
+electric control valves are not new, t he application to heavy duty GT is recent.  Most applications have 
+been simple stepper motors used for on/off application s such as AA bypass valves.  So me valve 
+designs slew time is a function of the Hz applied to the motor, that is 60 Hz application is faster than 50 
+Hz applications (not a  stepper motor design).   Since valve design  can change (bu ild to spec) by the 
+skid vendor it is recommended tha t slew times always be checked in t he field during commissioning,  
+and adjusted accordingly.  An adjustment table is recommended for this type of application.  
+ 
+Slew times on most stop valve is 5  15 second range. 
+With open/closed feedback switches, the time delays should be set as follows: 
+• Drop out in ~20% slew time, round off value to one decimal place.  
+• Pickup in ~ 120% slew time, round off value to one decimal place. 
+• Use of time lines for coding and validation.   
+Example for a 8 secon d slew time.  The drop out time delay would be  1.6 second s, and the pickup 
+would be 9.6 seconds.  Rounding to 2 and 10  seconds would be acceptable if close fault tracking was 
+not needed.  Consult the FMEA actions needed.   
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-15
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 26 =====
+Digital Sensor Fault Detection Procedures 
+TMR I/O terminal layout recommended for digital I/O.   
+DISTRIBUTED:  Discrete devices (limit switches, pressure, or temperat ure switches) when nee ded for 
+TMR protection are don e in a distributed manor.  Each of the three d evices needs to be lo cated o n 
+independent input boards (with either dual power supplies or independent power to each board).   
+Having TMR devices gain in reliability should given up b y the connecting 2 or more of the devices on a 
+component or path (cable) whoms failure would cause the lost of more than 50% of the information.   A 
+disadvantage to the use of this layout is the add itional number of I/O boards to process the termination 
+into each processor. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-16
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 27 =====
+Digital Sensor Fault Detection Outputs 
+6. Design Output 
+The outputs of the control application software coding task are as follows, and must be presented to the 
+review board at Detailed Design Review: 
+• Structured software for application in the target control system(s). 
+• Completed CTLDP003 checklist, with explanation of exceptions taken. 
+• Macro/Module/Library revision number updates and log file entry for revision control. 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 28 =====
+Digital Sensor Fault Detection Validation 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Technical Risk Assessment Guidelines 
+Control application software design verificatio n is perfor med throug h following the procedu res for 
+control system development as specified in CTLDP002  Controls Software Development Process. 
+Specifically addressing the applicat ion software desi gn, all of the out puts define d in sect ion 6 are 
+required at t he Preliminary Design Review (in draft form), and at the Detailed Design Review (in fina l 
+form). 
+7.2 Validation Process 
+Field validation will be required, as how hardware performs in the field on a running unit is different from 
+bench testing, or even o ffline testing.  The offline testing would be the first step in the validation.  It is 
+not practical to test  all f ailure modes, simulatio n of the det ection meth od and act ions, has to  do for 
+many systems.  Where possible fault testing should be done.   
+Simulation testing will b e required for all protection function s.  This sho uld include simulation of sensor 
+failures both single failures and complete sets (high & low). 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 29 =====
+Digital Sensor Fault Detection Checklists 
+8. Design Practice Checklist 
+The use of this DP will be primary in Tollgate 5 (detailed design), but also in Tollgates 6 & 7. 
+Section Design Requirement Yes N/A Exception 
+ Can Pre-start checking be done, is permissive required?    
+ Can the system be tested offline prior to starting?    
+ Can the system be tested at FSNL prior to Gen breaker close?    
+ If feedback is available,  is a fa ult check don e in the defa ult 
+condition? 
+   
+ If feedback is availab le, is a f ault che ck done in the 
+stroked/energized condition? 
+   
+ Are system time delays applied to the correct signal?    
+ Are system time delays scaled for the system behavior?    
+ Are all dual or TMR inputs landed on different boards?    
+     
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 30 =====
+Digital Sensor Fault Detection Experience 
+9. Experiences and Lessons Learned 
+All systems experience device fail ures.  If it can be mis-calibrated, valve-ed ou t disconne cted, or  
+stepped on, it will be.  This being so, the control system shall be de signed to trust the input device as 
+long as it meets the sp ecified signal validation criteria.  All signals must be validated in Software via  
+limit checking, error checking bet ween multi ple sensors, and/or surrogate comparisons.  In-range 
+failures are difficult if not nearly impossible to identify.  
+This section is to be  updated as C TLDP017 is applied.  P articular examples have been incor porated 
+into section 5, to help communicate the intent of the requirements. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 31 =====
+Digital Sensor Fault Detection References 
+10. References 
+1. CTLDP002  Controls Software Development Process 
+2. CTLDP003  Controls Software Application Coding 
+3. CTLDP014  Signal Naming Conventions 
+4. CTLDP016  Control System Requirements Process 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 32 =====
+Digital Sensor Fault Detection Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+Robby Chhatwal COE Reviewer 
+Rob Arnold COE Reviewer 
+Christian Solacolu COE Reviewer 
+Chris Harshbarger COE Reviewer 
+Dean Baker COE Reviewer 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 33 =====
+Digital Sensor Fault Detection Revisions 
+12. Revision History 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 06/23/2006 Robert J. Iasillo DP Roadmap               
+Description: Origin al Issue 
+1                  
+Description:  
+2                  
+Description:  
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+7                  
+Description:  
+8                  
+Description:  
+9                  
+Description:  
+10                  
+Description:  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 34 =====
+Digital Sensor Fault Detection Recommendations 
+13. Recommendations 
+13.1 Future study or work.  
+• Addition of DP to co ver the analog inputs in 6 months fro m original release. CTLDP028 has 
+been assigned for the analog version.  
+• Expand to power plant level (HRSG & BOP) after reviews completed, with team me mbers from 
+disciplines 
+• Addition of sensor surrogates for improved in range median value failure detect ion.  Example.  
+The current  practice  is to use  3 compressor discharge pressure tran sducers, selecting th e 
+median value to allow f or single po int failure.   In the advent of two or more sensors failing  in 
+range, there would be no method of detection.  Use of a Surrogate from other sensors (by use 
+of model or transfer fu nction) to t est for failu re of the median value would bring additional 
+robustness 
+13.2 Improvement Strategy 
+• ARES model could  be  used for  in dependence checking o f some critical sen sor input.  Once  
+practical experience is gained, und erstanding t he limitation s, the DP should be ex panded to  
+include additional methods. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 35 =====
+Digital Sensor Fault Detection Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Note, the first use of each term is denoted within this document as bold, italic. 
+Application software:  software that is tailored to a particular equipment model or to a particular job,  
+as distinguished from platform software. 
+BBL:  in Mark V, a big block or BBL is a hard-coded function with a pictorial repre sentation of block 
+functionality. 
+Blocks:  basic contro l functions, defined in block libraries, that are connected together in Mark VI and  
+Mark VIe to form the required machine or process control. 
+Constant:  a control variable that is not written to by software. 
+Control constant:  a constant used to configure a software algorithm to a particular application, but is 
+NOT required to be adjusted in the field, as distinguished from tuning variables. 
+Control options:   con figuration p arameters used in Ma rk VI and Mark VIe control syste ms to 
+determine which library software will be executed in a given application. 
+Event:  A logical variable that is use d for context in trip capture functions and alarm reports to aid in 
+troubleshooting.  Mark VI and Mark VIe platforms allow configuration of a logical variable as an event. 
+Firmware:  software that is executed at the I/O board level. 
+Frame:  a single execution period of the controller.  Used synonymously with scan. 
+Function:  in Mark VI, a function is the highest level of blockware hierarchy 
+Hard-coded:  defined in  a programming language, such a s C or C++, rather than b uilt from available  
+library blockware. 
+Instanced:  software th at has bee n selected  ( via control options  or other means) for a par ticular 
+application. 
+Macro:  a g rouping of available library blockware in Mark  VI, used to duplicate a function use d more 
+than once or used to hide details or prevent modification at various password-protected privilege levels. 
+Module:  a collection of tasks that have a defined scheduling period in the controller. 
+Pin:  in Mark VI, a pin i s a block, macro, or module parameter that creates a variable used to make  
+interconnections.  
+Platform software:   software that is part  of t he control system product, including runtime library 
+blockware. 
+PROM:  Programmable Read-Only Memory. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 36 =====
+Digital Sensor Fault Detection Appendices 
+Runtime:  also known as product code, applies to Mark VI and Mark VIe.  Runtime is software stored in 
+controllers Flash memory that converts application code (pcode) to executable code. 
+Scale type:  engineering units assignment that can be ma de for any variable in M ark VI and Mark VIe.  
+A scale type definition includes units conversion information for HMI display.   
+Scan:  a single execution period of the controller.  Used synonymously with frame. 
+Skew:  a Mark VI term, which, alon g with the p eriod multiplier, define s the frame in which a task is 
+executed.  For instance, if a task executes with a period multiplier of  8, it will on ly execute every 8 
+frames of the controller.   The skew defines which frame of the 8 the task will execut e in.  To lev el load 
+the control processor, 8 tasks of  approximately equal execution time would be di stributed wit h skew 
+offsets of 0 through 7. 
+State:  control variable whose next value depends on its previous value 
+Trip history capture functions:   triggered ca pture buffers configure d in Mark VI and Mark VIe to 
+upload from the controller upon machine trip, to capture data leading up to the trip event and aid  in root 
+cause determination. 
+Tuning variable:  a constant that is adjustable in the field. 
+Variable: generic term referring to any parame ter in the c ontrol system that is written by the control 
+system.  This term is used in place of signal, due to the Oil & Gas convention that signal refers to an 
+I/O variable. 
+Fail-safe-   Failing in a  worst-case  sense physically, in wiring and in  logic.  Th is includes d evice 
+failure modes in conta ct sense (n ormally ope n vs. normally closed) , loss of wiring contin uity o r 
+instrument power, as well as the physical system normal operation al and fau lt state (pre ssure, 
+temperature, level, posit ion).  All de vices s hould be implemented with adequate sensor validation to  
+detect open wire conditions either though process alarms or controller diagnostics.   
+Definitions: 
+Measured Parameter  - The measurement of a process variable, i. e. Lube oil header pr essure, 
+Condenser Vacuum, Water Level.  A given measured par ameter ma y be used f or several control 
+functions. 
+Critical Control - Control sequen ce which initiates a unit trip, unscheduled unit shutdown, runback, or 
+fuel transfe r, in order to prevent major equipment  dama ge, or personal injury, i.e. energize trip 
+solenoids.  
+Emergency Control - Control sequence which takes action in order to prevent a unit trip, unscheduled 
+unit shutdown, runback, fuel transf er, major equipment damage, or pe rsonal injury, i.e. start of  backup 
+lube oil pump. 
+Analog Control - Output signal fro m control system is cont inuous.  May be used for proportional and / 
+or integral control, i.e. inlet pressure control, level control, gas fuel control. 
+Analog Mo nitoring - Output sign al from control system is cont inuous. May be  used for p rocess 
+monitoring, i.e. display of lube oil head pressure value. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-2
+CTLDP017       Revision 0       23 June 2006 
+===== PAGE 37 =====
+Digital Sensor Fault Detection Appendices 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-3
+CTLDP017       Revision 0       23 June 2006 
+Discrete Control  - Output signal has only two values, i.e. on or off.  May be used for motor start, 
+solenoid energizing.  
+Discrete Monitoring - Output signal has only two values, i.e. on or off.  May be used for alarm. 
+Analog Device - A device capable of providing a continuously variable output, i.e. a pressure 
+transmitter, thermocouple, LVDT.  A multibit digital device that can provide a range of output values can 
+be substituted for an analog device.  All digital interfaces must be approved by Controls Engineering.  
+Discrete Device  - A device with only two values, on or off, i.e. a temperature switch (thermostat), 
+pressure switch or limit switch. 
+ 

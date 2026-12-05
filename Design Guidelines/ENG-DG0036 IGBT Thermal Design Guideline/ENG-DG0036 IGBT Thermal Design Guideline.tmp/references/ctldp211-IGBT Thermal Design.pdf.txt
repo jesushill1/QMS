@@ -1,0 +1,1615 @@
+
+===== PAGE 1 =====
+GE ENERGY       DESIGN PRACTICE 
+ 
+g 
+ 
+ 
+CTLDP 211 
+   
+IGBT Thermal Design 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 2 =====
+IGBT Thermal Design Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+Attributes  
+DP TITLE: IGBT THERMAL DESIGN 
+DP NUMBER: CTLDP 211 
+PLANNED/ISSUED DATE: 03/31/2009                REVISION 1 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X X N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OHN CUNNINGHAM                                              03/31/2009 
+APPROVING FM:  CHUCK VON BECK                                                 03/31/2009 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  CYRUS HARBOURT                                                03/31/2009 
+DP TEAM MEMBERS: A NTHONY KLODOWSKI, ROBERT G. WAGONER 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ H YBRID POWER GEN. 
+SYSTEMS 
+ 
+===== PAGE 3 =====
+IGBT Thermal Design Attributes 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+ 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+   X  X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+   X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 4 =====
+IGBT Thermal Design Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+Table of Contents 
+List of Figures v 
+List of Tables vi 
+List of Equations vi 
+1. Scope 1-1 
+1.1 Intent of this IGBT Thermal Design DP 1-1  
+1.2 IGBT Thermal Design History 1-1  
+1.3 General Guidance for Use of IGBT Thermal Design DP 1-1  
+2. Design Concept 2-2  
+2.1 Describe General Function of IGBT Application 2-2  
+2.2 Use of simulation to predict junction temperature rise and losses 2-3  
+2.3 Need for Thermal Design DP 2-4  
+2.4 Functional Block Diagram Showing Interfacing Components and Systems 2-4  
+3. Design Requirements and Criteria 3-1  
+3.1 Identification of key application requirements (CTQ’s) 3-1  
+3.2 Selection of candidate power semiconductors 3-1  
+3.3 Definition of heat sink requirements 3-2  
+3.4 References to Applicable Codes & Standards 3-2  
+3.5 Specific Parameters Used to Evaluate Design (Criteria) 3-3  
+4. Design Input 4-1  
+4.1 Define Operational Input Requirements (CTQ’s) 4-1  
+4.2 Identify Inputs from other Design Groups 4-1  
+4.3 Identify Manufacturing Inputs 4-2  
+4.4 Define Process Capability Data Requirements 4-2  
+5. Design and Optimization Procedures 5-1  
+5.1 Identify Analysis/Modeling Best Practices 5-1  
+5.2 Define Baseline Analytical Capability 5-1  
+5.3 Give Basic Assumption Guidelines 5-1  
+5.4 Define Nominal Analytical Method (average, worst case, probabilistic) 5-1  
+5.5 Development of loss and thermal impedance models 5-1  
+6. Design Output 6-1  
+6.1 Define Specific Design Outputs (Big Y's) 6-1  
+6.2 Identify Outputs to Manufacturing 6-1  
+===== PAGE 5 =====
+IGBT Thermal Design Contents 
+6.3 Identify Outputs to Other Design Groups 6-1  
+7. Design Verification, Validation and Risk Assessment 7-1  
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+9.1 Field Experience 9-1 
+9.2 Lessons Learned 9-2  
+Background 9-7 
+Example, QCR C0820172 Fuji IGBT Failure in 2.X Converter Factory Test 9-7  
+Manufacturing Recommendation 9-8  
+ESD Control Procedures at Gate Drive Assembly Area 9-8  
+ESD Control Procedures at Heat Sink Assembly Area 9-9  
+ESD Control Procedures at Converter Assembly Area 9-9  
+Additional Facility Improvements that Reduce ESD 9-9  
+10. References 10-1 
+10.1 Description of Leg test procedure and results 10-1  
+10.2 Description of EUPEC IGBT Thermal Properties 10-1  
+11. Contributors 11-1  
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+14.2 CTQ Checklists 14-1 
+14.3 Design Process Map for IGBT Selection Based on Thermal Design CTQs 14-2  
+14.2 CTQ Checklists Error! Bookmark not defined.2 
+14.3 Design Process Map for IGBT Selection Based on Thermal Design CTQs Error! Bookmark not defined
+List of Figures 
+Figure 2.1 - Converter Phase Leg and Idealized Circuit 2-2 
+Figure 2.2 - Current Paths for Positive and Negative Current 2-3 
+Figure 2.3 - Two Level IGBT Converter Schematic and Components 2-4 
+Figure 9.1 - IGBT with failed terminal bond 9-1 
+Figure 14.3.1 - Design Process Map 14-3 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 6 =====
+IGBT Thermal Design Contents 
+List of Tables 
+Table 1.3 – Technology Table 1-1 
+Table 3.1 - Recommended Switch Rating 3-1 
+Table 8.1 - Tollgate Applicability 8-1 
+Table 14.2.1 - CTQ Checklist for Key Application Requirements 14-1 
+Table 14.2.2 - CTQ Checklist for IGBT Rating/Capability Requirements 14-1 
+List of Equations 
+Equations have been embedded in the text and are not specifically referenced as individual entities. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+vi 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 7 =====
+IGBT Thermal Design Concepts 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+1. Scope 
+1.1 Intent of this IGBT Thermal Design DP 
+This design practice defines a process to select and analyze the thermal performance of IGBT 
+transistor modules based on application requirements and IGBT manufacturers specifications.  this DP 
+applies to  two-level IGBT topologies, which are used as examples throughout this document, and it 
+also applies to multi-level topologies. 
+This DP covers but is not limited to the following items (section in parentheses):  
+• Use of simulation to predict junction temperature rise and losses (2.2) 
+• Identification of key application requirements (3.1) 
+• Selection of candidate power semiconductors (3.2) 
+• Definition of heat sink requirements (3.3) 
+• Development of loss and thermal impedance models (5.6) 
+• Procedure for validation of thermal performance (7.1) 
+ 
+1.2 IGBT Thermal Design History 
+Analysis of IGBT transistor and diode losses and j unction temperature rise has not had a standardized 
+procedure.  Steady state or closed form estimates can cause significant error when applied to complex 
+waveforms and can lead to over or under estimation of the operating temperature and losses. 
+ 
+1.3 General Guidance for Use of IGBT Thermal Design DP 
+This DP is valuable for both the initial selection of IGBTs and to thermally evaluate the thermal 
+response of a converter to arbitrary waveforms.  It should be used to make detailed tradeoffs in the 
+power circuit design and to define rating data. 
+The operating point of the converter including DC bus voltage, output voltage (duty cycle), current, 
+power factor, inductance, chopping frequency, and output frequency all have an impact on the power 
+dissipation, the distribution of watts lost and the individual device temperature rise.  All operating 
+quadrants of the converter need to be evaluated to ensure robust design because of the effect of these 
+factors on converter performance.  Low fundamental frequencies (below 10 Hz) can cause excessive 
+temperature rise that can lead to reliability problems from bond wire and die mount-down fatigue 
+because AC systems tend to average watts lost in devices. 
+ Table 1.3 Technology Table 
+Product  
+Converter 
+Power Level
+Converter 
+Voltage Rating Topology
+device 
+type 
+device voltage 
+rating 
+            
+Redundant Voltage Regulator for Exciter 0.015 MW 500 VDC 2-level IGBT 600V 
+1.5 MW / ESS Wind Power Converter 0.4 MW 690 VAC 2-level IGBT 1700V 
+Solar Power Converter 0.6 MW 480 VAC 2-level IGBT 1200V 
+2X Wind Power Converter 0.8 MW 690 VAC 2-level IGBT 1700V 
+New Wind NTI Platform 2.5 MW 1380 VAC 3-level IGBT 1700V 
+===== PAGE 8 =====
+IGBT Thermal Design Concepts 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP 211               Revision #1               31 March 2009 
+ 
+2. Design Concept 
+2.1 Describe General Function of IGBT Application 
+Insulated Gate Bipolar Transistors (IGBTs) are used as part of a power conversion system that 
+converts a DC bus voltage to either a variable output DC voltage or a variable voltage and frequency 
+AC output by a process called pulse width modulation (PWM). 
+IGBT modules intended for PWM applications contain within them two types of devices, IGBTs that are 
+used as switches and diodes connected from emitter to collector of the IGBT (in anti-parallel).  
+Common arrangements of these devices to form modules are a single IGBT with a diode, two IGBTs 
+and two diodes arranged to form a “phase leg” and a “six pack” arrangement that contains three phase 
+legs to form a full three phase converter.  High current IGBTs are formed by parallel arrangements of 
+IGBT and diode dies that are interconnected internal to a module; however, these are always specified 
+in a group as a single device. 
+The figure below shows a two-level IGBT phase leg and its idealized circuit, as an example. However, 
+multi-level topologies can also follow this DP. 
+Figure 2.1 - Converter Phase Leg and Idealized Circuit 
+Output
+Voltage
+DC
+Voltage
++
+IGBT
+Phase Leg
+DC
+Voltage
++
+Output
+Voltage
+Idealized
+Phase Leg
+ 
+The output voltage is controlled by alternately switching the top and bottom IGBT on and off to connect 
+the output voltage to + DC voltage or to -DC volts.  The time ratio of the application of the + DC voltage 
+to the output determines the average value of the output voltage.  Since an IGBT blocks voltage and is 
+intended to conduct current in only one direction the function of the IGBT and diode pair is to form a 
+switch that conducts current in both directions and approximates the ideal switch as shown above.  The 
+intent is to never turn both switches on simultaneously or a DC bus short circuit will result. 
+When the top IGBT (or diode) is on and the output terminal is connected to +DC Voltage then the state 
+of the phase leg is referred to as “Up”; conversely when the bottom IGBT (or diode) is on then the state 
+of the phase leg is referred to as “Down”.  Both the state of the phase leg and the direction of current 
+flow determine whether the Top IGBT or its anti-parallel diode or the Bottom IGBT or its diode will 
+conduct. 
+Even though the actual output voltage impressed betw een any two phase legs and their terminals is 
+dependent upon the states of both phase legs the conduction status of any phase leg solely determines 
+the losses within that leg. 
+===== PAGE 9 =====
+IGBT Thermal Design Concepts 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-3 
+CTLDP 211               Revision #1               31 March 2009 
+When the output voltage is +DC (top IGBT on and the bottom IGBT off) positive current flow will be 
+conducted by the IGBT, however, when output is -DC (top IGBT is off and the bottom IGBT on) the 
+bottom diode and not the bottom IGBT will conduct.  The situation is reversed when the current 
+reverses direction. 
+Figure 2.2 - Current Paths for Positive and Negative Current 
+Output
+Voltage
+DC
+Voltage
++
+IGBT
+Phase Leg
+ Cu rrent
+Do w n
+Up
+Cu rrent flow  p aths fo r
+p osi ti ve ou tp ut  cu rren t
+Ou tp ut
+Voltage
+DC
+Voltage
++
+IGB T
+Phase Leg
+ Curre nt
+Do wn
+Up
+Current flow pat hs for
+neg ative o utput curre nt  
+When either the power switch or diode conducts current they will develop a voltage drop that causes 
+internal power dissipation with the total dissipation dependent on the conduction time.  This portion of 
+the device power dissipation is its Conduction Loss.  The act of turning on or turning off also causes 
+power dissipation in both the power switch and diode because neither the power switch nor the diode 
+turns on instantaneously.  This portion of the device power dissipation is its Switching Loss. 
+The calculation of the switching loss and conduction loss and the resulting temperature rise that 
+governs the reliable application of the power module is the analysis portion of this DP. 
+2.2 Use of simulation to predict junction temperature rise and losses 
+This DP describes in detail the process used to interpret semiconductor data and develop a loss model 
+and an equivalent thermal model to embed in a simulation.   These models, together with a simulation 
+of the control system and a plant or load, will be used to calculate the power losses and resulting 
+temperature rise for every device in a converter.  The temperature rise together with environmental 
+conditions will be used to estimate resultant device temperatures and to specify the requirements for a 
+heat sink for the power module.  
+A simulation of the converter with enough detail for the plant and a control system to enable operation 
+over its entire intended operating range/modes is a ssumed and will not be covered by this DP.  The 
+input to the thermal model from the simulation will be the gating commands for the IGBTs, which for a 
+phase leg will be an Up/Down (U/D) command for that phase. 
+The thermal model used to calculate temperature ri se will include everything inherent in the IGBT 
+module but will treat the heat sink independent of the simulation.  Not only will this facilitate the heat 
+sink specification, but this is also imposed by comput ation capacity limitations at the time of the writing 
+of this DP. 
+The loss calculations and thermal model are complex with the longest modeled time constant several 
+seconds long and for accuracy they must be repeated at a rate faster than the PWM chopping 
+frequency.  This imposes a significant burden on the computer doing the simulations with the result that 
+the calculations execute slowly co mpared to real time.  This burden prevents inclusion of a heat sink 
+===== PAGE 10 =====
+IGBT Thermal Design Concepts 
+model in the simulation at present (December, 2008).  In the future as personal computers become 
+more capable the inclusion of a heat sink model may become feasible. 
+2.3  Need for Thermal Design DP 
+There are many ways to evaluate the thermal per formance of power semiconductors but many are 
+based on approximations that inherently limit their effective usefulness.  Some may yield a reasonable 
+approximation for steady state conditions but lack detail to estimate transient response.  A design 
+practice is needed to standardize the process of thermal analysis of the power modules in order to 
+produce a consistent and high quality design without need to invent an a new analysis method. 
+2.4 Functional Block Diagram Showing Interfacing Components and Systems 
+Figure 2.3 - Two Level IGBT Converter Schematic and Components 
+Main DC bus
+Connections
+DC Bus
+ Capacitor
+Bank
+Gate Driver
+(and Feedback
+Isolation) C ard
+Ba se pl ate
+T em pe rat ure
+Se nsor
+S1 S2Phase A
+Current
+Feedback
+Shunt
+Main
+Control
+and Interface
+to Application
+To G at e
+ Dr iver Ca rd
+To G at e
+ Dr iver Ca rd
+To  Ga te
+ Dri ver Ca rd
+To  Ga te
+ Dri ver Ca rd
+S1 S2Phase B
+Current
+Feedback
+Shunt
+S1 S2Phase C
+Current
+Feedback
+Shunt
+Positive
+Negative
+To  G at e
+ Dri ver Car d
+To Gate
+ Drive r C ard
+IGBT Module
+AC Input or Output
+Filter
+Inductor
+ 
+ 
+Note, although a two-level topology is shown above as an example, multi-level topologies also can 
+follow this DP, as described in section 1 of this DP.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-4 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 11 =====
+IGBT Thermal Design Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+3. Design Requirements and Criteria 
+3.1 Identification of key application requirements (CTQ’s) 
+The thermal design must not only limit the IGBT and Diode operating junction temperature to a value 
+that yields a reliable product but also provide an economical design since the size of the IGBT and the 
+cooling system directly impact cost. 
+Most modern power semiconductors have a maximum operating junction temperature of either 125°C 
+or 150°C (while switching), and in either case margin must be allocated for tolerances.  Design 
+experience has shown that a maximum calculated temperature of 115°C is a good target for 125°C 
+maximum devices and 125°C is reasonable for 150°C maximum devices. 
+Although operation of the system under normal conditions is the goal of a product design the 
+application of the IGBT modules must be robust against failure during abnormal operating conditions.  
+Operation of the converter must be suitably constrained to prevent failure due to overload or stress.  
+This needs to include all aspects of the capability, as described in the following list of CTQ’s:  
+• Input voltage 
+• Output voltage 
+• DC bus voltage 
+• Ambient temperature range 
+• Module base-plate temperature 
+• Current (both real and reactive) 
+3.2 Selection of candidate power semiconductors 
+The maximum operating junction temperature will occur at the worst case heating condition and at the 
+maximum temperature of the media used to cool the heat sink.  In most designs, heat is rejected to air 
+and the maximum ambient temperature will be the ultimate sink, but water-cooling allows for a separate 
+specification. 
+Voltage rating has an impact on the thermal performance of the semiconductors and using the IGBT 
+with the lowest rating that meets the requirements will optimize both the conduction and switching 
+losses since both losses increase with increasing voltage rating of the parts.  On the other side, 
+adequate voltage margin needs to be reserved for reliability.  A good baseline starting point for IGBT 
+voltage rating is as follows: 
+Table 3.1 - Recommended Switch Rating 
+AC Line Switch 
+Rating 
+Switch 
+Type 
+Maximum DC Bus 
+Voltage Margin (Volts) 
+230/240 600 IGBT 350-450 150-250 
+460/480 1200 IGBT 750-850 350-450 
+575/600 1400/1600 IGBT 900-1000/1100-1200 400-500 
+690 1600/1700 IGBT 1100-1200/1200-1300 400-500 
+ 
+===== PAGE 12 =====
+IGBT Thermal Design Requirements 
+Even when applying power switches according to the above voltage recommendations the inductance 
+of the bus can adversely affect both the maximum voltage stress and the switching losses.  The table 
+above is only a guideline for baseline tradeoff studies. Care must be taken to ensure the devices are 
+operated within their safe operating area (usually defined by a repetitive voltage/current switching 
+curve).  High inductance can cause both excessive voltage and switching losses, and ultimately the 
+performance of the IGBTs must be measured in the bus designed for the application.  The actual peak 
+voltage overshoot must be measured with the actual bus inductance in the product to determine the 
+actual allowable maximum DC bus voltage. Switching results obtained in a test fixture are useful for 
+verifying device capability but cannot be used to directly infer the performance of the power switch in a 
+bus structure designed for a product. 
+Figure 2.3 shows an electrical schematic for an IG BT based converter.  The IGBT power converter 
+shown in Figure 2.2 uses a “6 Pack” IGBT module that includes 6 IGBTs and 6 anti-parallel diodes, one 
+of each at each switch location.  Other IGBT converter options are to build the bridge out of dual IGBT 
+packages (2 IGBTs, 2 diodes in one package) or single IGBT packages. 
+Not all IGBT modules are equivalent; diodes can be a weak link depending on the application and must 
+be evaluated carefully.  The power factor of the converter determines relative stressing of the internal 
+parts:  Power flow out of the bridge place more thermal stress on the IGBTs, power flow into the bridge 
+will heavily utilize the diodes and reactive power adds stress to diodes.  Even in a balanced input/output 
+power conversion system it is very likely that the diodes for a regenerative bridge will be the thermally 
+limiting part since most IGBTs are optimized for motor control applications, which is intended to deliver 
+power out the terminals of the converter. 
+3.3 Definition of heat sink requirements  
+The requirements needed to determine the heat sink de sign for a power conversion system include the 
+following: 
+1. Cost Target 
+2. Heat Rejection Target 
+3. Space available in the bridge lineup 
+4. Type of working fluid (water, air or other) 
+5. Temperature range of working fluid (requirement and actual, if available)  
+6. Flow rate of working fluid  
+7. Electrical requirements (isolated or conductor) 
+8. Additional components to be mounted on heat sink (snubber components) 
+A system budget needs to be formed for the temperatur e rise that includes all the major source of 
+temperature rise.  A good first cut at rough estimate is to allow every major component an equal share 
+of temperature rise  
+To prevent any one component from becoming exce ssively expensive there is a need to budget the 
+temperature rise of all the devices in a system, it is quite possible that the cooling system requires more 
+space in the converter lineup. 
+3.4 References to Applicable Codes & Standards 
+Power conversion products that are developed through a NPI process are certified by CSA to the 
+requirements defined by CSA 22.2 No.14, UL508c and EN50178.  Power module temperatures are not 
+measured directly during testing to these standards, but one of the required tests for certification is a 
+heat run at the certified load current until thermal stability is reached. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 13 =====
+IGBT Thermal Design Requirements 
+3.5  Specific Parameters Used to Evaluate Design (Criteria) 
+The object of the thermal evaluation is to estimate the maximum operating junction temperatures of the 
+IGBTs and Diodes internal to the module.  It is also important to evaluate the Junction and the Case 
+temperature displacements to determine susceptibility to thermal cycling fatigue failures. The specific 
+criteria for judging the thermal design are:  
+1. The temperature margin to maximum junction temperature at temperature, power and frequency 
+corner point for the power converter. 
+2. The magnitude of the junction temperature changes when specified transient loads are applied 
+to the power converter.  
+Criteria 1 validates that the thermal design allows  safe operation of the power converter over the 
+complete voltage, current and frequency range that is required. 
+Criteria 2 should be judged against manufacturer’s data sheets to determine that the IGBT thermal 
+design satisfies the product life requirements.  The manufacturer’s data sheets are a good reference for 
+initial tradeoff studies. However, as part of the new product design process, detailed studies of 
+IGBT/heatsink thermal performance should be performed to measure the actual IGBT and diode 
+temperatures.  This information will lead to a more accurate understanding of the maximum junction 
+temperature for the power converter.  
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-3 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 14 =====
+IGBT Thermal Design Inputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+4. Design Input 
+4.1 Define Operational Input Requirements (CTQ’s) 
+Complete voltage and current requirements are required as inputs for a design; detailed and accurate 
+requirements will increase the certainty that a design will meet its intended function.  These inputs are 
+not always anticipated by the product line and must be negotiated – sometimes the application 
+engineers are a good source of information.  Typical over sights include the effect of reactive current on 
+input voltage.  A product line with a history of multiple product generations will likely have more 
+complete specification requirements. 
+Define IGBT rating and capability requirements (CTQ’s): 
+1. Input/output voltage rating 
+a. Nominal steady state Voltage 
+b. Maximum and minimum steady state voltage over which power is constant 
+c. Maximum and minimum transient voltage over which power is constant 
+d. Include operating limits as voltage/ time envelope  - requires overload capability 
+e. Range over which current is limited (power curtailed) 
+f. Minimum and maximum impedance 
+2. Power and Current ratings  
+a. Real Power Rating – usually design input 
+b. Steady state Power – if overload duty need average values 
+c. Transient rating, time limit 
+d. Reactive Power Rating – can be driven by grid conditions 
+e. Steady State 
+f. Transient requirements and time limit 
+i. Are leading VARs required at high line? Affects converter terminal voltage 
+g. Maximum Steady state current – usually translated to rms current from inputs and 
+overload duty cycle 
+3. Operating frequency 
+a. Steady state minimum and maximum 
+b. Transient requirements – state time limits 
+c. Include any modulation of rated power or current with speed 
+4. Overload requirements  
+a. Magnitude and duration of overloads and repeat rate in addition to those forced by 
+voltage variations 
+5. Maximum Ambient temperature 
+a. Also must specify behavior of system when over temperature 
+b. Is trip OK or is it required to operate at reduced capability? 
+c. Corner point Operation – what system variations occur simultaneously? 
+ 
+4.2 Identify Inputs from other Design Groups 
+A power converter operates as a subsystem and is subservient to product line application 
+requirements.  Although high-level inputs come from an end user relative to desired rating and 
+capability these must be translated by a product line application group responsible for the sales, 
+installation and operational support of the equipment to help define the operating envelope of the 
+converter. 
+===== PAGE 15 =====
+IGBT Thermal Design Inputs 
+4.3 Identify Manufacturing Inputs 
+The capability of the intended manufacturing site to control the IGBT/heat sink thermal interface is 
+critical to maintaining control of the junction tem peratures in the IGBT module over the life of the 
+product. 
+4.4 Define Process Capability Data Requirements 
+It is assumed that all internal variations of the IGBT module characteristic are accounted for in the IGBT 
+specifications.  Because variations in characte ristics do occur it is recommended to understand the 
+limits and make sure analysis accounts for worst case conditions or allows margin to account for the 
+anticipated variation. 
+Thermal impedance for IGBT modules is broken into two major pieces, the impedance from junction to 
+case and the impedance from case to the heat sink.  The junction to case impedance is internal to the 
+module and is assumed to account for variations internal to the devices.  Case to heat sink thermal 
+impedance is more uncertain because it is dependent on the mounting of the power module to the heat 
+sink and can be affected by factors such as grease thickness and surface flatness. 
+A major source of uncertainty is the thermal impedance from junction to case because it is dependent 
+upon several factors which interact:  IGBT base-plate flatness and finish, heat-sink flatness and surface 
+finish, thickness and consistency of thermal compound, and the mounting torque of the bolts used to 
+fasten the module to the heat sink.  Most variation is from the IGBT flatness that affects the distribution 
+of thermal grease. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 16 =====
+IGBT Thermal Design Procedures 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+5. Design and Optimization Procedures 
+5.1 Identify Analysis/Modeling Best Practices 
+The best practice to use for initial modeling is to use the data representing the worst-case losses at the 
+maximum operating junction temperature.  Through process of simulation the model then can be 
+evaluated at steady state and overload conditions to produce both a temperature and watts lost 
+requirement that can be used as heat sink design.  (Note:  Margin for the temperature rise during an 
+overload must be defined explicitly – there will be a tradeoff in heat sink design of thermal resistance 
+and the thermal mass.)  Depending on the requirements application of a given semiconductor may not 
+have a causal or economical heat sink design. In this case a new candidate device needs selected for 
+evaluation and the cost of the new semiconductor/heat sink combination needs to be compared.  
+The best way to approach the design is to compare several candidate semiconductors and estimated 
+heat sink designs to select the best candidate.   The voltage drops from the semiconductors will be 
+quite small compared to the output voltage of the bri dge and they cause non-linearity in the simulation 
+that can either dramatically increase the time or cause convergence problems.  It is best to assume 
+ideal switches to calculate the output voltage and current then use the output current to calculate the 
+semiconductor losses.  If desired, a constant voltage drop and resistor can be substituted for the device 
+forward conduction voltage drop.  
+5.2 Define Baseline Analytical Capability 
+In order to evaluate candidates, a simulation for the converter needs to be developed that includes a 
+control system, a model of the plant and an interface from the control to phase U/D voltages.   
+5.3 Give Basic Assumption Guidelines 
+The candidate IGBT module electrical and mechanical characteristics and the candidate heat sink 
+mechanical characteristics are inputs into the analysis. 
+5.4 Define Nominal Analytical Method (average, worst case, probabilistic) 
+The analysis method will be to define a worst case watts lost calculation and then based on the results 
+of this calculation determine margin to the limits. 
+5.5 Development of loss and thermal impedance models 
+1. Model IGBT and Diode conduction losses separately based on vendor data sheet information– 
+each model with parameters 
+a. Ideal diode equation yields most accurate fit:  I = I
+S * ( exp( (V – I*R)/0.026 NF) –1 ) 
+i. Spreadsheet to help fit diode curve (worksheet is protected, no password): 
+\\Vasalf08misge\power_conversion\Design Practices\CTLDP211\CTLDP211 
+Diode Curve Spreadsheet.xls 
+2. Calculate voltage drop as function of forward current 
+a. Voltage can be calculated as: 
+i. Ideal Diode equation:  V = 0.026 * N F * LN ( I / IS + 1) + I * R 
+ii. Simplified to match curve fit:  V = 0.026 * N F * LN ( I / IS ) + I * R 
+3. Model IGBT switching losses 
+===== PAGE 17 =====
+IGBT Thermal Design Procedures 
+a. Quadratic curve fit of switching loss as a function of load current, data taken during 
+device testing.  
+4. Define mount down thermal impedance  
+5. Model transient thermal impedance, need base-plate mass 
+6. Model Diode Conduction losses 
+7. Fit typical curve, adjust based on worst case data – ratio or worst case to typical 
+8. Model Diode switching losses 
+a. Diode switching losses are a function of the charge storage mechanism of diode and the 
+DC bus voltage and can be modeled according to the following equation to fit the 
+datasheet curve: 
+E
+REC = Vdc * ( Q0 +  QF + (1 - exp (I / IB) ) 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 18 =====
+IGBT Thermal Design Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+6. Design Output 
+6.1 Define Specific Design Outputs (Big Y's) 
+Ultimately, the design will be a chosen power semiconductor and its maximum junction temperature 
+based on the specific application. 
+The minimum output will be the following data for each bridge: 
+1. Manufacturer and Part number of IGBT module 
+a. IGBT Data (worst case device): 
+b. Maximum IGBT operating temperature 
+c. IGBT average value of worst-case steady-state losses 
+d. IGBT overload losses 
+e. Maximum IGBT temperature rise at end of overload 
+2. Diode Data (worst case device): 
+a. Maximum Diode operating temperature 
+b. Diode average value of worst-case steady-state losses 
+c. Diode overload losses 
+d. Maximum Diode temperature rise at end of overload 
+3. RMS phase current over the repetitive overload period 
+4. Summation of total watts for all devices and all phases 
+It is beneficial to define watts lost in each die and a chip layout as an input to a finite element analysis 
+of the heat sink. 
+6.2 Identify Outputs to Manufacturing 
+Outputs to Manufacturing include: 
+• IGBT Module Descriptive Ordering Drawing 
+• Heat Sink Descriptive Ordering Drawing 
+• Pro E Model of module and heat sink 
+• Thermal interface requirements 
+• Thermal compound to be used 
+• Thermal compound nominal application thickness 
+6.3 Identify Outputs to Other Design Groups 
+The other design groups in this case refer to the mechanical, power conversion and firmware design 
+teams within the Controls COE.  The results of this DP confirm to the mechanical and firmware design 
+teams in the COE that the requirements listed in Section 4.1 can be realized with the design 
+documented by the output of Section 6. 
+===== PAGE 19 =====
+IGBT Thermal Design Validation 
+7. Design Verification, Validation and Risk Assessment 
+The thermal performance of the PWM converter designed using this DP is best verified by a 5 step 
+process that includes the following: 
+1. Device Test – This test uses a circuit to allow the IGBT to switch rated current and voltage at 
+room temperature.  This is a non-repetitive test to check the validity of data sheet parameters 
+and single shot switching behaviors. 
+2. Leg Test - This test installs the new IGBT into a power circuit equivalent to the final production 
+configuration with possible packaging differences to make the test easier to perform.  This test 
+allows for continuous pulsing of the new IGBT to validate the thermal model at high current 
+levels. 
+3. Pumpback Test – This test installs the new IGBT in a first prototype of the final power converter 
+mechanical configuration with the alpha release of the final control configuration. This power 
+converter is used for firmware testing, mechanical tests and assembly verification prior to the 
+Pumpback Test.  This configuration circulates pow er between two converters at rated voltage 
+and current levels 
+4. Back to Back Test – This test depends on the application of the new power converter.  If the 
+power converter is intended to control a rota ting machine, two of the machines can be 
+connected together and be controlled by the two ETU converters to allow for operation over the 
+entire voltage, current and frequency range of the converters and machines.   
+5. Beta Test – After the successful completion of back to back test, a limited production release of 
+the new power converter is done.  The primary purpose of this test is to verify that the thermal 
+model protects the new IGBTs in all applications under varied voltage, frequency and 
+temperature conditions. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 20 =====
+IGBT Thermal Design Checklists 
+8. Design Practice Checklist 
+The shaded entries in Table 8.1 indicate when the inputs and outputs required by this DP are reported 
+on during the tollgate process. 
+Table 8.1 - Tollgate Applicability 
+No. Question 
+DP 
+Section 
+Ref. 
+CDR 
+TG3
+PDR 
+TG4
+DDR 
+TG5
+DVR 
+TG6
+Yes/ 
+No Explain (if no) 
+1 
+All design requirements as 
+defined in Section 3 are reported 
+on during TG3
+ 3 
+        
+  
+2 
+All inputs have been 
+documented for this bridge 
+design as defined in Section 4 of 
+this design practice are reported 
+on during TG3 
+4 
+        
+  
+3 
+The output of this process 
+defined in Section 5 are reported 
+on during TG3 and TG4 5 
+        
+  
+4 
+The output of this process as 
+defined in Section 6 of this 
+design practice are reported on 
+during TG3, TG4 and TG5 
+6 
+        
+  
+5 
+The applicable design validation 
+methods have been documented 
+and reported on in TG5.  The 
+validation results are presented 
+in TG6. 
+7 
+    
+    
+  
+6 
+All experience from this process 
+has been considered for 
+retention as lessons learned.  
+Applicable LL's have been 
+documented for incorporation in 
+a future DP revision.  Reporting 
+of LL’s is done at all TG reviews.
+ 
+        
+  
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 21 =====
+IGBT Thermal Design Experience 
+9. Experiences and Lessons Learned 
+9.1 Field Experience  
+a. IGBT temperature cycling caused failure of main terminal bond, the failure was well inside 
+specified capability (Figure 9.1).  The root cause of these failures was found in this case to be 
+incorrect application of the power converter to a process that required the converter to operate 
+in a cyclic manner that thermally fatigued the main terminal bonds. 
+Figure 9.1 - IGBT with failed terminal bond 
+ 
+b. Thermal switches on heat sink with wrong values or out of tolerance leads to lack of protection 
+of converter. 
+c. IGBT modules with larger diodes than standard modules to account for extra heating were 
+phased out of product resulting in no choice but to replace them with standard IGBT.  Resulted 
+in reevaluation and re-rating of product. 
+d. IGBT base-plate with mechanical defects (convex)  
+e. Foreign material trapped in grease between base-plate and heat sink leads to module failure 
+f. Dried or contaminated thermal grease (lumps) causes high temperature and failures 
+g. Failures of bridge were occurring at high temperature under line fault conditions.  Found vendor 
+issued a change in thermal impedance that was compounded by an error in translation of 
+thermal model.   
+h. Application of thermal grease with a roller leads to uneven or too thick application of thermal 
+grease leads to high case temperatures and failures.  It is preferable to use a silkscreen 
+application of thermal grease for uniform and improved repeatability of thickness and thermal 
+impedance.  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 22 =====
+IGBT Thermal Design Experience 
+ 
+9.2 Lessons Learned 
+This DP contains three “Lessons Learned” sections, addressing the following topics.  
+• Initial Design Choice for IGBTs 
+• Thermal Grease Patterns on Wind Converter IGBTs  
+• The Root Cause of many IGBT failures is Electrostatic Discharge (ESD) 
+ 
+Initial Design Choice for IGBTs 
+Even if the volume is high enough to interest a manufacturer in a custom part, it is best to resist the 
+temptation and use a mainstream part.  Choosing an existing mainstream part (rather than a new part 
+development) usually means that exposure to vari ous applications has proven the part.  If a device 
+problem is found, it is best to make sure corrections are made to the mainstream part and not to a 
+special device. 
+Also, it is advantageous to select a standard IGBT package that has multiple sources (vendors).  This 
+facilitates production in both driving down the cost as well as ensuring GE production flow if one of the 
+IGBT vendors has a production problem. Themal design must be for the “worst” device. 
+Thermal Grease Patterns on Wind Converter IGBTs  
+ 
+This “lesson learned” shows sample IGBT module thermal grease patterns, one good, as well as 
+failures with four different root causes of thermal grease issues. 
+ 
+Good sample 
+ 
+The photograph below shows a very good thermal grease pattern, from the Eupec IGBT used for 
+thermal image testing. The thermal grease is thin (less than 0.002” everywhere) and evenly covered.    
+ 
+ 
+Thermal Grease Pattern: face of Heat Sink. 
+Thermal Grease Pattern: back of IGBT
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-2 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 23 =====
+IGBT Thermal Design Experience 
+Bad sample 1 
+ 
+Test failure: This IGBT failed during IGBT Power Cycling Qualification Testing on January 27, 2006. 
+ 
+Details: Very premature Power Cycling IGBT Test Failure due to poor thermal contact. 
+ 
+Root Cause: Assembled by person in the lab for lab testing, a ll 8 mounting bolts were very loose, finger tight, not 
+properly tightened.  This was not assembled in production by trained personnel. 
+ 
+Corrective action: The person in lab was trained to use proper torque tools and torque marks. 
+ 
+ 
+Thermal Grease Pattern on back of IGBT module
+Thick Thermal Grease 
+everywhere except these 
+two s
+pots.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-3 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 24 =====
+IGBT Thermal Design Experience 
+Bad sample 2 
+ 
+Test failure: This failure was found during introduction of Fuji mo dules to production in July 2007.  All initial Fuji 
+IGBT failures were found to be caused by the large gap between IGBT module and heat sink. 
+ 
+Details: This Fuji IGBT module at Via Systems failed on July 13, 2007, due to a thermal grease spreading 
+problem.  All mounting screws were found to be tight.  As  part of the failure analysis, Via Systems performed a 
+study to show that the thermal grease application was not the root cause. 
+ 
+Root Cause: The baseplates on the first batch of production Fuji IGBT modules were not as flat as the baseplates 
+on the prototype modules used for qualification.  This problem did not appear on the initial qualification 
+prototypes, but it did show up on a few IGBT modules from this first batch of Fuji IGBTs for production converters. 
+ 
+Corrective action: The IGBT manufacturer (Fuji) made a change to improve baseplate flatness. 
+ 
+ 
+Thermal Grease Pattern on back of IGBT
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-4 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 25 =====
+IGBT Thermal Design Experience 
+Bad sample 3 
+Test failure: Eupec # 0413A/0118 failed in IGBT module test on  November 2, 2004, before installation in Wind 
+Converter. 
+ 
+Details: Burns on IGBT die show signs typical of overheating in the IGBT module test. Thermal grease measured 
+0.004” max, which is above desired level. A small piece of white plastic material was found in the middle of the 
+area where the thermal grease is thick and not spread out.  All mounting screws were found to be tight.   
+ 
+Root cause: Debris was found in thermal grease, caused by thermal grease scraper used in IGBT assembly area. 
+ 
+Corrective action: The thermal grease scraper used in IGBT assembly area was changed from plastic to stainless 
+steel. 
+ 
+  
+ 
+ 
+Failed IGBT die. 
+A small piece of plastic 
+was found here.  This 
+was later identified as 
+part of a scraper used in 
+thermal grease 
+application. 
+Thermal 
+grease 
+thickness 
+measurement.
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-5 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 26 =====
+IGBT Thermal Design Experience 
+Bad sample 4 
+Test failure:  Eupec # 0352/0022 failed in IGBT module test on July 27, 2004, before installation in Wind 
+Converter. 
+ 
+Details: Burns on IGBT die show signs typical of overheating in the IGBT module test. Thermal grease measured 
+0.004” max, which is above desired level. Thermal grease is not spread out in the area of one particular mounting 
+hole.  All mounting screws were found to be tight. 
+ 
+Root cause: IGBT mounting screw hole not drilled/threaded deep enough. 
+ 
+Corrective action: Heat sink manufacturer added an inspection to verify thread depth. 
+ 
+  
+  
+Failed IGBT die. Thermal 
+grease 
+thickness 
+measurement.
+ 
+  
+Screw in this location 
+was torqued properly, 
+but it did not pull the 
+module in contact with 
+the heat sink.  IGBT 
+mounting screw hole 
+not drilled/threaded 
+deep enough. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-6 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 27 =====
+IGBT Thermal Design Experience 
+The Root Cause of many IGBT failures is Electrostatic Discharge (ESD) 
+ 
+The Root Cause of many IGBT failures is Electrostati c Discharge (ESD) damage.  There are numerous industry 
+standards that address ESD; too many to list in this document.  ESD control should be the topic of a separate DP.  
+Here only a brief overview will be given.  
+ 
+Background 
+ESD is the impulse of electric current that flows between  two objects at different el ectrical potentials when they 
+come into contact with each other. One of the causes  of ESD events is static electricity, most commonly 
+recognized as the shock a person receives when walking across a carpet and then touching a doorknob. Static 
+electricity is an electrical charge caused by an imbalance  of electrons on the surface of a material. Static 
+electricity is often generated by the transfer of electr ons between materials that come into contact followed by 
+separation, a process known as "triboelectric charging" or “tribocharging”, for exam ple the contact followed by 
+separation of a person’s shoes and the carpet.  
+ 
+Another cause of ESD damage is through electrostatic indu ction, which occurs when an electrically charged 
+object is placed near a conductive object isolated from ground. A typical example of ESD damage through 
+electrostatic induction is when a Styrofoam cup is plac ed near an ESD sensitive component.  The Styrofoam cup 
+creates an electric field, which polarizes the ESD se nsitive component, inducing a voltage potential on the ESD 
+sensitive component. There is no change in the actual charge on the ESD sensitive components during 
+polarization. However, if the ESD sensitive component is touched with an electrically conductive object, such as a 
+screwdriver, charge will flow  from the electrically conductive object into the ESD sensitive component to 
+compensate for the charge imbalance.  This discharge causes ESD damage through electrostatic induction. If the 
+device is removed from the region of the electrostatic fiel d (for example, if the Styrofoam cup is removed) and the 
+ESD sensitive component is grounded again, a second discha rge event will occur as c harge of opposite polarity 
+from the first event is transferred from the ESD sensitive component.  
+ 
+Damage from ESD can occur during shipping of the IGBT , or anywhere in the manufacturing or test processes 
+and even during field service.  A person carrying a relatively small electric charge may not feel a discharge, yet 
+that discharge can be sufficient to damage ESD sensitiv e components. Damage from ESD changes the electrical 
+characteristics of a semiconductor devic e, destroying or degrading it, leading to either a catastrophic failure or a 
+latent defect, respectively. Some of these ESD damaged components are detected when the converter is tested 
+before shipment. However, a portion of ESD damaged components are not detected when the converter is tested 
+before shipment, and the damage will go undetected until the device fails early in field operation.  
+ 
+Example, QCR C0820172 Fuji IGBT Failure in 2.X Converter Factory Test 
+Failure of Fuji 6MBI450U-170-01 IGBT module, serial number 0008FAA293581029, is typical of a 
+failure from ESD Damage. This IGBT module failed in a GE 2.X converter at initial power-up during the 
+factory test on September 11, 2008. Only the DC bus voltage was applied when the IGBT module 
+failed.  The IGBT module did not have high current nor high power dissipation at the time of failure. The 
+IGBT module did not explode. Section B & C, Upper IGBT have gate damage.  The AEBM gate drive 
+card was neither physically nor electrically damaged.  No components have failed on the AEBM gate 
+drive card.  No other components failed in the converter.  Only the Fuji IGBT module failed. All screws 
+into the IGBT module were tight and had torque marks. No dirt or debris was found in the thermal 
+grease.  Thermal grease pattern is thin and consistent. The two sections of the IGBT module have gate 
+damage as measured with an ohmmeter. The gates of the IGBT should show very high impedance, but 
+with ESD damage, the ohmmeter reveals low impedance from the gate to a power terminal. No obvious 
+damage is visible with the naked eye, because the damaged area is very small.  
+  
+Engineering Recommendation  
+ 
+At the gate board design, an important step is to ensure that an IGBT module mounted to the gate board is 
+hardened to be very robust to ESD.  IGBT gates are well pr otected by installing two series zener diodes (back-to-
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-7 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 28 =====
+IGBT Thermal Design Experience 
+back) across each IGBT gate-to-emitter.  These need to be ca refully laid out to keep the parasitic inductance low 
+in that path.  An additional capacitor across each IGBT  gate-to-emitter can also provide some extra protection for 
+the short period of time it takes the zener diodes to clam p. If used, a good target for the value of this capacitor is 
+roughly 1/10 of the gate-emitter capacitance of the IGBT to avoid any significant impact on the gate dynamics.   
+ 
+Similarly, all ESD sensitive components on the gate dr ive should also be protected from ESD damage. For 
+example, if the gate drive card includes MOS gated devices,  the gates of these devices should also be protected 
+with zener diodes and capacitors, simila r to that described in the previous paragraph to protect the gates of the 
+IGBT itself.  Adding resistors to input connector pins w ill also help if the ESD discharge gets into the gate drive 
+card from the input connector. 
+ 
+Hardening the gate drive by engineering means does not relieve the need for good ESD practices in other 
+assembly areas, but it does greatly reduce the risk of ESD damage occurring after the gate drive card is 
+assembled to the IGBT module.  
+ 
+Manufacturing Recommendation 
+The most important Manufacturing Recommendation is to  verify that ESD control procedures are in place 
+everywhere IGBTs are being handled.  This includes at least three separate manufacturing areas: 
+ 
+• the Gate Drive Assembly Area where the gate drive board is installed onto the IGBT,  
+• the Heat Sink Assembly Area where the IGBT module is mounted onto the heat sink,  
+• and the Converter Assembly Area where the IGBT assembly is installed into the converter.  
+ 
+It is important to invoke standard ESD control practices from the CMOS semiconductor industry, 
+including the ESD control procedures outlined below. It is also important to get the management to 
+support this program, by ensuring the workers have been trained in ESD and ESD control 
+procedures, and enforcing the ESD control procedures. Finally, continually review and audit the 
+ESD Compliance in all locations where workers are handling the IGBTs, including a means of daily 
+compliance checks at the workstation. 
+ 
+ESD Control Procedures at Gate Drive Assembly Area 
+• Circuit cards must be placed inside of the ESD-safe packing material, such as black anti-static bags 
+during transport. 
+• IGBTs must have conductive foam across the gate-emitter pins during transport. 
+• Conductive foam should be kept across the gate-emitte r pins of the IGBT and the main terminals of the 
+IGBT should be bonded to a local ground when the IGBT is removed from its shipping container. 
+• Discharge the gate card (AEBM or WEBM) to that same local ground prior to  placing it in contact with the 
+IGBT gate pins. 
+• All tools in the area including the soldering iron tip should be verified that t hey are bonded (discharged 
+with controlled impedance) to that same local ground, before touching the IGBT or circuit card.  
+• All workers and materials capable of storing charge must be bonded (discharged with controlled 
+impedance) to that same local ground. 
+• All workers must wear a grounded wrist strap and/or foot-strap. 
+• Workstations for IGBTs and circuit cards must include grounded mats. 
+• IGBTs and circuit cards must be placed on grounded mats when outside of the black anti-static bags. 
+• When IGBTs and circuit cards are not inside of the black anti-static bags, no Styrofoam, plastic, or 
+cardboard is allowed in the vicinity of the IGBTs and circuit cards. 
+• After assembly of gate card onto IGBT module, this assembly must be placed  inside of the ESD-safe 
+packing material, such as black anti-static bags during transport. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-8 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 29 =====
+IGBT Thermal Design Experience 
+ESD Control Procedures at Heat Sink Assembly Area 
+• The gate card / IGBT module assembly must be placed inside of the ESD-safe packing material, such as 
+black anti-static bags during transport. 
+• Discharge the gate card / IGBT module assembly to a local ground when it is removed from the ESD-safe 
+packing material. 
+• The Heat Sink must be bonded (discharged with controlled impedance) to that same local ground. 
+• All tools in the area should be verified to be bonded (d ischarged with controlled impedance) to that same 
+local ground, before touching the gate card / IGBT module assembly.  
+• All workers and materials capable of storing charge must be bonded (discharged with controlled 
+impedance) to that same local ground. 
+• All workers must wear a grounded wrist strap and/or foot-strap. 
+• Workstations for the gate card / IGBT module assembly must include grounded mats. 
+• The gate card / IGBT module assembly must be placed on a grounded mat when outside of the black 
+anti-static bags. 
+• When the gate card / IGBT module assembly is not inside of the ESD-safe packing material, no 
+Styrofoam, plastic, or cardboard is allowed in the vicinity of the gate card / IGBT module assembly. 
+• After assembly, this IGBT / heat sink assembly mu st be placed inside of the ESD-safe packing material, 
+such as black anti-static bags during transport. 
+ 
+ESD Control Procedures at Converter Assembly Area 
+• The IGBT / heat sink assembly must be placed in side of the ESD-safe packing material, such as black 
+anti-static bags during transport. 
+• Discharge the IGBT / heat sink assembly to a local ground when it is removed from the ESD-safe packing 
+material. 
+• The Converter must be bonded (discharged with controlled impedance) to that same local ground. 
+• All tools in the area should be verified to be bonded (d ischarged with controlled impedance) to that same 
+local ground, before touching the IGBT / heat sink assembly.  
+• All workers and materials capable of storing charge must be bonded (discharged with controlled 
+impedance) to that same local ground.   
+• All workers must wear a grounded wrist strap and/or foot-strap. 
+• If the IGBT / heat sink assembly must be laid down wh en outside of the black anti- static bags, it must be 
+placed on a grounded mat. 
+• When the IGBT / heat sink assembly is not inside of the black anti-static bags, no Styrofoam, plastic, or 
+cardboard is allowed in the vicinity of the IGBT / heat sink assembly. 
+ 
+Additional Facility Improvements that Reduce ESD 
+• Conductive flooring materials 
+• Humidity control 
+• Ion generators 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-9 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 30 =====
+IGBT Thermal Design References 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 10-1 
+CTLDP 211               Revision #1               31 March 2009 
+Uncontrolled when printed or transmitted electronically 
+10. References 
+10.1 Description of Leg test procedure and results 
+This link is to a leg test final report that details the DOE process that was followed and the results that 
+were obtained while testing a new power bridge.: 
+CSE-971 in eDRB database 
+10.2 Description of EUPEC IGBT Thermal Properties 
+This link is to a document that describes typical IGBT manufacturer’s parameters that are used in the 
+calculation of device temperatures and power dissipation as described in this DP. 
+CSE-970 in eDRB database 
+===== PAGE 31 =====
+IGBT Thermal Design Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+Anthony M. Klodowski PGT C&PE Controls NPI Method and explanation 
+Cyrus D. Harbourt PGT C&PE Controls NPI Regulatory Requirements, Manufacturing Inputs, 
+validation test 
+Robert G. Wagoner  PGT C&PE Controls NPI Simulation. Selection, Design Criteria, and Lessons 
+Learned 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 32 =====
+IGBT Thermal Design Revisions 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 10/18/2006 AM Klodowski/CD Harbourt DP Roadmap               
+Description: First Release 
+1 03/31/2009 Robert G. Wagoner ISO Rev date X X X X X X X  X X X X  X
+Description: Corrected and/or added information to chapt ers 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, and 14. 
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+5                   
+Description:  
+6                   
+Description:  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 33 =====
+IGBT Thermal Design Recommendations 
+13. Recommendations 
+None at this time. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 34 =====
+IGBT Thermal Design Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+ 
+Parameter 
+or Keyword 
+Unit of 
+Measure Description 
+IGBT None Insulated Gate Bipolar Transistor  
+PWM None Pulse Width Modulation 
+ESD None Electro-Static Discharge 
+CTQ None Critical-to-Quality 
+ 
+14.2 CTQ Checklists 
+Table 14.2.1 - CTQ Checklist for Key Application Requirements 
+Input voltage  
+Output voltage  
+DC bus voltage  
+Ambient temperature range  
+Module base-plate temperature  
+Current (both real and reactive)  
+Table 14.2.2 - CTQ Checklist for IGBT Rating/Capability Requirements 
+Input/output voltage rating  
+Power and Current ratings  
+Operating frequency  
+Overload requirements  
+Maximum Ambient temperature  
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP 211               Revision #1               31 March 2009 
+===== PAGE 35 =====
+IGBT Thermal Design Appendices 
+14.3 Design Process Map for IGBT Selection Based on Thermal Design CTQs 
+Figure 14.3.1 - Design Process Map 
+An engineer from GE who
+is an expert on both the
+application and the type of
+component must create a
+list of critical requirements
+(CTQs with limits) and test
+plans for the component as
+used in this particular GE
+product, based on
+simulations, lab tests, and/
+or FMEA RPN. These
+CTQs include electrical
+and/or mechanical and/or
+reliability requirements.
+Does
+vendor have catalog
+component that meets
+all of the GE
+CTQs?
+Can
+vendor make a
+special component that
+meets all GE
+CTQs?
+yes
+no
+yes
+no
+Are
+GE CTQ limits
+met, and is process
+capability of this component
+high enough for this
+application?
+Create component drawing.
+Obtain samples of the
+component and test them at
+the component level to
+verify they meet all of the
+GE CTQs.  This testing
+may include destructive
+testing to find the failure
+modes and limits.  This
+testing may include HALT
+testing, environmental
+testing, thermal cycling,
+and/or life testing. This
+testing can be done by
+either the vendor or in the
+GE lab, or more likely a
+combination of the two.
+The output of this testing is
+process capability and
+sigma level as compared to
+the GE CTQs.
+yes
+no
+start
+end
+Select a vendor that
+manufactures this type
+of component within
+their ordinary process
+capability.
+Is there
+another
+potential
+vendor?
+end,
+no part found
+no
+yes
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-2 
+CTLDP 211               Revision #1               31 March 2009 

@@ -1,0 +1,3325 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 212 
+Thyristor-Based Power Converter Design 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 212                    Revision # 0                   19 November 2007 
+===== PAGE 2 =====
+Thyristor-Based Power Converter Design Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. ii
+CTLDP 212                    Revision # 0                    19 November 2007 
+Attributes 
+DP TITLE: Thyristor-Based Power Converter Design 
+DP NUMBER: CTLDP212 
+ORIGINAL ISSUED DATE: 11/19/2007  
+LATEST REVISION 11/19/2007           Revision # 0 
+HIERARCHY LEVEL: 2 – System/Sub-System DP 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 S COPE II N 
+2.0 C ONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 PROCEDURES II N 
+6.0 O UTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Joseph Law 11/19/2007 
+APPROVING FM:  Pedro Monclova 11/19/2007 
+ORGANIZATIONAL GM:  Robert Garry  
+DP AUTHOR:  Melissa J. Freeman 11/19/2007 
+DP COORDINATOR:  Allen Ritter  
+DP TEAM MEMBERS: John Bittner, Jordan Casteel, Pedro Monclova, R. Greg 
+Wagoner, Fred Boettner, D. Scott Wilmer, Cy Harbourt 
+ 
+RELATED DESIGN PRACTICES: 
+CTLDP208: Air-Cooling Systems for Power Electronics 
+CTLDP210: Gate-Pulse Transformers 
+CTLDP211: IGBT Thermal Design 
+CTLDP213: Fuse Selection and Qualification for Power 
+Electronics 
+  
+ 
+===== PAGE 3 =====
+Thyristor-Based Power Converter Design Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iii
+CTLDP 212                    Revision # 0                    19 November 2007 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM DESIGN  R EPAIR TECHNOLOGY  
+SOLAR  WIND ENERGY  WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Thyristor-Based Power Converter Design Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. iv
+CTLDP 212                    Revision # 0                    19 November 2007 
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables vi 
+List of Equations vii 
+1. Scope 1-1 
+1.1 What this DP Covers 1-1  
+1.2 Guidance for Use of this DP 1-1  
+2. Design Concept 2-1  
+3. Design Requirements and Criteria 3-1  
+3.1 General Design Requirements/Criteria for Electrical Development of a Thyristor-
+Based PCM 3-1 
+3.2 Constraint Considerations in the Thyristor-Based PCM 3-2  
+3.3 Codes and Standards 3-2  
+3.4 Failure Modes 3-2 
+4. Design Input 4-1  
+5. Design and Optimization Procedures 5-1  
+5.1 The Thyristor 5-1 
+5.1.1 Initial Selection 5-1  
+5.1.2 The Cell Thermal Program 5-4  
+5.1.3 Thyristor Specification 5-5  
+5.1.4 The Thyristor Model in Saber® 5-13  
+5.2 Fusing for Thyristor Protection 5-15  
+5.2.1 SCR Fuse Considerations 5-15  
+5.2.2 The Fuse Rating Calculation 5-20  
+5.2.3 Short Circuit Simulation 5-21  
+5.3 Filtering the Thyristor-Based Power Converter 5-25  
+6. Design Output 6-1  
+6.1 GE Component Drawings 6-1  
+6.2 PCM Electrical Sub-System Documentation 6-1  
+6.3 Others 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1  
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+===== PAGE 5 =====
+Thyristor-Based Power Converter Design Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. v
+CTLDP 212                    Revision # 0                    19 November 2007 
+9.1 Loose components in a power converter with a fan at the bottom of enclosure. 9-1  
+9.2 Exciter Application of Fuses without Enough Available Short Circuit Current 9-2  
+9.3 Retro-fit Project Application Considerations 9-2  
+9.4 100mm SCR Quality Issues and Device Failures 9-2  
+9.5 Product Safety Review 9-3  
+9.6 Manufacturer Process Changes in Resistors 9-3  
+9.7 Testing of a Product 9-4  
+9.8 Thyristor Gate Leads Causing Bridge to Not Fire Correctly 9-4  
+9.9 Gate Lead Routing and Sleeving 9-4  
+9.10 Ferrite Mounting 9-5 
+9.11 Filter Wire Temperature 9-5  
+9.12 Clearance Issues when Barriers are Missing or Misaligned 9-6  
+9.13 Loose Electrical Connections 9-7  
+9.14 Leaking Capacitors 9-8  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+12.1 Revision History for Template and Content Guide 12-1  
+13. Recommendations for DP Improvements/Future DPs 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+14.2 Cell Thermal Program 14-3  
+14.3 Fuse Program 14-3 
+14.4 Short Circuit Simulation Program 14-4  
+14.5 Thyristor VT Coefficients 14-4  
+14.6 Combination of Thermal Coefficients – Alterrex Example 14-4  
+14.7 Westcode Fault Tree 14-4  
+ 
+List of Figures 
+Figure 1 : Thyristor-Based PCM (SCR Configuration Only). 2-1  
+Figure 2 : PCM Ideal Waveforms from Saber® Simulation. 2-2  
+Figure 3 : The Thyristor-Based PCM Sub-System in a Static Exciter Application. 2-2  
+Figure 4: Thyristor De-rating Curves (Dynex AN4870 Fig. 1). 5-2  
+Figure 5 : Excerpt from EX2100 77mm WBU User Notes (Table I). 5-5  
+===== PAGE 6 =====
+Thyristor-Based Power Converter Design Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. vi
+CTLDP 212                    Revision # 0                    19 November 2007 
+Figure 6 : Possible Fault Current Path when Thyristor Shorts - From Dynex AN5381 Fig. 
+1. 5-6 
+Figure 7: Graphical Representation of the Thyristor Recovery Parameters in 100mm SCR 
+Specification. 5-8  
+Figure 8 : Recovery Charge Associated with Time Ta. 5-10  
+Figure 9: Recovery Charge Associated with time Ta + Tb. 5-10  
+Figure 10 : Thyristor Gate Characteristics Example (Powerex, page P-90). 5-12  
+Figure 11: Saber ® scr1 Circuit Representation (Source: Saber® Sketch 2007 Help File). 5-14  
+Figure 12 : Line and Leg Fuse Configurations in a Thyristor-Based Power Converter. 5-16  
+Figure 13 : Example of a Fuse Time Current (Melt) Curve from Ferraz data sheet(Ferraz 
+690/700V, p. D68). 5-18  
+Figure 14 : Fuse Let Through from MathCAD Simulation of ISC Fault. 5-24  
+Figure 15 : Thyristor Junction Temperature Rise During ISC Fault Simulation. 5-25  
+Figure 16 : Filter Configurations Used in EX2100. 5-26  
+Figure 17: AC Current Through SCR and Snubber with and without Ferrite. 5-28  
+Figure 18 : Scanned in Photocopy of the Damaged EX2000 Unit Photos(Original Source: 
+Unknown). 9-1 
+Figure 19 : EX2000 Line Filter Wire Over-Heating. 9-5  
+Figure 20 : Mica on 53mm/77mm EX2100 (From TB01619). 9-6  
+Figure 21 : Flashover Event Photo from RCA . 9-6  
+Figure 22 : Fault Due to Missing Laxan Barrier. 9-7  
+Figure 23 : Loose Bolts in LS2100 Product (RCA 30187). 9-7  
+Figure 24 : Leaking Capacitor in LCI that Caused a Fire (RCA 30226). 9-8  
+ 
+List of Tables 
+Table 1 :Generalized  Impact of CTQs on the Thyristor-Based PCM. 3-1  
+Table 2 : EX2100 WBU FMEASub-set forThyristor-Based Sub-System Failure Mode 
+Example. (From: EX2100FMEA.xls) 3-3  
+Table 3 : Inputs Required for Preliminary Electrical Design of a Thyristor-Based Power 
+Converter for a Static Exciter Application. 4-1  
+Table 4 : EX2100 Thyristors and EX2100 Alterrex Diodes 5-3  
+Table 5 : Table of scr1 Saber® "Thyristor Model with Reverse Recovery" Parameters. 5-14  
+Table 6 : Semiconductor Fuses Currently in Use on the EX2100 Product line. 5-16  
+Table 7 : Summary of EX2100 Filters. 5-27  
+Table 8 : Summary of EX2100 Ferrites. 5-27  
+Table 9 : Typical Checklist Items. 8-1  
+===== PAGE 7 =====
+Thyristor-Based Power Converter Design Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. vii
+CTLDP 212                    Revision # 0                    19 November 2007 
+ 
+List of Equations 
+Equation 1 :Arc Flash Boundary Distance (NFPA 70E, Equation D.3(e)). 3-4  
+Equation 2 :Thyristor Peak Repetitive Voltage (PRV) Determination. 5-1  
+Equation 3 :Generic Thyristor Watts Loss in 3-φ Bridge Topology. 5-3  
+Equation 4 :On-State Voltage of the Thyristor. 5-4  
+Equation 5: Recovery Current as a function of Qrr. 5-8  
+Equation 6: Total Recovery Charge Based on an Exponential Decay. 5-9  
+Equation 7 : Time Ta Determination. 5-9  
+Equation 8 : Time Tb  and τ Determination. 5-9  
+Equation 9 : Relationship of Qrr with respect to di/dt. 5-9  
+Equation 10 : Recovery Charge Qs. 5-10  
+Equation 11 : Recovery Charge QR. 5-10  
+Equation 12 : Transient Thermal Impedance. 5-12  
+Equation 13 : RCS Transient Transformation. 5-12  
+Equation 14 :  Line Fuse RMS Current Rating. 5-17  
+Equation 15 : Leg Fuse RMS Current Rating. 5-17  
+Equation 16 : Transformer KVA Calculation. 5-18  
+Equation 17 : Transformer Approximate Source Secondary Phase Impedance. 5-19  
+Equation 18 : Transformer Short Circuit Current Calculation. 5-19  
+Equation 19 : Thyristor Half-Cycle I2t Calculation. 5-19  
+Equation 20 : Conversion  of I2t to a new Time. 5-20  
+Equation 21 : Number of Temperature Excusions due to Surge Currents During Device 
+Life. 5-20 
+Equation 22 : The Triangular Approximation of the Total Clearing Energy. 5-23  
+Equation 23 : RLC Damping for the AC Filter in the Exciter Application. 5-29  
+Equation 24 : Delta Connected AC Line Filter Watts Loss. 5-29  
+Equation 25 : Bridge Thyristor Snubber Watts Loss. 5-29  
+Equation 26 : Approximation for DC Filter Watt Loss. 5-29  
+ 
+ 
+===== PAGE 8 =====
+Thyristor-Based Power Converter Design Scope 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 1-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+1. Scope 
+1.1 What this DP Covers 
+The purpose of this DP is to cover the gerneral consi derations investigated in the preliminary electrical 
+power development of a thyristor-based power converte r for the application of a static exciter.  
+Specifically, this design practice explores: thyris tor device selection/specification, fusing options and 
+considerations, and the different filtering options utilized in the EX2100 product line.  The thyristor-
+based power converter (bridge or Power Converter Modul e (PCM)) in a static exciter application is a 
+sub-system of the static exciter.  The static ex citer as a whole includes mechanical aspects, control 
+sub-systems, and other auxiliary sub-systems.  This design practice will not include power bridge 
+control, specifics on unit testing, current shari ng of parallel bridges, or PRV resistor sizing and 
+selection.  These may be included in future revisions of the DP or additional DPs.  A description of the 
+tools and equations used for preliminary electrical development are presented in the following sections.  
+Specifically see Section 5 of this DP. 
+Currently no design practice exists covering the thyristor-based power converter design.  Before this 
+design practice the preliminary electrical design of a thyristor-based power converter for a static exciter 
+application has been based on senior engineer experience and knowledge, other GE 
+publications/memos/notes, and GRC reports.  This design practice is needed at this time to capture 
+senior engineer knowledge and combine data from difficult to locate GE publications/memos/notes. 
+1.2 Guidance for Use of this DP 
+In developing the electrical design of a thyristor- based power converter many considerations must be 
+looked into.  Selection of components and testing/validation follows the NPI hardware development 
+process.
+===== PAGE 9 =====
+Thyristor-Based Power Converter Design Concepts 
+2. Design Concept 
+The thyristor-based power converter is first off a converter, which is a “device” that converts an AC 
+input voltage/current to DC output.  The fact that this particular converter is thyristor-based means that 
+the “device” that is used to convert the AC to DC is a thyristor or SCR bridge.  Using a SCR allows for 
+the turn-on (firing angle alpha, α) to be varied allowing for adjustment and regulation of the DC output 
+with the proper controls for gating the SCR.  This is unlike other semiconductor devices in that a diode 
+turn-on cannot be controlled (no gating to turn-on) and an IGBT has the ability to be turned on and 
+turned off through gating.  The use of the SCR in a static exciter application is preferred because of the 
+high power capability and controllability over the diode. 
+The three-phase thyristor-based power converter is outlined in Figure 1 below.  Typically the SCR PCM 
+core is comprised of six SCRs for a three-phase source.  The static exciter PCM usually also includes 
+the fusing and filtering used for protection of the SCRs during normal operation and fault conditions.  
+For selection and how different requirements impact the filtering and fusing in the exciter PCM see 
+Section 5 of this design practice.  Note that Figure 1 does not include these protection devices as 
+different topologies can be utilized.  There are also variations to the PCM core of the six SCRs, but 
+these will not be discussed in this DP.  Typical waveforms are shown in Figure 2 for the PCM core 
+shown in Figure 1. 
+1 2 3
+4 5 6
+L1
+L2
+L3
+DC+
+DC-
+Figure 1 : Thyristor-Based PCM (SCR Configuration Only). 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+()
+The average dc voltage of the three-phase thyristor-based power converter can be contolled based on 
+the firing angle, α, anywhere from positive 1.35 times V LL rms (α = 0°) to zero at ( α = 90°) and then to 
+negative 1.35 times V LL (α = 180°).  Operation at α = 0° is called fully advanced and operation at α = 
+180° is called fully retarded.  The output voltage is approximately cos 35 .V1 LL α⋅ .  The green voltage 
+waveform in Figure 2  is the line-to-line voltage from phase L1 to L3 and the blue voltage waveform is 
+the voltage across a nearly purely inductive load.  The average output voltage across the load is 0V.  
+The pink current waveform is the current in phase L3.  When the current is positive the flow is through 
+thyristor 3 (location as shown in Figure 1) and when the current is negative the flow is through thyristor 
+6.  Note that each thyristor is on for 120° which is approximately 5.56ms at 60Hz.  The first half while 
+current flows through thyristor 3, the return current path is through thyristor 4.  The return current path 
+then changes to thyristor 5 for the second half of the thyristor 3 on period.  The turn-on firing order for 
+the configuration shown in Figure 1  with 1 and 5 starting in the on-state is 6, 2, 4, 3, 5, 1, ... and 
+repeats.  The dashed blue current line in Figure 2 is the output current through a nearly all inductive 
+load (large inductance of 1H).  The large inductance reduces the ripple on the dc output current. 
+===== PAGE 10 =====
+Thyristor-Based Power Converter Design Concepts 
+ 
+Figure 2 : PCM Ideal Waveforms from Saber® Simulation. 
+The SCR PCM is a portion of the overall static exci ter system as stated in Section 1.  The control 
+system operates the gating of the SCRs (as well as other functions) and many mechanical 
+considerations are needed in the development of the overall static exciter system.  Mechanical aspects 
+include cooling of the electrical components/control system, mounting, wiring, wire routing, enclosure 
+design, etc.  The mechanical aspects are covered in other design practices and in manufacturing 
+standards.  The greater static exciter system is shown in Figure 3.  As shown in the Figure, the purpose 
+of the PCM is to provide the field current to the generator. 
+Exciter 
+Thyristor 
+PCM
+Source
+Transformer
+Collector/
+Generator
+Field
+Exciter Controls
+Exciter 
+Thyristor 
+PCM
+Source
+Transformer
+Collector/
+Generator
+Field
+Exciter Controls
+ 
+Figure 3 : The Thyristor-Based PCM Sub-System in a Static Exciter Application.
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 2-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 11 =====
+Thyristor-Based Power Converter Design Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+3. Design Requirements and Criteria 
+3.1 General Design Requirements/Criteria for Electrical Development of a Thyristor-Based 
+PCM 
+The electrical design of the thyristor-based PCM must meet the requirements that flow down from the 
+system it is applied in.  Some general CTQs that mu st always be considered in preliminary electrical 
+development of the PCM are reliability, cost, risk, and schedule.  Many of these ultimately depend on 
+the thyristor and the hardware methods used for protection and to increase reliability of the thyristor.  
+The protection and reliability methods include, but are not limited to  fusing, filtering, and cooling 
+(discussed in a separate DP).  Other specific requirements flow down from the System Engineer that 
+aid in component selection for the PCM such as maximum source voltage, what standards and codes 
+must be followed, the maximum available symmetrical short-circuit current, and the required output.  
+The environment that the PCM is to be applied in must be considered as well.  Inputs required for 
+preliminary electrical thyristor-based power converter design are discussed in more detail in Section 4. 
+A matrix of effects due to reliability, cost, risk, performance, and schedule in the selection of 
+components for the PCM are outlined in Table 1 .  Note that this table may be influenced by other 
+factors and are dependent on the system that the PCM is being applied to.  This matrix is just a general 
+guideline for how different inputs impact the components of the PCM. 
+Table 1 :Generalized  Impact of CTQs on the Thyristor-Based PCM. 
+               CTQs  
+Component Reliability Cost Risk Performance Schedule 
+Thyristor * Thermal 
+* Protection (cell 
+parameters must not 
+be violated, some of 
+these are controlled 
+through the selection 
+of fuses, filtering, and 
+application rules.) 
+* Thermal (Current 
+Capability) 
+* Size 
+* Voltage Rating 
+* Each cell 
+manufacturer may 
+have different device 
+parameters that will 
+impact cost. (Typical 
+drivers: recovery 
+characteristics, 
+leakage, blocking 
+voltage) 
+* New cell - not within 
+GE's experience 
+* Clamping method 
+* Short circuit 
+protection - ΔT
+J 
+above 280˚C. 
+* Thermal (including 
+forward voltage drop) 
+* Recovery 
+* Pole Slip 
+* Overload 
+* Device new to the 
+manufacturer 
+Fuse * Thermal 
+* Overload safety 
+margin from fuse 
+characteristic curve 
+* Any in-rush currents 
+need to be 
+considered - could 
+fatigue fuse 
+* Number of fuses - 
+chosen location (line 
+vs. leg) 
+* Voltage rating 
+* Size 
+* Short circuit rating 
+* Current rating 
+* Keeping the fuse 
+cool 
+* Can limit the current 
+rating of the PCM - 
+could be due to 
+safety margins on 
+overloads, thermal 
+protection of the fuse. 
+* I
+2t protection vs. 
+Irms 
+* Getting the fuse 
+approved so it meets 
+the required codes 
+and standards, so 
+can be applied in the 
+product. 
+Filter * Thermal 
+* Capacitor voltage 
+rating 
+* Current stress on 
+the capacitor 
+* Resistor watts and 
+voltage ratings 
+* Capacitor Selected: 
+Voltage Rating, 
+Capacitance 
+* Number of resistors 
+for wattage 
+dissipation 
+* New capacitor 
+design - Will it be 
+able to meet any size 
+restrictions? 
+* Thermal - Keeping 
+the components 
+below maximum 
+rated ˚C 
+* Thermal 
+* Use of filter with 
+new SCR - Risk of 
+not obtaining the 
+expected voltage 
+overshoots. 
+* New capacitor 
+design 
+===== PAGE 12 =====
+Thyristor-Based Power Converter Design Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+The CTQs of the individual components within the thyristor-based PCM, such as the SCR, fusing, and 
+filtering, flow down from the generalized CTQs above.  Additional considerations for selection of these 
+components are discussed in Section 5.  Fuse selection is not only discussed in Section 5, but is also 
+discussed in CTLDP213. 
+3.2 Constraint Considerations in the Thyristor-Based PCM 
+Constraints exist in the electrical design of a thyristor-based power converter.  One constraint is the 
+current capability of a single SCR, especially at high ambient temperatures.  Most SCRs have a 
+junction temperature limit of 125°C under normal operating conditions, which may include current 
+overloads depending on the application.  Thyristor technol ogy has limitations on the recovery time after 
+turn-off (t
+q).  The t q of a device is a function of the thyristor wafer size and the internal 
+construction/parameters of the silicon.  The recovery time limits the frequency range that a particular 
+thyristor can be applied.  Static exciter applications  typically normally operate at 50 or 60Hz (3600rpm 
+generator rotor speed).  Certain applications can have transients that may cause the frequency to be 
+much higher than normal operating frequency, such as hydro.  Other applications have a normal 
+operating frequency much greater such as some Permanent Magnet Generators (PMG).  Other design 
+constraints for a power converter are the capacitors used in the filtering scheme.  Physical size, cost, 
+voltage rating, and capacitance are constraints in the development of a given capacitor.  Although 
+capacitors can be arranged in parallel and series configurations, the overall size, cost, and reliability to 
+meet the filtering requirement may be a constraint.  Thermal limitations of all the electrical components 
+including bus bar and wiring may also be a constraint in the thyristor-based power converter.  All 
+electrical components must meet thermal requirements first for reliability and secondly to meet any 
+codes or standards that are to be followed. 
+3.3 Codes and Standards 
+As a guideline, the most stringent applicable requirements from the below codes and standards are 
+typically followed in the development of a new thyristor-based PCM for the application of a static exciter 
+at or below 1500V.  The codes and standards that are required to be met depend on region and 
+application.  Additional, updated revisions, or different codes and standards may be relevant to other 
+applications of a thyristor-based PCM or for new exciter designs.  If that is the case, those codes and 
+standards specified should be followed and added to this design practice as required.  The codes and 
+standards listed here are only those used in the validation and development of the current EX2100 
+product line. 
+CSA C22.2 No. 14 – Industrial Control Equipment 
+UL 508C – Power Conversion Equipment 
+EN 50178 – Electronic Equipment for use in Power Installations 
+IEEE 421.3 – Standard for High Potential Test Require ments for Excitation Systems for Synchronous 
+Machines 
+Other Codes to consider: 
+NFPA 70E – Standard for Electrical Safety in the Workplace 
+IEEE 1584 – IEEE Guide for Performing Arc-Flash Hazard Calculations 
+3.4 Failure Modes 
+The failure modes of the PCM as designed in the EX2100 are displayed in Table 2.  These failure 
+modes should be addressed by the protection of the sub-system.  Handling of the faults may be 
+different depending on the application.  In the case of some drives, the PCM may be required to ride 
+through some of the fault conditions in the table.  Note that failure modes presented below are only 
+===== PAGE 13 =====
+Thyristor-Based Power Converter Design Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-3
+CTLDP 212                    Revision # 0                    19 November 2007 
+those that apply to the current EX2100 PCM topology and controls.  Each SCR PCM design needs to 
+be evaluated based on the topology, requirements, and components associated with that design.   
+Table 2 : EX2100 WBU FMEASub-set forThyristor-Based Sub-System Failure Mode Example. 
+(From: EX2100FMEA.xls) 
+* Note: Blue text in the table below will not be found at the EX2100 FMEA Link. 
+Subsystem Function Potential Failure 
+Mode 
+Potential Effect(s) of 
+Failure 
+Severity 
+Potential Cause(s) of 
+Failure 
+Occur 
+AC Line Filter Suppress harmonic 
+energy on AC line 
+Open circuit Excessive transient volts 
+across thyristors: 
+Excessive transient volts 
+on generator field 
+8 Open fuse 2 
+AC Line Filter Suppress harmonic 
+energy on AC line 
+Short circuit Resistor overheating 
+leading to blown fuses 
+and eventual excessive 
+transient voltage 
+8 Shorted capacitors 2 
+AC Line Filter Suppress harmonic 
+energy on AC line 
+Overheating Failed resistors or 
+capacitors leading to 
+excessive transient volts 
+across thyristors and 
+generator field 
+8 Wrong part installed 2 
+AC Line Filter Suppress harmonic 
+energy on AC line 
+Overheating Failed resistors or 
+capacitors leading to 
+excessive transient volts 
+across thyristors and 
+generator field 
+8 Excessive harmonic power 
+from other drives on the 
+bus 
+1 
+Power Capacitors Line Filter, Snubber, 
+SVS 
+Electric Shock Stored Voltage 10 Lack of discharge path 3 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Failure to clear fuse 
+after a diode or 
+SCR failure 
+Device rupture, plasma 
+event 
+10 Fuses not properly 
+coordinated with available 
+short circuit current 
+2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Arcing Fault System failure, Loss of 
+equipment, Personnel 
+injury or death 
+10  Loose and arcing power 
+connection, Foreign body 
+(e.g. Fan blade) Insulation 
+breakdown 
+(Lesson Learned Items: 
+9.1, 9.6, 9.11, 9.12, 9.13, 
+9.14) 
+2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Open circuit               
+Simplex System  
+Loss of function 8 Fuse open 2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Open circuit            
+Redundant system 
+Transfer of function for 
+internal fault, loss of 
+function on external fault 
+1 Fuse open 2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Wrong DC output 
+voltage redundant 
+Transfer of function 1 Fuse open, control      
+malfunction, gating card 
+failure 
+(Lesson Learned Items: 
+9.8, 9.9) 
+2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Parallel Bridge  
+Short Circuit     
+Internal 
+transfer of  function 1 SCR blocking failure 
+(temp) or shorted device 
+2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Warm Backup  
+Short Circuit       
+Internal 
+transfer of function 1 SCR blocking failure, SCR 
+shorted, gating failure 
+(Lesson Learned Items: 
+9.8, 9.9) 
+2 
+Power Conversion 
+Bridge 
+Convert AC to DC 
+power 
+Device Shorts in 
+inactive bridge 
+Wrong fuse blows, 
+system trips 
+6 SCR blocking failure, 
+gating failure, snubber 
+failure 
+2 
+===== PAGE 14 =====
+Thyristor-Based Power Converter Design Requirements 
+The current design controls, ability to detect the fault, and the recommended actions would depend on 
+the specific design.  The EX2100 complete FMEA lists the actions taken for the product.  The link to the 
+FMEA is provided in the table title and in the Reference section. 
+Note that the arc flash requirements of NFPA 70E (mentioned in Section 3.3) do not apply to generating 
+plant equipment in utility applications.  If required by the customer, labels would need to be added to 
+the current exciter equipment and the customer woul d need to conduct analysis of the system of which 
+the exciter was part of to determine the required level of personal protection equipment (PPE).  Many of 
+the calculations are dependent on customer equipment located upstream of the exciter.  For example 
+the boundary distance in feet per IEEE 1584/NFPA 70E is determined by: 
+[ ]
+2 / 1
+53 ) ( clearingc t MVAft D ⋅ ⋅ = . 
+Equation 1 :Arc Flash Boundary Distance (NFPA 70E, Equation D.3(e)). 
+In the case of a 1300Vac, 8000A, 50Hz exciter with a 15MVA transformer and assuming the fault 
+clearing time of 6 cycles, the boundary distance would be 9.8 feet. (Casteel, EX2100e, pg. 13)  Arc 
+flash requirements may depend on the product that is under development. 
+Component specific failure modes are also important, especially for the SCR, based on issues with the 
+100mm SCR 323A3392P44.  A shorted SCR can be the result of many SCR specific failure modes.  A 
+fault tree developed by Westcode is included in Appendix 14.7 for the 100mm product.  The upper level 
+considerations for SCR failure modes include: over voltage, turn on, turn off, and over current.  Many 
+different parameters play into each of the different types of failures such as flatness, gating, internal 
+silicon preparation, etc.  Other types of SCR device construction may have different or additional failure 
+modes associated with it. 
+Fuse failure modes and additional information can be found in CTLDP213: “Fuse Selection and 
+Qualification for Power Electronics.”
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 3-4
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 15 =====
+Thyristor-Based Power Converter Design Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+4. Design Input 
+Design input for a thyristor-based power converter for the application of a static exciter comes from the 
+design requirement specification written by the Syst ems Engineer.  Other inputs come from the exciter 
+mechanical engineering team and the exciter contro ls engineering team.  The input from these two 
+teams may be determined in parallel with the electrical design of the thyristor-based power converter.  
+The thyristor chosen to meet the design requirements impacts the mechanical cooling design and the 
+control gating circuitry.  A list of typical inputs fo r preliminary electrical design of the thyristor-based 
+power converter for a static exciter application is provided in Table 3. 
+Table 3 : Inputs Required for Preliminary Electrical Design of a Thyristor-Based Power 
+Converter for a Static Exciter Application. 
+Item ID Input Data Data Source 
+1 Source voltage range (VLL) Requirement Specification 
+2 Source voltage tolerance (high line, HL) Requirement Specification 
+3 Operating frequency range Requirement Specification 
+4 Operating frequency tolerance (and transient data 
+including duration) 
+Requirement Specification and 
+Codes/Standards 
+5 Source transformer impedance range (Zpu or 
+percentage) 
+Requirement Specification 
+6 Maximum symmetrical short circuit current (ISC) Requirement Specification 
+7 Operating DC Field Voltage Range (VDC) Requirement Specification and 
+Codes/Standards 
+8 Voltage Forcing Requirement Requirement Specification and 
+possibly in Codes/Standards 
+9 Operating DC Field Current Maximum (IDC) Requirement Specification 
+10 Percent Overshoot allowed during commutation 
+(OS) 
+Requirement Specification and 
+possibly in Codes/Standards 
+11 Current Overload Requirements - duration and 
+current magnitude (as a percent of rated current) 
+Requirement Specification and 
+possibly in Codes/Standards 
+12 Maximum Pole Slip Voltage (VPS) Requirement Specification 
+13 Ambient Temperature Range for operation without 
+de-rate in capability 
+Requirement Specification 
+14 Environmental Considerations Requirement Specification 
+15 Specific Standards that must be met and considered 
+in development of PCM 
+Requirement Specification 
+ 
+Several incremental inputs are needed during the development of the design.  The first is the cooling of 
+the thyristors in the PCM.  The dc current rating of the PCM is dependant on the thermal resistance 
+from the heatsink to the ambient cooling medium (i.e. water, air, etc.), R
+SA.  Thermals are time 
+dependent and transient understanding of the heatsink must also be known to understand the PCM 
+current rating with overloads.  Secondly, the gating current, voltage, and waveform for the thyristor 
+must be determined.  The thyristor has a requirement for gating in the form of a current voltage range 
+plot.  Working with the gating circuit developer and the th yristor manufacturer(s) will result in this input.  
+Finally, use of PRV resistors and the balancing requirement must be determined (not discussed in this 
+release of the DP).  The PRV resistors are used to ensure distribution of the voltage across the positive 
+and negative thyristor pairs (i.e. 1 and 4, 2 and 5, 3 and 6 from Figure 1). 
+It should be noted that some inputs may vary or be provided for the first time based on constraints 
+found during the design process and/or as more knowledge of the application is gained.  Depending on 
+===== PAGE 16 =====
+Thyristor-Based Power Converter Design Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 4-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+the application, some or all of the input data presented above may not be relevant.  An understanding 
+of how the different inputs above impact the design of  a PCM may aid in development of a concise list 
+of required inputs for the designer of a different application of a thyristor-based PCM.
+===== PAGE 17 =====
+Thyristor-Based Power Converter Design Procedures 
+5. Design and Optimization Procedures 
+There are three main portions to the overall electrical  thyristor-based power converter design.  First is 
+the selection and specification of the thyristor.  Next, the decision of fuse placement for the desired 
+product ratings and required thyristor protection.  Finally, the filter topology and component selection 
+must be developed to meet the requirements for t he overall system and for the required thyristor 
+protection. 
+5.1 The Thyristor 
+5.1.1 Initial Selection 
+Selection of the thyristor begins by understanding the voltage and approximate current requirements for 
+the device for the specific application.  For the application of static excitation with a full-controlled PCM, 
+the thyristor peak repetitive voltage (PRV) requirement is determined.  Historically the following 
+equations have been utilized by the excitation group.   
+(a)  
+85 . 0
+) 2 . 1 2 (LL
+RRMDRM
+V OSHLV V PRV ⋅ ⋅ ⋅ ⋅= = =     
+(b)  
+85 . 0
+3
+) 2 (
+⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ ⋅⋅+
+= = =
+LLPS
+RRMDRM
+VHLV
+V V PRV     
+(c)  
+85 . 0
+3
+) 2 (6 . 0 ⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ ⋅⋅+ ⋅
+= = =
+LLPS
+RRMDRM
+VHLV
+V V PRV    
+Equation 2 :Thyristor Peak Repetitive Voltage (PRV) Determination. 
+Each takes into account different parameters such as the pole slip voltage (V PS), the allowed 
+commutation overshoot amount (OS) as a percentage of the exciter source maximum voltage, and the 
+tolerance for high line that is to be considered in the design (HL) as a percentage of the exciter source 
+maximum voltage.  All the equations take into account the maximum nominal exciter source voltage 
+(VLL) as well as a safety factor by dividing by 0.85.  These are typical inputs for initial design 
+development of static exciter as shown in Section 4. 
+A few other constants are displayed in each of the equations.  The 2  is for the peak of the ac line, the 
+3  is for the conversion for line to neutral, the constant in Equation 2 (a) of 1.2 is to account for the 
+voltage change experienced during load rejection, and finally the 0.6 constant in Equation 2 (c) takes 
+into account the voltage sharing (60%/40%) due to the addition of PRV resistors between the positive 
+and negative SCR of a phase during a pole slip event. 
+Other methods may be used depending on the applicaiton of the thyristor PCM for determining the 
+minimum required PRV for the thyristor.  This PRV cannot be violated.  Applying a voltage greater than 
+the forward blocking voltage (V DRM) or the reverse blocking voltage (V RRM) could damage the device.  
+This is why additional circuitry is needed – typically in the form of a filter.  Along with the filter, control 
+methods may be considered and implemented to protect the thyristors.   
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 18 =====
+Thyristor-Based Power Converter Design Procedures 
+Equation 2 is just the starting point used in the static exciter thyristor selection.  The EX2100 product 
+line also uses Equation 2 (c) to ensure the proper thyristor is selected for a given unit application to 
+ensure that the combination of V PS and V LL will not exceed the PRV of the thyristor.  In several of the 
+EX2100 PCMs, two thyristor PRV options are available.  A lower PRV usually means the cost of the 
+device will be lower and the on-state voltage drop across the device (V T or VTM) may also be lower.  A 
+lower VT means less losses and possibly a higher current rating. 
+Note that the V DRM and VRRM are also a function of temperature and are only valid in a certain thyristor 
+junction temperature (T J) range.  For a thyristor this is usually 0°C to 125°C (a power diode maximum 
+TJ is usually 150°C).  At a junction temperature greater then the maximum operating range, the device’s 
+capability to block voltage decreases.  The typical decrease in the forward and reverse blocking 
+voltages is shown in Figure 4 from Dynex AN4870. 
+ 
+Figure 4: Thyristor De-rating Curves (Dynex AN4870 Fig. 1). 
+Knowing the voltage rating of the thyristor necessary to meet design inputs along with a general idea of 
+the average current rating needed allows the search for an existing (or concept) thyristor to begin.  The 
+thyristors currently used in the EX2100 product line are listed in Table 4.  Note that the average forward 
+currents listed are at different test conditions and that the I
+T(AV) does not directly indicate the 
+performance of the PCM.  Many other factors contribute to the rating of the PCM thyristor alone – most 
+importantly the cooling.  Manufacturer websites and catalogs are a good source for available thyristors 
+(or diodes).  Historically the manufacturers used on the EX2100 product line are: Powerex, Westcode, 
+Eupec (Infineon), Silicon Power (SPCO), and Dynex.  Another well-known manufacturer of large 
+thyristors is ABB.  Other manufacturers exist and can also be considered. 
+ 
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 19 =====
+Thyristor-Based Power Converter Design Procedures 
+Table 4 : EX2100 Thyristors and EX2100 Alterrex Diodes 
+Cell Size Style PRV IT(AV) I T(AV) Current Condition GE PN 
+42mm Brick 2200V 400A TC = 85˚C, 180˚ conduction, sine 
+wave, 50/60Hz 323A3309P22
+42mm Brick 2600V 400A TC = 85˚C, 180˚ conduction, sine 
+wave, 50/60Hz 323A3309P26
+42mm 
+(PMG) Brick 2200V 400A TC = 85˚C, 180˚ conduction, sine 
+wave, 50/60Hz 323A3311P22
+53mm Press Pack 2100V 1400A TC = 60˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3351P21
+53mm Press Pack 3000V 900A TC = 60˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3352P30
+77mm Press Pack 2100V 3000A TC = 60˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3371P21
+77mm Press Pack 3000V 2500A TC = 60˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3372P30
+100mm Press Pack 4400V 3000A TC = 70˚C, 180˚ conduction, sine 
+wave, 50Hz, double-side cooled 323A3392P44
+67mm 
+(diode) Brick 2400V 2500A TC = 90˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3314P24
+67mm 
+(diode) Brick 3600V 2000A TC = 96˚C, 180˚ conduction, sine 
+wave, double-side cooled 323A3316P36
+Determining the required average current level needed to meet the output performance in the 
+requirements specification is more involved than determining the PRV.  Thyristor thermal 
+characteristics for the junction to case (R JC) and case to sink (R CS), and the maximum on-state voltage 
+(VTM) are needed.  This data is available on each of the EX2100 thyristors in the device specification 
+and is usually stated on manufacturer datasheets.  If the heatsink transient thermal resistance to 
+ambient (R SA) is known or can be approximated, then the Cell Thermal program (drp_cell.mcd) 
+developed by John Bittner can be used to determine the expected maximum continuous current and 
+overload capability of the thyristor PCM application.  A sample of the combining of all the transient 
+thermal resistances is shown in Appendix 14.6.  If the heatsink data is not available yet, using an 
+existing heatsink thermal resistance curve may be a good place to start for understanding the ratings 
+with a particular thyristor.  Input is needed from the exciter mechanical team at this point to get an 
+understanding of the cooling method(s) to be used.  If a first approximation of watts per thyristor is 
+needed for the heatsink design, the generic watts loss is: 
+35 . 1 _DCWatts SCR ⋅ =I . 
+Equation 3 :Generic Thyristor Watts Loss in 3-φ Bridge Topology. 
+Total watts loss due to the thyristors is 6 times the amount obtained by Equation 3.  Switching losses of 
+the thyristor are low and the watt loss provided by Equation 3 is a good approximation for the static 
+exciter.  The PCM dc output current (I DC) is divided by the constant 3 because in the three-phase 
+thyristor-based PCM each thyristor is operating for 120 ˚ out of the total 360 ˚ available for operation.  
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-3
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 20 =====
+Thyristor-Based Power Converter Design Procedures 
+The 1.5 constant is the approximated thyristor on-state voltage drop (V T or V TM).  (The diode on-state 
+voltage drop is typically lower and can be approximated by the constant of 1V instead of 1.5V.) If the 
+maximum VT as a function of current for the thyristor is known, this can be used instead to estimate the 
+thyristor watts loss.  The equation for the maximum V T is typically made up of four coefficients (A, B, C, 
+and D) and is valid over a current range.  This equation is listed in the GE specifications as: 
+( ) TTTT T I D I C I B A I V⋅ + ⋅ + ⋅ + =ln) ( ,  
+Equation 4 :On-State Voltage of the Thyristor. 
+where IT is the current through the thyristor when the device is on.  For the case the thyristor PCM I T is 
+IDC used in Equation 3.  Note of caution: different manufacturers represent this equation differently, so 
+ensure the coefficients match those in Equation 4 before using the Cell Thermal program.  The on-state 
+voltage is provided at the maximum allowed junction temperature, TJ of 125°C.  The on-state voltage is 
+discussed in more detail in Section 5.1.3. 
+5.1.2 The Cell Thermal Program 
+The Cell Thermal program developed by John Bittner is based on a portion of the DOS Drive Rating 
+program.  The program uses the inputs of the thyristor (or diode), the thermal conditions, and the 
+overload rating to determine the maximum steady state current allowed to ensure that the SCR junction 
+temperature does not exceed the maximum junction temperature allowed (also an input from the user).  
+The program assumes the overload condition is a step function to that overload current for the specified 
+duration.  A sample of the MathCAD program is attached in Appendix 14.2.  In addition to the total 
+transient thermal resistance coefficients (R
+JA
+i) this program also takes into account an ac thermal 
+component (Rac) and a constant fixed watt loss (MLOSS) .  For preliminary calculations assumed fixed 
+and ac thermal resistance coefficients can be used – especially if similar to previous designs.  A 
+description of how Rac and MLOSS are obtained in testing for purposes of product rating is discussed 
+in Section 7. 
+The equations from this program could also be adopted into a Microsoft Excel function or other means 
+for future developments.  The MathCAD version was developed to ensure this portion of the DOS Drive 
+Rating program was not lost. 
+The Cell Thermal Program is used to determine the final ratings of the product, after all relevant testing 
+is complete, for each of the overload amounts and durations of interest.  Desired rating points depend 
+on the product application, but most ratings charts for the static exciter application are similar to that of 
+the 77mm EX2100.  A sample of the ratings chart for the WBU 77mm with 3 fans operating at 60Hz for 
+cooling is shown in Figure 5.  The excerpt in Figure 5 is from the GE Internal Users Notes 
+ex_77_rbr.doc revision 14.  A link to this document can be found from the EX2100 Exciter internal 
+webpage. 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-4
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 21 =====
+Thyristor-Based Power Converter Design Procedures 
+Figure 5 : Excerpt from EX2100 77mm WBU User Notes (Table I). 
+5.1.3 Thyristor Specification 
+The thyristor specification is developed in the early stages of the preliminary design.  Updates to the 
+original specification may be required, especially if the manufacturers involved have not previously 
+produced the exact thyristor selected and much of the data sheet information from the manufacturers is 
+preliminary.  Each of the manufacturers of the thyristor must agree upon the updates.  Complete 
+thyristor specifications for the devices listed in Table 4 can be found on My Workplace
+.  Each of the 
+items included in the electrical section of the specif ication is discussed in this DP section.  Each 
+specification also includes some mechanical requirements. 
+The first thyristor characteristics discussed and in cluded in the requirements specification are the V DRM 
+and VRRM.  Again, the VDRM is the repetitive peak forward blocking voltage of the device and the V RRM is 
+the repetitive peak reverse blocking voltage of the device.  Per discussion in Section 5.1.1 the minimum 
+voltage values are stated in the thyristor specification to the manufacturers and the test condition 
+includes the temperature range these parameters are to be met.  The over temperature blocking 
+voltage curves are also included as shown in Figure 4 found in Section 5.1.1.  Note that although all the 
+SCRs listed in Table 4  have equal V
+DRM and V RRM minimum required values, these values could be 
+different depending on the application.  Note that a diode does not have a VDRM rating. 
+The next requirement is the average forward current  the device is capable of carrying under certain 
+conditions (ITAV).  The test conditions will most likely very between manufacturers on their data sheets, 
+so a single test condition is listed on the GE dev ice specification to ensure the devices meet a common 
+standard.  Remember that the cooling of the device has impact on the overall PCM dc current rating.  
+Table 4 lists the test conditions for the devices and the I TAV for the EX2100 products in the 4 th and 5 th 
+columns. 
+Electrical characteristics of the thyristor include the rating of the device during non-repetitive fault 
+events.  These are typically listed for a 50 or 60Hz sine wave on manufacturer data sheets, but can be 
+approximated at different times as discussed in Section 5.2 on fusing.  The minimum peak current (I
+TSM) 
+and energy I2t that can be experienced by the thyristor without rupture of the device case is needed to 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-5
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 22 =====
+Thyristor-Based Power Converter Design Procedures 
+select a fusing scheme that will provide adequate thyristor protection against dc or device short events.  
+In the most recent exciter thyristor specifications developed, the minimum case non-rupture peak 
+current in the reverse direction (I
+REV) and its associated energy (I REV
+2t) have been included in the 
+specification.  This value has been added to the thyristor specification because if a device shorts during 
+operation of the PCM, the fault current path will be in the reverse direction through the shorted thyristor.  
+Determination of the values and time are typically associated with the fuse selected for thyristor 
+protection.  A different value other than those obtained associated with a specific fuse may be desired if 
+the SCR is capable of higher levels than those found in the calculation.  This will depend on the design 
+of the PCM and the application.  Minimum non-rupture I
+REV and IREV
+2t ratings can be discussed with the 
+device manufacturer(s) during the preliminary discussions on the device specification.  The shorted 
+thyristor fault current path is depicted in the circuit diagram shown in Figure 6 from Dynex Application 
+Note AN5381.  This fault can be more damaging to the device than a dc short event since the current is 
+flowing in the reverse direction through the cell.  In either case, thyristor fusing is selected to ensure 
+that damage is contained as plasma from a device rupture can cause far more extensive damage by 
+shorting other components in the system.  See the Dynex Application Note AN5381 for more 
+information on this topic. 
+Figure 6 : Possible Fault Current Path when Thyristor Shorts - From Dynex AN5381 Fig. 1. 
+The thyristor has limitations on how quickly current and voltage can change on the device.  In addition 
+to the minimum critical di/dt (maximum di/dt for the device) the device can experience, there is a certain 
+amount of current the thyristor can handle “instantaneously”.  This instantaneous current value has not 
+been included in the device specification, but can be obtained from the device manufacturer.  This 
+“current ‘dump’” (Stevenson p. 102) is relatively low in comparison to the amount of current the device 
+carries during its on-state, typically 50 to 100A for a power thyristor.  This value becomes important 
+when designing the snubber or filter circuit for the PCM.   
+The critical di/dt the device can withstand is important because it impacts the system design and how 
+quickly the rated current can be obtained.  (This is listed as the minimum critical di/dt in the 
+specification because it is the minimum requirement for the maximum critical di/dt.  If the device 
+manufacturer exceeds this requirement, the device is just  more robust.)  The thyristor takes time to turn 
+on fully and if too large of an amount of current is ca rried by the device before it is fully on, the device 
+will likely fail due to localized heating within the cell.  In order for the device to properly carry the rated 
+current, the current must be dispersed across the entire surface area of the device, not just near the 
+gate, which is the case as the device is turning on.   
+The critical dv/dt the thyristor is capable of withstandi ng is important for two reasons.  If there is a dv/dt 
+across the thyristor that exceeds this value, there is no guarantee that the device will not try to turn on 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-6
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 23 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-7
+CTLDP 212                    Revision # 0                    19 November 2007 
+or turn on.  This could occur at a time that is not desired and could also cause damage to the thyristor.  
+Filtering is placed in the circuit to help absorb any high frequency oscillations to reduce the likelihood 
+that the critical dv/dt is exceeded. 
+The thyristor specifications also include the operating range and storage range of the thyristor.  This 
+can vary between devices.  Typically the operating te mperature range of the junction for a thyristor is 
+0°C to 125°C, but if other critical parameters need to be met, such as the device recovery time (t
+q), the 
+maximum T J may be lowered to meet those requirements.  This was the case of the 420Hz PMG 
+application of the 42mm cell where the junction temperature is limited to 75°C.  Note that a power diode 
+usually allows the junction temperature to reach 150°C.  The storage temperature range (T STG) 
+requirement will also very, but at a minimum will not be less than the operating temperature range. 
+Maximum leakage currents (I DRM, I RRM) through the thyristor are stated at the maximum junction 
+temperature and stated blocking voltage.  These are typically checked on each device that a 
+manufacturer ships to ensure the cell will be able to adequately block the stated V DRM and VRRM and still 
+meet the leakage requirement.  The maximum leakage currents are also specified at the junction 
+temperature of 25°C, so a leakage measurement can also be made at a room temperature ambient.  
+This allows for this measurement to easily be ve rified in the lab setting using a Thyristor Test Set 
+(similar to that currently available from Darrah Electric Company).  This leakage is also important in 
+understanding the voltage sharing between two devices in the same phase while both are off. 
+The thyristor specification also states either the range (minimum/maximum) or the maximum peak on 
+state voltage (V
+TM or V T) at the maximum junction temperature and over a certain range of currents.  
+The junction temperature of the device will impact the amount of voltage drop measured across a 
+device.  At lower junction temperatures the device will have a very slightly higher voltage drop.  The V
+T 
+requirement is especially important when determining the ratings of the PCM as it will assist in 
+determining the maximum watts the device/heatsink arrangement is able to dissipate without 
+overheating the junction.  The V
+T is stated as a function of the current through the device and is valid 
+over the current range in the test conditions of the specification.  The equation for the V T function is 
+stated in Equation 4 .  The coefficients A, B, C, and D are provided from the vendor, but also can be 
+determined from manufacturer test data for a particular device.  The calculation of the on state voltage 
+coefficients for a particular device are shown in the example included in Appendix 14.5. 
+The thyristor provided by a manufacturer will never be ideal because of the physics behind the thyristor 
+and its differently doped layers.  Due to this non-ideal turn off of a device, certain recovery parameters 
+are specified that allow PCM filtering to be sized to prevent large overshoots due to this recovery 
+energy.  Typically a combination of several device parameters is specified in the requirement document 
+to relate this non-ideal characteristic of the thyristor to the manufacturer(s).  These parameters are 
+stated under certain test conditions.  These test conditions include the device junction temperature, the 
+rate of turn off in terms of di/dt, and the steady-state current before turn off begins.  The thyristor 
+recovery is shown in Figure 7. 
+===== PAGE 24 =====
+Thyristor-Based Power Converter Design Procedures 
+In
+t n
+In
+t n
+IT
+0A
+dt
+di
+IREC
+50% IREC
+ta tb
+QRR
+In
+t n
+In
+t n
+IT
+0A
+dt
+di
+IREC
+50% IREC
+ta tb
+QRR
+τ/t
+REC e I−⋅
+ 
+Figure 7: Graphical Representation of the Thyristor Recovery Parameters in 100mm SCR 
+Specification. 
+The term that always is specified is the peak recovery current (I rec).  This is the current that is reached 
+under the test conditions when the device begins blocking voltage again.  The equation for determining 
+the expected I rec can be expressed differently depending how the energy and the recovery time is 
+expressed.  An example of how the recovery current is expressed when the entire recovery charge (Qrr) 
+is specified is: 
+tb ta
+dt di QI RR
+REC
+/ 386 . 1
+1
+2
+1
+/
+⋅+
+⋅=  Amps. 
+Equation 5: Recovery Current as a function of Qrr. 
+The recovery charge can be expressed in a number of ways and different manufacturers may use 
+different methods.  There is no industry standard for detailing the recovery data of the thyristor.  Note 
+that naming conventions are also not standard, but the recovery data presented in this DP is the 
+convention that is typically used in the thyristor spec ifications for the static exciter products.  Each of 
+the typical methods for stating the recovery energy (or charge) can be mathematically related to each 
+other under the test conditions specified.  The 100mm SCR specification expresses the total recovery 
+charge based on an exponential decay, Q
+rr.  This recovery charge is the entire area less than zero 
+amps on the thyristor current waveform.  Qrr is depicted in Figure 7 by the entire shaded region. 
+ 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-8
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 25 =====
+Thyristor-Based Power Converter Design Procedures 
+The total recovery change, Qrr, is expressed by: 
+dt di
+II Q REC
+RECRR
+/2 ⋅+ ⋅ =τ
+2
+ Amp-Seconds (or coulombs). 
+Equation 6: Total Recovery Charge Based on an Exponential Decay. 
+The recovery charge is impacted by time as indicated by the time constant τ in Equation 6.  The two 
+times that are typically used to describe the device recovery are ta and tb.  Ta is from the zero crossing 
+of the thyristor current waveform until the peak recovery current (I rec) is reached, when the thyristor 
+begins blocking voltage and the internal semiconductor layers become reversed biased.  The recovery 
+charge can also be expressed for only a portion of the total recovery charge.  Tb is often defined as the 
+time where I rec is reached until 0A is reached through a linear approximation of the exponentially 
+decaying current through the thyristor.  This linear approximation is made from the I rec to the point 
+where the current level reaches 50% of I rec.  This linear approximation is depicted in Figure 7  and 
+Figure 9.  The time τ, is the exponential decay time constant of the recovery current.  The relationship 
+between the three terms (ta, tb, and τ) is described in Equation 8. 
+dt dit REC
+a
+/= I  seconds 
+Equation 7 : Time Ta Determination. 
+b a
+a
+b
+t tt = ⋅ =τ386 . 1 t  seconds, where τ can also be determined.  
+Equation 8 : Time Tb  and τ Determination. 
+The ratio of ta/tb is another specified characteristic included in the device specifications for the static 
+exciter as either a maximum or a range (minimum and maximum).  This ratio allows for an 
+understanding of how device recovers.  Smaller diameter cells tend to have a higher ratio, lower tb time 
+in comparison to ta time.  The ratio of ta to tb describes the type and geometry of the recovery.  The 
+lower the ratio, the “softer” the recovery will be.  If tb is much smaller than ta in comparison, then the 
+recovery will be more “abrupt” (Powerex p. I-38).  A device with a smaller diameter also typically will 
+have a lower total recovery charge.  
+The total recovery charge can be expressed at different di/dt turn off slopes by the relationship that:  
+) (
+) () (
+/
+/
+spec
+spec
+RR
+new
+RR
+dt di
+dt diQ Q ⋅ =
+) (new
+ coulombs.   
+Equation 9 : Relationship of Qrr with respect to di/dt. 
+Other common representations of the recovery charge are depicted in the following two figures.  Figure 
+8 is of the recovery charge during the time period ta, Qs.  Another recovery charge measurement stated 
+by some specifications and by some manufacturers is of the total recovery charge during ta and a linear 
+extrapolation to time tb, QR, and is shown in Figure 9. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-9
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 26 =====
+Thyristor-Based Power Converter Design Procedures 
+In
+t n
+0A
+IREC
+ta
+QS
+In
+t n
+0A
+IREC
+ta
+QS
+Figure 8 : Recovery Charge Associated with Time Ta. 
+dt di
+IQ REC
+S
+/2 ⋅=
+2
+ coulombs 
+Equation 10 : Recovery Charge Qs. 
+In
+t n
+0A
+IREC
+50% IREC
+ta tb
+QR
+In
+t n
+0A
+IREC
+50% IREC
+ta tb
+QR
+ 
+Figure 9: Recovery Charge Associated with time Ta + Tb. 
+⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ +⋅⋅=
+b a
+b aREC
+R
+t t
+t t
+dt di
+IQ /
+1 /
+/ 2
+2
+ coulombs 
+Equation 11 : Recovery Charge QR. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-10
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 27 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-11
+CTLDP 212                    Revision # 0                    19 November 2007 
+There is one additional time that is associated with the recovery of the thyristor, but not tied to the 
+recovery charge.  The time that the thyristor takes to fully recovery before the device is able to block 
+forward voltage is the turn off time, t
+q.  If forward voltage is applied before time tq, which starts when the 
+current of the SCR changes from positive to negative, the thyristor may turn on.  This turn off time is 
+affected by internal semiconductor characteristics and device operating temperature.  If the device is 
+turned on at a time less than t
+q, substantial damage could occur to the thyristor causing the device to 
+short.  Since this is a sensitive parameter, precautions  are made in the controls of the static exciter not 
+allowing the other thyristor in that phase to fire as it places a forward voltage on the thyristor in its pair 
+(i.e. once SCR 2 turns off (gating stopped and SCR 3 gating initiated), SCR 5 is not allowed to be fired 
+for x-amount of time that is to be greater than t
+q+(IT / di/dt)).  The turn off time is especially important as 
+the frequency increases and during transient events the static exciter may experience (example: rapid 
+advance). 
+The turn on delay (td) included in the thyristor specification is listed as a range or a maximum time.  This 
+time is the time from which the gate is first applied to when the current begins to flow through the 
+thyristor.  Td is an important time for designing the gate circuitry and waveform for the PCM.  If the gate 
+current is removed before the device is on (which includes the t d and the time to reach I L), the thyristor 
+may either shut off or may never turn on.  The range of the td becomes more important when thyristors 
+are placed in parallel operation. 
+Other parameters that may or may not be included in the device requirements specification are the 
+holding current (I H) and the latching current (I L).  The holding current is the minimum current required 
+through the device to ensure that the device remains carrying current after the latching current has 
+been reached (or exceeded).  If current drops below the holding current, the device may begin blocking.  
+In a static exciter application, the current during operation will not substantially drop (especially to the 
+low holding current value) due to the high load impedance.  The latching current is the minimum current 
+needed to ensure the thyristor will not turn off if the gate pulse is removed.  This is also less important 
+in the EX2100 product line because of the in-rush of current when the device first turns on from the filter 
+capacitor. 
+Many gate parameters are listed in the device requi rements specification.  This includes the non-
+triggering gate voltage (V
+GNT) and the non-triggering gate current (IGNT).  These make up the area where 
+the thyristor will not fire for a particular device junction temperature.  The pulse non-triggering gate 
+current (IGDM), described by a pulse duration and amount of current at a certain junction temperature, 
+dictates the requirement for amount and duration of current that will not fire the thyristor.  If there is a 
+short impulse of current due to noise that lasts less than the described pulse and at or less than the 
+described current level, the thyristor will not fire.  These short pulses (“sliver” pulses) can destroy the 
+thyristor as they can cause localized heating due to partial turn-on of the device.  The gate trigger 
+voltage (V
+GT) and current (IGT) describes the maximum dc operating points for turn-on of a thyristor at a 
+given junction temperature or temperature range.  The minimum required V GT and I GT at a certain 
+temperature make up a rectangle, as shown in Figure 10 for 125°C, 25°C, and –40°C.  Finally, the gate 
+driver waveform details may, or may not be listed.  Major changes to the gate driver scheme should be 
+analyzed and validated.  Manufacturers of the thyristor should be consulted if there are questions on 
+the thyristor gate driving method.  Many manufacture rs also have application notes or literature on gate 
+driver development for their devices.  A few to note  are the Dynex application note AN4840, sections in 
+the Powerex Rectifier and Thyristor Applications and Technical Data Book, and the ABB phase-
+controlled thyristor reference document in Section 5. 
+===== PAGE 28 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+Figure 10 : Thyristor Gate Characteristics Example (Powerex, page P-90). 
+Thermal characteristics of the device are specified for ac and dc thermal conditions.  The maximum dc 
+thermal resistance junction to case (RJC or RθJC) is listed in °C/W as well as the corresponding transient 
+coefficients and time constants (r i and τi) that aid in the determination of the junction temperature.  The 
+transient thermal equation is: 
+( )∑
+= −n p t / τ
+= − ⋅ =p pt
+p
+e r r1 1 . 
+Equation 12 : Transient Thermal Impedance. 
+The ac thermal resistance from the junction to case for a 120° square wave conduction is also 
+described in °C/W.   The maximum thermal resistance from the case to the sink (R CS or R θCS) is 
+specified, but this may be included in a combined junction to sink thermal resistance.  The case to sink 
+thermal term is included in prediction of the junction temperature when rating the PCM with the heatsink 
+and junction to case transient data.  The typical method for incorporating the case to sink thermal 
+resistance in the static exciter is to incorporate the transient thermal time constants for the junction to 
+case by the relation:  
+) (dc RR r
+JC
+JC
+CS i⋅ = i R . 
+Equation 13 : RCS Transient Transformation. 
+The isolation voltage (VISOL) of the device will be specified for the brick type thyristor.  This voltage is for 
+the dielectric strength testing required for the product and ensures that the device will not breakdown 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-12
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 29 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-13
+CTLDP 212                    Revision # 0                    19 November 2007 
+during a high potential test as long as VISOL is not exceeded.  If VISOL is exceeded there may be damage 
+to the thyristor. 
+Finally, the overall dimensional construction and heatsink mounting force range is included in the 
+device specification.  The dimensional construction of the device is important for the mechanical team 
+in development of the heatsink and for the manufacturer(s) to know what tolerance is allowed for the 
+component.  Mounting force range is critical to ensure the proper operation of the thyristor.  The 
+heatsink assembly developed or chosen by the mechanical team must be able to apply the required 
+force evenly across the pole faces (anode and cathode) of the press pack thyristor.  Un-even force 
+applied to the press pack thyristor causes uneven cooling and stress.  When a press pack thyristor is 
+not clamped, or is not clamped to the proper force, the device may not gate on.  An under-clamped or 
+over-clamped device can damage the thyristor.  If under-clamped, the on state voltage may not be 
+within the specified range or less than the specified maximum.  This will cause a higher junction 
+temperature.  An over-clamped device may also fail due to thermal stresses as the device heats.  The 
+thermal stress can also be an issue and possibly cause device failure if the force is not evenly applied 
+to the face of the thyristor poles.  Many manufacturers will have an application note referring to the 
+correct mounting of their device.  The Powerex book, Rectifier and Thyristor Applications and Technical 
+Data Book, contains an application note on mounting and the Dynex application note web page also 
+contains information on recommended mounting techniques. 
+The requirements specification may also include other details on the gate wire that is to be supplied or 
+the environment that the device may need to tolerate.  These and other requirements will depend on 
+the device and the application as to which it is to be applied in.  Development of the specification is an 
+iterative process between the power conversion engineer, mechanical engineer, gate drive engineer, as 
+well as the component manufacturer(s).  Requirements on certain parameters or a combination of the 
+parameters discussed above may impact the component cost and the ability for the manufacturer(s) to 
+produce the part.  Each parameter change may impact the manufacturers differently.   
+5.1.4 The Thyristor Model in Saber® 
+Current application of the thyristor in the circuit modeling tool Saber® is possible utilizing a model that 
+takes into account normal data sheet information.  The Saber® scr1 “Thyristor Model with Reverse 
+Recovery” allows the user to include the leakage, on state voltage characteristics, and recovery data.  
+The Saber® Sketch (2007) help file includes the circuit representation of the overall scr model and is 
+shown in Figure 11 .  Note that this model has shown some limitations in adequately modeling 
+transients at turn on and turn off of the device at present time.  This thyristor model also is only gated 
+by a logic signal, so analysis of particular gate driver  options (pulse gating signals) is not possible with 
+this model.  A list of the common inputs and how they relate to the specification items in the section 
+above is included in Table 5. 
+===== PAGE 30 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-14
+CTLDP 212                    Revision # 0                    19 November 2007 
+ 
+Figure 11: Saber ® scr1 Circuit Representation (Source: Saber® Sketch 2007 Help File). 
+scr1 Sa
+Table 5 : Table of scr1 Saber® "Thyristor Model with Reverse Recovery" Parameters. 
+ber® Terms Saber® Definition Relation to GE Specification 
+ron On-state resistance Slope of the V T/IT line in the current region o f
+interest. 
+roff Off-state resistance The test condition voltage divided by the 
+leakage current (I RRM) at 125°C junction 
+temperature. 
+von On-state voltage The VT intercept when I T=0 for the ron 
+calculation. 
+ifo On-state current before turn-off process starts The on-state current that the Q RR and I rec are 
+specified at. 
+dirdt 
+. 
+Current slope at turn-off The slope given in the Q RR (or Q S, QR) and I rec
+test condition
+irrm Peak value of recovery current at turn off The specified maximum Irec. 
+trr Reverse recovery time (not required as long as  the GE Spec, but if interested 
+ed following the 
+ Not specified in
+irrm, and qrr are provided) the relation can be obtain
+definition in the Saber help file for scr1. 
+qrr 
+ 
+Total recovery charge Either directly provided in the GE Spec as Q RR
+or calculated from the specification data
+provided for ta/tb, Q
+S or QR, and Irec. 
+tq Minimum turn-off time of device before able to
+block forward voltage ar par
+ Typically included in device specification.  If not 
+in the device specification, check simil t 
+data sheets or ask vendor. 
+vbo Break-over voltage The VDRM of the device. 
+===== PAGE 31 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-15
+CTLDP 212                    Revision # 0                    19 November 2007 
+Relation to GE Specification scr1 Saber® Terms Saber® Definition 
+trise Turn-on time Value is not required in specification of an sc r 
+where the application limits the device current 
+rise times, but Saber program requires that the 
+value be greater than zero. 
+tfall Turn-off time Value is not required in specification of an sc r 
+where the application limits the device fall 
+times, but Saber program requires that the 
+value be greater than zero. 
+cj Junction capacitance Not included in the GE Specification.  Is for the 
+circuit equivalent in Saber. 
+lp Leakage inductance Not included in the GE Specification.  Is for the 
+circuit equivalent in Saber. 
+vmax Maximum reverse voltage The VRRM of the device 
+imax Maximum instantaneous current The maximum non-repetitive surge current at 
+either 50 or 60Hz. 
+imaxavg Maximum average current The li sted maximum average current for the 
+device at the specification test condition or i f 
+needed could determine the maximum average 
+for the heatsink/scr combination of interest. 
+Usually not important since the operating dc 
+current level of simulation will most likely be at 
+or below a current level determined by the cell 
+thermal calculations. 
+ 
+ 
+5.2 Fusing for Thyristor Protection 
+This section is in addition to CTLDP213, “Fuse Selection and Qualification for Power Electronics” as 
+CTLDP213 does not cover the application of a thyristor-based power converter specifically or the use in 
+an exciter.  The CTLDP213 does discuss IGBT protection as well as additional fuse qualification 
+guidelines and lessons learned.  It is recommended that the CTLDP213 be reviewed in entirety to 
+determine what applies to the application of the thyristor-based power converter under development.  
+This section specifically includes the semiconductor fuses used in the EX2100 product line and 
+considerations that need to be made for both protecting the fuse during overload transients and 
+protecting the thyristor during short circuit events. 
+5.2.1 SCR Fuse Considerations 
+Fuse protection is used to protect the thyristor in the case of either a thyristor short, a dc short, or 
+circulating current in the static exciter application.  Current through the thyristor is fuse limited to 
+prevent rupture.  As discussed in the thyristor specification section, rupture of a thyristor can lead to a 
+flashover event.  This type of event can cause major damage to the equipment and potentially injure 
+individuals in the area.  Proper fuse selection is essential for both product steady state / overload 
+current rating and protection.  To accomplish these two needs of rating and protection, a semiconductor 
+fuse is used in either the leg or line of the circuit.  A semiconductor fuse is not a semiconductor; it is a 
+fast acting fuse that is used to protect semiconduc tors (i.e. thyristors, IGBTs, GTOs).  The fuses 
+currently used in the EX2100 exciter product line are listed in Table 6. 
+===== PAGE 32 =====
+Thyristor-Based Power Converter Design Procedures 
+Table 6 : Semiconductor Fuses Currently in Use on the EX2100 Product line. 
+Cell Size Max VLL Fuse Configuration GE PN 
+42mm 600V 700V, 400A 1 Line 323A2432P74 
+42mm 600V 700V, 700A 1 Line 323A2433P6 
+53mm 1000V 1300V, 500A 2 Parallel Leg 323A2437P214 
+77mm 1000V 1000V, 1000A 2 Parallel Leg 323A2437P101 
+100mm 1300V 1300V, 800A 2 Parallel Leg 323A2437P215 
+100mm 1400V 1600V, 1250A 2 Parallel Leg 323A2437P301 
+100mm 1400V 1500V, 800A 2 Parallel Leg 323A2437P302 
+Alterrex 600V 650V, 1800A 1 Leg 323A2437P7 
+Alterrex 600V 700V, 1250A 1 Leg 323A2437P8 
+The configuration stated in the table refers to the fuse location and quantity.  The two locations typically 
+used for fuse placement in the exciter application are either in the ac lines or in series with each of the 
+thyristors in the legs as depicted in Figure 12.  There is a tradeoff in protection and fuse RMS current 
+rating depending on the mounting location.  The lower current rating of a fuse usually means better 
+protection.  The quantity of parallel fuses can also be adjusted to gain product current rating while 
+maintaining protection.  Note that these fuses can be expensive, especially as the voltage and current 
+rating of the fuse increases.  Also, depending on the application and the applicable standards, the fuse 
+may need to be qualified to certain standards. 
+1 2 3
+4 5 6
+L1
+L2
+L3
+DC+
+DC-
+1 2 3
+4 5 6
+L1
+L2
+L3
+DC+
+DC-
+Line Fuse Leg Fuse
+ 
+Figure 12 : Line and Leg Fuse Configurations in a Thyristor-Based Power Converter. 
+The RMS current through a line mounted fuse will be greater than that required for a leg mounted fuse 
+for a PCM with the same current rating.  The line mounted fuse can reduce the quantity of fuses 
+needed to possibly reduce the product cost.  The tradeoffs in mounting location, parallel fuses, and 
+protection should be considered when selecting the proper fuse for the application. 
+The line fuse must be capable of carrying the total current for the given phase, which can be described 
+as: 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-16
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 33 =====
+Thyristor-Based Power Converter Design Procedures 
+DCDClineACRMS III I I ⋅ = ⋅⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛= = = 816 . 03
+2  Amps. 
+Equation 14 :  Line Fuse RMS Current Rating. 
+The IDC is the PCM anticipated steady-state current rating.  This continuous steady-state current rating 
+may be fuse limited especially in the line mounted location as a lower amp fuse offers better I 2t 
+protection. 
+The leg fuse rms current rating only has the current for the associated thyristor through it and is 
+described by: 
+DC
+DC
+legRMS II I ⋅ = = =577 . 0
+3
+I  Amps. 
+Equation 15 : Leg Fuse RMS Current Rating. 
+Neither of the above two equations for determining the RMS current rating of the fuse considers the 
+application operation.  Typically the operation of the application requires a significant de-rate of the fuse 
+to ensure reliability, keeping the fuse from over-heating.  This safety factor also helps to ensure that the 
+steady-state PCM rating limitations for overload conditions are not typically due to the fuse.  The exciter 
+application follows the IEEE class IV fault characteriza tion.  In this class, the fuse may melt under all 
+three fault conditions (shorted cell, dc bus short, circulating current).  Other applications may require 
+the thyristor-based power converter to be able to withstand these different faults without melting the 
+fuse or causing the fuse to fatigue. 
+Some general guidelines for de-rating of the fuse can be followed based on the application.  For the 
+application of occasional overloads, like the exciter, the RMS current rating of the fuse is typically de-
+rated by 80%.  For the case of severe overload applications (i.e. a motor starting and stopping several 
+times a day or an hour) the fuse may be de-rated by as much as 60%.  These are generalized de-rating 
+guidelines.    The fuse current rating is discussed in more detail in CTLDP213 in Section 5.6.2 along 
+with fuse life expectancy (including thermal cycling).  The fuse safety factor is more evident in the 
+steady-state current capability of a fuse.  During overloads the time-melt curve of a fuse will need to be 
+considered if these overloads are not to fatigue the fuse (as in the exciter).  This is discussed in more 
+detail in CTLDP213 Section 5.6.9. 
+Each fuse has a characteristic time-melt curve (time vs. current).  A sample of the time-melt curve is 
+shown in Figure 13.  A ten-term representation of this curve can be used in the fuse rating 
+(drp_fuse.mdc) and short-circuit (drp_sc.mdc) MathCAD files developed by John Bittner based on an 
+earlier DOS Drive Rating program.  This curve has a ce rtain tolerance associated with it and that is 
+taken into consideration through a minimum and maximum ten-term curve representation.  Sections 
+5.2.2 and 5.2.3 discuss the MathCAD files for fuse rating and short circuit in more detail. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-17
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 34 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+Figure 13 : Example of a Fuse Time Current (Melt) Curve from Ferraz data sheet(Ferraz 
+690/700V, p. D68). 
+ 
+ 
+ 
+The main purpose of the fuse is to protect the thyristor during a fault event.  The current associated with 
+a fault in an exciter application is dependent on the input source transformer.  Inputs given as part of 
+the system requirements are the voltage range and tr ansformer impedance range.  From this data and 
+the determination of the PCM current capability, the transformer KVA, impedance, and the anticipated 
+short circuit current can be determined.  The short circuit current is not dependent on the voltage level 
+of the source, but if looking at a particular application, the transformer KVA and percent impedance 
+may be provided.  The maximum operating transformer current is obtained then from the KVA and may 
+not reflect the actual PCM current capability. 
+10003
+3
+⋅ ⋅ ⋅ =txfr
+LL IKVA 1V , where Itxfr may or may not be 816 . 0⋅= DCtxfr I I  
+Equation 16 : Transformer KVA Calculation. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-18
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 35 =====
+Thyristor-Based Power Converter Design Procedures 
+txfr
+LL
+I freqLt ⋅⋅ = ) ( 23 π
+ZpuV  Henrys,  
+where Zpu is the per unit transformer impedance (usually in the form of a percent) 
+Equation 17 : Transformer Approximate Source Secondary Phase Impedance. 
+ZpuI
+txfr
+SC = I
+ Amps 
+Equation 18 : Transformer Short Circuit Current Calculation. 
+The short circuit current needs to be sufficient enough that if a dc short or thyristor short occurs, the 
+fuse will melt and protect the thyristor.  In the case of a thyristor short it is desired that the fault be 
+cleared so the back up (or parallel) PCM(s) will continue operation without interruption to the generator 
+field current.  This requires that the fuse melts and clears in less than half a waveform cycle (10ms or 
+less depending on the frequency). 
+Fuse voltage rating must also be considered during fuse selection.  The fuse ac voltage rating must 
+meet or exceed the maximum nominal voltage of the system input to the exciter.  The fuse ac voltage 
+rating is also dependent on the standard the fuse is required to be tested to.  The voltage rating of the 
+semiconductor fuse may be greater than the listed voltage from the fuse manufacturer, but this would 
+need to be investigated based on the application and fuse.  The second voltage criterion is to protect 
+the thyristor.  The fuse has a particular arc voltage (V
+arc) associated with it that is a function of the 
+system working voltage.  The arc voltage at the maximum system voltage must be less than the PRV of 
+the thyristor.  Different fuse voltage considerations and requirements may be required for other 
+applications.  The information here is the guideline for the static exciter application. 
+The fuse also has a maximum current breaking capacity that is stated by the manufacturer.  The fuse 
+selected must be able to handle the maximum short circuit current that the product is rated for.  The 
+maximum symmetrical short circuit current is from the system requirements see Section 4. 
+The surge data provided by the thyristor manufacturers is in the form of a sine wave at either (or both) 
+50/60Hz.  The peak non-repetitive surge current (I
+TSM) and I2t energy for 50 and 60Hz is determined by: 
+2180 sin 1
+2
+0
+1
+2 1 t Idtt
+tI t I TSMt
+TSM
+⋅=⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛
+⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛ ⋅ ⋅ =∫
+2
+ A2s, where 
+freqt ⋅= 2
+1
+1  s 
+Equation 19 : Thyristor Half-Cycle I2t Calculation. 
+The time t 1 is 8.3ms for 60Hz and 10ms for 50Hz.  If the peak non-repetitive surge current is not 
+provided in the manufacturer’s data sheet, it can be calculated through Equation 19. 
+The allowable energy can be approximated for other times as well using the relationship that 
+t t I t I⋅ ⋅ =2 2 .  The t I⋅2  value is a constant, so at a new time t2, the I2t value will be: 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-19
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 36 =====
+Thyristor-Based Power Converter Design Procedures 
+2
+1
+1
+2
+2 t
+t
+t It I t
+t =
+2
+ A2s. 
+Equation 20 : Conversion  of I2t to a new Time. 
+The shorter the time of the fault becomes, the less I2t energy and the greater the peak surge current the 
+thyristor is capable of withstanding without rupture.  Note that the peak current and total energy 
+calculated at the fuse clearing time are just guidelines and may be exceeded to some extent without 
+causing damage to the thyristor as long as the temperature rise of the junction is controlled. 
+Manufacturers typically limit the temperature rise at the junction, ΔT
+J, of the thyristor to 300°C for the 
+current thyristor construction.  The parameters that impact the junction temperature rise are the amount 
+of current available from the input transformer, thyristor thermal transient data, the time it takes to 
+obtain enough energy to blow the fuse, and the time it takes the fuse to clear.  The number of times the 
+thyristor can see a ΔT
+J due to fault conditions over its life, N, to: 
+9
+300
+⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛
+Δ=
+JTN . 
+Equation 21 : Number of Temperature Excusions due to Surge Currents During Device Life. 
+This assumes that the surge only lasts a short amount of time and that the junction temperature could 
+start as high as 125°C.  Such large fluctuations in the temperature in a short period of time can cause 
+thermal scrubbing within the device.  This is due to different thermal coefficients of the materials that 
+make up the structure of the thyristor.  (Dynex Application Note 4870 p. 3, Stevenson p. 89-90)   The 
+static exciter is unlike some drives in that the output  current of the power converter stays fairly constant 
+once reaching base load, typically with the worst case being applied to a peak operation unit.  The peak 
+operation unit may turn on in the morning and shut down each evening.  Overload and surge events on 
+the exciter are rare.  In a drive application of a power converter, overload events or surge current 
+events may occur on a regular basis (every few minutes or once an hour) such as a sheet metal press 
+on an assembly line or a furnace.  This is a severe duty application and thermal scrubbing in this type 
+of application can become a mechanical wear out mechanism and cause the device to fail.  Photos of 
+the failure mechanism can be seen in the Power Converter Handbook  by A. Stevenson on page 84 in 
+Figures 6.5 a, b, and c.  Special considerations must be made in selecting the thyristor and fusing for 
+this type of application. 
+For example if a thyristor experiences a short circui t event and the junction of the device has a 227.4°C 
+maximum rise, the number of excursions the device can experience would be 12 (using Equation 21) 
+before the device may experience permanent damage.  Short circuit events which cause such large 
+temperature excurtions on the SCR are not common.  The temperature excurtion of the junction during 
+a short circuit event is affected by many parameters.  These parameters are addressed in some detail 
+in Section 5.2.3. 
+5.2.2 The Fuse Rating Calculation 
+The MathCAD file for determining the fuse rating takes into account the chosen safety factor, the 
+minimum fuse characteristic time-melt curve, parallel fuses, fuse maximum watt loss, thermal properties 
+of the application, and the overload conditions.  The output is a continuous steady state fuse rms 
+current limit at the line and leg positions before t he entered overload event.  A sample of the MathCAD 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-20
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 37 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-21
+CTLDP 212                    Revision # 0                    19 November 2007 
+file is included in Appendix 14.3.  Note that the minimum time-melt curve coefficients for a normalized 
+curve are based off of the rated fuse current. 
+The fuse rating file looks at the line and leg rating for three main conditions.  The first rating obtained is 
+for the nominal dc steady state PCM current described by Equation 14 and Equation 15 , but with the 
+entered safety factor included.  The second method looks at the minimum time-melt curve for the fuse 
+to determine what dc steady state current can be obtained when accounting for the overload condition 
+at hand plus a 60% safety factor.  This is to ensure that the overload event in question does not stress 
+the fuse.  Finally, if the thermal characteristic of the fuse (°C/W) is known for the specific trial, the 
+allowable dc steady state current can be determined for a possibly thermally limited fuse.  The thermal 
+current rating also takes into account the overload by allowing a slightly higher fuse temperature for 
+overloads less than or equal to 150% and less than or  equal to 60 seconds.  This fuse limit is 130°C 
+verses the allowed fuse temperature of only 125°C for larger and/or longer overload conditions.  This 
+file can be modified if higher fuse temperatures are permissible.  Allowable fuse temperatures will 
+depend on the fuse and the application.  The output will be the lowest steady state PCM current of the 
+three cases in both the leg and line position. 
+The parallel combination of fuses is accomplished by entering the fuse current total for the line or leg 
+fuse of interest as a multiple of the single fuse.  For the parallel fuse case, the total watts will also need 
+to be increased and given for the total parallel combination.  The determined safety factor for the fuse 
+should incorporate any de-rating necessary for parallel fuses. 
+As in any program, the rating results for the fuse are only as good as the inputs provided.  The 
+individual utilizing the file must be aware of what the file is trying to determine.  In the exciter application 
+the fuse can become a limiting factor in large ov erload conditions for the PCM steady state current 
+rating.  This file contains the equations used for determining PCM current limitations due to the fuse 
+selected that were originally part of the DOS Dr ive Rating program.  The determination of PCM current 
+with respect to the fuse could easily be implement ed in other programs (other than MathCAD) in the 
+future depending on the application needs. 
+5.2.3 Short Circuit Simulation 
+The short circuit simulation currently is conducted in a MathCAD file developed by John Bittner based 
+on a portion of the DOS Drive Rating program previously used.  The file mathematically simulates the 
+current through the fuse during a short circuit event to determine when the fuse will melt, what peak 
+current will be reached, the total clearing energy I
+2t, and the delta temperature rise the thyristor junction 
+may experience during the fault.  The inputs to the program can be used to aid in the determination of 
+whether a particular fuse will protect against a certain fault condition. 
+Inputs to the short circuit analysis file include data on the thyristor, the fuse, and the source to the 
+thyristor-bridge.  The thyristor on state voltage coefficients (A, B, C, and D) as well as the combined 
+thyristor/heatsink thermal coefficients (R
+JA) are needed to determine the temperature rise the junction 
+may experience due to the surge in current through the device.  Data on the thyristor is the same as 
+that used in the Cell Thermal program. 
+The fuse to be used in the simulation requires more detailed information.  The time-melt coefficients for 
+the maximum normalized curve are used to understand when the instantaneous short circuit current will 
+reach a point that will melt the fuse.  The fuse current is needed for correcting the normalized fuse time-
+melt curve and is also used to include parallel fuses.   This program assumes all fuses in the parallel 
+fuse combination have the worst-case current let through (maximum time-melt curve).  The fuse arc 
+voltage is also required.  The arc voltage (V
+arc) in the program must also take into account that two 
+fuses will be in series during the arc period.  This is accomplished by increasing the V arc by a multiple of 
+===== PAGE 38 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-22
+CTLDP 212                    Revision # 0                    19 November 2007 
+1.6.  This value can be greater than the PRV of the thyristor since this is the voltage drop across two 
+fuses (and two thyristors).  As seen in Figure 6, the fault current path of a shorted device is through two 
+scrs and either two line fuses or two leg fuses (or two parallel fuse sets).  Lower arc voltage values will 
+result in a greater fuse clearing time and more clearing energy I2t. 
+The system source in the application of the static exciter can be very different between each customer 
+for the same thyristor PCM and even the same desired field current level.  The source voltage, 
+transformer KVA, transformer impedance, and resultin g available short circuit current can be very 
+different.  Typically the CSA described test circuit is used for comparison of fuse protection of a 
+thyristor.  The CSA standard followed is that listed in Section 3.3 of this DP.  The 1995 version was 
+referenced for this analysis and if the “Short-Circuit Test Values” or circuit is updated in future versions 
+of the standard, it should be evaluated whether this analysis needs to be updated.   
+In the case of static exciter the maximum symmetrical short circuit current levels are typically greater 
+than 18kA where  the standard requires that testing be conducted at a power factor of 0.2 or less.  The 
+0.2 power factor corresponds to an X (transformer reac tance) over R (transformer resistance) ratio of 
+4.9.  The XoverR input to the simulation program should be 4.9 when considering different fuses and 
+the amount of protection the fuse will provide to the thyristor unless looking at a particular application or 
+a different power factor is of interest.   
+Another system entry in the program is the source voltage.  This can be varied, but the standard 
+requires that the voltage be a minimum of the nominal rated voltage (when tested in a lab environment).  
+Along with the voltage is the closing angle at which the short occurs with respect to the voltage zero 
+crossing (θ ) where the worst case will be zero degrees.  Note that if other angles are of interest 
+(especially large angles around 60 degrees) the program may not be able to compute a result because 
+it will take more than just the remaining (180 – θ) degrees to clear the fault.  In practice the lab testing 
+conducted will be at zero degrees.  This program also requires a frequency input in the form of radians 
+per second ( ω).  Currently the program, as shown in Appendix 14.4, does not adjust the sample time 
+based on frequency, so updates to the program are recommended for applications at higher 
+frequencies (greater than the exciter typical application of 50/60Hz). 
+Finally, the source symmetrical rms short circuit current of interest needs to be entered into the 
+program.  The maximum allowable symmetrical short circuit current is the CSA standard, but 
+simulations at lower current levels may be of interest.  Looking at lower current levels it will take longer 
+for the fuse to melt and there will be a point where there will not be enough current available to melt the 
+fuse and clear the fault.  This will be an issue in the case where a device shorts and fault needs to clear 
+within the half-cycle to ensure continued proper operati on of the overall system as in the exciter where 
+there are back up or parallel bridges operating.  (See the lessons learned section for more information.)  
+The junction temperature rise will also increase as the time it takes for the fault to clear increases.  
+From the complete input data, the mathematical simulation of the short circuit current through the fuse 
+and thyristor can be completed.  The main output deals with the energy that the fuse allows through to 
+the thyristor before it has fully cleared and temperature rise the junction experienced due to the fault.  
+The instantaneous calculated current through the fuse is depicted by the red waveform in Figure 14.  
+The dashed blue line is an overlay to show that this energy I
+2t can also be approximated by a triangle 
+with the height of I N and base of the clearing time as described by Equation 22 .  The triangular 
+approximation has been used in the past with the DOS Drive Ratings Program to obtain an estimate of 
+the energy let through during the fuse clearing. 
+ 
+===== PAGE 39 =====
+Thyristor-Based Power Converter Design Procedures 
+( )
+3
+2 clearN t It I ⋅=
+2
+ A2s 
+Equation 22 : The Triangular Approximation of the Total Clearing Energy. 
+The area under the curve from zero seconds up to the time the fuse melts is the melting integral I 2t.  
+The time between when the fuse melts and the clearing of the fuse is when the fuse is arcing and 
+opening up internally.  The peak current and the total clearing energy (and time) predicted by the short 
+circuit simulation in MathCAD can be compared to the time-adjusted thyristor 50/60Hz non-rupture 
+surge data in the specification or the manufacturer’s data sheet.  This information can also be used for 
+stating the requirement for the reverse non-rupture current and I
+2t on the GE thyristor device 
+specification. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-23
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 40 =====
+Thyristor-Based Power Converter Design Procedures 
+Figure 14 : Fuse Let Through from MathCAD Simulation of ISC Fault. 
+IN 5.754 10 4× = amps
+Tmelt 3.86 10 3−× = sec
+Total_i_sq_t 5.296 10 6× = amps2 * sec
+0 0.001 0.002 0.003 0.004 0.005 0.006 0.007 0.008 0.009 0.01
+0
+1 .104
+2 .104
+3 .104
+4 .104
+5 .104
+6 .104
+7 .104
+8 .104
+9 .104
+1 .105 FUSE LET THROUGH CURRENT
+Ifusen
+t n
+t - melt t - clear
+I Peak = IN
+Simulation
+Triangular 
+Approximation
+IN 5.754 10 4× = amps
+Tmelt 3.86 10 3−× = sec
+Total_i_sq_t 5.296 10 6× = amps2 * sec
+0 0.001 0.002 0.003 0.004 0.005 0.006 0.007 0.008 0.009 0.01
+0
+1 .104
+2 .104
+3 .104
+4 .104
+5 .104
+6 .104
+7 .104
+8 .104
+9 .104
+1 .105 FUSE LET THROUGH CURRENT
+Ifusen
+t n
+t - melt t - clear
+I Peak = IN
+Simulation
+Triangular 
+Approximation
+The temperature rise on the junction of the thyristor is impacted by the amount and duration of current 
+that is let through the fuse before it has fully cleared.  An example from the MathCAD program showing 
+the rise in junction temperature during the fault (corresponding to the Fuse Let Through Current in 
+Figure 14) is shown in Figure 15.  As discussed earlier in this section, the junction temperature rise 
+excursion on a thyristor can greatly limit the life expectancy of the device.  A rise much greater than 
+300°C can permanently damage the thyristor and cause the device to fail.  Based on design 
+experience, as a general guideline, if the maximum predicted temperature rise is greater than 280°C it 
+is recommended that the prototype of the thyristor-based PCM be short circuit tested at a lab to ensure 
+the device will not rupture and cause extreme damage to the unit. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-24
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 41 =====
+Thyristor-Based Power Converter Design Procedures 
+Figure 15 : Thyristor Junction Temperature Rise During ISC Fault Simulation. 
+NOTE: rupture is defined as a temperature rise > or = 300 degC
+max deltaC ( ) 227.4= degC
+0 0.001 0.002 0.003 0.004 0.005 0.006 0.007 0.008 0.009 0.01
+0
+20
+40
+60
+80
+100
+120
+140
+160
+180
+200
+220
+240
+260
+280
+300
+Junction Temperature Rise
+deltaCn
+t n
+This short circuit analysis is not easily transferred to other programs such as Excel due to the number 
+of iterations for determining the melting and clearing times as well as the total clearing energy.  This 
+program also does not take into account the impact of junction temperature on the on state voltage 
+drop of the thyristor.  The impact of the junction temperature on the thyristor watt loss has not been 
+included in any of the analysis.  Only the maximum on state voltage drop at 125°C junction is 
+considered in both the Cell Thermal and the Short Circuit analysis. 
+5.3 Filtering the Thyristor-Based Power Converter 
+The addition of the filter circuit in the thyristor-based power converter is to protect the thyristor and 
+comply with input requirements on overshoots on the source transformer.  Several filtering methods 
+have been implemented in the EX2100 product line and other methods can be employed as well.  This 
+section will review the filter methods used in the EX2100 product line and recommend 
+references/advice for device sizing/selection. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-25
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 42 =====
+Thyristor-Based Power Converter Design Procedures 
+There are two main types of filtering for meeting the input requirements and protecting the thyristors 
+that have been utilized on the EX2100 current product line.  These are the snubber circuit and the ac 
+line filter.  These two filters directly impact the overshoots on the ac input and the thyristor 
+voltage/current experienced during system transients (including turn on and turn off of devices).  
+Snubber and ac line filters are made up of resistors and capacitors.  The snubber circuit is tied directly 
+around each thyristor where the ac line filter is a line-to-line delta filter on the input.  In addition to these 
+two filters, the EX2100 product line has also used ferrites in series with each thyristor.  Figure 16  
+displays the filter and ferrite circuit configuration utilized on most of the EX2100 product line.  Note that 
+the fuses were intentionally omitted from this circuit as the location depends on the product. 
+1 2 3
+4 5 6
+L1
+L2
+L3
+DC+
+DC-
+RsnCsn
+Rbleed
+RsnCsn
+Rbleed
+RsnCsn
+Rbleed
+RsnCsn
+Rbleed
+RsnCsn
+Rbleed
+RsnCsn
+Rbleed
+RfCf
+Rfbleed
+RfCf
+Rfbleed
+Rf Cf
+Rfbleed
+Rsn = Snubber Resistance (Ohms)
+Csn = Snubber Capacitance (F)
+Rbleed = Bleed Resistance (Ohms)
+Rfbleed = Bleed Resistance (Ohms)
+Rf = Line Filter Resistance (Ohms)
+Cf = Line Filter Capacitance (F)
+Ferrite
+AC Line 
+Filter 
+Snubber 
+Circuit 
+Figure 16 : Filter Configurations Used in EX2100. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-26
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 43 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-27
+CTLDP 212                    Revision # 0                    19 November 2007 
+Many methods can be utilized in the determination of component size (resistance ohms and 
+capacitance farads) needed to meet the requirements for commutation overshoot and also provide the 
+thyristor protection.  The first recommendation is to start from an existing proven filter design.  Table 7 
+is a list of the filters used in the EX2100 product line.  Table 8 is the list of ferrites that have been used. 
+Table 7 : Summary of EX2100 Filters. 
+Cell Size User Note File 
+Name Ref. Ap. VLL Range or 
+Max VLL Snubber C, R Line Filter C, R 
+(per delta leg) 
+Line Filter 
+Fuse Ferrites
+42mm ex_42_sim_rbr_org.doc I, II 120 - 600V 0.25uF, 30Ohms 5uF, 8.3Ohms 1500V, 25A Yes 
+42mm ex_42_sim_rbr_org.doc III 241 - 600V 0.25uF, 30Ohms 5uF, 8.3Ohms 1500V, 25A Yes 
+42mm ex_42_sim_rbr_org.doc IV 120 - 240V 0.25uF, 30Ohms 1uF, 150Ohms 250V, 1A Yes 
+42mm ex_42_sim_rbr.doc I, II, III 481 - 600V ------- 5uF, 8.3Ohms 1500V, 25A No 
+42mm ex_42_sim_rbr.doc I, II, III 241 - 480V ------- 5uF, 8.3Ohms 1500V, 16A No 
+42mm ex_42_sim_rbr.doc I, II, IV 120 - 240V ------- 5uF, 8.3Ohms 1500V, 8A No 
+42mm PMG ex_42_pmg.doc all 240V ------- 2uF, 16.7Ohms 1500V, 10A No 
+53mm 
+ex_53_sim.doc 
+ex_53_rbr.doc all 600V 0.5uF, 20Ohms 5uF, 8.3Ohms 1500V, 25A Yes/No
+53mm 
+ex_53_sim.doc 
+ex_53_rbr.doc 
+all 1000V 0.5uF, 20Ohms 4uF, 8.3Ohms 1500V, 16A Yes/No
+77mm 
+ex_77_sim.doc 
+ex_77_rbr.doc 
+all 600V 0.5uF, 20Ohms 5uF, 8.3Ohms 1500V, 25A Yes/No
+77mm 
+ex_77_sim.doc 
+ex_77_rbr.doc 
+all 1000V 0.5uF, 20Ohms 4uF, 8.3Ohms 1500V, 16A Yes/No
+100mm ex_100_multi.doc WBU 120 - 1300V 0.6uF, 30Ohms 3u, 8.3Ohms 1500V, 12A Yes 
+100mm ex_100_multi.doc MB 120 - 1300V 0.6uF, 30Ohms 3u, 8.3Ohms 1500V, 12A Yes 
+100mm ex_100_multi.doc WBU 120 - 1000V ------- 4uF, 6.25Ohms 1500V, 20A No 
+100mm ex_100_multi.doc WBU 1001 - 1400V ------- 4uF, 6.25Ohms 1500V, 25A No 
+100mm ex_100_multi.doc MB 120 - 1000V ------- 6uF, 4.167Ohms 1500V, 20A No 
+100mm ex_100_multi.doc MB 1001 - 1400V ------- 6uF, 4.167Ohms 1500V, 25A No 
+Alterrex ex_alterrex.doc all 600V 0.25uF, 30Ohms ------- NA No 
+Table 8 : Summary of EX2100 Ferrites. 
+Cell Size Ferrite Part Number Notes on Application 
+42mm 246B2333AA G02 Only one assembly used.  Has 3 ferrites in 
+the assembly and placed around the legs. 
+53mm 206B2603G5 Two used per leg. 
+77mm 206B2603G5 Two used per leg. 
+100mm 206B2603G6 Three used per leg. 
+Table 7 also shows the changes to the filters as the product line has become more mature and more 
+analysis was conducted.  In looking for ways to reduce cost, components were removed or effectively 
+relocated.  Analysis for the removal of the ferrites began on the 42mm product and continued to the rest 
+of the product line.  The snubber circuits were also looked at to see if needed or if the components 
+could be relocated to the ac line filter.  The relocation of the snubber circuit to be included in the line 
+filter on the 100mm exciter allowed for the on-line r epair switch to be re-designed (cost reduced) since 
+it no longer needs to break the snubber current. 
+The ferrite has one purpose, to reduce the di/dt at which the current flowing through the thyristor 
+crosses the zero amps point.  The angle at which current through the thyristor crosses zero amps 
+===== PAGE 44 =====
+Thyristor-Based Power Converter Design Procedures 
+directly impacts the amount of recovery the thyristor will produce.  As seen in Equation 9, the lower the 
+di/dt, the lower the total Q rr.  The use of the ferrite has continued also because of historical experience 
+with the thyristors.  The thyristor (SCR, silicon controlled rectifier) was first introduced by GE in 1958.  
+(Chapman, 143)  At this time the thyristor was not as robust as devices available today.  The ferrites 
+are sized such that they are saturated at higher currents and only become active around 150A.  An 
+example of the 100mm thyristor recovery with and without the ferrite is shown in the following 
+waveforms obtained in lab testing in Figure 17. 
+Without Ferrite – Can see that the di/dt
+does not change in the region of the zero
+amp crossing. 
+With Ferrite – Can see that the di/dt is
+lower in the +150A to –150A region. 
+ 
+Figure 17: AC Current Through SCR and Snubber with and without Ferrite. 
+The snubber circuit is placed directly around the thyr istor so that the recovery energy can be absorbed 
+into the capacitor.  The snubber resistor is low in stray inductance, so the energy absorption can begin 
+without delay.  The purpose of the resistor is to limit the in-rush of current from the snubber capacitor at 
+the turn on of the thyristor.  The snubber circuit is also to limit voltage transients across the thyristor to 
+protect against dv/dt.  In rush current into the thyristor (no inductance in the circuit), location of the 
+components, and component rating (voltage, temperature, current) must be considered when selecting 
+devices.  The snubber circuit is not typically fused, so this must also be looked at when selecting 
+devices. 
+The ac line filter also is used to protect the thyristor and reduce the overshoots experienced due to 
+recovery energy during device turn off.  Since this circuit is a distance from the thyristor and the line 
+filter resistor may have a significant amount of induct ance, the ac line filter has a slight delay in energy 
+absorption.  That is why historically both the ac line filter and the snubber circuits have been included 
+for meeting requirements.  The snubber circuit remains in the EX2100 53mm and 77mm products 
+because of limitations in the physical area that the ac line filter is currently mounted.  The ac line filter 
+would need to be adjusted to allow for the absorption of more energy as done in the 100mm product. 
+Determining the components needed to meet the requirements begins with an understanding of the 
+application.  If the application is similar to an existing design, those filtering schemes can be looked at 
+first and modified based on the analysis of the new product.  Other methods include that presented by 
+William McMurray in “Optimum Snubbers for Power Se mi-conductors” (also discussed in the R. W. Lye 
+version of Power Converter Handbook: Theory, Design, and Application ).  Another source for a first 
+pass on the filter design is using a method outlined in a power electronics book, such as Power 
+Electronics: Converters, Applications, and Design  by Mohan, Undeland, and Robbins.  Once the 
+snubber total resistance and capacitance amount is determined, all or part of that can be reflected to 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-28
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 45 =====
+Thyristor-Based Power Converter Design Procedures 
+the ac line filter location by converting from the wye configuration of the snubber circuit to a delta circuit 
+configuration of the components.  The circuit can then be analyzed by using such programs as Saber® 
+or setting up a circuit equivalent in a program such as Simulink.  Simulation will show the overshoot 
+reduction with the filter added and the thyristor voltage and current waveforms can be analyzed to 
+determine how well the filtering will aid in protecti on.  The inductance from the source transformer 
+needs to be considered when selecting resistance and capacitance values for filtering.  The desired 
+damping (ζ) of the LRC circuit is slightly under-damped fo r the different source options and any parallel 
+filtering conditions (Lye p. 253, McMurry, and Stevenson p. 103).  A very under-damped filter can result 
+in higher overshoots and too much damping can result in higher watt losses. 
+L
+C R
+⋅= 2 2ζ
+  
+, where L is the transformer impedance and is
+multiplied by 2 because during the commutation
+interval, two phases are shorted together. 
+Equation 23 : RLC Damping for the AC Filter in the Exciter Application. 
+The anticipated watts loss in the filters can be obtained in the simulation of the full circuit in Saber® and 
+approximated by using the equations developed by GE over the years.  The watt loss for each of the 
+snubber circuits is a function of the frequency, voltage, firing angle ( α), and capacitance.  These 
+equations assume the circuit is slightly under-damped.  The delta ac line filter and snubber circuit have 
+a similar equation for calculation of watt loss.  The difference is in the constant multiplier.  The 
+maximum watts loss occurs at α of 90 degrees and a minimum commutation angle ( μ).  In determining 
+the maximum watt loss, the tolerance of the ac voltage may also want to be included.  The factor K is to 
+account for either a 6-pulse or a 12-pulse system.  This design practice is for a 6-pulse PCM, so K is 
+always equal to 1.0.  If the design if for a 12-pulse system, the K value would increase to 1.8.  (Internal 
+GE Memos, Lye p. 254-6, and Stevenson p. 103-4) 
+( ( ) ( ))222
+μ α α+ + ⋅ ⋅ ⋅ ⋅ ⋅ =sinsin3 LL fdissipated V C freq KP  per phase 
+Equation 24 : Delta Connected AC Line Filter Watts Loss. 
+( ( ) ( ))222
+μ α α+ + ⋅ ⋅ ⋅ ⋅ ⋅ =sinsin75 . 1 LL sndissipated V C freq KP  per bridge thyristor snubber 
+Equation 25 : Bridge Thyristor Snubber Watts Loss. 
+A filter may also be placed on the DC circuit.  This is typically used to filter the dv/dt across a crowbar 
+or de-excitation thyristor or to suppress the voltage noise on a generator shaft (SVS = shaft voltage 
+suppressor).  The discussion for the selection of the resistances and capacitance for these filters is not 
+discussed here, but an approximation for the watt loss for this circuit is shown by Equation 26.  The 
+considerations such as heating, voltage, and current capability remain the same for these components.  
+Saber® simulations can be used to verify the watts loss in the components and the expected 
+effectiveness of the filter for each application (SVS or snubber for crowbar / de-excitation SCR).  The dc 
+filter watt loss should be verified because this equation is not valid for all filter time constants. 
+( ( ) ( ))222
+μ α α+ + ⋅ ⋅ ⋅ ⋅ ⋅ =sinsin5 . 1 LLdissipated V C freq KP  per filter 
+Equation 26 : Approximation for DC Filter Watt Loss. 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-29
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 46 =====
+Thyristor-Based Power Converter Design Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 5-30
+CTLDP 212                    Revision # 0                    19 November 2007 
+There are many considerations in selecting resistors,  capacitors, and fusing for the filter.  The capacitor 
+selected for any of the filtering locations must by of a type that is rated for the “snubber” application.  
+The rated rms and peak current values that the capacitor is capable of withstanding as well as the 
+voltage rating must be considered.  Along with the voltage rating, the hi-pot levels, creepage/clearance 
+requirements, and temperature limitations need to be evaluated.  For more information on snubber 
+capacitors see GE Capacitors: Capacitors for High Current, Power Semiconductor, and D-C 
+Applications.  The resistor in the filter circuit must be able to handle the current through the filter without 
+a concern for overheating and any appropriately handle sh orted capacitor events.  A fuse is typically 
+only implemented on the ac line filter.  The fuse not only needs to be capable of handling the rms 
+current, but also the peaks of current due to the filter application.  These peaks of current must not 
+fatigue the fuse, but also must provide circuit protection in the case that the associated capacitor 
+shorts. 
+The resistor must also be evaluated for the case that the capacitor in the filter fails short.  In the case of 
+the snubber resistor, where the circuit is not typically fused, it is desired that the resistor burn open to 
+remove the short from the system.  The fuse protecting the thyristor will not protect the resistor in the 
+case of a shorted snubber capacitor.  The line filter circuit is typically fused, but the voltage of the circuit 
+will dictate how much current is passing through the filter resistor and the shorted capacitor. 
+The bleeder resistors depicted in Figure 16 are to ensure the capacitors dissipate the stored energy 
+after the unit is turned off in the required amount of time per the appropriate standard/code.  The stray 
+inductance in the filter and bus work must be included in any type of circuit simulation.  This inductance 
+can reduce the di/dt of the stored energy “dump” from the capacitor into the thyristor that is turned on.   
+===== PAGE 47 =====
+Thyristor-Based Power Converter Design Outputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 6-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+6. Design Output 
+Per the application of the thyristor-based power converter the design outputs may vary, but typical 
+outputs from the preliminary electrical design would include thyristor selection, fuse and filtering 
+options, PCM anticipated performance for the different options, and a plan for product 
+validation/certification.  Specific documentation that may be required is listed in the sub-sections below. 
+Additional output data may also be necessary depending on the PCM application and requirements.  
+The design outputs here are just guidelines.  As testing begins, adjustments to the components may 
+need to be made due to thermal, size, or manufacturing limitations.  Preliminary electrical design output 
+for the PCM will change as more is learned about the application and the other factors that contribute to 
+them (i.e. heatsink testing will results in new predictions for product ratings). 
+6.1 GE Component Drawings 
+If GE part drawings do not currently exist for t he selected components, new or updated GE drawings 
+may be required.  Components that require GE documentation include, but are not limited to the 
+thyristor, fuse, filter capacitor, and filter resistor.  An example of a GE component drawing for the 
+thyristor is described in Section 5.1.3.  The semiconductor fuse additions are typically added to GE part 
+number 323A2437 and is updated in MRP with the manufacturer part number information for ordering. 
+Component drawings for GE Energy power conversion parts are typically found and retained in My 
+Workplace. 
+6.2 PCM Electrical Sub-System Documentation 
+Documentation pertaining to the fuse location and filter sizing options as well as that chosen for the 
+application/product final design should be generated for the appropriate tollgates and design reviews in 
+the NPI process.  This documentation may include such items as: circuit diagram, simulation results, 
+calculated watt loss estimates, component margin analysis (i.e. maximum expected voltage vs. the 
+capacitor maximum allowable voltage), and/or expected product/application dc ratings.  Any 
+assumptions should be included along with the analysis.  Updates to the documentation should be 
+done as the program progresses and more information is gained.  A validation/certification test plan as 
+well as the test results will be required for different stages of the NPI process.  These outputs are 
+typically stored in project specific folderss on the NPI server (//varoafc01psge/). 
+6.3 Others 
+As discussed in Section 5, outputs are also to be provided to the system engineer, mechanical team, 
+and gate driver designer.  Most of these outputs are determined through an iterative process.  These 
+outputs include, but are not limited to: selected components, circuit diagram, gating scheme, etc.   
+There may be additional outputs such as specific requirements for device mounting, wiring, 
+maintenance considerations, and inputs to other customer documentation.  These outputs flow into the 
+high-level BOMs, assembly prints, test instructions, etc. as part of the NPI process.  The details are 
+beyond the scope of this design practice.
+===== PAGE 48 =====
+Thyristor-Based Power Converter Design Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 7-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+7. Design Verification, Validation and Risk Assessment 
+The thyristor-based PCM will need to be verified and each of the components will need to be tested to 
+ensure that the sub-system requirements are met.  Some of the components may also require 
+additional testing for qualification of the part (i.e. new resistors may need to be tested to verify that the 
+required hi-pot is still met at rated temperature and humidity).   A test plan for the overall thyristor-based 
+PCM and each of the applicable components will need to be developed prior to the start of testing.  
+Critical comonponents may require that they be qualified through the PPAP or eSMS process or other 
+equivalent process.  A typical sequence to follow for test plan development is: device, leg, bridge, 
+(alpha) beta. 
+Typically, the design of the thyristor-based power converter begins with validation of the cell thermal 
+approximations conducted early on in the design.  Thi s testing begins with dc heatruns in the final 
+mechanical layout of the PCM.  All the thyristors are gated on using battery circuits and dc current is 
+run through the devices heating the thyristors in PCM.  The temperature for each of the thyristor is 
+monitored as close to the center of the device as possible.  (If thermal measurement at the center of the 
+device is not possible, special transfer characteristics may need to be developed with the help of the 
+mechanical design team.)  Current through the devices is continued until thermal stabilization of the 
+thyristors occurs.  At that time, determination of the degrees Celcius per watt for each device is 
+determined and the transient analysis (cool down) is recorded for the device with the greatest degrees 
+Celcius per watt at a minimum.  This may need to be conducted for each of the different mechanical or 
+operational conditions.  (For example fan operating at 50Hz, one fan off, etc.) 
+Next in validating the thermal design of the thyristor-based PCM, ac thermal tests are conducted to look 
+at the impact of different current levels on the thyristors in the different operational conditions.  This is 
+used to obtain the thermal affect of current variation which is used to determine the Rac value for 
+steady-state overload device thermal analysis.  The dc thermal loss component (MLOSS) for the 
+hottest thyristor is also determined from the impact of current on the temperature.  The minimum 
+MLOSS is zero and can be found from the intercept of the Rac line with zero amps.  This thermal 
+testing must be completed with cells where device characteristics are known (i.e. V
+T at different current 
+levels, recovery, etc.). 
+The other components discussed as being part of the thyristor-based power converter are also 
+monitored for their thermal performance (especially at their associated worst-case configuration of 
+maximimum current or maximum voltage).  Fuses, capacitors, resistor, and bus work/wiring are some 
+of the components monitored during ac heatruns to validate the PCM.  Standards and codes will dictate 
+any other components in the PCM that are of thermal interest. 
+The thyristor-based PCM also must be verified to meet the individual component and system 
+requirements.  The lab verification of the overshoot can be used to validate and improve circuit models 
+of the PCM, so worst case device characteristics and sources can be used to ensure proper protection 
+of the components (thyristor, fuses, capacitors, source transformer, etc.). 
+Other verification testing may include short circuit te sting (which may require the use of a specialized 
+lab such as KEMA).  Test requirements will depend on the application, design margins, and the 
+applicable codes and standards.
+===== PAGE 49 =====
+Thyristor-Based Power Converter Design Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+8. Design Practice Checklist 
+The thyristor-based power converter checklist will vary based on requirements and the application.  The 
+checklist items listed below are provided for reference back to the section in which each is discussed in 
+this design practice.  Additional or different items may need to be considered in the development of a 
+specific preliminary electrical design of a thyristor-based power converter.   
+Most items fall into NPI tollgates 3 and 4, although the majority of the testing of the product will be 
+conducted for tollgates 5 and 6.  Some of the checklist items should be considered and evaluated 
+throughout the NPI process.  For example, the standards and codes followed in the selection of 
+components and the chosen topology also play into how the power converter is tested (item from 
+Section 4). 
+  Table 9 : Typical Checklist Items. 
+Section Checklist Item Yes N/A Exception
+3.1 The CTQs of the particular design are determined and the 
+CTQs listed in Section 3.1 were reviewed and it was 
+determined whether these CTQs apply to the application 
+currently under investigation.  
+   
+3.3 All required standards were followed and investigated for the 
+design of the thyristor-based PCM.  If the standard was not 
+listed in Section 3.3, it was evaluated whether the code or 
+standard should be included in an update to this design 
+practice. 
+   
+3.4 The failure modes for the thyristor-based PCM were 
+determined and evaluated for the particular application and 
+design. 
+   
+3.4 Individual component failure modes were considered, 
+especially the failure modes that contribute to a shorted 
+thyristor.   
+   
+4 All input items were considered and evaluated as to 
+relevance to design under consideration.  Any additional 
+required inputs were defined for the application and PCM 
+under development. 
+   
+5.1 Thyristor selected and specification has been developed or is 
+under development for a new device.  Application 
+considerations were included in the selection of the device. 
+   
+5.1 Device preliminary current ratings are understood.    
+5.2 Fuse and fuse arrangement selected to provide required 
+protection of the thyristor per the application.  Rating and life 
+considerations were made in fuse selection (thermal, 
+overload, etc.) and CTLDP213 was referenced. 
+   
+5.3 Proper filtering to meet the requirements of the application 
+was selected.  Simulation(s) was conducted to ensure 
+understanding of the expected watt loss and filter 
+effectiveness. 
+   
+5.3 Components selected were reviewed for size and application 
+requirements (voltage rating, heating) with the Mechanical 
+Team. 
+   
+===== PAGE 50 =====
+Thyristor-Based Power Converter Design Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 8-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+Section Checklist Item Yes N/A Exception
+6 Outputs were properly communicated and archived for the 
+application. 
+   
+7 Thyristor-based PCM test plan and any additional component 
+qualification testing has been identified and listed in a test 
+plan. 
+   
+7 All applicable tests were performed and any required witness 
+testing was completed. 
+   
+9 Lessons learned were considered and any additional lessons 
+learned were added to this design practice as needed. 
+   
+===== PAGE 51 =====
+Thyristor-Based Power Converter Design Experience 
+9. Experiences and Lessons Learned 
+9.1 Loose components in a power converter with a fan at the bottom of enclosure. 
+ This experience is from the EX2000 and was presented as a lesson learned from John Bittner.  This 
+application of a thyristor-based power converter had cooling fans mounted beneath the power 
+components at the bottom of the unit.  It was believed that debris from installation, manufacturing, or 
+repair work lead to the images shown below.  The debris was thought to be possibly a loose nut or bolt 
+that had landed on top of the fan cage or some other flat surface.  When the unit was turned on and 
+fans began running, the debris was forced up into the power area of the cabinet causing a short in the 
+system and the damage to the unit.  Proper fusing could not guarantee protection from this type of fault.  
+In a case this severe it is doubtful that the original debris could be located and the initial point of failure 
+determined.  (Source of information: Conversation and photocopy of pictures from the event from John 
+Bittner.) 
+ 
+Figure 18 : Scanned in Photocopy of the Damaged EX2000 Unit Photos(Original Source: 
+Unknown). 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 52 =====
+Thyristor-Based Power Converter Design Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+The result was development of the EX2100 product line where the air channels are controlled and 
+covered to prevent debris on top of the fans as in the 42mm or the fans were placed on the top of the 
+cabinets.  Fans placed at the top of the cabinet are less likely to pull debris up into the power region.  
+The air path from the front of the EX2100 door on the PCM is sucked through the SCR heatsinks and 
+does not pass through the bottom of the enclosure where debris may fall during maintenance. 
+9.2 Exciter Application of Fuses without Enough Available Short Circuit Current 
+The application of the exciter can very greatly between customers.  The exciter can be fed by the 
+generator or from an auxially transformer.  In cases with an auxiallary transformer the source 
+impedance can reach levels greater than originally specified 4-8%.  At high impedance levels the 
+available short circuit current from the transformer are lowered.  If the transformer is not sized such that 
+the the KVA allows for higher levels of current, there may not be sufficient current to melt a fuse when a 
+device short occurs.  The exciter application will continue operating in the shorted state until the line-to-
+line voltage is determined to be out of synchronization.  
+This example is also discussed in CTLDP213 in Section 9.2. 
+As a result of this product application on auxiliar y transformers, a second fuse option was introduced 
+that reduced the allowable dc current level, but also protected the thyristor and system operation. 
+9.3 Retro-fit Project Application Considerations 
+In the development of the EX2100 Alterrex diode bridge retro-fit module it was found that although 
+mechanical models show adequate electrical clearances were met for the product, actual enclosures in 
+the field did not always have the customer desired electrical clearance.  A lexan bracket was added 
+across the front of the unit which will ensure electrical isolation of the bus work if the module is mounted 
+too close to the enclosure door.  Since this product is a retro-fit for an existing 1970s era product, the 
+addition of warning labels to the doors of the existing enclosure are also included to meet current CSA 
+requirements.  The instruction book (GEH-6697) for the module also took into account that the on-line 
+repair switch is located inside the enclosure and that the door must be opened to disconnect the bridge.  
+Page 4-5 of the GEH states that proper personal protective equipment (PPE) and insulating barriers 
+should be used when disconnecting the bridge from operation.  There is also information available in 
+SAFER CASE EP-SP-100745. 
+In the future when developing a retro-fit bridge or any new thyristor-based power converter, 
+considerations should be made for differences in how the unit will mount in the enclosure (tolerance 
+stack-up, etc.).  Also, the new instructions need to indicate any new requirements for maintenance, 
+procedures for on-line repairs, etc.  The considerations during the mechanical development of the 
+thyristor-based power converter should follow those outlined in the Salem Standing Instructions  
+(<http://pdweb.salem.ge.com/mechanical/design_tools/SI_index.htm
+>). 
+9.4 100mm SCR Quality Issues and Device Failures 
+The introduction of the EX2100 100mm exciter was the first product within the excitation group to use 
+the 100mm SCRs.  During the years following the product introduction, device failures were indicated 
+by factory and the field.  Many of the failures were returned to lab and then to the device manufacturer 
+for analysis. 
+Many items were discovered from analysis of the failed devices.  Early failures were mainly due to the 
+clamping of the devices.  The larger diameter device requires a higher clamping pressure than 
+previously experienced on the exciter product line.  Original clamping procedures resulted in the 
+===== PAGE 53 =====
+Thyristor-Based Power Converter Design Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-3
+CTLDP 212                    Revision # 0                    19 November 2007 
+possibility of over-clamping a device.  The clamping procedure was analyzed and improvements were 
+made which reduced the possibility for over-clamping the device. 
+Analysis of returned devices also indicated that the flatness of the device pole faces may have also 
+contributed to device failures.  Flatness specifications were added in the heatsink specification. 
+Other failure modes identified were from violation of specified values such as tq and dv/dt.  These 
+devices were often heavily damaged and the exact point of failure was difficult to determine.  An 
+analysis report for the cause of failure was provided from the manufacturer on each returned cell.  
+These can be found at: 
+<\\Vasalf08misge\gedsv2\Projects\NPI\Westcode>. 
+Some of the failures of the 100mm cells were found before shipment either in factory screening that 
+was implemented or in final test of the exciter.  Many early factory issues were involving the gate.  
+Analysis by Westcode concluded that the gate lead was being either stretched or pinched during the 
+production of the device.  The factory screening was implemented to detect devices that may have a 
+reduced blocking voltage and involved looking at a multimeter resistance measurement.   
+This screening only helps to identify possible devices that have a reduced blocking voltage, an actual 
+blocking voltage test must be conducted on the device to be able to tell if it is able to fully block its rated 
+voltage in both forward and reverse directions (Dynex Application Note 4853 or the Powerex Rectifier 
+and Thyristor Applications and Technical Data Book ).  The low multimeter resistance measurement 
+may not mean a “bad” device.  Westcode analysis of the returned devices with the reduced blocking 
+voltage found that their process was not fully removing all debris (including oxygen) inside the divice.  
+Improvements have been made in their process and additional testing is on-going. 
+The lessons learned due to the 100mm SCR quality issues and device failures are on-going at present 
+time. 
+9.5 Product Safety Review 
+From experiences within the excitation team, an external product safety review should be conducted 
+whenever a major update to a product occurs or when a new product is developed per the GE Energy 
+NPI process.  This safety review is to include the current Energy Product Safety Review Team lead. 
+9.6 Manufacturer Process Changes in Resistors 
+Changes in the manufacturing process can even impact something as “simple” as a resistor.  Several  
+snubber resistors failed hi-pot in the factory and one failed in final test.  The complete summary of this 
+case see Case 10063 by J. Doncet in the Issue Resolution Dashboard database. 
+The manufacturer had made changes in the process of making the resistors.  100% of the resistors are 
+now hi-pot tested by both the manufacturer and the factory.  
+Another case involving a manufacturer change resulted at first as a size issue.  The filter resistors were 
+found to be longer than the original design.  Due to installation interference into the module, the factory 
+changed out hardware on the resistors.  These changes together (manufacturer resistor end lead 
+location change resulting in the longer resistor and factory hardware change to fit resistor into 
+assembly) resulted in a creepage and clearance violation.  This issue is documented in full in Case 
+10030 by Ralph M. Horne and Bob Saville in the Failure Review Board database.  The lines below are 
+from the case report. 
+===== PAGE 54 =====
+Thyristor-Based Power Converter Design Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-4
+CTLDP 212                    Revision # 0                    19 November 2007 
+“Preventive Measures: Prevention of this type of problem may be achieved through a proactive risk 
+mitigation process whenever part manufacture is moved between suppliers or locations.  The supplier 
+of these changes should notify Sourcing and the buyer should institute the risk assessment and 
+mitigation process. 
+Lessons Learned: Supplier changes pose risk to product quality and reliability.” 
+9.7 Testing of a Product 
+Measures should be taken in the testing of the product to determine the design limits, not just that the 
+product meets the requirements.  This is espcially tr ue of timely and expensive testing.  For example, 
+when conducting thermal runs do not just test to ensure the product will meet the desired current rating, 
+but determine what the maximum current rating is for that configuration.  Also, take into account 
+different possiblities such as no air(water) flow.  This additional testing may not benifit the current 
+design and application, but it may be needed to understand capabilities for future needs and 
+applications. 
+(Source FM5_ALT_LessonsLearned.xls, Casteel) 
+9.8 Thyristor Gate Leads Causing Bridge to Not Fire Correctly 
+A field installed unit first indicated that their EX2100 bridge was not firing properly per Case 10087 by 
+Aaron Mason and Paul Schweitzer and logged into the Failure Review Board database.  A summary of 
+the case is below.  Please see the case as logged into the database for more details. 
+The issue was due to improperly crimped gate leads.  This was due to either insullation in the crimp or 
+the crimp tool improperly used to make crimp. 
+The lesson learned was that due to differences in crimping technologies, the instructions for a proper 
+crimp must be communicated.  In this case training on proper crimping and proper tooling were 
+implemented as well as an inspection process.  The case also recommened that in the future other 
+techniques for connecting the gate leads may want to be investigated.  The current method is not 
+failure proof and a bad crimp can be difficult to detect in crimp current housing. 
+9.9 Gate Lead Routing and Sleeving 
+On the DC/EX2000 J, K, L, M frames an issue with the gate leads was discovered and reported through 
+a service bulletin in May of 1995.  Service bulletin TB 04904 describes that a drive may fail due to the 
+gate lead insulation and posibly routing.  The service bulletin also noted that there had already been 
+several failures. 
+The gate lead wiring is rated for a lower voltage, which is appropriate for the gating signal, but in the 
+applications where the drive is used above the wire insolation voltage rating is not appropriate.  The 
+wire is routed in close proximity to locations that are at high potential (thyristor heatsinks) and ground 
+potential.  The gate leads are wired to the thyristor gate and cathode and in the cooling air path making 
+the likely-hood of the wire’s insolation to come in contact with the heatsink (at a high voltage potential) 
+high.  Some of the drive routing configurations may have also caused damage to the leads during 
+assembly or operation. 
+A field fix was implemented that ensured proper wire routing and included the addition or appropriate 
+high voltage sleeving around the twisted gate leads.  In some cases the routing of the leads was 
+modified to ensure that the leads/sleeving did not cross sharp surfaces or become pinched.  The length 
+===== PAGE 55 =====
+Thyristor-Based Power Converter Design Experience 
+of the wiring did not cause concern in this case, but as in many small signal wiring designs, an 
+extensive length can change the signal.  Long l engths of wires can have higher than desired 
+inductances and change the output waveform to the thyristor.  In the future designs the gate lead 
+routing, length and appropriate sleeving should be addressed early on in the design phase. 
+9.10 Ferrite Mounting 
+Due to the nature of the electrical waveforms induced on the ferrite in the thyristor-based power 
+converter, these compontents can experience great st ress.  The stress from the electromagnetic forces 
+can result in vibration of the component which can lead to either noise or mechanical wear.  The noise 
+issue was experienced on the EX2100 42mm product and mechanical wear was noted on the ferrites 
+used in a previous bus fed exciter design. 
+The lesson learned is that the electromagnetic forces induced on the ferrite can be great and should be 
+taken into accout early on in the product development if possible.  The fix in the two above experiences 
+was to pot the ferrites. 
+9.11 Filter Wire Temperature 
+The resistors in the ac line filter can become very warm without exceeding their temperature limitations, 
+but the wiring used to connect to the resistors often will have a lower maximum absolute temperature.  
+Discoloration of the filter wiring connected to line filter resistors was experienced on the EX2000 after 
+several years in service indicating heating of the wiring.  The picture below from Ralph Horne shows 
+the wiring. 
+ 
+Figure 19 : EX2000 Line Filter Wire Over-Heating. 
+From this experience, when new EX2100 line filt er were developed the wiring was not directly 
+connected to the filter line resistors.  The connection directly to the resistors was made with thin bus to 
+bring the wiring connection away from  the resistors especially on t he convection-cooled design.  In 
+developing new filter mechanical layouts, considerations should be made for the radiant heat produced 
+from the filter resistors and other components that may radiate heat.   
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-5
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 56 =====
+Thyristor-Based Power Converter Design Experience 
+9.12 Clearance Issues when Barriers are Missing or Misaligned 
+Several cases on different products have lead to instances of flash events due to either missing or 
+misaligned isolating barriers that were necessary because the clearance required through air could not 
+be met in the design. 
+The first case is on the EX2100 53mm/77mm design.  The mica tube that fits around the ac bus to the 
+scr that passes across the dc portion of the heatsink, as shown in Figure 20, can become misaligned or 
+damaged.  In some cases the mica insulating tube was not installed correctly due to the thickness of 
+the tube.  If the tube became too thick it would interfer e with either the heatsink causing scraping of the 
+mica tube, or the glastic, which isolates the heatsink assembly with the assembly below it.  Another 
+issue was if the tube was loose around the bus, it could slide out of position.  Both cases could result in 
+electrical clearances not being met.  The two conditions for the EX2100 53mm/77mm case is discussed 
+in more detail in Product Service Bulletin TB01619.  When the clearance between the ac bus and the 
+dc heatsink is not met, a short (flashover) event can occur which can result in Figure 21  from RCA 
+report on the EX2100 Flashover Event: Dominion - Fairless.  The issue is also documented in the Issue 
+Resolution Dashboard case 10285. 
+dc heatsink
+ac bus
+clearance
+mica insulation 
+ 
+Figure 20 : Mica on 53mm/77mm EX2100 (From TB01619). 
+dc heatsink
+ac bus connection
+ 
+Figure 21 : Flashover Event Photo from RCA . 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-6
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 57 =====
+Thyristor-Based Power Converter Design Experience 
+The EX2000 also had a case where the lexan barrier that was required to isolate the incoming phases 
+at a bolt connection point was left out of the unit.  Although there was some air clearance between the 
+phases, the lexan barrier is required to ensure electrical isolation.  The location of the missing lexan is 
+in the area of the bolts.  The point at which the fault initiated can be seen by the melted hardware in the 
+photograph.  This documentation was from Ralph Horne’s files on the event. 
+Location of Missing 
+Lexan between Phases
+Initial Fault Location 
+Figure 22 : Fault Due to Missing Laxan Barrier. 
+Lessons Learned:  From the two cases (53mm/77mm EX2100 and EX2000) it was learned that 
+material used as an electrical barrier needs to be checked for alignment and existence in the product 
+both in the factory and in the field (if possible).  During the development of a product, tolerances and 
+assembly procedures should be evaluated. 
+9.13 Loose Electrical Connections 
+As general experience, loose connections can cause great field problems.  As a general practice, the 
+number of connections should be minimized, especially in bus runs.  Connections should also be 
+checked to ensure they are properly torqued.  An example of what can happen in the field due to a 
+loose connection is given in Issue Resolution Dashboard case 30187.  The two un-torqued bolts are 
+shown below in comparison with a bolt from the same unit that was tightened correctly. 
+Figure 23 : Loose Bolts in LS2100 Product (RCA 30187). 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-7
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 58 =====
+Thyristor-Based Power Converter Design Experience 
+9.14 Leaking Capacitors 
+From experience on the LCI, the capacitors typically used in snubber and filter circuits should be 
+mounted in the preferred up-right orientation.  If the capacitor cannot be mounted in this orientation and 
+is to be mounted on its side, precautions should be made to ensure that if the capacitor becomes leaky 
+during operation of the unit, it would not drip on any  live components.  If the capacitor does drip on live 
+components, there is potential for a fire.  An example of such a case is documented in RCA 30226 
+found in the Issue Resolution Dashboard.  A photograph of the leaking capacitor is shown in the figure 
+below.  
+ 
+Figure 24 : Leaking Capacitor in LCI that Caused a Fire (RCA 30226).
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 9-8
+CTLDP 212                    Revision # 0                    19 November 2007 
+===== PAGE 59 =====
+Thyristor-Based Power Converter Design References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+10. References 
+ABB Semiconductor, 
+http://www.abb.com/Product/seitp325/c1256ccb004e1987c1256b820064c0b3.aspx?productLan
+guage=us&country=US. 27 Aug. 2007 (ABB (Asea Brown Boveri Ltd.): Switzerland, 2007). 
+ 
+ABB Semiconductor. “Section 1 Product Introduction and Logistics.” ABB Phase Control Thyristors. 
+Unknown Date of Original Publication. ABB. 27 Aug. 2007 <  
+http://library.abb.com/GLOBAL/SCOT/scot256.nsf/VerityDisplay/79DB0F7D7B3B65D0C1256B9
+E002A57C7/$File/pctsek1.pdf>. 
+ 
+ABB Semiconductor. “Section 2 Product Design.” ABB Phase Control Thyristors
+. Unknown Date of 
+Original Publication. ABB. 27 Aug. 2007 < 
+http://library.abb.com/GLOBAL/SCOT/scot256.nsf/VerityDisplay/131C10DF76427738C1256B9
+E002A8C2C/$File/pctsek2.pdf>. 
+ 
+ABB Semiconductor. “Section 3 Data Sheet User’s Guide.” ABB Phase Control Thyristors
+. Unknown 
+Date of Original Publication. ABB. 27 Aug. 2007 <  
+http://library.abb.com/GLOBAL/SCOT/scot256.nsf/VerityDisplay/0F9A778170FC274DC1256B9
+E002ACA5C/$File/pctsek3.pdf>. 
+ 
+ABB Semiconductor. “Section 4 Testing and Reliability.” ABB Phase Control Thyristors
+. Unknown Date 
+of Original Publication. ABB. 27 Aug. 2007 < 
+http://library.abb.com/GLOBAL/SCOT/scot256.nsf/VerityDisplay/9993EDBFC279CFCFC1256B
+9E002BCE0A/$File/pctsek4.pdf>. 
+ 
+ABB Semiconductor. “Section 5 Application Aspects.” ABB Phase Control Thyristors
+. Unknown Date of 
+Original Publication. ABB. 27 Aug. 2007 < 
+http://library.abb.com/GLOBAL/SCOT/scot256.nsf/VerityDisplay/3D9FDD9C74E4FE96C1256B9
+E002BFF39/$File/pctsek5.pdf>. 
+ 
+ANSI/UL. UL 508C Standard for Power Conversion Equipment
+. Research Triangle Park, NC: 
+Underwriters Laboratories Inc., 2003. 
+ 
+Bittner, John. SCR’s and Fuses
+. Date Unknown. 
+ 
+Bittner, John. EX 2100 Rating Charts – 77MM, Redundant Bridge
+. Rev. 14 < 
+\\vasalf08misge\gedsv2\projects\dcrate\ex_77_rbr.doc>. Salem, VA: GE Internal Document. 24 
+April 2007. 
+ 
+Bittner, John. “Recovery Equations.” Notes. 13 Aug. 2001. 
+ 
+Casteel, Jordan B. “EX2100e_Requirements_Specification.doc.” Mar 2007.  GE Document. 31 Oct  
+2007. <\\varoafc01psge\NPI-Projects\Turbine\EX2100e Advanced 
+Ex\Requirements\EX2100e_Requirements_Specification.doc> 
+ 
+Casteel, Jordan B. “FM5_ALT_LessonsLearned.xls.” 21 Feb. 2006. GE Document. 27 Aug 2007 
+<\\varoafc01psge\NPI-Projects\Turbine\CM&U Exciters\FM5 42mm Non-
+Inverting\Project\FM5_ALT_LessonsLearned.xls>. 
+ 
+Darrah Electric Company. “Semiconductor Testers.” 27 Aug. 2007. 
+<http://www.darrahelectric.com/testers.htm> (Cleveland, OH: Darrah Electric Company, 2007). 
+===== PAGE 60 =====
+Thyristor-Based Power Converter Design References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+Doncet, J. “EX2100 Snubber Resistor.” Case Number 10063. Rpt. in Issue Resolution Dashboard – 
+Failure Review Board. 22 Dec. 2003. Salem, VA: GE Industrial Systems.  27 Aug. 2007 
+<http://pgc.salem.ge.com/tribal/qualitydiscussion/ird/default.asp>. 
+ 
+Dynex. http://www.dynexsemi.com/
+. (Lincoln, United Kingdom: Dynex Semiconductor, 2007). 
+ 
+Dynex.  “AN4853 Thyristor / Diode Measurement With A Multimeter.” Dynex Application Note
+. July 
+2002. Dynex Semiconductor. 27 Aug. 2007 < 
+http://www.dynexsemi.com/assets/DNX_AN4853_Jul02.pdf>. 
+ 
+Dynex.  “AN5381 Case Non-Rupture Current Ratings.” Dynex Application Note
+. July 2002. Dynex 
+Semiconductor. 27 Aug. 2007 < http://www.dynexsemi.com/assets/DNX_AN5381_Jul02.pdf>. 
+ 
+Dynex.  “AN4870 Effects of Temperature on Thyristor Performance.” Dynex Application Note
+. July 
+2002. Dynex Semiconductor. 27 Aug. 2007 < 
+http://www.dynexsemi.com/assets/DNX_AN4870_Jul02.pdf>. 
+ 
+Dynex.  “AN4840 Gate Triggering and Gate Characteristics.” Dynex Application Note
+. July 2002. Dynex 
+Semiconductor. 27 Aug. 2007 <  http://www.dynexsemi.com/assets/DNX_AN4840_Jul02.pdf>. 
+ 
+Dynex.  “AN4839 Clamping of Power Semiconductors.” Dynex Application Note. July 2002. Dynex 
+Semiconductor. 27 Aug. 2007 <  http://www.dynexsemi.com/assets/DNX_AN4839_Jul02.pdf>. 
+ 
+European Committee for Electrotechnical Standardization. EN 50178: Electronic Equipment for Use in 
+Power Installations. Brussels: CENELEC, Oct. 1997. 
+ 
+EX2100 FMEA Team. “WBU & Common FMEA.” EX2100 FMEA.xls
+. Started 24 April 1998, Last 
+Updated 7 July 2004. Viewed 27 Aug. 2007. < 
+http://pdweb.salem.ge.com/ex2100/NextGenEx/Reliability/EX2100FMEA.xls>. 
+ 
+Ferraz Shawmut. Power Semiconductor Fuse Application Guide
+. Newburyport, MA: Ferraz Shawmut, 
+Jan. 2002. 27 Aug. 2007 < http://us.ferrazshawmut.com/resources/literature.cfm>. 
+ 
+Ferraz Shawmut. “PSC Square Body 690/700 Volt Semiconductor Protection Fuses.” Newburyport, 
+MA: Ferraz Shawmut. 27 Aug. 2007. <http://us.ferrazshawmut.com/oem/media/pdf/690-
+700V%20PSC.pdf>. 
+ 
+Gilmour, Rick (Technical Editor) and Gary Burford. CSA C22.2 No. 14-05 Industrial Control Equipment, 
+Industrial Products. Etobicoke, Ontario, Canada: Canadian Standards Association, 2005. 
+ 
+GE TD&IS. GE Capacitors: Capacitors for High Current, Power Semiconductor, and D-C Applications
+. 
+Rev. B. Fort Edwards, NY: GE TD&IS, March 2000. 27 Aug. 2007 < 
+http://www.geindustrial.com/publibrary/checkout/Brochures|CPD-513B|PDF>. 
+ 
+IEEE. IEEE 1584 Guide for Performing Arc-Flash Hazard Calculations
+. 2002. 
+ 
+IEEE. IEEE 421.3 Standard for High Potential Test Requirements for Excitation Systems for 
+Synchronous Machines.  1997. 
+ 
+Infineon Power Semiconductors: SCR / Diode Discs, 
+http://www.infineon.com/cms/en/product/channel.html?channel=ff80808112ab681d0112ab69fb2
+5039e. 27 Aug. 2007 (Munich, Germany: Infineon Technologies AG, 2007). 
+===== PAGE 61 =====
+Thyristor-Based Power Converter Design References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-3
+CTLDP 212                    Revision # 0                    19 November 2007 
+Horne, Ralph. “TB01619 EX2100 Cell Stack Mica Sleeve Insulation.” GE Energy. 15 Dec. 2004. 
+ 
+Horne, Ralph and RCA Team. “Root Cause Analysis: Static Starter Flashover Event Southern 
+Companies Wansley Unit 7.” Case Number 30226. Rpt. in Issue Resolution Dashboard – Root 
+Cause Analysis. 26 Aug. 2005. Salem, VA: GE Industrial Systems.  17 Sep. 2007 
+<http://pgc.salem.ge.com/tribal/qualitydiscussion/ird/default.asp
+>. 
+ 
+Horne, Ralph M. and Bob Saville. “Line Filter Creepage and Clearance.” Case Number 10030. Rpt. in 
+Issue Resolution Dashboard – Failure Review Board. 8 Nov. 2001. Salem, VA: GE Industrial 
+Systems.  27 Aug. 2007 <http://pgc.salem.ge.com/tribal/qualitydiscussion/ird/default.asp
+>. 
+ 
+Infineon. AN2006-03 Technical Information Bipolar Semiconductors. May 2006. Infineon Technologies 
+AG. 27 Aug. 2007 < http://www.infineon.com/dgdl/AN2006-
+03+Technical+Information+for+Bipolar+Semiconductors.pdf?folderId=db3a304412b407950112
+b408e8c90004&fileId=db3a304412b407950112b40ebf36125e>. 
+ 
+Lye, R. W. Power Converter Handbook: Theory Design Application (PGEI-10355A)
+. Peterborough, 
+Ontario, Canada: Canadian General Electric Company Limited, 1979. 
+ 
+Mason, Aaron and Paul Schweitzer. “Wire Crimping on Gate Leads.” Case Number 10087. Rpt. in 
+Issue Resolution Dashboard – Failure Review Board. 19 Aug. 2002. Salem, VA: GE Industrial 
+Systems.  27 Aug. 2007 <http://pgc.salem.ge.com/tribal/qualitydiscussion/ird/default.asp
+>. 
+ 
+Mazur, Jeffery and RCA Team. “Root Cause Analysis: EX2100 Flashover Event: Dominion – Fairless.” 
+Rev. 3. 19 Apr. 2004. 
+ 
+McMurray, William. “Optimum Snubbers for Power Semiconductors.” Technical Information Series
+. 
+Report Number 71-C-314. Schenectady, NY: General Electric Company, Nov. 1971. 
+ 
+Mohan, Ned and Tore M. Undeland, William P. Robbins. Power Electronics: Converters, Applications, 
+and Design. 3rd Ed. Hoboken, NJ: John Wiley & Sons, Inc., 2003. 
+ 
+MyWorkplace (<http://myworkplace.consind.ge.com/ematrix/common/emxNavigator.jsp>). 5 Sep. 2007.  
+ 
+National Fire Protection Association. NFPA 70E Standard for Electrical Safety in the Workplace
+.  
+Quincy, MA. 2004. 
+ 
+Powerex. Rectifier and Thyristor Applications and Technical Data Book
+. Youngwood, PA: Powerex Inc. 
+First Edition 1993. 
+ 
+Powerex. http://www.pwrx.com
+. 27 Aug. 2007 (Youngwood, PA: Powerex Inc., 2007). 
+ 
+Saber® Sketch 2007. “Thyristor Model with Reverse Recovery.” Saber® Device Description. Version 
+4.1, Mountain View, CA: Synopsys Inc., 2006. 
+ 
+Schweitzer, Paul and RCA Team. “Root Cause Analysis: LS2100 Flashover Event: ODEC Marsh Run 
+#3.” Case Number 30187. Rpt. in Issue Resolution Dashboard – Root Cause Analysis. 15 Nov. 
+2004. Salem, VA: GE Industrial Systems.  17 Sep. 2007 
+<http://pgc.salem.ge.com/tribal/qualitydiscussion/ird/default.asp>. 
+ 
+Stevenson, Andrew C. Power Converter Handbook: Theory Design Application
+. Bailieboro, Ontario, 
+Canada: UYK Technologies, Nov. 2002. 
+===== PAGE 62 =====
+Thyristor-Based Power Converter Design References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 10-4
+CTLDP 212                    Revision # 0                    19 November 2007 
+Wagoner, R. Greg. CTLDP213 Fuse Selection and Qualification. Salem, VA: General Electric 
+Company, June 2007. 
+ 
+Weise, L. J. “TB04904 DC/EX 2000, J, K, L, M Frame Gate Leads”. General Electric.  9 May 1995. 
+ 
+Weiss, H. W. “Power Conversion – Filter Loss”. GE  Conversion Engineering.  Initial 20 Nov. 1981, 
+Rev. 30 Nov. 1981. 
+ 
+Westcode. “FTA for Device Field Failure.” United Kingdom: Westcode, 7 Aug. 2007. 
+Westcode. http://www.westcode.com/
+. 27 Aug. 2007. (Chippenham, United Kingdom: IXYS - Westcode, 
+2007). 
+  
+ 
+ 
+===== PAGE 63 =====
+Thyristor-Based Power Converter Design Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 11-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Joseph Law GE Energy Reviewer 
+John Bittner GE Energy Tool Development, Expert in Area 
+Jordan Casteel GE Energy Reviewer, Excitation Systems Input 
+Pedro Monclova GE Energy Reviewer & Input 
+R. Greg Wagoner GE Energy Reviewer & Input 
+Cy Harbourt GE Energy Reviewer & Input 
+Fred Boettner GE Energy Reviewer & Input 
+D. Scott Wilmer GE Energy Reviewer & Input on Standards / Testing 
+Brian Lindholm GE Energy Reviewer & Input 
+Allen M. Ritter GE Energy Reviewer 
+ 
+ 
+===== PAGE 64 =====
+Thyristor-Based Power Converter Design Revisions 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 12-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 11/19/2007 Melissa Freeman Roadmap               
+Description: In itial issuance 
+1                   
+Description:  
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+5                   
+Description:  
+6                   
+Description:  
+ 
+ 
+===== PAGE 65 =====
+Thyristor-Based Power Converter Design Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 13-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+13. Recommendations for DP Improvements/Future DPs 
+Recommendations for the improvement of the design practice or for furture separate design practices 
+would include a discussion on parallel thyristor-based PCM’s and details on selection of PRV resistors.  
+I would also recommend that any future lessons learned, design developments (DMP or new 
+generations), or developed optimization methods on the applications of the thyristor-based power 
+converter be included within this DP or linked to other DPs for future users to reference. 
+Other considerations for updates to this DP or future DPs may include Warm backup/Hot backup and  
+isolation. 
+ 
+ 
+===== PAGE 66 =====
+Thyristor-Based Power Converter Design Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-1
+CTLDP 212                    Revision # 0                    19 November 2007 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter or 
+Keyword Section Unit of 
+Measure Description 
+A, B, C, D 5.1.1  Coefficients for determination of on-state voltage of the thyristor with 
+respect to the amount of on-state current through the device 
+C 5.3 F Capacitor 
+Cf 5.3 F Line filter capacitor 
+Csn 5.3 F Snubber capacitor 
+CSA 3.3  Canadian Standards Association 
+Dc 3.4 ft Arc flash protection boundary distance 
+EN 3.3  European Standard 
+freq 4 Hz Source voltage frequency 
+HL 4  High Line Percentage, Source voltage tolerance 
+I2t 5.1.3 A2s Minimum energy that can be experienced by the thyristor without rupture 
+of the device case or the energy that is let through before the fuse blows 
+IDC 4 amp Operating DC Field Current Maximum 
+IDRM 5.1.3 amp Maximum leakage current in the forward direction 
+IEEE 3.3  Institute of Electrical and Electronics Engineers 
+IGNT 5.1.3 amp Thyristor non-triggering gate current 
+IGT 5.1.3 amp Thyristor gate trigger current 
+IH 5.1.3 amp 
+Holding current is the minimum current required through the device to 
+ensure that the device remains carrying current after the latching current 
+has been reached (or exceeded) 
+IL 5.1.3 amp Latching current is the minimum current needed to ensure the thyristor will 
+not turn off if the gate pulse is removed 
+Irec 5.1.3 amp Peak recovery current of the thyristor 
+IREV 5.1.3 amp Minimum case non-rupture peak current in the reverse direction 
+IRRM 5.1.3 amp Maximum leakage current in the reverse direction 
+ISC 4 amp Symmetrical short circuit current (rms) 
+IT 5.1.1 amp On-state thyristor current 
+IT(AV) 5.1.1 amp Average forward currents 
+ITSM 5.1.3 amp Minimum peak current that can be experienced by the thyristor without 
+rupture of the device case 
+ITXFR 5.2.1 amp Transformer phase rms current 
+K 5.3  6-pulse or 12-pulse watt loss constant factor 
+KVA 5.2.1 volt-amp Transformer KVA (1000* voltage * amps) 
+Lt 5.2.1 Henry Transformer equivalent phase impedance 
+MLOSS 5.1.2 watt Constant fixed watt loss on the heatsink contributing to heating of the 
+thyristor 
+N 5.2.1 count Number of times the thyristor can see a particular ΔTJ 
+OS 4 percent Percent Overshoot allowed during commutation 
+Overload 5.1.2 
+percent 
+and 
+seconds 
+Percentage of current demanded (above normal operating dc current 
+level) and time duration of the current level 
+Pdissipated 5.3 watt Watts dissipated in the filter 
+Power 
+Conversion 
+Module (PCM) 
+1.1  
+Power Conversion Module or PCM - Utilizing some sort of semiconductor 
+switching device and other components to change ac power to dc power. 
+(or bridge) 
+===== PAGE 67 =====
+Thyristor-Based Power Converter Design Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-2
+CTLDP 212                    Revision # 0                    19 November 2007 
+Parameter or 
+Keyword Section Unit of 
+Measure Description 
+PRV 1.1 voltage Peak repetitive voltage 
+QR 5.1.3 coulombs Total recovery charge during ta and a linear extrapolation to time tb 
+Qrr 5.1.3 coulombs Entire recovery charge of the thyristor 
+Qs 5.1.3 coulombs Recovery charge during the time period ta 
+R 5.3 ohms Resistance 
+Rbleed 5.3 ohms Bleed resistor (discharge resistor) 
+Rf 5.3 ohms Line filter resistor 
+Rfbleed 5.3 ohms Bleed resistor (discharge resistor) for the line filter capacitor 
+Rsn 5.3 ohms Snubber resistor 
+Rac 5.1.2 ohm Ac thermal component of the heatsink contributing to heating of the 
+thyristor 
+rbr 5.1.2  Refers to a redundant bridge configuration 
+RCS 5.1.1 °C/W Thyristor thermal characteristics for the case to sink 
+RJA 5.1.2 °C/W Combined thermal resistance from the thyristor junction to the ambient 
+cooling medium 
+RJC 5.1.1 °C/W Thyristor thermal characteristics for the junction to case 
+RMS 2  Root mean square 
+roff 5.1.4 ohm Off-state resistance – used in Saber® 
+ron 5.1.4 ohm On-state resistance – used in Saber® 
+RSA 4 °C/W Thermal resistance from the heatsink to the ambient cooling medium (i.e. 
+water, air, etc.) 
+Safety factor 5.2.3  Fuse safety factor (typically less than 1 unless the fuse is super cooled) 
+ta 5.1.3 second Time from the zero crossing of the thyristor current waveform until the 
+peak recovery current is reached 
+tb 5.1.3 second 
+Most often defined as the from time where Irec is reached until 0A is 
+reached through a linear approximation of the exponentially decaying 
+current through the thyristor 
+Tc 5.1.1 °C Device case temperature 
+tclear 5.2.3 second Total time to clear the fuse during a short circuit event 
+td 5.1.3 second Thyristor turn on delay 
+Thyristor, SCR 1.1  
+Thyristor or Silicon Controlled Rectifier (SCR) – device that is mostly used 
+in power applications.  Properties of the SCR allow for the device to allow 
+current flow when gated on while the device is forward biased.  The device 
+is turned off when the voltage becomes reversed biased. 
+TJ 5 °C Certain thyristor junction temperature 
+tq 3.2 second Device recovery time 
+TSTG 5.1.3 °C Storage temperature of the thyristor 
+UL 3.3  Underwriters Laboratories 
+Varc 5.2.1 voltage Fuse arc voltage 
+VDC 4 voltage Operating DC Field Voltage Range 
+VDRM 5 voltage Forward blocking voltage 
+VGNT 5.1.3 voltage Thyristor non-triggering gate voltage 
+VGT 5.1.3 voltage Thyristor gate trigger voltage 
+VISOL 5.1.3 voltage Thyristor isolation voltage 
+VLL 2 voltage Source voltage, line-to-line rms 
+von 5.1.4 voltage On-state voltage – used in Saber® 
+VPS 4 voltage Pole Slip Voltage – this voltage depends on the generator 
+VRRM 5 voltage Reverse blocking voltage 
+VT or VTM 5 voltage On-state voltage drop across the device 
+===== PAGE 68 =====
+Thyristor-Based Power Converter Design Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-3
+CTLDP 212                    Revision # 0                    19 November 2007 
+Parameter or 
+Keyword Section Unit of 
+Measure Description 
+WBU 5.1.2  Refers to a warm back up configuration 
+XoverR 5.2.3  X (transformer reactance) over R (transformer resistance) ratio 
+Zpu 4 percent Source transformer impedance percentage on a per unit basis 
+ΔTJ 3.1 °C Temperature rise at the junction 
+α 2 ° The firing angle of the bridge 
+μ 5.3 ° Commutation angle 
+θ 5.2.3 ° Closing angle at which the short occurs with respect to the voltage zero 
+crossing 
+τ 5.1.3 second Time constant for the recovery after Irec is reached 
+ω 5.2.3 rad/sec Source voltage frequency input in the form or radian per second 
+ζ 5.3  Damping of the filter 
+For additional fuse terms see CTLDP213. 
+14.2 Cell Thermal Program 
+Embedded here is a link to the MathCAD file found in My Workplace  and a pdf of an example for cell 
+thermal limitation determination.  Each overload condition of interest needs to be evaluated separately.  
+The equations used in the program could be implemented in other tools to determine the cell 
+limitations.  The cell thermal program was originally a portion of the Drive Ratings Program 
+developed/validated in the 1990s both in Salem and Peterborough GE locations.  These are based on 
+typical device junction thermal calculations with the addition of an ac component to account for 
+additional heating due to the bridge configuration found during bridge thermal calibration.  The 
+MathCAD version was validated by comparing EX2100 cell thermal ratings obtained with the original 
+Drive Ratings Program to results obtained with the newer MathCAD version.  The two results were 
+found to match within a single amp (less than a 0.1% discrepancy).  The original DOS-based Drive 
+Ratings Program was developed and validated by Ronald Tessendorf and Bob Vaughan.  It was 
+successfully used to rate numerous products coming out of GE’s Salem facility. 
+(My Workplace
+ under document number 336A3600CA) 
+"Mathcad - 
+drp_cell.pdf"  
+14.3 Fuse Program 
+Embedded here is a link to the MathCAD file and a pdf example for fuse limitation determination.  Each 
+overload condition must be looked at separately.  These equations may be implemented in other 
+programs to obtain the fuse ratings. The fuse program was originally a portion of the Drive Ratings 
+Program developed/validated in the 1990s both in Salem and Peterborough GE locations.  The 
+MathCAD fuse program was validated by comparing results to results found with the original Drive 
+Rating Program.  Again, results matched within 1 amp (less than a 0.1% discrepancy). 
+(My Workplace
+ under document number 336A3600CB) 
+"Mathcad - 
+drp_fuse.pdf"  
+===== PAGE 69 =====
+Thyristor-Based Power Converter Design Appendices 
+14.4 Short Circuit Simulation Program 
+Embedded here is a link to the MathCAD file and a pdf example for determination of the energy 
+associated with the fault condition. The short circuit program was originally a portion of the Drive 
+Ratings Program developed/validated in the 1990s both in Salem and Peterborough GE locations.  The 
+MathCAD short circuit program results were validated by comparing to the results found with the Drive 
+Rating Program, and were found to match.  The MathCAD program also provides additional features, 
+such as plots of the calculated waveshape of the fault and also allows for different arc voltages to be 
+considered easily. 
+(My Workplace
+ under document number 336A3600CC) 
+"Mathcad - 
+drp_sc.pdf"  
+14.5 Thyristor VT Coefficients 
+Included below is an example for determination of V T coefficients A, B, C, and D for the 77mm 2100V 
+Thyristor. 
+ABCDcalc_323A3371
+.xmcd  
+ABCDcalc_323A3371
+.pdf  
+14.6 Combination of Thermal Coefficients – Alterrex Example 
+This example is taken from the Alterrex testing conducted in September 2006 and combines the 
+heatsink experimentally obtained transient data R SA (water in the case of the Alterrex testing) and the 
+diode RJC and RCS (transient approximation based on the R JC transient).  The combined data is used to 
+develop an eight term transient curve for cell rating calculations. 
+Alterrex_SSdc_T04_
+Final.pdf  
+14.7 Westcode Fault Tree 
+This fault tree developed by Westcode is included as a reference based on field failures experienced on 
+the 100mm SCR 323A3392P44. 
+"FTA for field 
+failures.pdf"  
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 14-4
+CTLDP 212                    Revision # 0                    19 November 2007 

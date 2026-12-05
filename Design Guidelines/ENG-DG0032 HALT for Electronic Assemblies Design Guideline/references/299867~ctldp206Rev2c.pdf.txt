@@ -1,0 +1,2646 @@
+
+===== PAGE 1 =====
+ 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+i 
+ 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 206 
+HALT for Electronic Assemblies 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+HALT for Electronic Assemblies Attributes 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+ii 
+ 
+Attributes  
+DP TITLE: HALT FOR ELECTRONIC ASSEMBLIES 
+DP NUMBER: CTLDP 206 
+PLANNED/ISSUED DATE: 09/26/2011                  REVISION 2 
+HIERARCHY LEVEL: 2 – SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Export Control Strategic Technology 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to EEDI-220 Required. 
+DP APPROVALS: 
+APPROVING CE: MARK SHEPARD                                           09/26/2011 
+APPROVING FM:  KEN BOGGS                                                   09/26/2011 
+CURRENT ORGANIZATIONAL GM:  ROB GARRY 
+DP AUTHOR:  ANDREW MCARTHUR                                   09/26/2011 
+DP TEAM MEMBERS: TOM DOROSHENK                                         09/26/2011 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ OIL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING    WIND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+===== PAGE 3 =====
+HALT for Electronic Assemblies Attributes 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+iii 
+ 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ OTHER  
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+     X X 
+TOLLGATE 
+ASSOCIATION: 
+ 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - 
+  X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+PROBABILISTIC 
+STATUS: 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+  
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+X 
+9 
+ 
+ 
+10 
+ 
+ 
+X 
+===== PAGE 4 =====
+HALT for Electronic Assemblies Contents 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+iv 
+ 
+Table of Contents 
+List of Figures vi 
+List of Tables vi 
+1. Scope 1-1 
+2. HALT Concept 2-1 
+2.1 Stress vs. Strength and Product Failure 2-1 
+2.2 The Problem of Unknown Risk of Failure 2-1 
+2.3 Discovering Failure Modes and Reducing Risk of Failure 2-2 
+2.4 The HALT Objective 2-3 
+3. HALT Requirements and Criteria 3-1 
+3.1 HALT Team 3-1 
+3.2 HALT Plan 3-2 
+3.2.1 Functional Test 3-2 
+3.2.2 Stress Selection 3-3 
+3.2.3 Technology Limits and Other Stress Limitations 3-3 
+3.2.4 Stress Profiles and Chamber Requirements 3-3 
+3.3 HALT Chamber Limitations 3-5 
+3.4 Vibration Fixtures 3-5 
+3.5 Cost and Benefit 3-6 
+4. HALT Input 4-1 
+4.1 Test Units 4-1 
+4.2 Functional test hardware and software 4-1 
+4.3 HALT Plan 4-1 
+4.3.1 UUT Identification 4-2 
+4.3.2 Stress Profiles 4-2 
+4.3.3 Test Configuration 4-2 
+4.3.4 Functional Test Procedure 4-3 
+4.4 Design Documentation 4-3 
+5. HALT Procedures 5-1 
+5.1 Executing HALT 5-1 
+5.2 Time Line 5-1 
+5.2.1 Walk-Through 5-1 
+5.2.2 Dry Run 5-2 
+5.2.3 Thermal Imaging 5-2 
+5.2.4 Cold Step 5-3 
+5.2.5 Hot Step 5-5 
+===== PAGE 5 =====
+HALT for Electronic Assemblies Contents 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+v 
+ 
+5.2.6 Rapid Thermal 5-7 
+5.2.7 Vibration Step 5-8 
+5.2.8 Combined Environment 5-9 
+5.2.9 Detection Screen 5-12 
+5.3 Failure Analysis and Product Improvement 5-12 
+6. HALT Output 6-1 
+7. HALT Verification, Validation and Risk Assessment 7-1 
+7.1 HALT Plan Review 7-1 
+7.2 HALT Report Review 7-1 
+7.3 HALT Report Archive 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Glossary of Acronyms 14-1 
+ 
+ 
+===== PAGE 6 =====
+HALT for Electronic Assemblies Contents 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+vi 
+ 
+List of Figures 
+Figure 1-1 – HALT Scope and Design Context 1-1 
+Figure 2-1- Conceptual Model for Probability of Failure Due to Stress Exceeding Strength 2-1 
+Figure 2-2 - Failure Modes that Limit Product Strength 2-2 
+Figure 2-3 - Conceptual Model for Using Step Stress to Discover Failure Modes 2-3 
+Figure 2-4 – Destruct limits improved to the fundamental limits of the technology with 
+positive operating and destruct margins 2-4 
+Figure 2-5 – No lower destruct limit exists within the limit of technology 2-4 
+Figure 2-6 – Unacceptable Outcome - Negative Operating Margin 2-5 
+Figure 2-7 - The Ideal Outcome - No Failure Modes Within the Limits of Technology 2-5 
+Figure 3-1 – HALT Stress Profiles 3-4 
+Figure 3-2 - Inexpensive Vibration Fixture 3-6 
+Figure 3-3 - HALT ROI Calculator 3-6 
+Figure 4-1 HALT Plan Template 4-1 
+Figure 4-2 – Test Configuration Block Diagram Example 4-3 
+Figure 5-1 - HALT Process Map 5-1 
+Figure 5-2  - Thermal Image Example 5-3 
+Figure 5-3 – Cold Step Profile Example 5-5 
+Figure 5-4 - Hot Step Profile Example 5-7 
+Figure 5-5 – Rapid Thermal Profile Example 5-78 
+Figure 5-6 – Vibration Step Profile Example 5-79 
+Figure 5-7 – Combined Environment Profile Example 5-811 
+Figure 5-8 - Detection Screen Profile Example 5-12 
+Figure 5-9 – HALT Summary 5-14 
+Figure 8-1 – DP Checklist 8-1 
+ 
+List of Tables 
+Table 3-1 – Stress Profile, Purpose, and Chamber Capability Requirements 3-5 
+ 
+ 
+===== PAGE 7 =====
+HALT for Electronic Assemblies  Scope 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+1-1 
+ 
+1. Scope 
+Understanding why a product fails reveals valuable insi ghts into how it may be improved.  Product 
+failures before launch are rich opportunities for significant improvement.  Failures after launch are 
+costly nightmares.  Use Highly Accelerated Life Test (HALT) during the NPI design phase to cause 
+product failur es and expose weaknesses so they can be improved or eliminated to produce a more 
+robust product that is much less likely to fail in the service of the customer. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1-1 – HALT Scope and Design Context 
+ 
+HALT is a test method where stresses that far exceed nominal operating conditions are applied to a 
+product in order to cause failures and thus expose weak links.  Each failure mode found is an 
+opportunity to improve the product.  The term Highly Accel erated Life Test and its acronym HALT was 
+coined by Dr. Gregg K. Hobbs in 1988 to distinguish it from a similar test method that he called Design 
+Ruggedization, which he had been developing since 1965.  HALT has since become a widely accepted 
+industry best practice for quickly optimizing product robustness.  It has been successfully applied to 
+new product development within GE for many years, first with compact fluorescent lighting products.  It 
+has been in use since 1997 at the Control and Power Electronics product development center in Salem, 
+Virginia.  HALT is recommended in EEDI-180, Design for Reliability , for new products in risk category I, 
+but it can yield valuable improvements for products in risk category II, and for products with a history of 
+failure problems where rapid improvement is desired. 
+The design team should use this DP to plan and execute HALT as early as possible in the development 
+of a new product, when product samples are first available.  Those who execute the HALT plan should 
+use thi s DP as a guide for the methods and techniques to efficiently and effectively obtain the 
+information necessary to enable product improvements.  NPI controls design engineers and technical 
+leaders should use this DP to make and evaluate HALT plans, review and interpret the results of HALT, 
+and evaluate opportunities for further product improvement. 
+This DP does not cover the operating details for a specific HALT chamber, but assumes that the HALT 
+technician has been trained to implement the stress profiles described.  It also assumes that the HALT 
+technician has been trained in the techniques of making accurate temperature and electrical 
+measurements, and can execute a functional test proceedure and record data and observations. 
+Controller or 
+Power Converter 
+NPI 
+ 
+Power Bridge 
+Development 
+ 
+Control 
+Firmware 
+Development 
+ 
+Control 
+Hardware 
+Development 
+ 
+HALT 
+ 
+HALT 
+ 
+===== PAGE 8 =====
+HALT for Electronic Assemblies  Concepts 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+2-1 
+ 
+2. HALT Concept 
+For designers new to HALT, the experience can be intimidating because their created object is 
+systematically stressed to failure and destroyed.  For most designers, trepidation turns to enthusiasm 
+when they see how quickly and clearly latent failure modes are revealed.  H ALT is a test where failures 
+are diligently sought, and where tests that pass without failure are disappointing.  It is important to 
+understand that HALT is not a reliability qualification test, a compliance test, or any other kind of test 
+that must be “passed”, but rather an empirical method for quickly pin-pointing the limiting failure modes 
+of a product, and the stresses at which those failure modes occur.  The sample sizes are very small, 
+only one or two units at a time, so there is not enough information for statistical analysis.  The purpose 
+of HALT, and its only real value, is to help focus always -scarce design resources on improving or 
+eliminating the "weak links" in a new product early in the devlopment cycle, using the first available 
+product samples, when the cost of an improvement is very low and payback potential is very high. 
+2.1 Stress vs. Strength and Product Failure 
+The concept of product failure caused by stress exceeding strength is illustrated in Figure 2-1.  Lifetime 
+maximum stress and product strength may be thought of as probability distributions whose locations 
+and shapes are generally unknown.  Failure occurs where a lifetime maximum stress event exceeds 
+the capability of the product to withstand the stress.  Stress can also cause reduction of strength over 
+time, where the margin of strength to stress degrades over the service life of the product. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-1- Conceptual Model for Probability of Failure Due to Stress Exceeding Strength 
+2.2 The Problem of Unknown Risk of Failure 
+It is not unusual for new products to have hidden failure modes that are discovered only when stress 
+precipitates a failure.  These failure modes have unknown strength distributions.  If these strength 
+distributions could be precisely known and controlled over the life of the product, then the probability of 
+failure could be estimated relative to specified stress conditions, and the risk judged acceptable or not.  
+There are a number of very difficult problems that often make this approach impractical, especially for 
+complex products with many potential failure modes.  The dominant or limiting failure mode must be 
+well understood, including the effects of thermal, mechanical, electrical, and chemical stresses on the 
+failure mechanism, and a test must be designed to apply these stresses in a way that precipitates this 
+failure mode.  Many product samples must be tested to failure to gain enough information to estimate 
+the limiting strength distribution with acceptable confidence.  For most products, this testing must be 
+done at stress levels that exceed normal use conditions to accelerate the time to failure (Accelerated 
+Life Testing), and validated acceleration models must exist to enable time-to-failure data to be 
+STRESS/STRENGTH AXIS 
+PROBABILITY DISTRIBUTION 
+OF LIFETIME MAXIMUM STRESS EVENT         
+DWELL WITH POWER ON 
+STRENGTH DEGRADES OVER TIME 
+ PROBABILITY OF FAILURE INCREASES 
+WITH OVERLAPPING STRESS AND 
+STRENGTH DISTRIBUTIONS 
+===== PAGE 9 =====
+HALT for Electronic Assemblies  Concepts 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+2-2 
+ 
+extrapolated to normal use conditions with predictable confidence.  Actual use (or manufacturing or 
+shipping) conditions may not be well understood or controlled, and actual stresses may exceed 
+prescribed stresses, invalidating predicted failure probabilities.  Failure modes are often affected or 
+caused by unpredictable variations in components, materials and manufacturing processes, so testing 
+needs to be repeated over a long time to discover and characterize the effects of these variations, 
+which is inconsistent with the need to launch a new product quickly with little or no production history. 
+The HALT approach side-steps most of these problems, and focuses on quickly discovering as many 
+failure modes as possible so they can be designed out of the product before it enters service.  The chief 
+assumption is that all failure modes discovered during the development of a new product that are not 
+eliminated will eventually show up again as in-service failures.  Experience has shown this assumption 
+is true most of the time.  Fortunately, many common failure modes of electronic and mechanical 
+hardware can be very quickly precipitated by thermal stress and random vibration, and can often be 
+eliminated by fairly simple design changes - if the root cause of the failure mode is sufficiently well 
+understood.  Effective failure analysis is usually the biggest challenge during HALT, and requires 
+realistic planning up front and unwavering support from project leadership.  Confidence in product 
+survival is gained by effective fail ure analysis and product improvement, and is limited by the depth of 
+understanding of the root cause of the failure.  HALT has proven to be a powerful tool, but a robust 
+product requires a robust commitment by the product development team to apply the tool effectively. 
+2.3 Discovering Failure Modes and Reducing Risk of Failure 
+When properly applied, the HALT process can produce a very robust product without undue cost, 
+because improvements are targeted only where they are needed.  As failure modes are discovered, 
+understood, and improved or eliminated, strength is increased.  This makes the product more robust 
+and the risk of failure is reduced. 
+Product strength or robustness is limited by the failure modes that result from design choices, both 
+intentional and unintentional.  Even a small sample of product will share many of these limiting failure 
+modes.  These failure modes of “choice” are determined by the physical properties of the selected 
+material technologies, such as melting points, freezing points, dielectric strength, mechanical strength, 
+chemical activity, etc.; by interactions between components, materials, manufacturing processes, and 
+the environment; and by design errors and constraints.  Failure modes determined by material 
+properties should be well  understood by the designer, but this is not always the case.  HALT is 
+designed to find many of these hidden failure modes (Figure 2-2).  Quality control problems that cause 
+variations in components, materials, and manufacturing processes may also be detec ted in HALT, if 
+they affect the test sample. 
+ 
+ 
+ 
+  
+ 
+Figure 2-2 - Failure Modes that Limit Product Strength 
+HALT uses the method of step stress testing to quickly discover strength-limiting failure modes.  The 
+step stress test method uses increasing levels of controlled stress to stimulate the units under test 
+Errors and 
+Constraints 
+Material 
+Properties Component-
+Material-Process 
+Interactions 
+===== PAGE 10 =====
+HALT for Electronic Assemblies  Concepts 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+2-3 
+ 
+(UUT) while the functions of the UUT are exercised and continuously monitored to verify operation 
+within specified performance limits.  A failure mode i s discovered when a function is observed to fail its 
+performance test.  A serious attempt is made to continue to increase stress until all failure modes within 
+the technology limits of the product are discovered.  This may require some failure modes to be 
+masked or suppressed to allow the testing to continue (Figure 2-3). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-3 - Conceptual Model for Using Step Stress to Discover Failure Modes 
+2.4 The HALT Objective 
+The ideal objective of HALT is to d iscover and eliminate all failure modes within the technology limits of 
+the product.  This requires root cause analysis of each failure mode, a change to the product to improve 
+or eliminate the failure mode, and re-test to valid ate the improvement and to find the next failure mode.  
+Effective root cause analysis of failures is the key that can unlock significant product improvements.  
+This can be the most challenging part of the HALT process, but it is always the most rewarding.  When 
+root causes are understood, improvements can often be made with simple or low -cost design changes.  
+Some failure modes can't be improved without changing fundamental technologies, or may be very 
+costly to improve.  The team must evaluate the risk of product failure and decide w hen to stop the 
+improvement cycle. 
+Each failure mode should be clearly defined and related to the stress level where it occurs.  The stress 
+level where a failure occurs is a first-order approximation of the location of the unknown limiting 
+strength distribution.  Each failure mode determines either an Operating Limit (OL) or a Destruct Limit 
+(DL).  The OL is the maximum stress magnitude where operation within specified performance limits is 
+observed, and beyond which a non-destructive failure mode occurs.  The DL is the minimum stress 
+magnitude where a destructive failure mode occurs.  Non -destructive failure modes are confirmed by 
+reducing the stress magnitude and observing that normal operation returns.  In the case of temperature 
+stresses, there may be Upper and Lower Operating and Destruct Limits (UOL, LOL, UDL, LDL) at high 
+and low temperatures. 
+Figure 2-4 illustrates an acceptable final outcome of a HALT where failure modes remain within the 
+technology limits, the upper and lower destruct limits have been improved to the technology limits, and 
+the upper and lower operating limits have positive margins with respect to the upper and lower spec 
+limits and to the destruct limits.  It is the responsibility of the product development team to determine 
+that the margins are robust and the risk of failure is acceptable. 
+Figure 2-5 illustrates a typical HALT outcome, where no lower destruct limit exists within the limit of 
+technology. 
+STRESS 
+STEPS  
+UNKNOWN 
+FAILURE MODES  
+ 
+ FAILURE BECOMES CERTAIN AS 
+STRESS EXCEEDS STRENGTH  
+STRESS/STRENGTH AXIS 
+TECHNOLOGY 
+LIMIT  SPEC LIMIT  
+KNOWN 
+FAILURE 
+MODE  
+===== PAGE 11 =====
+HALT for Electronic Assemblies  Concepts 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+2-4 
+ 
+Figure 2-6 illustrates an unacceptable situation.  A failure mode remains below the upper specification 
+limit of the product.  This must either be eliminated or moved above the USL. 
+Figure 2-7 illustrates the ideal HALT outcome – no failure modes within the technology limits of the 
+product. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-4 – Destruct limits improved to the fundamental limits of the technology with positive 
+operating and destruct margins 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-5 – No lower destruct limit exists within the limit of technology 
+TEMPERATURE 
+LDL  LOL  UOL UDL  LSL  USL 
+SPECIFIED 
+OPERATING RANGE 
+LTL  UTL  
+POSITIVE 
+OPERATING 
+MARGIN 
+POSITIVE 
+OPERATING 
+MARGIN 
+POSITIVE 
+DESTRUCT 
+MARGIN 
+POSITIVE 
+DESTRUCT 
+MARGIN 
+TEMPERATURE 
+LOL  UOL UDL  LSL  USL 
+SPECIFIED 
+OPERATING RANGE 
+LTL  
+UTL  
+POSITIVE 
+OPERATING 
+MARGIN 
+POSITIVE 
+OPERATING 
+MARGIN 
+POSITIVE 
+DESTRUCT 
+MARGIN 
+===== PAGE 12 =====
+HALT for Electronic Assemblies  Concepts 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+2-5 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-6 – Unacceptable Outcome - Negative Operating Margin 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2-7 - The Ideal Outcome - No Failure Modes Within the Limits of Technology
+TEMPERATURE 
+LOL  
+UOL 
+UDL  LSL  USL 
+SPECIFIED 
+OPERATING RANGE 
+LTL  UTL  
+OPERATING 
+MARGIN 
+NEGATIVE 
+OPERATING 
+MARGIN 
+POSITIVE 
+DESTRUCT 
+ 
+TEMPERATURE 
+LSL  USL 
+SPECIFIED 
+OPERATING RANGE 
+LTL  UTL  
+===== PAGE 13 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-1 
+ 
+3. HALT Requirements and Criteria 
+The first requirement of HALT is to discover the failure modes that limit product strength, using stress to 
+precipitate the failures and functional test to detect them.  The sec ond requirement is to improve or 
+eliminate these failure modes.  Follow these CTQs and criteria to plan and execute a successful HALT. 
+3.1 HALT Team 
+Identify the HALT project team.  Qualified stakeholders must cover the following roles and 
+responsibilities: 
+Project Sponsor 
+• Authorizes expenses and investments for the project 
+• Reviews and approves plan 
+• Reviews report 
+Design Engineer 
+• Understands design, validation, operation, and application of product 
+• Controls product configuration 
+• Provides HALT plan and functional test setup and procedure 
+• Provides test units 
+• Participates in HALT plan execution 
+• Leads failure analysis 
+• Leads reviews 
+• Designs and validates product improvements and issues product change requests 
+• Approves test record 
+• Archives the completed HALT report and all related project data 
+HALT Technician 
+• Operates and maintains HALT chamber and test equipment 
+• Reviews and executes HALT plan 
+• Records test results 
+• Supports failure analysis 
+===== PAGE 14 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-2 
+ 
+Mechanical Engineer 
+• Provides vibration fixture 
+• Reviews UUT mounting prior to vibration testing 
+• Supports failure analysis 
+Test Engineer 
+• Designs functional test and automates measurement data collection 
+Consulting Engineer 
+• Reviews and approves HALT plan and report 
+• Authorizes tear-down of the test 
+Manufacturing Engineer 
+• Understands and controls the manufacturing processes for the product 
+• Supports failure analysis 
+• Leads manufacturing process improvements and issues process change notifications 
+Reliability Engineer 
+• Reviews HALT plan, HALT report, and product improvements 
+• Supports failure analysis 
+3.2 HALT Plan 
+Generate a HALT Plan to specify the test hardware and software configuration, stress profiles and 
+technology limits, functional test procedure, performance measurements and failure criteria.  The HALT 
+team must review and approve the test plan before starting the testing to ensure completeness.   The 
+HALT plan document serves as the starting point for the completed HALT Report, as measurement 
+data, images, and other findings are added during the course of the project.  Since HALT is essenti ally 
+an exploration of the unknown, elements of the plan may change as the testing unfolds.  The plan 
+should be updated to include all changes.  The HALT Plan should be documented in sufficient detail to 
+enable the test to be reconstituted and repeated.  Reference section 4 of this DP for details of the HALT 
+plan structure and content, and section 5 for detailed timeline and description of HALT execution. 
+3.2.1 Functional Test 
+A good functional test is critical to the success of HALT.  The goal of functional test  during HALT is to 
+excercise all critical functionality of the UUT and monitor perfomance continuously for proper operation 
+to detect as many potential failure modes as possible.  Test effectiveness depends on the ability to 
+exercise or stimulate each critical function, measure or observe the response, compare the response 
+with specified performance, and make a pass or fail judgment.  To the extent that functional test of the 
+UUT is limited, so will the HALT be limited and failure modes may go undetected.  The design engineer 
+===== PAGE 15 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-3 
+ 
+and test engineer need to take adequate time to make sure the test coverage is complete.  Do not 
+short-cut functional test and miss things that are failing because they are not tested. 
+3.2.2 Stress Selection 
+Select stresses to expose as many potential failure modes in the product as possible.  Stress levels 
+must be capable of triggering or driving failure mechanisms to precipitate observable failures.  
+Experience shows that a wide variety of common failure modes may be exposed by temperature l evel, 
+rapid temperature change, and random vibration.  These environmental stresses should be included in 
+every HALT plan.  Additional stresses should also be considered.  These should be chosen based on 
+the mission and functionality of the product.  The H ALT team should brainstorm to define a short list of 
+product-specific stresses to include in the HALT plan, and explore the effects of these stresses 
+combined with environmental stresses.  For example, a power suppy HALT should include high and low 
+input v oltage stress, high and low load stress, and on/off power cycling stress, in addition to the 
+required environmental stresses. 
+3.2.3 Technology Limits and Other Stress Limitations 
+Research the basic physical properties of the materials used in your product, espec ially those that are 
+sensitive to temperature, and specify the stress limits of the technology.  Technology limits should 
+always exceed product specification limits.  Technology limits are stress levels beyond which physical 
+properties of materials begin to radically change and widespread failures occur.  The failure modes 
+associated with these limits should be well -known, and it is therefore unnecessary (and costly) to 
+precipitate these failures during HALT.  For this reason, stress levels specified in the HALT plan should 
+reach but not exceed the technology limits.  For example, the ESR of an aluminum electrolytic capacitor 
+increases rapidly below – 50
+oC, but returns to normal as the capacitor warms up, typically by self-
+heating due to the increased power dissipation.  A reasonable lower technology limit (LTL) for 
+temperature stress for products containing this type of capacitor would be – 50oC.  A technology limit 
+should also include a guard band if the failure mode is known to be destructive.  For example, eutectic  
+SnPb alloy solder melts at 183 oC.  It is not unusual to experience air temperature transients of 30 oC 
+above the set point, so a reasonable upper technology limit (UTL) for circuit boards using this solder 
+alloy would be 150oC.  Stress limits may also be determined by experience.  For example, if experience 
+has shown that temperature stress below – 50oC is costly in time and materials and reveals no 
+significant failure modes, then it is reasonable to limit cold temperature stress to –50oC.  Random 
+vibration stress should be applied up to the maximum limit of the HALT equipment. 
+3.2.4 Stress Profiles and Chamber Requirements 
+Stress each UUT over the full range of each stress factor within the technology limits specified for the 
+product.   Figure 3-1 shows m agnitude vs. time models for the common environmental stress profiles,  
+Cold Step, Hot Step, Rapid Thermal, Vibration Step, and Combined Environment, that should be 
+included in every HALT plan.  Apply product-specific stresses during the environmental stress dwell 
+times.  Dwell long enough to allow UUT temperatures to settle within 5 
+oC of the target temperature, 
+then execute the functional test. 
+Table 1 lists each environmental stress profile, its purpose, and the HALT chamber requirements.  The 
+critical t hermal requirements for the chamber include closed loop temperature control of the product 
+(UUT), not just the air temperature, and rapid air temperature change rate.  This dramatically speeds up 
+test times by forcing air temperatures above or below the set point to drive product temperature to the 
+set point as quickly as possible.  This is accomplished by high thermal capacity electrical resistance 
+heaters, evaporated liquid nitrogen cooling, high velocity forced convection blowers, and a PID 
+(proportional integral derivative) closed-loop temperature controller with independent K P KI KD gain 
+===== PAGE 16 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-4 
+ 
+control for tuning the temperature step response.  High velocity forced convection is important to 
+minimize thermal gradients on the UUT, which allows the simplifying a ssumption that all temperatures 
+on the UUT are close to the set point temperature.  Critical vibration requirements include closed loop 
+control of the rms magnitude of acceleration, a bandwidth that covers the most common range of 
+natural frequencies of the products to be tested, a power spectral density distribution that is fairly well 
+centered in the band, simultaneous 6-axis motion (3 translation and 3 rotation axes) with random phase 
+and displacment, and the ability to control temperature and vibration independently.  Pneumatic impact 
+shaker tables are well -suited to these requirements and provide simultaneous excitation of the most 
+important natural frequencies of the UUT using a single product mounting orientaion.  Programmability 
+is also important to enable modulated excitation for detection screens.  And finally, the ability to 
+automatically log temperatures and vibration is critical to document and analyze test results. 
+ 
+1. Cold Step 2. Hot  Step 
+∆=10oC ∆=10oC 
+LOL 
+UOL 
+∆=10 grms 
+3. Rapid Thermal 
+5. Combined Environment 
+LOL 
+UOL 
+4. Vibration Step 
+∆=10 grms 
+ 
+Figure 3-1 – HALT Stress Profiles 
+===== PAGE 17 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-5 
+ 
+ 
+Stress Profile 
+Name Purpose HALT Chamber Requirements 
+Cold Step 
+Discover failure modes sensitive to 
+cold temperatures 
+LOL and LDL 
+• Closed-loop PID temperature 
+contol with product temperature 
+feedback 
+• -100
+o
+C minimum air temperature 
+• 1
+o
+C steps 
+Hot Step 
+Discover failure modes sensitive to 
+hot temperatures 
+UOL and UDL 
+• Closed-loop PID temperature 
+contol with product temperature 
+feedback 
+• 200
+o
+C maximum air temperature 
+• 1
+o
+C steps 
+Rapid Thermal Discover failure modes sensitive to 
+temperature changes 
+• Closed-loop PID temperature 
+contol with product temperature 
+feedback 
+• -100
+o
+C minimum air temperature 
+• 200
+o
+C maximum air temperature 
+• 60
+o
+C/minute air temperature 
+change rate 
+Vibration Step 
+Discover failure modes sensitive to 
+vibration 
+OL and DL 
+• 6-axis random phase and 
+displacement impact shaker 
+• 5–50 grms range 
+• Z-axis closed-loop acceleration 
+control 
+• 2–5,000 Hz bandwidth 
+• 10 grms steps 
+Combined  
+Environment 
+Discover failure modes sensitive to 
+combined temperature changes and 
+vibration 
+• All of the above 
+Table 3-1 – Stress Profile, Purpose, and Chamber Capability Requirements 
+ 
+3.3 HALT Chamber Limitations 
+The QualMark Typhoon 2.5 HALT chambers at the Salem, VA facility are located in room 770.  The 
+maximum UUT dimensions are 30” x 30” x 30”.  The vibration table has a 4” x 4” grid pattern of tapped 
+3/8”-16 holes for mounting the UUT fixture.  The table suspension springs can bear a dead load of up to 
+320 lbs., but the maximum vibration is reduced as weight i ncreases.  There are three access ports for 
+wiring to the UUT.  Wiring that must connect with equipment outside the test chamber should have a 
+minimum length of 6’. 
+3.4 Vibration Fixtures 
+The UUTs should be attached to the vibration table to transmit acceleration as efficiently as possible in 
+all axes.  Take time to check accelerations on the fixtured UU Ts to make sure they are close to the 
+table acceleration.  Figure 3-2 shows a typical multi-UUT vibration fixture. 
+ 
+===== PAGE 18 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-6 
+ 
+ 
+Figure 3-2 - Inexpensive Vibration Fixture 
+ 
+3.5 Cost and Benefit 
+The cost of product failure typically far exceeds the cost of HALT, even using conservative estimates 
+for tangible first year cost of failure. Use the embedded Excel spreadsheet object in Figure 3-3 to 
+estimate ROI for your HALT. 
+ 
+Figure 3-3 - HALT ROI Calculator 
+The ROI model assumes that HALT and product improvement has been completed prior to product 
+launch, and there are no pre-HALT units in service at risk of failure, or in the production pipeline.  To 
+the extent that HALT and product improvement is delayed until after the product is in productin or is in 
+service, the ROI estimate must be reduced by the estimated c ost of failure of un -improved units in 
+service, and by the estimated cost to implement product improvement, including manufacturing NRE, 
+tooling and test fixures, raw -in-process components, work in process, finished goods, and units in 
+service that must be replaced or reworked. 
+===== PAGE 19 =====
+HALT for Electronic Assemblies  Requirements 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+3-7 
+ 
+Assume at least five test units will be consumed for each HALT.  Test units that are still operational 
+after HALT are usually very reliable, and should be used in other NPI test beds or evaluation units.
+===== PAGE 20 =====
+HALT for Electronic Assemblies  Inputs 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+4-1 
+ 
+4. HALT Input 
+The Design Engineer provides all of the HALT inputs: 
+• Test units 
+• Functional test hardware and software 
+• HALT plan 
+• Design documentation 
+ 
+4.1 Test Units 
+Allocate at least five test units per HALT.  Multiple test units are necessary to help confirm and 
+diagnose failure modes, and serve as spares if a unit is destroyed before the HALT is completed.  
+Testing two units simultaneously increases functional test complexity but can aid failure analysis.  
+Verify that all test units are operational.  These units should be from the first batch  of prototypes that 
+have passed initial design validation tests. 
+4.2 Functional test hardware and software 
+Provide all related hardware and software necessary to execute the functional test.  This may include 
+items such as test fixtures, adaptors, loads, sourc es, and instrumentation.  All such items must be 
+documented in the Test Configuration section of the HALT Plan. 
+4.3 HALT Plan 
+Create the HALT Plan document to specify the detailed requirements for the HALT.  The HALT 
+Technician uses the HALT Plan Document as a guide for the execution of the HALT and to record 
+measurement data and observations captured during the HALT.  The document also becomes the 
+HALT Report when all testing is completed.  The following information should be included in the HALT 
+Plan: 
+• UUT identification 
+• Stress profiles 
+• Test configuration 
+• Functional test procedure 
+Refer to Figure 4-1 as a starting point for a HALT Plan document. 
+ 
+Figure 4-1 HALT Plan Template 
+===== PAGE 21 =====
+HALT for Electronic Assemblies  Inputs 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+4-2 
+ 
+4.3.1 UUT Identification 
+List the catalog number(s) and description(s) of the top-level component(s) of the UUT on the cover 
+sheet of the HALT Plan to provide unambiguous definition of the UUT configuration.  Each catalog 
+number should tie to configuration control documents , such as schematic diagram and bill of material.  
+Also list the unique serial number for each top-level UUT component for traceability.  Identify the 
+software required to operate the UUT and the build configuration of each executable image so it can be 
+reproduced. 
+4.3.2 Stress Profiles 
+Define the maximum stresses for each profile based on the technology limits of the product.  Specify 
+each stress profile on its own work sheet in the HALT Plan document, with each stress step listed in 
+sequence on its own line with room to record test findings.  Include product-specific stress levels in the 
+stress profiles.   Product-specific stresses should maximize stress.  See the HALT Plan Template in 
+Figure 4-1 for examples. 
+4.3.3 Test Configuration 
+Document the test configuration i n sufficient detail to allow all equipment to be connected properly and 
+to be reconstituted for a future HALT by someone not involved in the initial HALT. 
+Include a block diagram (Figure 4-2) with at least the following information: 
+• Chamber boundary, showing what’s inside and outside the chamber 
+• UUT 
+• Power sources with UUT connection points, voltage and current requirements, equipment 
+reference numbers 
+• Loads with UUT connections points, equipment reference numbers 
+• Stimulus sources with UUT connection points, signal specification, equipment reference 
+numbers 
+• Response measurements with UUT probe locations, response signal names, measurement 
+instrument descriptions 
+• Equipment description for each reference number 
+In addition to the block diagram, photographs are recommended to help illustrate the test configuration.  
+These should be inserted as .jpg file objects in the HALT Plan document. 
+Include a detailed description of other equipment or special test apparatus required to execute the 
+functional test.
+===== PAGE 22 =====
+HALT for Electronic Assemblies  Inputs 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+4-3 
+ 
+PXPL-2
+PXPL-3
+U1
+P1-1   
+P1-2
+120 VAC U2
+ 0.7 Ohms
+P1-3
+1
+2
+P1-4
+50 Vpp
+27 kHz
+Inside HALT Chamber
+100 mV
+25 A
+PXPL-9
+PXPL-6
+ 6.7 Ohms
+20 Vpp
+27 kHz
+40 Vpp
+27 kHz
+5 Vdc
+20 Vdc
+PXPL-1
+PXPL-4
+PXPL-8
+PXPL-7
+R1 – RESISTOR 0.7 Ohm 75 W
+R2 – RESISTOR 6.7 Ohm 120 W
+SH1 – INSTRUMENT SHUNT 0.1 V / 25 A
+SH2 – INSTRUMENT SHUNT 0.1 V / 15 A
+T1 - 336A7503P1
+U1 – IS200IGPAH1APR1
+U2 - DS200GDPAG1A POWER SUPPLY
+V1,2,3,4 – DC VOLTMETER
+T1 R1
+R2
+SH1
+SH2
+V1
+V2
+V3
+100 mV
+15 A
+V4
+UUT
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 4-2 – Test Configuration Block Diagram Example 
+ 
+4.3.4 Functional Test Procedure 
+Document the functional test steps that must be executed for each stress step.  This must either be a 
+manual test procedure, or a description of an automated test procedure. 
+Define the measurement data that must be recorded for each test step, the pass/fail criteria, and the 
+minimum sample rate. 
+ 
+For manual test procedures, it is convenient to design the stress profile wor ksheets as measurement 
+data collection forms. 
+ 
+4.4 Design Documentation 
+Provide description of operation, circuit schematic, parts list, assembly diagram, and any other design 
+documents that will help the HALT technician do basic troubleshooting and repair of the test units.
+===== PAGE 23 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-1 
+ 
+5. HALT Procedures 
+The HALT process is optimized to rapidly improve a product to its limits of technology and should be an 
+integral part of a new product validation plan.  Select your HALT team as early in the project as 
+possible, before PDR/TG4.  Plan HALT for your product between PDR/TG4 and DDR/ TG5, when 
+requirements for individual printed wire assemblies and modules have been specified and detailed 
+design work is complete.  Execute the HALT improvement cycle between DDR/TG5 and DVR/TG6 
+using the first verified prototypes.  Improvements from HALT should be coordinated with improvements 
+from other design validation testing.  Product improvements should be verified by HALT before the 
+product is released at DVR/TG6.  Refer to Figure 5-1 for the HALT process map. 
+Select HALT 
+Team
+Aquire Test 
+Units
+Archive  HALT 
+Report
+Develop
+HALT Plan
+Release?
+Schedule 
+HALT
+PDR
+TG4
+DDR
+TG5
+DVR
+TG6
+Improve 
+Product
+Execute HALT Review HALT 
+Report
+Schedule 
+HALT
+YES
+NO
+Release?Review HALT 
+Plan
+Aquire Test 
+Units
+ 
+Figure 5-1 - HALT Process Map 
+5.1 Executing HALT 
+The best results come when the design engineer participates directly in the HALT.  The designer is 
+more likely to notice abnormalities that may go unnoticed by anyone else not as intimately familiar with 
+the product.  The designer is better able  to recognize and explore interesting side issues that may 
+come to light.  The designer can more quickly diagnose the cause of failure and improvise temporary 
+improvements to allow the test to procede to the next stress level.  Above all, the designer becomes 
+smarter when he experiences first-hand the consequences of his choices, learns the weaknesses and 
+limitations of his product, understands how and why it fails, and what it takes to make it better. 
+5.2 Time Line 
+A well -planned HALT, conducted by an experienced technician with the direct participation of the 
+design engineer usually takes between 5 and 10 days.   This time does not include prior planning and 
+functional test development time or the time to aquire and validate the test units. 
+5.2.1 Walk-Through 
+Design Engineer will: 
+• Meet with the HALT Technician at least one week prior to the Dry Run to make sure all steps in 
+the HALT Plan are clearly understood and can be executed 
+• Provide at least five operational test units (e.g. circuit boards or modules) 
+• Provide any special equipment or test apparatus described in the Test Configuration 
+ 
+===== PAGE 24 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-2 
+ 
+5.2.2 Dry Run 
+HALT Technician will: 
+• Set up the Test Configuration outside the HALT chamber 
+• Complete at least one successful run through the Functional Test Procedure  
+• Verify calibration status of all measurement instruments and complete calibration check of the 
+HALT chamber (refer to Calibration Check worksheet in HALT plan document, for example) 
+ 
+5.2.3 Thermal Imaging 
+HALT Technician will: 
+• Record thermal images (Figure 5-2) of the UUT, and the other information listed below, in the 
+Thermal Image worksheet of the HALT Plan 
+• Record date of image 
+• Record emissivity setting used on the infra-red imaging camera 
+• Record ambient air temperature 
+• Attach thermocouples to the UUT to identify hot spot locations and other points of interest to be 
+monitored during HALT 
+• Set up the test configuration inside the chamber and connect thermocouples to the data logger 
+ 
+Design Engineer will: 
+• Identify hot spots and record the location reference and temperature rise above ambient of each 
+• Determine whether hot spots are expected or unexpected 
+• Select hot spot locations and other points of interest to monitor during HALT and record the 
+thermocouple channel number assignment for each 
+ 
+Thermal imaging can be very useful for quickly surveying a circuit board for hot spots.  Hot spots may 
+be expected and are normal for devices that dissipate power.  Unexpected hot spots are commonly 
+caused by device wiring errors, short circuits, and marginal connections.  The design engineer should 
+investigate all hot spots to determine whether they indicate a problem. 
+Thermal characterization and qualification testing of the product is outside the scope of HALT, and 
+should be planned as a separate activity.  A device that normally operates with a large temperature rise 
+may limit the maximum operating ambient of the product.  Hot devices identified by thermal imaging 
+should have their temperature rises carefully measured using contact thermocouples or fiber -optic 
+probes under simulated operating conditions while mounted in their normal product configurations.  The 
+HALT environment is not suitable for temperature rise meas urements, as the UUT is exposed to high 
+velocity turbulent air.  This makes convective heat transfer abnormally efficient and drastically reduces 
+thermal gradients on the UUT, which is exactly the right condition for HALT, but not for thermal 
+qualification testing. 
+Hot devices are excellent candidates for thermocouple logging during HALT.  If one happens to fail 
+during Hot Step, the case temperature at the point of failure will be recorded.  This case temperature 
+===== PAGE 25 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-3 
+ 
+can be expected to cause the same failure under any conditions, and is critical to know prior to doing 
+thermal qualification testing of the product. 
+It is important to know that temperatures measured by infrared thermometry strongly depend on the 
+emissivity of the surface being measured, and emissiv ities typically vary widely between different 
+locations on a circuit board.  One technique for reducing this variation is to coat the entire board with 
+matte black paint.  This is usually not necessary for the purpose of quickly surveying a board for hot 
+spots.  Just remember that smooth (more specular) reflective surfaces have the lowest emissivities, 
+and are typically displayed as cool spots on the thermal image, possibly much cooler that they actually 
+are.  Rough (more diffuse) surfaces have emmisivities  that are much closer to unity.  It is prudent to 
+verify the temperature of each location of interest with a contact thermocouple measurement.  Can you 
+identify the shiny tops of the two radial aluminum electrolytic capacitors in the image in Figure 5-2?  
+One is near the top right and the other is near the bottom right corner of the board. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-2  - Thermal Image Example 
+5.2.4 Cold Step 
+HALT Technician will: 
+• Decrease product temperature setpoint from 20
+oC in 10oC steps to find LOL, LDL, and the 
+limiting failure modes down to LTL 
+• Lower Operating Limit (LOL): 
+o The lowest temperature where normal operation is observed 
+o The limiting failure mode is non-destructive and normal operation is recover ed at or 
+above LOL 
+• Lower Destruct Limit (LDL): 
+20.2°C
+58.8°C
+30
+40
+50
+SP01
+SP02SP03
+SP04
+SP05
+SP06
+SP07
+SP08
+SP09
+SP10
+SP11
+SP12SP13
+SP14
+===== PAGE 26 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-4 
+ 
+o The highest low temperature where a destructive failure mode occurs 
+o The limiting failure mode is destructive and normal operation cannot be recovered 
+• Document all test results and failure modes in Cold Step Test Log worksheet of HALT Plan 
+ 
+Design Engineer will: 
+• Anaylze limiting failure modes for root cause 
+• Attempt to eliminate or improve failure modes to the LTL 
+• Record root cause and corrective actions in the Summary worksheet of HALT Plan 
+Cold Step is usually the least destructive of the environmental stress profiles, so run it first.  Use it to 
+discover the Lower Operating Limit (LOL) and Lower Destruct Limit (LDL) above the Lower Technology 
+Limit (LTL) of the product.  Refer to Figure 5-3 for an example Cold Step profile, showing dwells, test 
+execution points, LOL and LDL. 
+The Cold Step Test Log worksheet of the HALT Plan serves as both the test plan and the place to 
+record test data and failure observations.  Record each failure mode at the temperature step where it 
+occurred. 
+Begin the Cold Step at a product temperature setpoint of 20 oC, which is usually close to the ambient 
+air temperature outside the test chamber.  Set the product- specific stresses as specified and run the 
+functional test procedure.  Verify  that the UUT is operating normally and record the required test data, 
+then power off the UUT and step down to 10 oC.  Dwell long enough for UUT temperatures to stabilize 
+to within 5 oC of the set point, apply UUT power, and run the functional test procedure again.  If the 
+UUT does not fail, continue decreasing the set point in 10 oC steps, dwelling with power off, then 
+powering on and executing the test procedure until either the product fails or the LTL is reached. 
+If the product fails, determine whether the failure mode is non-destructive or destructive.  To do this, 
+return to the previous set point, dwell with power off until UUT temperatures stabilize, then power on 
+and run the functional test.  If the UUT recovers normal operation, then the failure mode is non-
+destructive and this temperature set point is the LOL.  If the failure remains, then it was destructive and 
+the temperature set point where the failure occurred is the LDL. 
+At the LOL, dwell with power off until temperature stabilizes, then verify  a successful cold start.  If 
+successful, attempt to repeat power cycling 20 times. 
+After the LOL is found, try to find the LDL too.   After dwelling at the next colder step, return the UUT to 
+the LOL to verify recovery.  Continue stepping down the temperature and dwelling, then returning to the 
+LOL and testing, until either the LDL is found or the LTL is reached. 
+Avoid touching cold parts with bare skin.  Use insulated gloves if you must handle cold parts. 
+===== PAGE 27 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-5 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-3 – Cold Step Profile Example 
+ 
+5.2.5 Hot Step 
+HALT Technician will: 
+• Increase product  temperature setpoint from 30 oC in 10 oC steps to find UOL, UDL, and the 
+limiting failure modes up to UTL 
+• Upper Operating Limit (UOL): 
+o The highest temperature where normal operation is observed 
+o The limiting failure mode is non-destructive and normal operation is recovered at or 
+below LOL 
+• Upper Destruct Limit (UDL): 
+o The lowest high temperature where a destructive failure mode occurs 
+o The limiting failure mode is destructive and normal operation cannot be recovered 
+• Document all test results and failure modes in Hot Step Test Log worksheet of HALT Plan 
+ 
+Design Engineer will: 
+• Analyze limiting failure modes for root cause 
+• Attempt to eliminate or improve failure modes to the UTL 
+• Record root cause and corrective actions in the Summary worksheet of HALT Plan 
+20 
+FAIL 
+PASS PASS 
+PASS 
+PASS 
+PASS  
+STOP 
+LOL 
+LDL 
+TEMP 
+TIME 
+FAIL 
+AT EACH STEP: 
+NON-DESTRUCTIVE FAILURE 
+OCCURS BELOW THE LOL 
+DESTRUCTIVE FAILURE OCCURS AT OR BELOW THE LDL  
+FAIL 
+FAIL 
+PASS  
+FAIL  
+FUNC. TEST 
+EXECUTION 
+DWELL WITH 
+POWER OFF 
+POWER 
+ON 
+RUN FUNCTIONAL 
+TEST 
+POWER 
+OFF 
+===== PAGE 28 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-6 
+ 
+Hot Step is similar to Cold Step.  Use it to discover the Upper Operating Limit (UOL) and Upper 
+Destruct Limit (UDL) below the Upper Technology Limit (LTL) of the product.  Refer to Figure 5-4 for an 
+example Hot Step profile, showing dwells, test execution points, UOL and UDL. 
+The Hot StepTest Log worksheet of the HALT Plan serves as both the test plan and the place to record 
+test data and failure observations.  Record each failure mode at the temperature step where it 
+occurred. 
+Begin the Hot Step at a product temperature setpoint of 30 
+oC.  Set the product- specific stresses as 
+specified in the Hot Step Record worksheet and dwell with power on long enough for UUT 
+temperatures to stabilize to within 5  oC of the set point.  Cycle UUT power off and on, and run the 
+functional test procedure.  If the UUT does not fail, continue increasing the set point in 10 oC steps, 
+dwelling with power on, then cycling power off and on and executing the test procedure until either the 
+product fails or the UTL is reached. 
+If the product fails, determine whether the failure mode is non-destructive or destructive.  To do this, 
+return to the previous set point, dwell with power on until UUT temperatures stabilize, then cycle power 
+off and on and run the functional test.  If the UUT recovers normal operation, then the failure mode is 
+non-destructive and this temperature set point is the UOL.  If the failure remains, then it was destructive 
+and the temperature set point where the failure occurred is the UDL.  
+At the UOL, attempt to repeat power cycling 20 times. 
+After the UOL is found, try to find the UDL too.   After dwelling at the next hotter step, return the UUT to 
+the UOL to verify recovery .  Continue stepping up the temperature and dwelling, then returning to the 
+UOL and testing, until either the UDL is found or the UTL is reached. 
+Avoid touching hot parts with bare skin.  Use insulated gloves if you must handle hot parts. 
+===== PAGE 29 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-7 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-4 - Hot Step Profile Example 
+ 
+5.2.6 Rapid Thermal 
+HALT Technician will: 
+• Cycle temperature at least five times between LOL and UOL, and identify any failure modes , at 
+the maximum temperature rate of the chamber. 
+• Document all test results and failure modes in Rapid Thermal Test Log worksheet of HALT Plan 
+ 
+Design Engineer will: 
+• Analyze limiting failure modes for root cause 
+• Attempt to eliminate or improve failure modes up to the limit of the HALT chamber 
+• Record root cause and corrective actions in the Summary worksheet of HALT Plan 
+Refer to Figure 5-5 for an example Rapid Thermal profile, showing dwells and test execution points. 
+Set the product-specific stresses as specified in the Rapid Thermal Environment  worksheet and step 
+product temperature between the lower and upper operating limits.  Dwell at least 15 minutes at each 
+temperature to allow solder joints to creep for low cycle fatigue stress.  Dwell with power off at the LOL, 
+then turn power on for functional test.  Dwell with power on at the UOL, then cycle power off and on for 
+functional test.  Change temperature at the maximum rate of the chamber. 
+30 
+FAIL 
+PASS PASS 
+PASS 
+PASS 
+PASS 
+STOP 
+UOL 
+UDL 
+TEMP 
+TIME 
+FAIL 
+RUN FUNCTIONAL 
+TESTS 
+POWER 
+OFF/ON 
+DWELL WITH 
+POWER ON 
+AT EACH STEP: 
+NON-DESTRUCTIVE FAILURE 
+OCCURS ABOVE THE UOL 
+DESTRUCTIVE FAILURE OCCURS AT OR ABOVE THE UDL  
+FAIL 
+FAIL 
+PASS  
+FAIL  
+FUNC. TEST 
+EXECUTION 
+===== PAGE 30 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-8 
+ 
+Determine whether failures are non-destructive or destructive by running functional test. 
+Analyze failure modes and attempt to improve or eliminate them.  As failures occur, attempt to modify 
+the UUT to enable survival at increasing vibration levels.  Record each failure mode where it occurs, 
+and all UUT modifications and repair actions in the Rapid Thermal Test Log worksheet.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-5 – Rapid Thermal Profile Example 
+ 
+5.2.7 Vibration Step 
+HALT Technician will: 
+• Increase vibration level from 10 g rms in 10 g rms steps and identify any failure modes up to the 
+limit of the HALT chamber. 
+• Document all test results and failure modes in Vibration Step Test Log worksheet of HALT Plan 
+ 
+Design Engineer will: 
+• Analyze limiting failure modes for root cause 
+• Attempt to eliminate or improve failure modes up to the limit of the HALT chamber 
+• Record root cause and corrective actions in the Summary worksheet of HALT Plan 
+Refer to Figure 5-6 for an example Vibration Step profile, showing dwells and test execution points. 
+Mount the UUT to the vibration table in the most convenient orientation.  Refer to section 3.4 for details. 
+Set the product-specific stresses as specified in the Vibration Step worksheet and set temperature to 
+20 oC.  Start with vibration set point at 10 grms.  Dwell at least 15 minutes at each step.  Dwell with 
+power on and run functional test.  Increase the vibration set point in 10 grms steps until the OL and DL 
+are found or the limit of the HALT chamber is reached. 
+TIME 
+TEMP RUN FUNCTIONAL 
+TESTS 
+POWER 
+ON 
+DWELL WITH 
+POWER OFF 
+AT EACH LOL STEP: 
+POWER 
+OFF 
+RUN FUNCTIONAL 
+TESTS 
+POWER 
+OFF/ ON 
+DWELL WITH 
+POWER ON 
+AT EACH UOL STEP: 
+LOL 
+UOL 
+20 
+===== PAGE 31 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-9 
+ 
+After each vibration step, return to 0 grms and carefully inspect the UUT for damage that may not be 
+detectable by the functional test, such as loose or missing hardware.  Determine whether failures are 
+non-destructive or destructive by running functional test. 
+Analyze failure modes and attempt to improve or eliminate them.  As failures occur, attempt to modify 
+the UUT to enable survival at increasing vibration levels.  Record each failure mode where it occurs, 
+and all UUT modifications and repair actions in the Vibration Step Log worksheet. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-6 – Vibration Step Profile Example 
+ 
+5.2.8 Combined Environment 
+HALT Technician will: 
+• Increase vibration level from 10 g
+rms in 10 g rms steps, while cycling temperature once between 
+LOL and UOL, and identify any failure modes up to the limit of the HALT chamber. 
+• Document all test results and failure modes in Combined Environment Test Log  worksheet of 
+HALT Plan 
+ 
+Design Engineer will: 
+TIME 
+VIB 
+PASS  
+FAIL  
+FUNC. TEST 
+EXECUTION 
+STOP 
+FAIL 
+PASS 
+PASS 
+PASS 
+FAIL 
+FAIL PASS 
+INSPECT FOR DAMAGE 
+BETWEEN EACH STEP: 
+RUN FUNCTIONAL 
+TESTS 
+DWELL WITH 
+POWER ON 
+AT EACH STEP: 
+DL 
+OL 
+DESTRUCTIVE FAILURE OCCURS ABOVE THE DL 
+NON-DESTRUCTIVE FAILURE OCCURS ABOVE THE OL 
+===== PAGE 32 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-10 
+ 
+• Analyze limiting failure modes for root cause 
+• Attempt to eliminate or improve failure modes up to the limit of the HALT chamber 
+• Record root cause and corrective actions in the Summary worksheet of HALT Plan 
+The Combined Environment stress profile combines one wide thermal cycle with each random vibration 
+step.  Refer to Figure 5-7 for an example Combined Environment profile, showing dwells and test 
+execution points. 
+Rigidly mount the UUT to the vibration table in the most convenient orientation.  Refer to section 3.4 for 
+details. 
+Set the product-specific stresses as specified in the Combined Environment  worksheet and step 
+product temperature between the lower and upper operating limits.  Start with vibration set point at 10 
+grms.  Dwell at least 15 minutes at each temperature to allow solder joints to creep for low cycle fatigue 
+stress.  Dwell with power off at the LOL, then turn power on for functional test.  Dwell with power on at 
+the UOL, then cycle power off and on for functional test.  Increase the vibration set point in 10 grms 
+steps until the DL is found or the limit of the HALT chamber is reached. 
+After each vibration step, return to 0 grms and 20oC and carefully inspect the UUT for damage that may 
+not be detectable by the functional test, such as loose or missing hardware.  Determine whether 
+failures are non-destructive or destructive by running functional test. 
+Analyze failure modes and attempt to improve or eliminate them.  As failures occur, attempt to modify 
+the UUT to enable survival at increasing vibration levels.  Record each failure mode where it occurs, 
+and all UUT modifications and repair actions in the Combined Environment Test Log worksheet.  
+===== PAGE 33 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-11 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-7 - Combined Environment Profile Example 
+VIB 
+TIME 
+INSPECT FOR DAMAGE 
+BETWEEN EACH VIBRATION STEP: 
+  0 
+OL 
+DL 
+TEMP 
+20 
+LOL 
+UOL 
+PASS  
+FAIL  
+FUNC. TEST 
+EXECUTION 
+STOP 
+FAIL 
+PASS 
+PASS 
+PASS 
+FAIL 
+FAIL PASS 
+RUN FUNCTIONAL 
+TESTS 
+POWER 
+ON 
+DWELL WITH 
+POWER OFF 
+AT EACH LOL STEP: 
+POWER 
+OFF 
+RUN FUNCTIONAL 
+TESTS 
+POWER 
+OFF/ ON 
+DWELL WITH 
+POWER ON 
+AT EACH UOL STEP: 
+===== PAGE 34 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-12 
+ 
+ 
+5.2.9 Detection Screen 
+Intermittent open-circuit faults are difficult to detect during zero-stress or step-stre ss conditions.  The 
+open circuit state may only become detectable within a small neighborhood of temperature and 
+vibration, and each such fault only responds to its own neighborhood.  It is critical to discover these 
+faults after they have been precipitated during the Combined Environment stress profile.  The most 
+efficient detection method is to systematically sweep through temperature and vibration space while 
+monitoring the UUT for signs of intermittent failure.  Slowly ramp the product temperature set point from 
+20 
+oC down to the LOL, then up to the UOL, then back down to 20 oC, while at the same time quickly 
+and repeatedly ramping the vibration set point between the minimum sustainable vibration level and the 
+vibration OL.  Record any failure modes disc overed during the sweep.  Refer to Figure 5-8  for an 
+example profile of the detection screen. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 5-8 - Detection Screen Profile Example 
+ 
+5.3 Failure Analysis and Product Improvement 
+Plan HALT to al low enough time to analyze all failures and validate product improvements before 
+product launch.  Each failure found in HALT is an opportunity for significant product improvement.  The 
+product design engineer should lead the failure analysis effort, with the goal of eliminating all failure 
+modes within the technology limits of the product. 
+Develop an attitude of wanting to find problems and improve the product any way possible.  First-time 
+HALT users often experience two strong emotional responses that are a barrier to success and must be 
+overcome.  The first is reluctance to cause the product to fail, and the second is the desire to dismiss 
+failures as unimportant or irrelevant.  Either one of these can prevent product improvement, which is 
+the primary goal and the only economic benefit of HALT. 
+Do not ignore any failures that occur during HALT.  Address all failure modes for potential 
+improvement.  Experience has shown that failure modes discovered during HALT are nearly always 
+ 
+TEMP 
+20 
+LOL 
+UOL 
+VIB 
+OL 
+===== PAGE 35 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-13 
+ 
+relevant and could cause the product to fail in the field.  People often want to ignore mechanical failures 
+of components such as connectors, battery holders, etc.  All mechanical failures detected during HALT 
+should be corrected.  Electrical design engineers often don’t consider the mechanical aspects of a 
+circuit board.  They argue that the board will not be subject to vibration stresses as high as those 
+imposed during HALT, but may not realize that the board can be subjected to uncontrolled vibration 
+stresses during shipping that can far exceed normal operating stress. 
+A common mistake of beginners is to focus on the stress level that precipitates the failure, and not on 
+the mechanism of the failure.  They don’t know that it is common for the same failure mode to be 
+precipitated by different types of stresses, and for the failure mechanism to be accelerated differently by 
+each type.  For example, 30 g
+rms of random vibration may precipitate an open-circuit failure in just a few 
+minutes, but the same open circuit could be precipitated by a few hundred thermal cycles or a few 
+years of electromigration under “normal” operating conditions, where the vibration level is insignificant.  
+Don’t discount the failure mode because the stress that precipitated it is well beyond the expected level.  
+A weakness can fail in service regardless of the accelerating stress, so focus on the failure mode and 
+mechanism and eliminate it if possible. 
+The cost to improve any product increases by orders of magnitude as it is moved from the development 
+laboratory t o the manufacturing stage and finally into the service of the end customer.  The design 
+engineer has the responsibility, and the unique ability, to help minimize these costs.  Analyze each 
+failure for root cause, devise potential improvements, select the w inning concept, implement the 
+change, and then re-HALT the improved product to validate.  Refer to EEDI-265 Root Cause Analysis 
+and Corrective Action Procedure for additional guidance. 
+It is intriguing, and sometimes startling, to see how failure modes often present themselves as 
+singularities in HALT.  This is a great aid to failure analysis.  It is often helpful to ask, “Why did this one 
+thing fail, and all these other similar things not fail?”.  A good excercise is to try to answer the “5 Why’s”, 
+to drill down to root cause: 
+1. Why A?  Because B 
+2. Why B?  Because C 
+3. Why C?  Because D 
+4. Why D?  Because E 
+5. Why E?  Because F       Fix F! 
+ 
+Remember, “Because the stress level was too high”, is not a useful answer! 
+ 
+Attempt to modify the UUT, at least temporarily, to el iminate or improve limiting failure modes during 
+the HALT.  Continue the HALT with the modified UUT to discover the next limiting failure mode.  Be 
+creative and don’t be afraid to experiment.  Here are some common examples: 
+ 
+• Hardware becomes loose or comes apart?  Add a lockwasher or apply thread-lock. 
+• A component’s leads fracture?  Bond the replacement to the board with RTV. 
+• A component fails at high temperature?  Shield it from the hot air and blow it with cool air. 
+If the UUT cannot be easily modified during HALT, the modification should be incorporated in a re-
+design and validated with a follow -on HALT.  The most effective root cause corrective actions extend 
+beyond a single design to improvements in standard components, materials, or processes that affect 
+multiple products.  This kind of leverage is most valuable and highly desirable.  Ideally, the HALT team 
+would continue the cycle of discovery of weaknesses and product improvements until all failure modes 
+within the technology limits have been eliminated.  This is usually not practical due to limitations in time 
+and money, and some limiting failure modes are accepted.  At some point, the incremental cost of 
+===== PAGE 36 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+5-14 
+ 
+improvemnent will exceed the incremental benefit.  This point is difficult to quantify, and is us ually a 
+judgement call by the team.  The team should not release the product for production without at least 
+addressing and understanding all remaining failure modes, as the cost of correcting in-service failures 
+can far exceed the cost of continuing the i mprovements.  Record all failure modes discovered during 
+the HALT, root causes, and corrective actions, in the Summary worksheet of the HALT Report (Figure 
+5-9).  The team should make sure that all corrective actions are permanently incorporated into the 
+design of the product or the manufacturing process. 
+ 
+Failure Mode D or ND Root Cause Corrective Action 
+Precipitating Stress Levels 
+Temp. (oC) Vib. (grms) (Others) 
+U15 RAM test failure ND 
+Data access time 
+increases with 
+decreasing 
+temperature, and 
+eventually exceeds 
+maximum read time. 
+None 
+ 
+Lower spec limit –30
+o
+C 
+-50 0 - 
+U25 3.3V regulator output 
+voltage falls to 0V
+ ND 
+Self-protecting over-
+temperature shut down 
+is built into the device. 
+None 
+ 
+Upper spec limit 65
+o
+C  
+150 0 - 
+C25 lead fracture at crimp D 
+Radius on lead-
+forming die too sharp 
+and cross-section area 
+reduction exceeds 
+IPC/J-STD-001D 10% 
+maximum. 
+Replaced lead forming 
+die in manufacturing 
+operation. 
+ 
+Tested to 50 g
+rms with 
+no failure. 
+-40 20 - 
+Board mounting 
+hardware loosened and 
+came apart
+ 
+D 
+Hardware tightening 
+process is not well 
+controlled.
+ 
+Added split ring lock 
+washer to make 
+hardware less sensitive 
+to variation in 
+tightening process. 
+ 
+Tested to 50 g
+rms with 
+no failure. 
+-40 30 - 
+Figure 5-9 – HALT Summary 
+===== PAGE 37 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+6-1 
+ 
+6. HALT Output 
+The HALT Plan becomes the HALT Report when all of the test data, observations, failure modes, root 
+cause, and corrective actions are added, the report has been reviewed, and has been approved (refer 
+to section 3.1).  Use the chec klist below to make sure the HALT Report is complete, before publishing 
+and archiving it. 
+ UUT identification 
+o Catalog number(s) and description(s) 
+o Serial number(s) 
+o Software required to operate the UUT, including executable build configuration 
+ Date of completion 
+ Failure mode summary 
+o Failure mode descriptions 
+o Root causes 
+o Corrective actions 
+o Precipitating stress conditions  
+ Test configuration block diagram 
+o UUT inside chamber boundary 
+o Power sources, descriptions, UUT connection points, voltage and current 
+o Loads, descriptions, and UUT connection points 
+o Stimulus sources, UUT connection points, signal specifications 
+o Response measurement points with UUT probing locations and signal names 
+ Test configuration photographs 
+ Detailed description of other equipment or special test apparatus 
+o Photographs 
+o Drawings 
+o List of parts 
+ Thermal images 
+ Test procedure 
+o Include test steps, performance measurements, and pass / fail criteria 
+ Stress profiles 
+o Separate worksheet for each profile 
+o Each stress step specified including any product-specific stress levels 
+o Observations and failure mode descriptions 
+o X-Y time series plots of logged stress profile data, one plot for each contiguous stress 
+profile, including at least: set-point, feedback, other logged channels, 1 second resolution 
+ Approved by HALT Technician, Design Engineer, and Project Sponsor 
+===== PAGE 38 =====
+HALT for Electronic Assemblies  Validation 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+7-1 
+ 
+7. HALT Verification, Validation and Risk Assessment 
+7.1 HALT Plan Review 
+Review the HALT Plan with the team to verify the test hardware and software configuration, stress 
+profiles and technology limits, functional test procedure, performance measurements and failure 
+criteria. 
+The unit under test should be unambiguously defined by part number and revision.  The test 
+configuration should be illustrated with a block diagram. 
+Cold Step, Hot Step, and Combined Environment stress profiles should be included in every HALT 
+plan.  Typical technology limits for circuit boards are –50 
+oC, 150 oC, and 50 g rms.  Product-specific 
+stresses should be included during each dwell time.  
+The functional test should excercise all c ritical functionality of the UUT and monitor perfomance 
+continuously for proper operation.  UUT performance specification limits should be clearly defined for 
+unambiguous pass or fail determination. 
+Verify size, weight, power and load requirements, and cold, hot, and vibration stress levels are all within 
+the capabilities of the HALT chamber. 
+7.2 HALT Report Review 
+Review the HALT Report with the team and determine whether the improvement cycle should continue, 
+or be terminated. 
+Review thermal images.  Hot spots should be determined to be acceptable, or be improved. 
+Review X-Y time series plots of data logged during each contiguous stress profile.  Verify all steps have 
+been properly executed. 
+Verify that each faillure mode recorded in the stress profile records  has been summarized in the 
+Summary worksheet, and identified as either destructive or non-destructive, and has been described in 
+sufficient detail to enable it to be reproduced.  The root cause description should explain the failure 
+mechanism.  All failur e modes are opportunities for improvement.  Ideally, all failure modes within the 
+technology limits should be eliminated, but this may not be practical.  Each failure mode should at least 
+be addressed by some root cause analysis and suggestion for improvem ent.  The team should not 
+release the product without at least understanding all limiting failure modes, as the cost of correcting in-
+service failures can far exceed the cost of continuing the improvements.  Failure modes within the 
+specification limits must be eliminated. 
+Verify that all corrective actions have been tested to validate improvement, and permanently 
+incorporated into the design, or manufacturing process.   If necessary, plan to build new test units and 
+repeat the HALT to complete this validation. 
+7.3 HALT Report Archive 
+Save the completed HALT Report along with all data recorded during HALT in a n archive approved for 
+permanent storage of design records, such a Support Central Library folder or PLM system.
+===== PAGE 39 =====
+HALT for Electronic Assemblies Checklists 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+8-1 
+ 
+8. Design Practice Checklist 
+Use the checklist in Figure 8-1 as an aid to reviewing the HALT process. 
+GE Proprietary Information 
+DP Number: CTLDP206 
+Design Review Title:  
+Design Review Number:  
+Completed by:  
+Date:  
+No. Question DP Paragraph Applicability 
+Comply? 
+Explain (if no or NA) 
+Yes No NA 
+1 Has the HALT team been 
+selected? 3.1 P 
+     
+2 Has the HALT Plan been 
+reviewed and released? 
+3.2 
+4.2 
+7.1 
+D 
+     
+3 Has HALT been scheduled? 5.2 D 
+     
+4 Have the test units been 
+acquired? 5 D     
+5 Has HALT been executed? 5  
+V     
+6 
+Have all failure modes within 
+the technology limits been 
+eliminated? 
+5.3  
+V 
+    
+7 
+Have all corrective actions 
+been permanently 
+incorporated into the product 
+or the production process? 
+5.3  
+V 
+    
+8 Has the HALT Report been 
+reviewed and approved? 
+6 
+7.2 
+ 
+V 
+    
+9 
+Has the HALT Report been 
+permanently archived where it 
+can be easily found and 
+reviewed? 
+7.3  
+V 
+    
+Figure 8-1 – DP Checklist 
+ 
+===== PAGE 40 =====
+HALT for Electronic Assemblies  Experience 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+9-1 
+ 
+9. Experiences and Lessons Learned 
+Because the bulk liquid nitrogen supply to the HALT chamber is a suffocation hazard, install a low -
+oxygen monitor and safety system in the room with the HALT chamber.  The oxygen monitor should be 
+located near the chamber below head level of a seated person.  The safety system should activate an 
+audible alarm if the oxygen level falls below 18%, and cut off the liquid nitrogen supply outside the 
+building, open an exit door (preferably an exterior door), and a visual alarm outside the entrance to the 
+room if the oxygen level falls below 16%.  Calibrate the oxygen monitor using an air cylinder with a 
+certified analysis and exercise the safety system at least once a year. 
+Most O
+2 sensors that come with chambers are inadequte and should be replaced with more robust 
+units. Use a capillary type of O 2 sensor and i t will be less susceptible to humidiy changes on bad 
+weather days. The O 2 sensor should be placed near the port doors on the chamber to warn the 
+operator when there are leaks in the port doors. 
+If available, set up the chamber so that it has a purge cycle at the end of the test. This consists of 
+taking the chamber to room temperature, letting it dwell there for 5 minutes, and purging the chamber 
+with air during during the soak.  This will allow the UUT to get up to temperature and will also increase 
+the O2 levels inside the chamber before someone opens the door and puts their head inside.  O 2 levels 
+in the chamber get down to 2% during testing and it is hazardous for the operator to open the door until 
+the levels have been brought back above 19.5%.  It also reduces the risk of someone burning 
+themselves by touching the product when it is too cold or too hot.  Thermotron chambers can be set up 
+to do this.  The door latches should remain activated so someone cannot open them until the purge 
+cycle has completed.  The purge cycle can be set up so that it runs when ever the operator tells the 
+chamber to stop. 
+Long cold soaks consume large volumes of liquid nitrogen and can damage pneumatic impact vibrators 
+if they are activated after a long soak.  Avoid unnecessarily long dwell times at low temperatures. 
+Avoid opening the chamber until all components inside are returned to room temperature.  Cold 
+surfaces rapidly condense moisture from the air and a significant amount of water may liquify on the 
+UUT and test chamber interior surfaces. 
+Long hot soaks are particularly good at revealing failure modes with very low frequency of occurrence 
+such as have been found on complex digital hardware.  Plan to run a processor or communication test 
+continuously at the UOL for at least 24 hours. 
+Attach the product temperature feedback thermocouple to the circuit board laminate, preferably away 
+from any heat source on the the board. 
+Duct the air directly onto the UUT to maximize convective heat transfer efficiency.  Flexible aluminum 
+dryer vent tubing is ideal for this and can be clamped directly to the air plenum flanges on QualMark 
+OVS-series chambers.  Anchor the tubing to threaded rods fastened to the vibration table.  Pierce one 
+of the tubes and insert the air temperature feedback thermocouple directly in the air stream. 
+Wiring insulation rated for 125 
+oC will easily survive with no damage to 160 oC. 
+When possible, avoid wire insulation or other material with PVC in HALT.  PVC wiring insulation is 
+usually rated for temperatures up to 80 oC, and will begin to release liquid plasticizer above 80 oC and 
+shrink, leaving the hard and brittle PVC vulnerable to further deterioration and the release of hydrogen 
+chloride (HCl), a corrosive and acidic gas that combines with water to form hydrochloric acid.  PVC 
+quickly softens and begins to melt above 120 oC. 
+===== PAGE 41 =====
+HALT for Electronic Assemblies  Experience 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+9-2 
+ 
+Plastic optical fiber rapidly shrinks above 90 oC, pulling the coupling face away from the transmitter or 
+detector element and interrupting the signal path. 
+Thermally shield cables that hav e low temperature limits by enclosing them in insulated sleeving and 
+blowing compressed air through the sleeving.  This sleeving is designed for electrical insulation, is 
+made of braided fiber with a high temperature plastic outer skin, and comes in various diameters up to 
+several inches. 
+Form loops in cables where they connect to the UUT to provide strain relief.  Anchor the cable near to 
+where the loop begins. 
+Shield electronics that are required to be inside the HALT chamber for the functional test, but are not 
+robust to high or low temperature, inside of a box made of a double layer of corrugated cardboard, and 
+blow compressed air into the box. 
+When placing thermocouples on a board it is a good idea to put a piece of Kapton® tape down first, 
+and sandwich the thermocouple between this and another piece of tape.  This will keep the 
+thermocouple from accidentally shorting to a trace or lead which could apply voltage to it and cause 
+problems with temperature readings and render all the thermocouples useless i f they are all going into 
+the same monitor box.  Kapton® tape has a very high temperature rating and retains its flexibility and 
+adhesion over the full range of HALT temperatures, do not substitute. 
+Cyanoacrylate adhesive is also a good method for attaching thermocouples laminated in Kapton®.  
+Accelerator reduces the bond strength, avoid it. 
+40V Schottkey diodes have a reverse bias leakage current vs. temperature characteristic that is quite 
+variable and unpredictable between devices, and can fail in thermal runaway at ambient temperatures 
+as low as 60
+ oC.  60V Schottkey diodes have very little variation in this characteristic, are quite 
+predictable, and have not failed at temperatures as high as 160 oC. 
+Many linear regulator, SMPS control, and power management ICs will shut down between 120 and 150 
+oC.  This is a very predictable non-destructive failure mode.  To continue testing beyond the shutdown 
+temperature, an external power supply may need to be connected to the UUT, or the device may need 
+to be thermally isolated from the internal chamber air temperature. 
+Through-hole component leads that are formed with small crimps to prevent the coating miniscus from 
+entering the mounting hole typically fracture below 50 g rms at the crimps, where there is often a sharp 
+reduction in the cross section of the lead that acts as a mechanical stress riser. 
+Bending a leaded component over onto the board, and then reversing the bend to return the part to its 
+normal upright position can introduce a stress riser in the lead where it was bent, leading to an early 
+fracture during vibration.  It is better to leave it bent over and not reverse the bend. 
+Cantilever structures that are supported only by a few component leads, such as radial -leaded 
+components and power semiconductors (especially with heat-sinks attached), or by two small 
+fasteners, will typically fail below 50 g rms.  These structures should be supported by mounting hardware 
+and not component leads. 
+Connectors that are only supported by a few leads will typically fail from lead fractures below 50 g rms if 
+mated to a wire harness.  Mounting hardware can eliminate this failure mode up to 50 grms. 
+===== PAGE 42 =====
+HALT for Electronic Assemblies  Experience 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+9-3 
+ 
+Two or more radial electrolytic capacitors that are mounted side-by -side can be tied together by 
+bonding a thin strip of laminate material across their tops using electronics -grade RTV.  This mutually -
+supporting structural improvement can eliminate lead fractures up to 50 grms. 
+Split-ring lock washers or thread-locking compound can eliminate separation of threaded fasteners up 
+to 50 grms. 
+Transformers or coils with wires that cross will typically fail shorted during Combined Environment due 
+to mechanical failure of the insulating varnish.  The point of failure is microscopically small and difficult 
+to see.  When designing these components, avoid crossing any wires, or insulate the crossing points 
+with insulating sleeving. 
+Mount large radial -leaded components, such as high-voltage ceramic capacitors or MOVs, flat to the 
+board surface using double-sided foam tape or electronics -grade RTV to eliminate lead fractures up to 
+50 g
+rms. 
+Leadless ceramic parts have the largest mismatch in coefficient of thermal expansion with the circuit 
+board material, and their solder joints experience the most fatigue damage during thermal cycles.  
+Solder joints on smaller parts will accumulate less damage than on larger parts. 
+Look for evidence of temperature dependencies in the functional test measurement data by combining 
+the Cold Step and Hot Step data and plotting each measurement vs. temperature.  The results will 
+either be comforting or alarming.  Don’t miss this opportunity! 
+PTC resistors, also known as self-resetting fuses or POLY -FUSE® resettable PTCs, are often used in 
+series with power supply inputs or outputs  to protect against overcurrent during a  short-circuit fault.  
+They switch to a high-resistance state near 105 
+oC.  They should be bypassed to enable temperature 
+testing above 100 oC. 
+ 
+ 
+===== PAGE 43 =====
+HALT for Electronic Assemblies References 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+10-1 
+ 
+10. References 
+1. Gregg K. Hobbs, Accelerated Reliability Engineering: HALT and HASS, ISBN 0-471 -97966-X, 
+John Wiley & Sons, Ltd., 2000 
+2. EEDI-180, Design for Reliability 
+3. EEDI-265, Root Cause Analysis and Corrective Action Procedure 
+ 
+===== PAGE 44 =====
+HALT for Electronic Assemblies Contributors 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+11-1 
+ 
+11. Contributors 
+Contributor Organization Contribution 
+Andrew D. McArthur Controls & Power 
+Electronics COE Author 
+Robert G. Jackson Controls & Power 
+Electronics COE Reviewer 
+Don W. Dixon 
+ES OS GSCM 
+Manufacturing Minden 
+Test Engineering 
+Reviewer 
+W. Tom Doroshenk Controls & Power 
+Electronics COE Reviewer 
+Mark Shepard Controls & Power 
+Electronics COE Reviewer 
+Fred H, Boettner  Controls & Power 
+Electronics COE Reviewer 
+===== PAGE 45 =====
+HALT for Electronic Assemblies Revisions 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+12-1 
+ 
+12. Revision History 
+Revision Date Author/Owner/Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 11/22/2006 Andrew D. McArthur DP Roadmap               
+Description: Original Issue 
+1 9/22/2009 Andrew D. McArthur Scheduled review X  X X X    X X  X   
+Description:  
+1 – Changed PG-180 to EEDI-180. 
+3 – Added role for Chief Engineer’s Office on HALT project team.  Increased test units from 2 to 5. 
+4 – Increased test units from 3 to 5. 
+5 – Corrected minor procedural errors in Cold Step with power cycling. 
+9 – Corrected spelling errors. 
+10 – Changed PG-180 to EEDI-180.  Changed PG-265 to EEDI-265. 
+12 – Updated Revision History 
+2 9/26/2011 Andrew D. McArthur Scheduled review   X  X  X X X  X X   
+Description:  
+3 – Revised HALT chamber specs to match new equipment.  Updated roles and responsibilities. 
+5 – Revised process map to harmonize with CTLDP207.  Changed the upper vibration limit from 50 grms to the 
+limit of the HALT chamber.  Changed PG-265 to EEDI-265.  Corrected the AT EACH STEP 
+sequence in the Cold Step diagram.  Added Vibration Step and Rapid Thermal profiles. 
+7 – Changed document archive to Support Central Library folder or PLM system. 
+8 – Changed DP checklist to latest standard format and added item for acquiring test units. 
+9 – Updated Experiences and Lessons Learned. 
+11 – Updated list of contributors. 
+12 – Updated Revision History. 
+3                  
+Description:  
+4                  
+Description:  
+5                  
+Description:  
+6                  
+Description:  
+7                  
+Description:  
+8                  
+Description:  
+9                  
+Description:  
+10                  
+Description:  
+===== PAGE 46 =====
+HALT for Electronic Assemblies Recommendations 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+13-1 
+ 
+13. Recommendations 
+Continue to add lessons learned from each new HALT. 
+A business-wide database of H ALT lessons learned would be a valuable design resource.  Begin by 
+systematically reviewing HALT records to collect information, both in Salem and Minden, then review 
+and organize the information into a searchable database.
+===== PAGE 47 =====
+HALT for Electronic Assemblies Appendices 
+ 
+ 
+©  2011 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 206       Revision 2       26 September 2011 
+14-1 
+ 
+14. Appendices 
+14.1 Glossary of Acronyms 
+DL – Destruct Limit, the minimum stress magnitude where a destructive failure mode occurs 
+HALT – Highly Accelerated Life Test, a test method where stresses that far exceed nominal operating 
+conditions are applied to a product in order to cause failures and thus expose weak links 
+LOL – Lower Operating Limit, the low temperature operating limit 
+LTL – Lower Technology Limit, the low temperature stress level beyond which physical properties of 
+materials begin to radically change and widespread failures occur 
+OL – Operating Limit, the maximum stress magnitude where operation within specified performance 
+limits is observed, and beyond which a non-destructive failure mode occurs 
+UOL – Upper Operating Limit, the high temperature operating limit 
+UUT – Unit Under Test, the subject of the test 
+UTL – Upper Technology Limit, the high temperature stress level beyond which physical properties of 
+materials begin to radically change and widespread failures occur 

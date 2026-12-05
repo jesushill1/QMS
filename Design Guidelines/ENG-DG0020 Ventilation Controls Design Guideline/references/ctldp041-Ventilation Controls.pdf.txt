@@ -1,0 +1,1390 @@
+
+===== PAGE 1 =====
+ 
+ 
+g
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 041  
+Ventilation Controls 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 2 =====
+Ventilation Controls Attributes 
+Attributes  
+DP TITLE: VENTILATION CONTROLS 
+DP NUMBER: CTLDP 041 
+PLANNED/ISSUED DATE: 12/20/2006  
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: JOSEPH LAW 
+APPROVING FM:  ROBERT GARRY 
+CURRENT ORGANIZATIONAL GM:  JAMES MAUGHAN 
+DP AUTHOR:  BRIAN DIK 
+DP TEAM MEMBERS: 
+ROBERT BROOKS,ROBERT ARNOLD,DURGADRASAD 
+NALLAMOTU,GERALD GROVE,JOSEPH LAW,MATTHEW 
+JOHNSON,CHRISTOPHER COX,CHRISTIAN SOLACOLU,DANIEL 
+WAUGH 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ OIL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING    WIND ENERGY  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 3 =====
+Ventilation Controls Attributes 
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ OTHER  
+ 
+ 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+   X X X X X  
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+ Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 4 =====
+Ventilation Controls Contents 
+Table of Contents 
+List of Figures v 
+List of Tables v 
+List of Equations v 
+1. Scope 1-1 
+1.1 Related Design Practices and Procedures 1-1 
+1.2 General Guidance 1-2 
+1.3 Reliability, Availability, Maintainability 1-2 
+2. Design Concept 2-1 
+2.1 Further Design Background 2-1 
+2.2 Variables 2-3 
+2.2.1 Indoor or Outdoor Enclosures 2-3 
+2.2.2 Chimney or Axial Ventilation 2-3 
+2.2.3 Constant or Variable Ventilation Flow 2-4 
+2.2.4 Climate Control for humidity control and freeze protection 2-4 
+2.2.5 Negative or Positive Ventilation 2-4 
+3. Design Requirements and Criteria 3-1 
+3.1 Risk Categories 3-1 
+3.1.1 Personnel safety and access 3-1 
+3.1.2 Turbine Protection (explosion, fire, hardware life) 3-2 
+3.1.3 Performance 3-4 
+3.2 Conflicting Requirements 3-4 
+4. Design Input 4-1 
+4.1 Constraint Owners / Sources 4-2 
+4.2 Key Questions 4-2 
+5. Design and Optimization Procedures 5-1 
+5.1 Hierarchy 5-1 
+6. Design Output 6-1 
+6.1 Conceptual Design Review - CDR 6-1 
+6.2 Detailed Design Review (draft at Preliminary Design Review)  PDR & DDR 6-1 
+6.3 Design Validation Review - DVR 6-2 
+7. Design Verification, Validation and Risk Assessment 7-1 
+7.1 Identified Possible Failure Modes and Risk Management Guidelines 7-1 
+7.2 Define, Verification and Validation Process 7-1 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 5 =====
+Ventilation Controls Contents 
+8. Design Practice Checklist 8-1 
+9. Field Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature / Keywords 14-1 
+ 
+List of Figures 
+Figure 5.1 Ventilation Program Process 5-3 
+ 
+List of Tables 
+Table 4.1 Typical Constraint Owners / Sources 4-2 
+ 
+List of Equations 
+None  
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 6 =====
+Ventilation Controls Scope 
+1. Scope 
+The initial release of this design practice will focu s on ventilation control for the turbine compartment on 
+heavy duty Gas Turbines.  This design practi ce will be revised to include the remaining gas turbine  
+enclosures and steam t urbine enclosures.  Contact Br ian Dik if designing ventiltion controls of these 
+enclosures until this revision is made.   
+Compartment ventilatio n control is used to pr event over temperature condition s and is the basis of 
+dilution ventilation.  Compartment ventilation control ma y also play in to turbine clearance control.  An  
+area of this design practice will focus on ATEX requirements. 
+A consistent and standardized approach to the controls of ventilation is desired to ensure adequate and 
+cost effective equipment protection is provided to GEs customers. 
+No new Co ntrol Design  Practice or  Controls Design Stand ard may be  issued after release d ate of  
+CTLDP041, which contradicts any portion of this DP  without the exceptions bein g approved  by the 
+responsible Chief Engineer. 
+1.1 Related Design Practices and Procedures 
+The following design practices and  design sta ndards are key references that are  used to produce a 
+comprehensive ventilation design.   The design process includes contributions from several functional 
+teams and close integration is the key to success 
+SYSDP005  Heating and Ventilation 
+System level design practice that creates the system design process tollgates and highlights important 
+interfaces that occur between stakeholders.  A key process map is in SYSDP005, Table 3-1 & 3-2. 
+ACCDP111 Heating and Ventilation  
+This design practice establishes the criteria and best practice for the de sign of the gas turbine Heating 
+and Ventilation System, including the turbine enclosure  that houses the gas turbine and other  
+compartments.    
+SYSDP002 Hazardous Gas Protection Systems Design Practice 
+This design  practice de scribes the processes r equired to develop a fully integrated hazardous gas 
+protection system level  design by presenting t he guidelin es, criteria  and analytical methods.  This 
+design appr oach was d eveloped to define a  u niform pract ice when u sing dilution  ventilation as th e 
+basis for saf ety for haza rdous gas protection.  This is also t he basic approach that has been adopted  
+for the European Union (thru ATEX directives and the Health and Safety Executi ve, HSE, guidance 
+notes thru PM84) and globally in the industry. 
+GTDP448 Hazardous Gas Detection 
+This design  procedure establishes the design process for  creation of  the hazard ous gas de tector 
+schematic d iagram, mo del list item 0474, and the corresponding de vices on th e device su mmary, 
+model list item 0414 and sub-item 0414DV.  
+SYSDP007 Fire Detection and Protection System 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 7 =====
+Ventilation Controls Scope 
+CTLDP029 Turbine Protection 
+CTLDP002 Controls Software Development Process 
+CTLDP003 Control Application Software Coding 
+CTLDP004 Controls Software Validation Process 
+CTLDP016 Control System Requirements Process 
+Controls Design Standards 
+BJ3_BT - Turbine Compartment Ventilation 
+BM1_HSE - HazGas Protection Design Standard 
+9E Ventilation and Heating System Design Standard 
+6B Ventilation and Heating System Design Standard 
+HSE (Health & Safety  Executive) PM84 Guidance Note:  Control of safety risks at gas turbines  
+used for power generation. 
+ 
+1.2 General Guidance 
+This DP shall be consulted any ti me an y des ign changes, control changes, hardware modifi cations, 
+control system upgrade s, or any ot her system changes ar e made which effect the operation of the  
+ventilation system. 
+The overall tollgate process map for  the design of the gas t urbine Heating and Vent ilation System, in 
+SYSDP005, Table 3-1 & 3-2, should be follow ed in conjuncture with this DP.  The control system 
+requirement process should be alig ned with the  overall tollgate system design process to en sure that 
+the controls team is engaged and receiving necessary inputs to support the development process. 
+1.3 Reliability , Availability, Maintainability 
+In order to meet explosive atmosphere design requirements, the gas turbine shall n ot operate unless 
+the ventilation system is operationa l and providing adequate air flow for dilution.  T his means that high  
+reliability is absolutely vital which is driven by: 
+o Control logic and protection 
+o System redundancy 
+o Equipment safety 
+This DP will focus on the control logic and  p rotection.  System / hardware owners in PA SE a re 
+responsible for hardware, system redundancy, and equipment safety. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 8 =====
+Ventilation Controls Concepts 
+2. Design Concept 
+See SYSDP005 and ACCDP111 for detailed information on the Heating and Ventilation system and its 
+components for heavy duty gas turbines.   
+To summarize, compartment ventilation:  
+• prevents the accumulation of hazardous gases by diluting what cant be detected and meeting  
+the requirements ventilation plays in detecting what cant be diluted.  Dilution ventilation is use d 
+in gas turbines as a basis for safety to protect against explosion. 
+• provides a continuous source of cooling air that removes heat and maintains the air temperature 
+inside the compartment below the operating limit to prevent early component failure 
+• maintains a uniform turbine shell temperature distribution for clearance control during base load, 
+transient, and steady state operation·(currently used only on the FB and H framesizes)  
+Where required by site conditions or customer r equest, co mpartment control shal l utilitze hea ting in  
+order to ensure humidity protection and/or climate control. 
+2.1 Further Design Background 
+The Health & Safety Executive has released PM84, a guidance note fo r Control of Safety Risks of Gas  
+Turbines.  The followin g information out PM84  clear ly exp lains the ne ed for cooling and fuel leak 
+diluation on enclosures.   
+• PM84, para graph 6 further explains that a fu el leak may ignite, producing a f lame or a  
+flammable fuel air mixture.  In an  enclosed space, if this mixture does not ignite immediately, 
+and instead  accumulat es, an explosion may result, with potential for  human injury or plant 
+damage.  Also, a liquid  leak (fuel, lubricating o ils, and hydraulic fluid s) at high pre ssure can  
+cause a mist.  This can have a flashpoint below that of the originating liquid, possibly resulting in 
+fires or explosions.   
+• PM84, para graph 7 states the GT may have  h igh surface temperatures capable of igniting a 
+leak of mist / vapour from liquid fuels (like above) or from gaseous fuels. 
+• PM84, para graph 9 me ntions a fla mmable mixture ma y be present within the Gas Turbine,  
+which may accumulate within the turbine inlet or exhaust.  This may have the potential to ign ite, 
+especially at startup. 
+• PM84, paragraph 24 states that ve ntilation assists in the cooling of the GTs originally, and now 
+can be use d as a ba sis of safety, if  used as dilution ventila tion.  The v entilation system should 
+insure there are no sta gnant or poorly ventilat ed spaces and that leaks are mixe d with air to 
+dilute.  Re-circulation and re-entrainment should be minimized to reduce risk o f accumulation of 
+fire or explosion potential.  Gas detectors must be used for diluation ventilation to be used as a 
+basis of safety. 
+• PM84, para graph 25-26 says Gas  Turbines cannot meet  ATEX  requirements because of a 
+requirement to exclude hot surfaces from hazardous areas.  However,  t he Europea n 
+Commission states that alternatives as a basis for safety are dilution ventilation, explosion relief, 
+explosion suppression, or some combination. 
+• PM84, paragraph 30 states that Gas Turbine enclosures should avoid installat ion in hazardous 
+areas.  Zone 1 should be avoided and Zone 2 installation should seek expert specialist advice.   
+This may include: 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 9 =====
+Ventilation Controls Concepts 
+o combustion and ventilation air drawn from non-hazardous area 
+o low settings for fast-acting gas detectors 
+o positive ventilation in the enclosure 
+o pressure detector to interlock enclosure pressure with the GT fuel trip 
+o access to t he enclosur e should b e prevented during GT operation and after engine 
+shutdwon u ntil hot  surf aces have cooled to  a  safe level.  The amo unt of time  for 
+adequate cooling will have to be assessed.   
+• PM84, para graph 31 sa ys that appropriate distr ibution of air is more important then quantity.   
+High ventilation rates can even inhibit dectection of small leaks. 
+• PM84, paragraph 52  Liquid fuels should also use dilution ventilation, but formation of liquid  
+droplets ne eds to be avoided, because ventilation is le ss effect ive t hen with g ases.  Mist  
+detection is a further risk reduction measure, if practicable. 
+SYSDP005 explains the  design process st eps for selecting the appropriate ventilation system.   
+ACCDP111 goes into detail on the compone nts, compartment enclosures, and various ven tilation 
+systems.  During norma l gas turbin e operation, a v entilation system provides a continuous so urce of 
+cooling air  t hat remove s heat and maintains th e air temperature insid e the compartment below the  
+operating li mit.  The  o perating temperature limit is set a ccording to  the temperature capability of 
+components located inside the compartment. The ventilation flow is circulated through the compartment 
+to eliminate stagnant zones and pre vent the accumulation of  hazardous gases should a fuel g as leak 
+develop.  A compartme nt may also have heaters insta lled that oper ate when the gas turb ine is 
+shutdown to prevent damage to hardware due to either condensation or freezing conditions. 
+ACCDP111 further explains that  the primary function of  ventilation is cooling and gas fuel leak d ilution.  
+Typcially, a suction fan  located on  the turbine compartme nt roof (or building roo f for indoor turbine  
+compartments) pulls in  ambient air to produce a negative pressure  inside the  compartme nt that  
+prevents a gas fuel leak from escaping outside the compartment.  Redundant fans have become a best 
+practice t o achieve low probability of experiencing total  lo ss of a ir flo w  to meet the reliabl ity goals.   
+Redundant fans are provided that operate in a lead/lag fan mode so only the lead fan(s) is in  operation. 
+The most common design features two fans, each rated at 100% flow capacity.  On  larger frame sizes, 
+three fans each rated at 50% flow capacity has been used.  With a three fan design, two fans operate 
+at the same time as the lead fan.   
+Operation of the ventilat ion fans is currently confirm ed by the use of d ifferential pressure switches for 
+EP and flow sensors in EPE.  Contr ols needs to be aw are of the device used to ver ify the ventilation 
+system is running, whether a differential pre ssure switch, flow sensor, or dif ferential pr essure 
+transmitter . 
+Gravity actuated dampers at the inlet and exhaust openings isolate the system when the vent fan is off.  
+CO2 actuated dampers are also in the exhaust and are latched full open and only closes when the CO2 
+fire protection system discharges.  Gravity operated dampers and CO2 latched outlet dampers are  
+used in the system to  automatically provide a ti ght enclosure when the fire protection system is  
+activated. The gravity-c losing outle t dampers are normally held ope n by fire e xtinguishing agent  
+pressure-operated latches, which must be manually reset after damper release. 
+The instrument section  is used to  mount hazardous gas detectors f or gas leak detection.  This  
+instrument section ma y also be used to mount thermocouples that  measure the extract duct air  
+temperature.  Use of silencers is an  option dependent on customer acoustic require ments.  To achieve 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 10 =====
+Ventilation Controls Concepts 
+a standard design for a n outdoor or indoor inst allation, it is recommen ded that the vertical st ack of 
+silencer, CO2 damper, and instru ment section be common.  This ap proach will give the sa me mixing 
+length upstr eam of the  hazardous gas detect ors and locate the sensors in th e same place so  
+installation, wiring and conduit drawings do not need to change between outdoor and indoor units. 
+SYSDP002 and GTDP448 further discusss dilution ventilation, stating that the gas turbine industry uses 
+dilution ventilation as a basis of safety to protect against explosion.  This is also the basic approach that 
+has been adopted for the European Union (thru ATEX  directives and t he Health and Safety Executive,  
+HSE, guidance notes thru PM84) and globally in the industry. 
+Dilution Ventilation is sufficient ventilation to  effectively dilute any reaso nable minor leak to below the 
+Lower Explosive Limit (L EL). The ventilation  of an enclosure should ensure that a gas leak should not 
+form a gas cloud, which if ignited, would pose a si gnificant hazard  to people  o r the stre ngth of the 
+enclosure.   When leaks are not sufficently dilut ed, they shall be detected by combustible gas sensors 
+that are pla ced, and le vels, set by Computati onal Fluid Dynamic studies.  Red undant sen sors are 
+placed in the extract duct to detect all possible leaks that havent been sufficently diluted. 
+2.2 Variables 
+Variables in the hardware of the ventilation design that may effect controls include: 
+• Framesize 
+• Indoor versus Outdoor enclosure 
+• Chimney or Axial Ventilation 
+• number of fans (2 x 100%, 3 x 50%) 
+• single fan speed or variable fan speed 
+• number of extract ducts from the compartment 
+• negative versus positive pressurization 
+• humidity / freeze protection or not. 
+ 
+2.2.1 Indoor or Outdoor Enclosures 
+Indoor enclosures have  an extract duct that routes the ventilation airflow outside of the compartment 
+and enclosing building.   More than one extract fan and du ct may be Yd into the  extract duct of the  
+turbine compartment.  When two f ans are u sed they operate as 2  x 100% in a lead/lag configuration, 
+only one can operate at any one ti me.  The o perating fan is designat ed the lead fan.  Thre e fans  
+running as 3 x 50% can also be utilized, where only two fans run at any given time. 
+Outdoor enclosures locate extract f ans directly above a fla nged connection to the enclosure.    Two 
+extract fans are typical and the two fans operate as 2 x 10 0% and in a lead/lag co nfiguration.  Three 
+fans running as 3 x 50% can also be utilized, where only two fans run at any given time. 
+2.2.2 Chimney or Axial Ventilation  
+Chimney style Ventilation System Design 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+Chimney style consist s of forced ventilation with a verti cal flow driven mainly b y natural bu oyancy 
+from the hot  casing.  Air enters the enclosure through side inlets and  exits through  an extract d uct at 
+===== PAGE 11 =====
+Ventilation Controls Concepts 
+the roof ne ar the axial centerline of the turbin e.  Extract fans ventilat e air outsid e the compartment.  
+This is typically a negative pre ssurization scheme, although positiv e pressurization is so metimes 
+required. 
+Axial style Ventilation System Design 
+Axial ventilation is used when clearance control is required because it maintains a more uniform casing 
+temperature around the circumference and minimizes vertical temperature changes.  This requirement 
+is specific to advanced machines such as the FB and H family 
+ACCDP111 explains that the axial ventilation sy stem works under negative pressure, drawing air into a  
+plenum space located aft of an int ernal wall (midwall).  The air is th en directed through an annulus 
+which directs it over an uninsulated casing for uniform cooling.  Unlike t he chimney design, the primary 
+flow path is axial and parallel to engine centerline and natural buoyancy plays a very minor role.     
+2.2.3 Constant or Variable Ventilation Flow 
+Performance requirements, cleara nce require ments, cost  and other  program consideration s may 
+require the use of varia ble flow ventilation fan s for higher le vels of temperature cont rol and clea rance 
+control.  A  variable flow system can consist of u sing variable guide van es in th e extract or a  variable 
+speed fan.   Fan speed is varied with a variable freq uency drive  (VFD) that  is controlled with  
+thermocouple feedback.  Variable  speed fan s affect th e combustible gas se nsor settin gs, as 
+appropriate settings ar e based on the airflow at the combustible gas sensors.   See SYSDP002  
+(Hazardous Gas Protec tion Systems Design Practice) and GTDP448 (Hazardous Gas Detection) for 
+more information.   
+ 
+2.2.4 Climate Control for humidity control and freeze protection 
+ACCDP111 explains freeze protection heating as a requirement for uni ts with potential for sub-freezing 
+ambient conditions.  The freeze protection heating system is sized to maintain the protected enclosures 
+at a minimum inside temperature o f 50°F.  Likewise, the humidity control heaters are sized to maintain 
+the protected enclosures at an in side temperature that is approximately 3 °F above the loca l ambient 
+wet bulb temperature to prevent condensation.  These systems are designed to ope rate during periods 
+of turbine downtime. 
+2.2.5 Negative or Positive Ventilation 
+ACCDP111 explains tha t to prevent a hazardous conditi on due to fuel le aks, a suction fan is pr imarily 
+used to produce a negative pressure (vacuu m) inside the compartment to ke ep a fuel leak from 
+escaping outside the compartment except at the fan discharge. 
+To prevent entry of san d or dust  at a desert  site, it may be necessary to maintain a positive pr essure 
+inside the compartment.  On positive ventilation jobs, a f iltered fan bo x removes entrained sand and  
+supplies ventilation air to the turbine compartment.  Airflow is set by a permanent locking damper and a 
+limit switch on each door indicates an open door condition. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 12 =====
+Ventilation Controls Requirements 
+3. Design Requirements and Criteria 
+Requirements for the operation of the ventilation system come from the hardware owners and codes 
+and standards in regards to the control, failure actions, and operability concerns of the gas turbine.  
+PM84 states many requirements for control of ventilation.  SYSDP005 and ACCDP111 (Heating and 
+Ventilation) are designed to meet these requirements and outline many criteria for control of ventilation. 
+CTQ design requirements and criteria that impact ventilation controls fall into the following risk 
+categories and are listed below in descending order and priority. 
+1. Personnel safety and access 
+2. Turbine Protection (fire protection, hazardous gas protection, cooling effecting hardware life) 
+3. Performance (clearance control) 
+PM84, Paragraph 46  Safety-related GT control systems, identified by risk assessments, should follow 
+the principles of BS EN 61508 or IEC 61511, as appropriate.  See section 13: Recommendations.   
+CTLDP029 addresses use of appropriate time delays on trip function s.  Safety or emergen cy risk 
+situations should not use any time  delays.  All other trip functions sh ould incorporate an appropriate 
+time delay prior to triggering a fault condition t o limit false trip events.  Safety sho uld be consulted in  
+these time delays in the PG170 process. 
+3.1 Risk Categories 
+Design Requirements and Criteria that fall in each of these risk categories are listed below. 
+3.1.1 Personnel safety and access 
+• PM84, paragraph 46  Unauthorized access ne eds to be controlled for safety relat ed systems, 
+including the GT purge cycle, ventilation detecti on, fire protection, engine trip, and gas detector 
+alarm/trip settings.  Locked EPIC software ensures this. 
+• ACCDP111 states that it is a good practice to install kill switches in the gas turbine enclosure (to 
+stop the vent fans for a short period of time) to allow personnel to open compartment doors and 
+exit if the force to open the door is too high.  However, the vent fans are designed not to exceed 
+a maximum door opening load to ensure personnel can exit the compartment.  Currently, only  
+the FB and H frame sizes are utilizing kill switches.   
+• PM84, paragraph 30 st ates access to the en closure should be prevented during GT operation 
+and after en gine shutdown until hot  surfaces have cooled to  a safe  level.  The  amount of time  
+for adequate cooling will have to be assessed.   
+o PASE, with product safety, sets temperature limits which will indicate sufficient cooling. 
+o GE has instituted limited access pro cedures for entering an enclosure b ecause of safety 
+hazards.  Some framesizes, like the 9FB, also use red and green status lights, mounted 
+outside each maintenance door, to indicate ventilation fa n status.  In addition, limit 
+switches ar e on every door, which are tied into start pe rmissives, t o ensure pr oper 
+pressurization is reach ed.  Alarms shall be e nunciated if doors are  open while the 
+ventilation system is operating. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 13 =====
+Ventilation Controls Requirements 
+3.1.2 Turbine Protection (explosion, fire, hardware life) 
+Start-up 
+• A good practice is to  create a control scheme that can auto rotates which fan is de signated the 
+lead fan on each startup to extend hardware life. 
+• The gas turbine shall n ot operate unless the ventilation system is op erational an d providing 
+adequate air flow for dilution.  Failu re to establish ventilatio n system wi ll result in a  pre-ignition 
+trip   
+o PM84, para graph 32   Gas Turbi ne pre-purging and mo nitoring dilu tion ventilation 
+airflow should be interlo cked with st art and trip control.  Th e gas shut- off valves shoul d 
+not pressurize / open a nd any gas-line vent valves should not close u ntil after the  GT 
+purge cycle is complete.   
+o PM84, para graph 33a says the ve ntilation system should be confirmed operational at  
+turbine start-up because thermally induced flows, present wh en running, may be absent 
+at start-up.  Probability of leaks is often greater at startup.   
+o Reliability models have shown th at redunda nt fans, op erating in parallel, are  very 
+effective for meeting reliability goal s and have become the standard f or best practice .  
+Probability of experiencing total lo ss of airflo w is very lo w.  CT DP029 states that all 
+sensing de vices that lead to a tri p protection  should be Triple Mod ular Redundant  
+(TMR).  EPE currently uses TMR flow sensors for each ventilation fan on ATEX projects 
+in the European Union.  EP uses a single differe ntial pressure switch on each ventilation 
+fan.  While TMR is preferred, controls can only use what the hardware owners provide. 
+• A best practice from EPE tests both lead and lag fans pr ior to start-up, testing both motors and 
+ventilation pressure sensors. 
+Normal Operation 
+• Ventilation must continue as long as the gas turbine is running.  
+• The Ventilation system shall be monitored to confirm the ventilation fa n(s) is (are) providing  
+adequate flow. 
+Trips & Faults 
+• In the even t that the primary ventilation flow is lost, the Gas Turbine enclosure  ventilation 
+system shall automatically start the lag fan to restore the system to 100% flow capacity.  
+• PM84, paragraph 32b  While running, a failure  of the ventilation syste m should initiate a fuel  
+trip, unless automatically restored by a backup.   If battery backup is u sed, a normal shutdown 
+should be initiated with in the safe  assessed amount of time.  PM84 , paragraph 30 states 
+pressure detectors should interlock enclosure pressure with the GT fuel trip. 
+o SYSDP002 states a fuel trip shall be initiated upon total loss of the ventilation system 
+(lead and lag fans).  This should ap ply to the all GE framesi zes.  Earlier versions PM84 
+and ACCDP111 recommended shutdown, but were later updated to recommend a trip.  
+Shutdowns, taking upwards of thirte en minutes or more, we re not the intention of th ose 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 14 =====
+Ventilation Controls Requirements 
+earlier revisions.  Lo ss of ventilation creates a loss of dilution ventilation, a ba sis of  
+safety, and safe operation cannot be ensured.   
+o Where three 50% fans a re used, safety and reliability determined the ap propriate action 
+on loss of two ventilation fans was to shutdown.  Loss of three fans should initiate a trip. 
+• The Ventilation System must not operate in excess of 100 % normal design flows until the fue l 
+supply is shut off.  Suc h a condition ma y allow the gas po cket cloud f ormed by a gas leak to 
+exceed its critica l size  and increases the exp losion pote ntial (i.e. st arting a standby fan to  
+supplement the primary fan without first stopping the leak). To prevent o perators from enabling 
+more then 100% ventilation, an alarm and warni ng shall be provided, typically on the HMI  
+screen when a lag fan is stared.  Because the ventilation fans can be manually run by the MCC, 
+clear instructions needs to be included in the O&M manuals. 
+Normal Shutdown 
+• Ventilation fan(s) shall continue to run during the cooldown period.  A good practice  is to power 
+one fan on  the AC essential bu s, in case th ere is a tot al loss of p lant power, to maintain 
+compartment ventilation during cooldown.  7FA, 9FA, 7FB, and 9FBs currently do this. 
+• The following two philosophies exist for determining when temperatures have sufficiently cooled  
+to turn off the ventilation system.   This sho uld be reso lved so future applicat ions have a 
+common approach. 
+o EP units continue to operate the ventilations  system until compartme nt temperat ure 
+switches or extract duct thermocouples are below certain limits. 
+o EPE units continue t o operate the ventila tions system until turbine wheelspace 
+temperatures are below certain limits. 
+• While shutd own, the tur bine compartment ventilation syste m need to be in stan dby, if a high  
+LEL is detected in the t urbine compartment, t he ventilation system ne eds to be operated until 
+the condition is corrected or subsides.  GE Lockout / Tagout (LOTO) procedures should be used 
+when maintenance is required. 
+Other requirements  
+• Humidity co ntrol and freeze protection heaters are design ed to run during period s of turbine  
+downtime.  This is on ly allowed when the fire  protectio n system is not activat ed and the 
+ventilation fan(s) is not operating. 
+• Shutdown ventilation fa ns whenever the fire protection system is activated.  A normally closed  
+relay conta ct indi cating a fire  is in serted in  th e MCC starter circu it th at will de-e nergize the  
+ventilation fan motors directly.  This redundancy ensures the ventilation system does not negate 
+the effect of the fire protection system. 
+• During operation, detection of high high temperatures may result in a fir ed shutdown to prevent  
+early component failure.  This is especially true where clearance control is critical. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 15 =====
+Ventilation Controls Requirements 
+3.1.3 Performanc e 
+• Control algorithms are created to operate the VFDs at the required modes of oper ation where 
+clearance control is critical. 
+• To prevent rubs, which effect  pe rformance, clearance  control framesizes have additiona l 
+thermocouples (eight  o n the 9FB)  to che ck f or casing  d istortion.  A  high hig h differential 
+temperature initiates a fired shutdown. 
+3.2 Conflicting Requirements 
+There are certainly co mpeting requirements on t he ventilation system.  The pr ocess outlined in 
+SYSDP005, Figures 3-1 and 3-2 le ad to an op timization of these competing requirements.  T his is a 
+key reason that controls needs to be involved in this tollgate design process to capture and understand 
+control requirements that evolve through the design process. 
+Numerous optimization reviews, c onnected to the tollgates, may be  necessary as the de sign is 
+solidified.  When possible, the opt imization criteria and th e subsyste m teams involved should be  
+documented as lessons learned for future programs. 
+Competing requirements may occur where a single design input value will need to be optimized for two 
+or more requirements.  For instance, the ventilation air flow rate used in a turbine enclosure.  Higher air 
+flow rates p rovide more cooling a nd drive temp eratures down.  However, if the flo w rate is in creased, 
+the detectio n of the gas leaks may become masked beca use the gas sensor sett ings are based on  
+lower (initial) flow rates.  This could  result in not detecting leaks with th e HazGas system.  Clearance 
+control may also have a different target ventilation flow rate. 
+Many of th e system level competing requirement s are addressed, optimized, and finalize d in the  
+tollgate design process by the hardware owners in PASE.  The output of this is the selection of  
+hardware variables in a given design (see section 2.2: Variables). 
+The number of remaining controls impacted by competing requirements is low.  In t he example above, 
+the hardware owners optimized the vent fan flow ra te for both cooling and hazardous gas detection by 
+optimizing the number of vent fans and their flow rates (and modes on variable speed fans).  Controls 
+must then ensure the ventilation system operates the required number of fans (an d in the necessary  
+modes on variable spe ed fans) to get the spe cified f low rate thru the  inputs give n by the hardware 
+owners. 
+Competing requirements are further addressed in SYSDP005. 
+Competing control requirements are addressed in section 5. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 16 =====
+Ventilation Controls Inputs 
+4. Design Input 
+Control of t he ventilation system design is defined by t he hardware equipment and oper ational 
+constraints defined by the following inputs:   
+• Device Summary   
+o 0414CM   DevSum, Heating & Ventilation for 0436 
+• I/O Definition   
+• System specific P&ID drawings 
+o 0436 Diagram, Schematic Flow  Heating and Ventilation 
+o 0412 Data Temp & Heat Rad (incorporated into the 0436 on newer jobs)  
+o 1634 Gas Turbine Enclosure  
+o 1643 Outline, Vent Fan Enclosure 
+• System specific ordering drawings 
+o A203   VFDs (only framesizes with VFDs require this hardware in addition to power from 
+the MCCs)  
+• System specific operability requirements 
+• System Design - Functional FMEA describing the process failure modes with the consequences 
+and required control actions.  The FMEA is to include all stakeholders in the syste m - Heating 
+and Ventilation, HazGa s, Clearances, and Fire Protection.  This is the basis for the controls  
+application code development for the system.  SYSDP005 outlines the overall tollgate process. 
+• System Safety Reviews  System safety review s describing the process failure mod es with the 
+consequences and required control actions.  The Safety reviews outlined in PG170 is to include 
+all stakeh olders in the  system - Heating and Ventilatio n, HazGas, Clearances, and Fire  
+Protection. 
+• Refer to CTLDP016 Control Systems Requirement s Process for  details of how t o gather an d 
+document requirements. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 17 =====
+Ventilation Controls Inputs 
+4.1 Constraint Owners / Sources 
+Table 4.1 Typical Constraint Owners / Sources 
+Constraints Owner / Source 
+Compartment & Casing Cooling Heating & Ventilation Team 
+Climate Control Heating and Ventilation Team 
+HazGas dilution HazGas Team 
+Clearance Control Clearances Team 
+Fire Protection Fire Protection 
+ 
+4.2 Ke y Questions 
+The following questions may help in ensuring all the information necessary  is captured. 
+Hardware & Instrumentation Definition 
+• What hardware is used and what instrumentation? 
+• Sensor selection and redundancy strategy. 
+Protection Strategy 
+• Risk Identification  What hazards or faults exist? 
+• Risk Classification  What risks exist? 
+• Protection Requirements  Are any specific protection requirements necessary? 
+• Feedback control instrumentation (What levels, pressure, temp, etc are being used) 
+Control strategy 
+• What alarms are required? 
+• What screens / operational information needs to be displayed? 
+The process map in SYSDP005, figures 3-1 and 3-2, outlines how the requirements for the ventilation 
+system are met.  The controls inputs are created and derived in para llel with the  other system design  
+teams and should be used to create the Control Requirements Specification (CRS), as explained in  
+CTLDP016. 
+Section 3 of this DP lists the desig n requirements that need to be inluded in the CRS and  should be 
+used as a checklist of the critical pieces. 
+Section 5 establishes the priority of the criteria in the CRS. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 18 =====
+Ventilation Controls Procedures 
+5. Design and Optimization Procedures 
+Figure 5.1, below, attempts to show a high level overview of this DP, bringing together various sections, 
+already detailed in other sections of this DP, to insure ventilation teams have an unde rstanding of what 
+needs to be considered. 
+As stated previously, control of ventilation desig n has to be completed in parallel with the system and  
+hardware design process.  The two main process maps effecting ventilation controls are below:   
+• The Controls Requirement Specification proce ss map - C TLDP016, Figure 5.2.  The CRS is 
+created by obtaining pri mary requirements, revi ewing them with the system owners, updating 
+the requirements and additional in puts, developi ng consensus with the system owners, and 
+publishing the CRS.  This is then used in the software development process. 
+• The Heating and Ventilation tollgate  design proce ss map is shown in SYSDP005, Figures 3-1 
+and 3-2.  It shows the tollgate process steps, t eam inputs, and tools to develop an  appropriate 
+strategy for the ventilation system. 
+These process maps show the need for continuous feedback among the affected teams and equipment 
+during the d esign phase is crit ical to the overall effectiveness of ventilation sy stem and its imp act on 
+compartment cooling, uniform case temperatures, and hazardous gas dilution. 
+5.1 Hierarch y 
+CTLDP029 helps explain that gas turbines ha ve se veral potential op erational risks that  must be  
+detected an d protected  against.   The operation of the  ventilation system falls into the deg rees o r 
+severity that are mentioned in section 3 of this DP.  Again, they are (in descending risk): 
+• Personnel safety and access 
+• Turbine Protection (explosion, fire, hardware life) 
+• Performance (clearance control) 
+For the ventilation system, an order of presidence and priority must be established.  Conflicting 
+requirements need to be understood and the more important criteria needs to come out ahead.  
+For instance, if a fire is detected, th e ventilation system should be disabled.  Ventilation would provide  
+more oxygen to a fire, increasing the events destruction potential and negating the extinguishing action 
+of the CO2 system.  However, the ventilation system needs to be maintained to allow the enclosure and 
+gas turbine to cool safely.  Not doing so could impact turbine life and performance.  In this instance, fire 
+protections requirement to disable the ventilation system takes presedence because of the increased  
+risk to personnel safety and turbine protection as a fire can increase to a greater fire or explosion.   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 19 =====
+Ventilation Controls Procedures 
+Therefore, the following hierachy of control needs to be established and maintained.  In decending level 
+of priority: 
+• No unauthorized access to safety related cont rol systems (by locked  EPIC software).  Tha t 
+could potentially compromise the integrity of the design of the ventilation and protective systems 
+resulting. 
+• Do not allow the ventilation system to start if the fire protection system is activated.   
+• Disable the  ventilation fans if the f ire protectio n system is activated while the gas turbine is  
+running.  Indication of a fire will also be activating a fuel trip. 
+• Stop the ventilation fans, for a short time, if the kill switches are activated, to allow personnel to 
+open compartment doors and exit. 
+• Restrict access to the enclosure for personnel safety.  
+• If the ventila tion system fails (both lead and lag f ans fail), trip the turbine through a fuel trip.  If 
+the ventilation system f ails, small leaks will no t be diluted and accurate readings of hazardous 
+combustible or flammable gas will not be possible. 
+• If lead fan(s) fails or faults, automatically activate the backup (lag) fan. 
+• Maintain the ventilation system as long as there is pressurized fuel in the enclosure. 
+• Establish and confirm the ventilation  system is oper ational prior to establishing the fuel system.  
+Pre-ignition trip upon failure of to establish adequate ventilation. 
+• Prevent gre ater then 1 00% ventilation flow until gas supp ly is shut of f and vente d.  Greate r 
+airflow reduces the accuracy of the hazardou s gas detection capability and allows the gas 
+pocket cloud to exceed its critical size and increases the explosion potential.    
+• Provide ven tilation during cool-do wn until fuel lines are depressurized and ven ted and the  
+temperatures are below limits needing forced ventilation.   
+• While the gas turbine is not operating, activate the ventil ation system if combu stible gas is 
+detected at high LEL levels.  
+• Interlock hu midity control and freeze protection  heaters to run only during periods of turbin e 
+shutdown and when the ventilation system is not activated. 
+• On VFDs, use control algorithms to operate at the required modes of operation. 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 20 =====
+Ventilation Controls Procedures 
+Figure 5.1 Ventilation Program Process 
+SYSDP005 &
+ACCDP111
+! Develop Preliminary Fault Tree
+! Complete FMEAs
+! Update Fault Tree
+! Identify Tested Components
+! Identify Fault Detection
+! Assign Component Failure Rates
+! Assign Failure Mode Probabilities
+! Simulate Fault Tree and Assess
+Results
+Customer
+needs
+Product
+needs
+Marketing
+needs
+PHA Hazop ASR
+PG170 Product Safety
+PG180 DFR HW Analysis
+Rules CTLDP016
+CRS
+HazGas
+Protection
+SYSDP002 &
+GTDP448
+Climate
+Control
+Clearance
+Control
+System
+Owners
+Heating &
+Ventilation
+Codes,
+Standards
+TILs, CDS,
+Design
+Memos, DPs
+FMEA
+Possible
+Actions
+Controls
+Strategy
+PG120
+ TG Reviews
+Simulation
+Testing
+Field Validation
+Field
+Validation
+CTLDP002 SW
+Development
+CTLDP041
+Ventilation
+Controls
+CTLDP002  SW Deliverables
+System Requirements
+Product Service
+Operability
+CTLDP003 SW
+Coding
+SYSDP005
+Heating &
+Ventilation
+ACCDP111
+Heating &
+Ventilation
+CTLDP029
+Turbine
+ProtectionFire
+Protection
+SYSDP007 &
+GTDP406
+0436
+Schematic
+0414CME
+DevSum
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 21 =====
+Ventilation Controls Outputs 
+6. Design Output 
+The design outputs for this DP (in conjunction with all the software creation related DPs) are: 
+• CRS  Controls Requirement Spec  (see CTLD P016), documented by an eDRB Article.  Se e 
+9FB and 7H for good examples. 
+• CDS - Controls Design Standard, documented by an eDRB Article.   
+• Controls Software  EPIC software stored in Product Vault and on MLI A210 (Turbine Software) 
+and MLI A010 (Control Specification) 
+In CTLDP002, Figure 6.1 (Controls Software De velopment Process Deliverables) and Ta ble 6.2  
+(Control Software Development Process Deliverables) outline the outputs of  the desig n and  
+optimization procedures in a concise form.  Some of these intermediate steps in the creating of the final 
+outputs above are: 
+6.1 Conceptual Design Review - CDR 
+This entails the review of the actions and deliverables of the design phase of the con trols development 
+process as outlined in CTLDP002: 
+Output Documentation Method 
+Definition of what parameters are to be 
+controlled, monitored, and what protections ne ed 
+to be considered, as well as operability concerns. 
+eDRB article as part of the CDR records 
+ 
+6.2 Detailed Design Review (draft at Preliminary Design Review)  PDR & DDR 
+The outputs of developi ng or modifying a ventilation controls applicatio n are as follows, and must be  
+presented to the review board at Detailed Design Review as part of the CTLDP002 output: 
+Output Documentation Method 
+Simulation test result s plotted to i llustrate sy stem 
+components are seque nced to meet the CT Qs 
+identified in Section 3 of this DP an d the progra m 
+specific Control Systems Requirements developed 
+for the ventilation controls. 
+eDRB article as part of  the PDR & DDR 
+records 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 22 =====
+Ventilation Controls Outputs 
+6.3 Design Validation Review - DVR 
+Once validation testing has been completed the following outputs are required:  
+Output Document ation Method 
+Structured software for application  in the tar get 
+control system(s) to include Macro/Module/Library 
+ision updates and log file  ent ry for
+TCSCR wo rkflow. Submittal to EPIC 
+rev  revision 
+control. 
+Software (Reference CTLDP002) 
+Field data plotted to illustrate system components 
+are sequenced to me et the CTQs identified  in  
+Section 3 of th
+Control System
+is DP and the program specific 
+s Requirements developed for the 
+in
+eDRB article as part of the DVR record. 
+let conditioning system. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 23 =====
+Ventilation Controls Validation 
+7. Design Verification, Validation and Risk Assessment 
+cordance with the GE 
+Energy PG-180 Design  for Reliab ility process.   As a  minimum, a risk asse ssment and Desig n For 
+Relability (DFR) program  be developed in accordance safety risk 
+ass ergy PG-170 
+7.1 
+Failure Mode Risk Management 
+Products shall be designed for Reli ability, Availability, and Maintainabili ty in ac
+plan shall with PG-180. Additionally, a 
+essment shall be conduced in accordance with GE En
+Identified Possible Failure Modes and Risk Management Guidelines 
+erence SYSDP005, ACCDP111, SYSDP0 02, 
+ GTDP448 (repeated in the
+Eac
+(de
+fail
+ectable), what the response t o detec
+Ref
+and  created CRS) for a 
+list of system hardware failure modes 
+h design shall ide ntify what is monitore d 
+t table 
+ure modes, what is t he result  f or 
+undetected/undetectable modes . This sha ll be 
+addressed in the system F MEA development 
+noted in Section 3 as an input t o the control 
+application code development. 
+ 
+7.2 Define, Verification and Validation Process 
+The procedures for control system software development and verification are specified in CTLDP002 - 
+Controls Software Development Process.   
+All of the outputs define d in Section 6.1 are req uired at the Preliminary Design Review (in draft form), 
+and at the Detailed Design Review (in final form).   
+Outputs defined in Section 6.2 are required at the Design Validation Review.   
+Validation o f the ventilation system controls is complete once field an d / or simulation data shows  
+proper operation of syst em, meeting all requ irements in the associated Controls Requirements Spec.  
+The validation is do cumented as noted in the list of outputs in Sections 6.1 and 6.2 related to the data 
+and system simulation documentation. 
+Much of the verification and validation of ventilation control can and should be done in conjuctio n with 
+the verification and vali dation tollgates of the systems i mpacted.  See  the section 7s of  the related 
+DPs. 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 24 =====
+Ventilation Controls Checklists 
+8. Design Practice Checklist 
+Because of the symbiotic relationship of th is DP to SYSDP005, ACCDP111, SYSDP002, GT DP448, 
+there are many checklist s that  controls should be involved in.  For the purp ose of controls only 
+checklists, though, each design cr iteria in the created Controls Requir ements Specification should be 
+verified to have been incorporated in control software.   
+The following checklist is to be confirmed during the Controls Conceptual Design 
+Section  Design Requirement  n Yes  N/A  Exceptio
+other 
+4 Are the interface components with the con
+software identified? 
+trols    
+ and    
+4 
+System Configurations, Device Summary I/O, P&ID, 
+Schematic, Operability Requirements, or 
+System Defining Document obtained? 
+   
+4 Are the interactions between components
+systems defined? 
+4 Are conceptual model requirements identified? 
+   
+4 Is a Controls Requirements Spec created per 
+nts? 
+   
+ CTLDP016 to capture all these requireme
+4.1 Have all constraint owners / sources given input? 
+   
+4.1 Are the key questions answered to identify all 
+necessary information? 
+   
+6.1 operability concerns? 
+Have all parameters been considered, including    
+ 
+The followin g checklist is to be con firmed during the Controls Preliminary Design Review (PG-120  
+PDR) and re-affirmed during Detailed and Validation Design Reviews for any modification s to the  
+design inputs or control actions. 
+Section  Design Requirement  Yes  N/A  Exception 
+5 Have all the CRS line items been prioritized?    
+6.1 Have all CRS line items been incorporated into 
+software? 
+   
+6.2  6.3 Have all CRS line items been simulated and tested? 
+   
+7 Have the constraint owners / sources validation 
+reviews been completed, with controls present. 
+   
+9 Has the Lessons Learned section been reviewed for 
+problems and corrective actions? 
+   
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 25 =====
+Ventilation Controls Field Experience / Lessons Learned 
+9. Field Experiences and Lessons Learned 
+ 
+• Field Experience  see SYSDP005, ACCDP111, SYSDP002, & GTDP448 
+• Lessons Learned  see SYSDP005, ACCDP111, SYSDP002, & GTDP448 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 26 =====
+Ventilation Controls References 
+10. References 
+SYS P
+AC P
+YSDP002 Hazardous Gas Protection Systems , rev 2, GE 
+GTDP448 Hazardous Gas Detection, rev 3.1, GE 
+CTLDP002  Controls Software Development Process, rev 2, GE 
+CTLDP003  Control Application Software Coding, rev 1, GE 
+CTLDP016  Control Requirements Process, rev 1, GE 
+CTLDP029  Turbine Protection, rev 0, GE 
+Controls Design Standard:  BJ3_BT - Turbine Compartment Ventilation, rev 10, GE 
+Controls Design Standard:  BM1_HSE - HazGas Protection, rev 2, GE 
+Controls Design Standard:  9E Ventilation and Heating System, 3816742 rev D, GE  
+Controls Design Standard:  6B Ventilation and Heating System, 113A6286 rev D, GE  
+PG120 Design Review Procedure, GE 
+PG130 Design Practice Procedure, GE 
+PG170 Product Safety Process, GE 
+PG180 Design for Reliability Procedure, GE 
+7FB/9FB Turbine Compartment Ventilation System Requirements Document, May 7 2004, GE 
+Control of Safety Risks at Gas T urbine used  for Power Generation, Health &  Safety Executive 
+Guidance Note PM84. 
+ATEX Directive 94/9/EC and  its application to  gas turbines, European Commission , 
+http://ec.europa.eu/enterprise/atex/gasturbines.htm
+D 005  Heating and Ventilation, rev 1.1, GE 
+CD 111 Heating and Ventilation, rev 1.0, GE  
+S
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 27 =====
+Ventilation Controls Contributors 
+11. Contributors 
+Contributor Organization Contribution 
+Dan Waugh Controls & Power Elec
+Controls Application 
+tronics COE - NPI Reviewer and contributor 
+Gerald Grove PASE  GT Accessories Reviewer and contributor 
+Rob Arnold Controls & Power Elec
+Controls Application 
+tronics COE - NPI Reviewer and contributor 
+Rob Brooks CEO Product Safety Engineering Reviewer and contributor 
+Chris Cox Standards 
+PASE  Electrical Instrumentation and Reviewer  
+Matthew Johnson  PASE  GT Accessories Reviewer  
+Christian Solacolu Controls & Po
+Fulfillment 
+wer Electronics COE - Reviewer  
+Durga Nallamotu Controls & Power Electronics COE - Reviewer  Fulfillment 
+Joe Law Chief Engineers Office Reviewer  
+ 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 28 =====
+Ventilation Controls Revisions 
+12. Revision History 
+Sections Chvision Dat or/Owner/Lead
+3 4 5 6 7 8 9 10 11 12
+Brian Dik 
+cription: Origin
+1                        
+cription:  
+4   
+anged Re e Auth er Trigger 
+1 2 13 14
+0 12/20/2006 DP Roadmap X X X X X X X X X X X X X X
+Des al Issue 
+Description:  
+2                  
+Des
+3                  
+Description:  
+               
+Description:  
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 29 =====
+Ventilation Controls Recommendations 
+13. Recommendations 
+• re ent and bine enclosures that require ventilation 
+rol
+• Resolve the differences and determine the best practice b p r  
+ufficient cooldown has be en achi eved to turn  of f the ventilation syste m 
+during a shutdown.  
+ requirements (IEC 61508 and IEC 61511) as reliabilty determines the required SIL level 
+and and safe failure fractions.   
+onsistency across framesizes, especially as ISO 21789 come out of draft and gets  
+applied.  This draft is expected to be applied to all Gas T ur in s  e  e it m  te   
+ion Controls from the draft release.  Th ese should be re-evaluated when ISO 21789 is 
+officially released.  
+ISO 21789 V3.5 (draft f orm) was prepared by Technical C ommittee ISO/TC 192, Gas 
+turbines, Subcommittee SC.  
+ISO (the In ternational Organization for Stand ardization) is a worldwide federation of  
+national standards bodies (ISO me mber bodies).   ISO 21789 (currently in draft form) is 
+a new international standard that covers the safety requirements for gas turbines and the 
+safety-related control and detection systems.  Many of the essential safety requirements 
+of the European Union have been included in this ISO d ocument, including the  ATEX 
+directive (94/9/EC) and functional safety through IEC 61508 and IEC 61511. 
+ISO 21789 (draft form) lists the following requirements for the control of ventilation.   
+5.13.4 Explosion prevention and protection - Area classification   Ventilation, 
+5.13.4.1 General states that dilution ventilation shall be use d as the basis for safet y 
+where combustible ga ses may b e present.  These enclosres need  to be zone  
+classified and explosion prevention and protection measures need immplemented.   
+5.13.6 Enclosure purging states that enclosures with combustible gas systems and  
+associated upstream and downstr eam ductin g should  b e purged sufficiently t o 
+displace three times the volume of the ventilated system. 
+It also states that the  ventilation  system needs to continue to op erate durin g 
+shutdown to maintain a safe surface temperature to reduce the risk of explosion. 
+5.13.6 Enclosure purg ing & 5.21. 9.1 state that in the event of loss of ventilation  
+during the cool down cycle a risk assessment needs to carried out to determine the 
+consequences of failure to the control system  and safety devices.  Alternate systems 
+should be identifed and if that system fails, shutdown should be initiated.   
+5.15.8 Instrumentation and contro l system measures states that if fire protection  
+action is re quired, that  some of the actions ta ken will be the gas tur bine will be 
+tripped, the ventilation system of th e enclosure will be trip ped, and ventilation i nlet 
+and exhaust dampers will be closed. 
+Add 
+cont
+quirem
+s. 
+s for the remaining gas steam tur
+etween EP and EPEs a p oach to
+determining when s
+• Add SIL
+• Drive c
+b e . B low ar  e s rela d to
+Ventilat
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 30 =====
+Ventilation Controls Recommendations 
+When a fire protection fault alarm signal, which can only manually be reset, is not  
+rectified, an alarm will be initiated and equipment start-up interlocked.  
+5.16.5.3.2 Dilution ventilation states that dilut ion ventilation will be use d to ensure 
+that areas of stagna nt or inad equate ventilation are  minimized and dilute d.  
+5.16.5.3.2 Ventilation validation states that  Computati onal fluid d ynamics (CFD) 
+should be reviewed and  measured prior to commissioning.  
+Where combustible ga s cannot be remo ved, appropriately located gas detecto rs 
+ticable and 
+ 
+ of the combustible gas 
+C 61511-
+ an acceptable level of reliability.  Errors should 
+Combustible gas that cannot be di luted will b e detecte t hrough Hazardous gas 
+detectors.   
+modeling or other quantifiable techn iques will be used to validate dilution  ventilation.  
+Each initial design 
+shall be installed. 
+5.17. Ventilation, Gen eral states that compartment ventilation is for temperature  
+control and control of hazardous zones and dilution of combustible leaks. 
+5.17.2 Cooling and 5.17.3 Heating go into details of the  cooling an d heating o f 
+compartments for hardware selection. 
+5.17.10 Flow monitoring  artific ial ventilation states that ventilation flow need s 
+monitored and interlocked to the starting sequ encing so t hat start-up  is proh ibited 
+without sufficient ventilation and enclosure purging.  
+While running, when inadequate ventilation is detected, a shutdown shall be initiated 
+within a period of time considered safe if an au tomatically alternative fan or power 
+source cannot be used.  A safe peri od of time n eeds to as short as prac
+determined through risk assessment.  
+When gas leaks are  d etected at a dangerou s concentra tion before the alternat e 
+ventilation system is started, the ga s turbine will be shutdo wn and the the system 
+purged.   
+If the ventilation flow monitoring is interrupte d to allow t he opening  of enclo sure
+doors, a wa rning will re peated at th e gas turbin e control pa nel until the monitoring 
+has been restored. 
+5.19.4 Hazardous Ga s Settings  states that settings
+detectors n eed to be chosen thro ugh understanding the ability of the ventilation  
+system to dilute combustible leaks. 
+5.20.1 Control and automatic protection sy stems, General states that saf ety 
+control functions (including, but not limited to gas detection and ventilation detection), 
+associated sensors, an d actuated devices con trol logic ne ed to be id entified and 
+designed, tested, installed, commissioned and validated.   It recommendeds applying 
+functional safety standards IEC 61508 (parts1-7 Issue 2 000) and/or IE
+1:2003.  It also recommends applying the appropriate normative references for those 
+safety control functions.   
+5.20.6 Testing state that safety rela ted control systems ou ght to be se lf-monitored 
+and self-diagnostic to aid in achieving
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 31 =====
+Ventilation Controls Recommendations 
+be messaged to the operator along with any action required (or indicated in th e 
+manual). 
+Functional tests need to be conducted at commissioning, after maintenance, befo re 
+starting, an d at specified intervals.  This frequency and extent  should be  
+manufacturer recommended.   
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 
+===== PAGE 32 =====
+Ventilation Controls Appendices 
+14. Appendices
+14.1 Nomenclature / Keywords 
+ 
+Parameter 
+or Keyword Description 
+DP Design Practice 
+CRS Controls Requirement Spec 
+CDS Controls Design Standard 
+PASE Plant Accessories & System Engineering 
+VFD Variable Frequency Drive 
+MCC Motor Control Center 
+TMR Triple Modular Redundant 
+ATEX Atmospheric Explosive Directive for the European Union 
+CFD Computational Fluid Dynamics 
+HSE Health & Safety Executive Safety Organization in the UK 
+LEL Lower Explosive Limit 
+PM84 HSE guidance note on control of safety risks at gas turbines 
+ 
+ 
+©  2006 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 041                    Revision 0                    20 December 2006 

@@ -1,0 +1,1079 @@
+
+===== PAGE 1 =====
+GE ENERGY DESIGN PRACTICE 
+CTLDP 013
+HMI Screen Development
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+i
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 2 =====
+CTLDP013Attributes
+Attributes
+DPT :HMI Screen Development
+DP N : CTLDP 013
+ITLE
+O I D :09/26/2008 
+UMBER
+L R 11/07/2013          Revision 3
+H RIGINAL  L SSUED  :2–System/Sub-system ATE
+Strategic Technology Level  T R :Controls/Operability (STL-I, II, III, IV) / Export Control Sections (Y / N):
+ATEST  EVISION
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T STLE C T STLE
+A)A B)T C
+C)L F ,T 1.0DPS
+2.0D C 3.0R
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+4.0I 5.0P
+TTRIBUTES ABLE OF  ONTENTS
+6.0O 7.0V ,V ,A R
+8.0C IST OF  IGURES ABLES 9.0E ,L L COPE
+DP Leadership Team: 10.0R 11.0C
+ESIGN  ONCEPT EQUIREMENTS
+12.0R H 13.0R
+NPUTS ROCEDURES
+14.0A
+UTPUTS ERIFY ALIDATE SSESS ISK
+Compliance to EEDI-220 Required
+HECKLISTS XPERIENCE ESSONS  EARNED
+A CE:Joe Law
+EFERENCES ONTRIBUTORS
+A FM:David Bowers
+EVISION  ISTORY ECOMMENDATIONS
+O GM:Rob Garry
+PPENDICES
+DPA :Sanatan Kaushal
+DP :Mark Phelps
+Randy Hurst            Timothy Rhode               Shalini Sunkara
+Mark Phelps            William Cygielnik            Casteel, Jordan B
+George Pardee       Christian Florentz             Copelin, Steve         
+DPT PPROVING  M :
+Herve Ginestous     Timothy Janssen
+Coogan, Timothy     Millington, Trevor M
+PPROVING 
+RGANIZATIONAL 
+UTHOR
+R D P :
+COORDINATOR
+©
+Company Proprietary: This document contains GE proprietary information and 
+EAM EMBERS
+may not be used or disclosed to others, except with the written permission of GE.
+ii
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+ELATED  ESIGN  RACTICES
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 3 =====
+CTLDP013Attributes
+DP Applicability  (Owning Organization  = X, Potential User = U)
+X X X
+GEB GEB GEB
+U U U
+USINESS  OR USINESS  OR USINESS  OR
+A T C &P
+A E X
+O E (C&PE)C E
+C &D E S - E S -
+DVANCED  ECHNOLOGY  ONTROLS  OWER 
+T O E ERO  S NERGY H
+PERATIONS LECTRONICS  O
+E S -O E S -S
+EPEE U
+S OMPONENT  EVELOPMENT  S G NERGY  ERVICES  NERGY  ERVICES 
+ESTING  PERATIONS NVIRONMENTAL  ERVICES ARDWARE
+G &IGCC G E
+G T T U U U
+T C E
+NERGY  ERVICES  PTIMIZATION  NERGY  ERVICES  OFTWARE 
+NGINEERING
+H P G .S M E O &G S T
+ERVICES OLUTIONS  ROUP
+J O &G CONMECO &G RCC
+ASIFICATION  ENERATOR AND  LECTRICAL 
+AS URBINE  ECHNOLOGY
+O &G CCC O &G PIIO &G G T
+ECHNOLOGY O
+O &G I P O &G C PPSD(PPE)U
+YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING IL AS TEAM  URBINE
+P A
+R /S R T
+ENBACHER S E IL AS IL AS OMPRESSORS
+S W T CC E W S
+Tollgate Association
+IL AS OMPRESSORS IL AS IL AS AS  URBINE
+S T T UT S O
+IL AS NDUSTRIAL  LANT IL AS ASE
+H BOP S H T C E
+LANT AND  CCESSORIES 
+ELIABILITY  AFETY EPAIR  ECHNOLOGY
+YSTEM  NGINEERING
+OLAR P TG3TG3TG4TG5TG6P IND URBINE  O TG6O IND YSTEMS
+TEAM  URBINE  ECHNOLOGY HERMAL  YSTEMS THER
+C YDRO  AND  YSTEMS YDRO  URBINE  O
+F R
+P R P
+C P D D
+I R
+RE  D D D V OST  THER
+R C S
+R R R R
+R R
+ORRESPONDING 
+ORMAL  EVIEW 
+RODUCT  ISK  RODUCT 
+ONCEPTUAL  RELIMINARY  ETAILED  ESIGN 
+AND  NTRODUCTION AND  EQUISITION OR 
+©
+ESIGN  ESIGN  ESIGN  ALIDATION 
+EQUIREMENTS  OMMERCIALIZATION  ERVICES
+EVIEW EVIEW EVIEW EVIEW
+EVIEWS EVIEWS
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+iii
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 4 =====
+CTLDP013Table of Contents
+Table of Contents
+Attributesii
+List of Figuresv
+List of Tablesv
+List of Equations Error! Bookmark not defined.
+1.Scope1-1
+1.1 DP Scope1-1
+1.2 Background1-12
+1.3 General Guidance for Use of DP1-13
+2.Design Concept2-1
+1.4 Glossary References1-1-4
+3.Design Requirements and Criteria3-1
+4.Design Input4-1
+5.Design and Optimization Procedures5-1
+5.1Basic Guidelines of the screens5-1
+6.Design Output6-1
+7.Design Verification, Validation and Risk Assessment7-1 5.2Basic Guidelines and Objects5-15
+8.Design Practice Checklist8-1
+9.Experiences and Lessons Learned9-1
+10.References10-1
+11.Contributors11-1
+12.Revision History12-1
+13.Recommendations13-1
+14.Appendices14-1
+a.Revision History for Template and Content Guide12-1
+a.Nomenclature / Keywords14-1
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+iv
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 5 =====
+CTLDP013Table of Contents
+List of Figures
+1.  HMI Screen(Figure-1)
+2. Alarm Screen(Figure No-5.1.7a)
+3.Alarm Viewer (Figure No-5.1.7b)
+4. Trend Screen (Figure No-5.1.8)
+List of Tables
+5. SIL Screen (Figure No-5.1.9)
+1. TableNo-5.1.3a (Title bar for 800*600 pixels Resolution)
+2. TableNo-5.1.3b (Title bar for 1024*768 pixels Resolution)
+3. TableNo-5.1.7a (For Alarm Color-Coding)
+4. TableNo-5.1.7b (RGB Color levels)
+5. TableNo-5.2.1a (Fonts for 800*600 points Resolution)
+6. TableNo-5.2.1b (Fonts for 960*768/ 1228*768 points Resolution)
+7. TableNo-5.2.2a (Static Text Display)
+8. TableNo-5.2.2b (Device Status/ Process status/ other animated message)
+9.TableNo-5.2.2c (Button Animation)
+10.TableNo-5.2.2d (Piping Colors)
+11.TableNo-5.2.8 (Device Status Messages)
+12.TableNo-5.2.9a (Color Animations)
+13.TableNo-5.2.9b (Text Messages)
+14.TableNo-5.2.9c (Alarm)
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+v
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 6 =====
+CTLDP013Scope
+1.Scope
+1.1 DP Scope 
+This design practice establishes a set of guidelines to create new HMI screens or modify any existing 
+screens. A structured screen development convention is required to facilitate the software design 
+governed by CTLDP002. This document sets the criteria to identify graphical attributes of both structure 
+and content for operator interface (HMI) screens, standard symbols, color strategy, and alarm display 
+guidelines developed by C&PE CoE for BOP, GT, ST (New unit and CM&U) control systems. It is 
+generally applicable to any control system, but the examples are specific Mark*VI, and Mark*VIe control 
+systems. Each of these systems has its own unique subtleties, however, it is not the intent of this 
+design practice to detail application to a specific control platform, but rather to define overall graphical 
+requirements. 
+1.2 Background 
+Operator interface (HMI) screens tend to be a huge source of variation. This variation has several 
+sources: P&L preferences, personal preferences, customer special requests, etc. This DP will eliminate
+all but the customer special requests. A number of documents exist to provide guidance on this subject. 
+This DP is to supersede those historical documents and describe the process with the most current 
+documented method.  Current methods should continue to develop, refining the existing convention as 
+technology and software evolve. 
+1.3 General Guidance for Use of DP 
+The most important use of this design practice is as a design checklist. This checklist should be used in 
+a peer-level quality check to flag exceptions to the coding practices. These exceptions are to be 
+reviewed at a design review to obtain technical approval. 
+This design practice should also be used to guide new application control software engineers through 
+the process of building operator interface screens. 
+1.4 Glossary References 
+There is a Glossary of terms in Section 14.1. The first use of each term is denoted within this document 
+as  bold, italic .
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 7 =====
+CTLDP013Concepts
+2.Design Concept
+This design practice will provide guidance for developing and modifying HMI screens, in an effort to 
+establish common practice within the Controls & Power Electronics CoE.This will include:
+1.Definition of the shapes, symbols, and objects to be used.
+2.Define standard screen resolution.
+3.Define standard font, font size, and color.
+4.Define standard object colors and color animations.
+5.Standardize a screen navigation method & template.
+6.Definition alarm classes and colorization.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+2-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 8 =====
+CTLDP013Requirements
+3.Design Requirements and Criteria
+The CTQs of HMI screen development are as follows: 
+Efficient interface between the operator and the machine.
+Structured for ease of requisition feature selection or integration into fleet software. 
+Be easily understood by GE field services, plant engineering, maintenance personnel, and 
+other GE controls engineers
+A common set of libraries, objects, and design guidelines to support requirements from all 
+the various P&L’s that Controls & Power Electronics CoE serves. 
+Provide a standardized alarming convention and colorization.
+Basic HMI Screen FigureNo-1
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+3-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 9 =====
+CTLDP013Inputs
+4.Design Input
+Design inputs includeNPI programs, Turbine Control SCR’s for enhancements, new features/functions
+or fixes, and aftermarket fulfillment modifications, that require new screens or modifications to existing 
+screens.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+4-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 10 =====
+CTLDP013Procedures
+5.Design and Optimization Procedures
+Based on the inputs collected from various P&L’s, a design spreadsheet is developed. It has got the list 
+of objects/faceplates to be used during developing a design practice. The spreadsheet is shown below:
+There are some basic guidelines, which must be taken into considerationwhendeveloping screens. 
+The guidelines are as follows:
+5.1Basic Guidelines of the screens
+5.1.1
+g
+Resolution: 
+HMI Screen Geometry will vary with the size of the monitor supplied. 
+Current HMI Screen dimensionsare 800 x 600 pt.
+Proposed HMI Screen Resolutions
+Monitor              Width    Height
+Aspect ratio 4:3 960 768
+Widescreen 1228 768
+5.1.2 Background color :-Background color of the screens should have muted tones. Silver 
+Background color is recommended.
+5.1.3 Screen Title Bar:- Site Name All the screens should have common title bar shown below Screen Title . Server Name
+TableNo-5.1.3a (Title bar for Cimplicity Screen Geometry800*600)
+12:00:00   01-01-1971
+Height20pt
+Back Color(231,227,231)
+Item Font Size Style Color
+GE Logo GE Logo Font19RegularBlack
+Site Name Arial14BoldBlack
+Screen Title Arial14Bold ItalicBlack
+Server Name Arial14Bold ItalicBlack
+Controller Date & time Arial13RegularBlack
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 11 =====
+CTLDP013Procedures
+TableNo-5.1.3b (Title bar for Cimplicity Screen Geometry 960*768 pt / 1228*768 pt)
+Height20 pt
+Back Color(231,227,231)
+Item Font Size Style Color
+GE Logo GE Logo Font19RegularBlack
+Site Name Arial14BoldBlack
+Screen Title Arial14Bold ItalicBlack
+Server Name Arial14Bold ItalicBlack
+Controller Date & time Arial13RegularBlack
+DateTime format must be  HH:mm:ss  MMM-dd-yyyy.
+Print Screen option to be provided on the GE logo shown on the title bar.
+5.1.4 Screen Nomenclature :
+Names for Library/Object Template screens for every team must be different. For DCS/ICS 
+Library/Template Screens must prefix from tp_dcs_, for Gas Turbine/Steam Turbine  tp_gt_st_. 
+For Turbine Object template screen, the screen name must be tp_xxxx_overview.cim where xxxx is 
+frame name. For example for Frame 7FA, name must be tp_7FA_overview.cim.
+Individual screens should be named so that user can quickly identify the required standard for their 
+screens. For example, for a DLN1 screen for Gas Turbine Frame 7EA will be named ‘ gt7ea_dln1.cim ’. 
+All Trend screens will be named according to the trend data that is to be displayed. The word ‘Trend’ 
+will precede Frame name and the description of the data contained within that file.  Thus the following 
+are examples,
+Trend7EA_Exhaust_Temp.cim
+Trend7EA_Generator_RTD.cim
+There will a single piping screen in every project.
+5.1.5 P&ID Layout :-Operator scans the screen left to right and then downward. The P&ID flow should 
+be like this. Start from top left corner moving towards right and towards bottom.
+5.1.6 Screen Navigation:- Navigation -the system should be designed to minimize the number of 
+levels the screens are displayed. No graphic screen shall be more than two clicks away from the 
+Overview screen unless there are more than fifty graphic screens. Also Hotlinks can be provided on the 
+screens to navigate from one system to another.
+Use vertical Navigation bar. It should be on the right side of every screen except trend screen. Trend 
+screens should not have navigation bar and should have  Exit button.
+Navigation Bar Button Description:
+For Cimplicity Screen Dimension 800*600
+Arial font, size 8, regular
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-2
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 12 =====
+CTLDP013Procedures
+For Cimplicity Screen Dimension960*768/1228*768
+Arial font, size 9, regular
+For  ToolBoxST* application(Versions lower than V 3.3), Alarm button to be provided on the top of 
+the navigation bar. This button will open ToolboxST AlarmViewer.
+5.1.7 Alarm Viewer :-There should be two standards for Alarm viewer. For  Cimplicity 6.1 & 
+ToolBox/ToolBoxST (Versions lower than V 3.3) ,we should use standard Alarm Viewer shown 
+below. 
+Alarm Screen Figure No-5.1.7a
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-3
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 13 =====
+CTLDP013Procedures
+For  tp_Screen.cim file, Alarm Viewer must be shown as below. This Alarm Viewer will be a part of 
+Screen Template Group on the tp_Screen.cim.
+Alarm Viewer Figure No-5.1.7b
+For date Column the date format will be  mm/dd/yy
+For Time Column theformat will be HHHH timer : MM:SS:TT
+For  Cimplicity 7.5, use ToolboxST Alarm Viewer object. No Alarm Viewer object to be shown on 
+tp_screen window. 
+For Single monitors, the alarm viewer window should be shown at the bottom left corner of every 
+screen.
+For Dual monitors, the alarm viewer window should not be shown on every screen. Clicking on the 
+‘Alarms’ button on the navigation bar would lead to a defaultview of alarms .
+Table–5.1.7a Alarm color-coding
+There will be five priority levels of alarms (1-5, with 1 being the highest priority). Refer to CTLDP029.
+Alarm State    Alarm State  Normal State 
+Alarm 
+(Unacknowledged) (Acknowledged) (Unacknowledged)
+Class
+Text Background Text Background Text Background
+Level 1 WhiteRedRedLight GrayBlackLight Gray
+Level 2 WhiteOrangeOrangeLight GrayBlackLight Gray
+Level 3 WhiteTealTealLight GrayBlackLight Gray
+Level 4 WhitePurplePurpleLight GrayBlackLight Gray
+Table–5.1.7b RGB Color Levels
+Level 5 WhiteBlueBlueLight GrayBlackLight Gray
+Color RGB
+Red (255,0,0)
+Orange (255,128,0)
+Purple (128,0,255)
+Teal (0,128,128)
+Blue (0,0,255)
+Light Gray (231,227,231)
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-4
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 14 =====
+CTLDP013Procedures
+5.1.8 Trends: -There should be two standards for Trends. For  Cimplicity 6.1 and 
+ToolBox/ToolBoxST (Versions lower than V 3.3),  use Cimplicity Trend screen shown below.
+Figure No-5.1.8 Trend Screen
+Navigation buttons will not be provided, only Exit button will be provided. 
+For  Cimplicity 7.5 , use ToolBoxST Trend object. 
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-5
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 15 =====
+CTLDP013Procedures
+5.2 Basic Guidelines and Objects
+5.2.1. Fonts: 
+Text Displays :- A standard font to be used on all the screens which will be available on all the PCs. 
+Arial is a proportional font; i.e., the letter “m” will take up less space than the letter “l”, so saves space 
+and is easy to read. Generally there are four categories of text displays in the screens:
+Cimplicity Screen Dimension
+TableNo-5.2.1a (Fonts for  800x600)**
+Description Font Size Style
+Group Description Arial11Regular
+Device Name Arial10Regular
+Normal Description/ Scale Display/ Device 
+Arial10Regular
+Status/ Button Label
+Cimplicity Screen Dimension
+TableNo-5.2.1b (Fonts for  960x768/1228x768)**
+Description Font Size Style
+Group Description Arial12-14Regular
+Device Name Arial12-14Bold
+Normal Description/ Scale Display/ Device 
+Arial12-14Regular
+Numeric Displays: -
+Status/ Button Label
+For Cimplicity Screen Dimension 800*600. 
+Numeric Displays: Use Lucida Sans Unicode font, size 11, Style Regular. 
+Numeric Label Displays: Lucida Sans Unicode, 10, Regular
+For Cimplicity Screen Dimension960*768/1228*768
+Numeric Displays: Use Lucida Sans Unicode font, size 12-14, Style Regular. 
+Numeric Label Displays: Lucida Sans Unicode, 12-14, Regular
+5.2.2 Color Conventions:
+Table-5.2.2a Static Text display
+* * Not applicable to non-alphabetic character sets such as Chinese, that can't be done in Arial.
+States/Status Fore Color Back Color Alignment Example
+Group Name BlackSilver/ (231,227,231)Centre Horizontal
+Device Name BlackSilver/ (231,227,231)Centre Horizontal
+Table-5.2.2b DeviceStatus/ Process status/ other animated message  
+States/Status Fore Color Back Color
+Normal state  Black(231,227,231)
+Stopped to Running/ Closed to Open states / Hold WhiteRed (Flashing to Black)*
+Running to Stopped/ Open to Closed states  White(0,195,0) (Flashing to Black)*
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-6
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 16 =====
+CTLDP013Procedures
+Running/ Open states  WhiteRed
+Stopped/ Closed states  Black(0,195,0)
+Fault/Alarm/Override/Deviation states  Black(255,200,0)
+Bad Quality  WhiteFuchsia
+Hi-Hi, Hi-Hi-Hi, Lo-Lo, Lo-Lo-Lo Alarm States, Trip WhiteRed
+Permissive OK Black(0,195,0)
+Permissive Not OK WhiteRed
+*Optional
+Table-5.2.2c Buttons Animation
+States/Status Fore Color Back Color
+Stopped to Running/ Closed to Open / Hold WhiteRed (Flashing to Black)*
+Running to Stopped/ Open to Closed Black(0,195,0) (Flashing to Black)*
+Running/ Open WhiteRed
+Stopped/ Closed Black(0,195,0)
+Mode Selection (Auto/Manual/Lead/Lag etc.) Normal BlackSilver
+Mode Selection (Auto/Manual/Lead/Lag etc.) 
+Selected White(0,0,198)
+The table below includes a sample list of piping colors.  Each P&L maintains their standard piping 
+Table-5.2.2d Piping colors
+libraries for their product lines
+*Optional
+Substance Color RGB Values
+HP Steam Red, Medium(213,0,0)
+IP Steam Red-Magenta, Medium(198,0,198)
+. 
+LP Steam Red-Magenta,DarkPurple
+MP Steam Dark Pink(255,130,132)
+Condensate Cyan, Light(191,248,255)
+LP FEEDWATER Light Yellow (255,254,217)
+LP FEEDWATER Cooled Light Yellow (255,254,217)
+MP Feedwater Cooled  Cyan, Medium(49,199,250)
+MP Feedwater Cyan, Medium(49,199,250)
+HP Feedwater Economized  Aqua(80,239,255)
+HP Feedwater Aqua(80,239,255)
+IP Feedwater Khaki Light(253,242,179)
+Oily Water Sewer & Dirty Drains Brown(198,65,0)
+Feed water Cyan, Dark(67,182,168)
+Cooling Water Blue, Light(56,120,199)
+Vacuum Blue, Bright(0,0,255)
+Additive Yellow-Green, Light(155,255,13)
+Caustic, Chemwaste Yellow-Green, Bright(184,255,17)
+Phosphate Yellow-Green, Light(155,255,13)
+Hypochlorite Yellow-Green, Medium(73,255,13)
+Exhaust Gas Yellow, Medium(255,255,50)
+©
+DM Water Blue, Medium(0,0,198)
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-7
+2013GENERAL 
+1
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+1
+2
+CTLDP 013         Revision 3          7 November 2013
+1
+===== PAGE 17 =====
+CTLDP013Procedures
+Circ Water/ Service Water Blue, Light(120,120,255)
+Raw Water Medium-Green(0,170,0)
+Make up Water TealTeal
+Blowdown & Steam Drain, Condensate Sky Blue(191,248,255)
+Sea Water Blue-Magenta, Light(100,0,200)
+Fuel gas Orange, bright(255,130,0)
+Distillate / Fuel Oil/Fuel Oil & Hydrogen Orange, Light(255,200,0)
+Crude Oil Dark violet(148,0,211)
+Diluent Nitrogen Bright Green(132,255,132)
+HP Nitrogen, N2 Start up Green(0,195,0)
+LP Nitrogen Light Green(198,255,198)
+Raw SynGas FuchsiaFuchsia
+Clean SynGas FuchsiaFuchsia
+Oxygen WhiteWhite
+Natural Gas/Fuel Gas Orange Dark(255,130,0)
+Flare Gas Olive light(194,225,17)
+Flare Waste Water Olive light(194,225,17)
+Sulphur YellowYellow
+Acid Gas, Tail Gas Pink(255,195,198)
+Selexol 1 Olive(157,157,0)
+Acid RedRed
+Lube Oil Orange, Medium(238,154,0)
+Air White, MediumWhite
+Instrument Line BlackBlack
+Plant Air WhiteWhite
+Instrument Air WhiteWhite
+Chemical Feed, flocculant additive slurry 
+additive 3 Chocolate Medium(170,99,28)
+CO2 Recycle Pink Bright(255,195,255)
+Ammonia Acid Gas MaroonMaroon
+NG and Syngas Mix Orange Dark, Fuchsia(255,130,0), Fuchsia
+HP N2 & SG Green, Fuchsia(0,195,0), Fuchsia
+N2 & Steam Green, Red-Medium(0,195,0),(213,0,0)
+Calculation BlackBlack
+Coal BlackBlack
+Coal Slurry BlackBlack
+Black Water, Settler Btms, Vacuum Flash BlackBlack
+Fines & Grey Water GrayGray
+3,4
+Slag Light Gray(231,227,231)
+High Voltage Bus (6.6 Kv) Red, Medium(200,0,0)
+3,4
+Med Voltage Bus (3.3  Kv) Magenta-Red, Medium(220,0,140)
+Low Voltage Bus (415 V) 1,4 Red, Bright(255,30,30)
+125,48 VDC Yellow-Green(173,255,47)
+Fill color should be same 
+Vessels as Fluid
+Notes : 
+©
+3,4
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+3,4 5-8
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+3,4
+1. 
+2.
+4
+3
+1
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 18 =====
+CTLDP013Procedures
+3.
+4.         Width 1 pt
+Default will be regular line with width 2 pt.
+5.2.3 Measurement Units Use Metric/US scales only.
+: 
+5.2.4 Device Nomenclature/ Labeling Use standard nomenclature for devices. It is recommended to 
+use ISA/KKS device tags. -
+5.2.5 Basic Objects and shapes:
+The objects shown below are a sample of the maxcase objects.  Each P&L maintains their standard object 
+libraries for their product lines
+a. SOV  
+.
+                                                          
+b. MOV ####
+M
+### #
+c. ACV (Control Valve)
+             d. Hydraulic Valve (Control Valve or On/Off)           
+                                                          
+              e. Shell Mounted Valves
+                                                     
+f. Filter/Strainer  
+####
+####
+g. Pump/Motors/Fan ####
+####
+               
+h. Heater 
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-9
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+O P F B
+O P F B # L
+# L
+CTLDP 013         Revision 3          7 November 2013
+( L )
+===== PAGE 19 =====
+CTLDP013Procedures
+i. Display Bar 
+###
+L HH H LL LL LL
+#
+j. Lead-Lag Control (2-3 Motors) 
+Lead/Lag 2 Lead/Lag 3
+k. Button 
+For Cimplicity Screen Geometry800*600, Height 20 pt, Width can vary depending upon the 
+description.  For Buttons e.g. Master Reset, Diag Reset, Exit  Height  24 pt  and  font must be (Ariel, 12, 
+#### ####
+Regular).  For Master Reset/ DiagnosticReset Buttons BackColor should be Gray. For other button use 
+Silver/(231,227,231) backcolor. #### ####
+For Cimplicity Screen Geometry960*768/1228*768, Height 22 pt, Width can vary depending upon the 
+description.  For Buttons e.g. Master Reset, Diag Reset, Exit Screen  Height  26 pt and  font must be 
+(Ariel, 14, Regular). 
+For Button using Text Object as a label, text object must be aligned to Center (horizontal) and also 
+button and text object must be aligned to center (horizontal and vertical) so that the text should come in 
+the center of the button
+l. Gas Turbine 
+F-Class
+E-Class
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-10
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 20 =====
+CTLDP013Procedures
+m. Steam Turbine 
+             
+n. Tooltip 
+o. Gauges
+p. Faceplate (Data/Device/Fault)
+0150 Units
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-11
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 21 =====
+CTLDP013Procedures
+q. Trip/Start Check Indication (For Trip Screen/Start Check Screen)
+r. Hotlinks
+            s. SetPoint   
+#####
+                            
+               
+               Clicking the Analog Valuedisplay field will open a Dialog to enter the setpoint as shown below
+                            
+            
+©
+            
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-12
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 22 =====
+CTLDP013Procedures
+t. Generator Symbols
+G
+                                                      
+u. Data Group Box
+                                                        
+            Two boxes encompassing all data being displayed. One black, one white, slightly offset to provide a
+            shadowed look appearance (line thickness of the boxes should be 0.75 pt).
+           
+v. XY Plot
+                                 
+                                         The plot can be configurable for different array sizes and plotting needs.
+                                         
+w. Generator Capability Curve
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-13
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 23 =====
+CTLDP013Procedures
+x.Manual Operated Valve
+             
+          
+              y. Pipes
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-14
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 24 =====
+CTLDP013Procedures
+  
+5.2.6 Object Grouping:
+Cimplicity allows the grouping of objects which is useful in making a related set of object one entity.
+Many objects used in our design practices are groups themselves.It is acceptable to have multiple 
+group levels within an object.Care should be taken when grouping objects together to prevent 
+unnecessary levels of groups.This can cause difficulty editing screens and objects in the future.
+Appropriate use of groups includesgrouping objects that are intended to act as one object, multiple 
+objects together to maintain alignment / aesthetics, and objects to be linked to multiple screens.
+5.2.7 Important Points:
+1. All the motor/Pumps objects need to have faults popup (if required), which can be customized as per 
+the alarms present in the code.
+2. Tooltips to be introduced to all the text displays. This Tool tip will show the signal (generally 
+Command signal/Feedback signal/status signal) linked the display.
+3. Tooltips to be introduced to all the text displays. This Tool tip will show the signal (generally 
+Command signal/Feedback signal/status signal) linked the display.
+4. Any device in fault state must be enclosed in a rectangular shape (Solid Fill, (255,200,0)).
+5. Piping fill color must be solid. Don’t use gradient fill.
+6. All pop-ups must be .cim screens.
+7. Every word in a label/description on the screens must start with capital letter  and must be followed 
+by small letters.
+8.Excessive use of colour can make an HMI screen confusing. Blue should be avoided for small 
+display objects. Alsothere is some confusion in the perception of reds and greens (also yellows, 
+oranges, & browns), which mean that HMI designs should not solely depend on colour to indicate plant 
+condition.
+9. Screens should not be overpopulated with data. Suitable space must be provided between the 
+objects.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-15
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 25 =====
+CTLDP013Procedures
+10.  There must not be any overlapping/misalignment of the objects or piping or line on the screen.
+11. Screens developer must make Clear screens and data for the operator of the safety system, with 
+clear selection of the bypasses, the selection of the unit under control, etc. The operators do not need 
+“cool” screens, but simple and clear indications.
+5.2.8Device Status Messages:
+Table–5.2.8 Device Status Messages
+Description Message
+Motor/Pump/Fan On Running
+Motor/Pump/Fan Off Stopped
+Valve Open Open
+Valve Closed Closed
+MOV Opening/Closing (Intermittent) Int
+Heater On On
+Heater Off Off
+Fault Fault
+Overload Fault OverLoad
+OverCurrent Fault OverCurrent
+Under Voltage Fault UnderVoltage
+Electric Fault Electric Fault
+5.2.9 For SIL Screens:
+1.On the top of every safety screen there should be 2 rectangular blocks (indicating SIF State (On 
+Off, Tripped) & Component Health(ok, NOK).
+2.The sensors which are part of safety loop should be shown on the left side and ETRs should be 
+should be shown on the right side. Input to Output Flow should be from left to right. Screens need to 
+show major components (input,controller, output)
+3.The status of all the safety loops should be visible on every safety screen.
+4.The component status of all the safety loops should be visible on every safety screen.
+5.Simple block to show the Safety Controller.
+6.Safety alarms are of highest priority. Alarm class for safety alarms is Level S with category-Safety
+7.The voting logic used has to be specified on the safety screen (2oo3/1oo4).
+8.The non-safety data should be minimal used on the safety screen but if used should be noted in 
+some fashion.
+9.Safety screens have to be simple and intuitive.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-16
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 26 =====
+CTLDP013Procedures
+Table-5.2.9a Color Animations
+S.No Description Fore Color Back Color
+1.  SIF Status Active State/ EStop PB Not  Black  Green
+Pressed State/ ETR Active State/ ETD Safe 
+State/ Loop Sensor Healthy
+2. SIF Status Safe State/ EStop PB Pressed  WhiteRed
+State/ ETR Safe State/ ETD Dropped Out 
+State/ Loop Sensor Above Setpoint
+3.Faulted SensorWhiteFuchsia
+4. Not Active State Black Silver 
+5. Faulted ControllerBlack255, 200, 0 (Orange)
+Table-5.2.9b Text Messages
+S.No Description Message
+1Relay Dropped OutTRIP
+2EnergizedRESET
+The alarm for safety should be of highest priority and the animation as shown below:
+Table-5.2.9c Alarm
+Alarm Class Alarm state  Alarm state  Normal state 
+(Unacknowledge) (Acknowledge) (Unacknowledge)
+Text Background Text Background Text Background
+Level S  WhiteRedRed GrayBlack Gray
+(LVL_S)
+Figure No-5.1.9 SIL Screen
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-17
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 27 =====
+CTLDP013Procedures
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-18
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 28 =====
+CTLDP013Procedures
+6.Design Output
+The design outputs of this design practice are as follows, and must bepresented to the review board at 
+design reviews for NPI or C&PE CoE Reliability, Structuring and\or DCS teams prior to acceptance into 
+standards: 
+A completed HMI screen that meets required design practice CTQ’s. This would be to be 
+uploaded to eDRB or archived as part of the SW screen standards.
+Completed CTLDP013 checklist and technical review at scheduled NPI design review or Pre-
+FAT test and documented explanation of exceptions taken.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+6-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 29 =====
+CTLDP013Outputs
+7.Design Verification, Validation and Risk Assessment
+HMI screen development design verification is performed by following the procedures for control 
+system development as specified in CTLDP002 -Controls Software Development Process. 
+Specifically addressing the HMI screen development, all of the outputs defined insection 6 are 
+required at the Preliminary Design Review (in draft form), and at the Detailed Design Review (in final 
+form).
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+7-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 30 =====
+CTLDP013Validation
+8.Design Practice Checklist
+The following checklist is to be reviewed with C&PE CoE teams prior to PDR or customer FAT test. Any 
+exceptions taken to the requirements MUST be raised for approval at that time. See the referenced 
+section of this design practice for further details. 
+SectionDesign RequirementYesN/AException
+5.1Are all the screens having correct dimensions?
+5.1.7Do Alarm Colors follow the guidelines of DP?
+5.2.1Are all the fonts used as per DP?
+5.2.2Are all the Animations used as per DP?
+5.2.5Do all objects have same shapes as mentioned in DP?
+5.2.6Is every Popup used a .Cim file? 
+5.2.6Are all the pop-ups working properly?
+5.2.7Is there sufficient spacing provided between the objects?
+Is there any overlapping of the objects present on the 
+5.2.7
+screen?
+Are there any misalignments of the objects present on the 
+5.2.7
+screen?
+Are the screens and objects functionalities validated?
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+8-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 31 =====
+CTLDP013Checklists
+9.Experiences and Lessons Learned
+This section is to be updated as CTLDP013 is applied. Particular examples have been incorporated into 
+section 5, to help communicate the intent of the requirements. 
+Reference Section 13 for a process to submit specific examples and Lessons Learned that 
+Note may be incorporated to enhance future revisions of this Design Practice.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+9-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 32 =====
+CTLDP013Experience
+10.References
+CTLDP002 – Controls Software Development Process
+CTLDP003 – Control Application Software Coding
+CTLDP029 – Turbine Protection
+MARK VIe DCS Product Enhancements Conceptual Design
+R005– Operator Interface Philosophy
+HMI Object and Faceplate Control Philosophy
+"GE - HMI Object and 
+Faceplate Control Phi
+"'R005_238A1067_R
+(-)_ALL[1].PDF' .pdf"
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+10-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 33 =====
+CTLDP013References
+11.Contributors
+Contributor Organization Contribution
+Sanatan KaushalControls & Power Electronics CoE -FulfillmentAuthor
+Contributed Requirements.  
+Mark PhelpsControls & Power Electronics CoE -NPI
+Reviewer
+Contributed Requirements.  
+Randy HurstControls & Power Electronics CoE -Fulfillment
+Reviewer
+Contributed Requirements.  
+George PardeeControls & Power Electronics CoE -Fulfillment
+Reviewer
+ContributedRequirements.  
+Timothy RhodeControls & Power Electronics CoE -Fulfillment
+Reviewer
+Contributed Requirements.  
+William CygielnikControls & Power Electronics CoE -Fulfillment
+Reviewer
+Contributed Requirements.  
+Steve CopelinMCS -Sustaining Applications
+Reviewer
+Contributed Requirements.  
+Trevor M. MillingtonES–Remote Services
+Reviewer
+Contributed Requirements.  
+Timothy CooganES–Remote Services
+Reviewer
+Contributed Requirements.  
+Christian FlorentzEPE-Controls Engineering
+Reviewer
+Contributed Requirements.  
+Herve GinestousEPE-Controls Engineering
+Reviewer
+Contributed Requirements.  
+Timothy JanssenControls & Power Electronics CoE -NPI
+Reviewer
+Contributed Requirements.  
+Jordan B CasteelControls & Power Electronics CoE -NPI
+Reviewer
+Shalini SunkaraControls & Power Electronics CoE -FulfillmentReviewer
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+11-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 34 =====
+CTLDP013Contributors
+12.Revision History
+12.1Revision History for Template and Content Guide
+Author / Owner /  Sections Changed
+Revision Date Trigger
+Leader
+009/26/2008Kaushal
+Description:Initial Release
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+110/03/2008Zayas/Miller
+All sections formatted and proofed for documentation formatting.
+2 10/ 15 /2010 Shalini Sunkara X X X
+Description:  Planned update to incorporate enhancements identified through use
+311/7/2013Matthew MosleyISO Revision Schedule
+Re-affirmed until new UX standards can be solidified and documented. Expected in 2014.
+4
+5
+6
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+12-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 35 =====
+CTLDP013Revisions
+13.Recommendations
+It is impossible to identify all variations and applications of the HMI screen development in the initial 
+release of this design practice. It is expected that this DP will evolve over time while the HMI is used in 
+the design process. 
+The technical reviews and TCSCR’s will generate revisions to this DP as action items to incorporate the 
+lessons learned.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013
+===== PAGE 36 =====
+CTLDP013Appendices
+14.Appendices
+14.1Nomenclature / Keywords
+Parameter  Unit
+Description
+or Keyword
+HMI Acronym Human Machine Interface
+IEEEAcronymInstitute of Electrical and Electronics Engineers
+KKSAcronymKraftwerk-Kennzeichen system (Power Plant Classification System)
+MOVAcronymMotor Operated Valve
+SOVAcronymSolenoid Operated Valve
+ACVAcronymActuator Controlled Valve
+TCSCRAcronymTurbine Control Software Change Request
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+14-1
+2013GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP 013         Revision 3          7 November 2013

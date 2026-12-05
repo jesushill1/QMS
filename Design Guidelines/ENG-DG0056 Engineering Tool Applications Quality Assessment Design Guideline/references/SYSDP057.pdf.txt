@@ -1,0 +1,1072 @@
+
+===== PAGE 1 =====
+Engineering Tool Applications Quality Assessment Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+i 
+ 
+This image cannot currently be displayed.
+GE POWER & WATER DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+SYSDP 057 
+Engineering Tool Applications Quality Assessment 
+ 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Engineering Tool Applications Quality Assessment Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+ii 
+ 
+This image cannot currently be displayed.
+Attributes 
+DP TITLE: Engineering Tools Quality Assessment 
+DP NUMBER: SYSDP 057 
+ORIGINAL ISSUED DATE: 12/17/2008  
+LATEST REVISION 9/27/2013            Revision 2 
+HIERARCHY LEVEL:  
+TECHNOLOGY ROADMAP:  
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES III N B) TABLE OF CONTENTS III N 
+C) LIST OF FIGURES, TABLES III N 1.0 DP SCOPE III N 
+2.0 DESIGN CONCEPT III N 3.0 REQUIREMENTS III N 
+4.0 INPUTS III N 5.0 PROCEDURES III N 
+6.0 OUTPUTS III N 7.0 VERIFY, VALIDATE, ASSESS RISK III N 
+8.0 CHECKLISTS III N 9.0 EXPERIENCE, LESSONS LEARNED III N 
+10.0 REFERENCES III N 11.0 CONTRIBUTORS III N 
+12.0 REVISION HISTORY III N 13.0 RECOMMENDATIONS III N 
+14.0 APPENDICES III N    
+Compliance to EEDP-230 Required 
+DP Leadership Team (Revision 2): 
+APPROVING CCE: DiMascio, Paul Date 
+APPROVING FM:  Zacharias, Robert Date 
+ORGANIZATIONAL GM:  Matacia, Anthony  
+DP AUTHOR:  Stuckert, Greg Date 
+DP COORDINATOR:  Zacharias, Robert Date 
+DP TEAM MEMBERS: 
+Paul DiMascio Greg Stuckert  Gary Steuber 
+Joe Cotroneo Joe Kraft Leo Florenzano 
+Robert Zacharias  Shaun Egan 
+Vaira Saravanan Andy Blair 
+Kevin Barb Amir Koradia 
+Semir Kapetanovic Khaled Abdel-Tawab 
+Chingwei Shieh Bill McAllister 
+Chris Noll Lane Porter 
+ 
+===== PAGE 3 =====
+Engineering Tool Applications Quality Assessment Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+iii 
+ 
+This image cannot currently be displayed.
+DP Leadership Team (Revision 1): 
+APPROVING CCE: DiMascio, Paul 12/17/2008 
+APPROVING FM:  Zacharias, Robert 12/17/2008 
+ORGANIZATIONAL GM:  Lorence, Chris  
+DP AUTHOR:  Blair, Andy 12/17/2008 
+DP COORDINATOR:  Zacharias, Robert  
+DP TEAM MEMBERS: 
+Shaun Egan Chris Noll 
+Robert Zacharias Bill McAllister 
+Paul DiMascio Clint Ingram 
+Gary Steuber Khaled Abdel-Tawab 
+Jun Yang Amir Koradia  
+Andy Blair  
+ 
+RELATED DESIGN PRACTICES:  
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+X X X X X X X 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Engineering Tool Applications Quality Assessment Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+iv 
+ 
+This image cannot currently be displayed.
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables v 
+1. DP Scope 1-1 
+1.1 Background of DP 1-1 
+1.2 Scope of DP 1-1 
+1.3 General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+2.1 General Function 2-1 
+2.2 Philosophy of DP to Meet Function 2-1 
+3. Design Requirements and Criteria 3-1 
+3.1 Requirements 3-1 
+3.1.1 Tool scoring requirements 3-1 
+3.1.2 Usage guideline requirements 3-1 
+3.1.3 Tool Validation Improvement 3-1 
+3.2 Documentation 3-1 
+4. Design Input 4-2 
+4.1 Identifying the Applications and Deciding Which to Score 4-2 
+4.1.1 “Application” vs. “Tool” 4-2 
+4.1.2 “Predictive” vs. “non-predictive” 4-2 
+4.2 Assembling the scoring team 4-2 
+4.3 Roles and Responsibilities 4-2 
+5. Design and Optimization Procedures 5-3 
+5.1 Scoring predictive tool applications 5-3 
+5.1.1 Overview of the scorecard 5-3 
+5.1.2 Documentation 5-3 
+6. Design Output 6-4 
+6.1 Predictive Scorecard Usage Guidelines and Interpretation 6-4 
+6.1.1 Lower Left (Red, Class 3) 6-4 
+6.1.2 Lower Right (Yellow, Class 2) 6-4 
+6.1.3 Upper Left (Yellow, Class 2) 6-4 
+6.1.4 Upper Right (Green, Class 1) 6-4 
+6.2 Application Specific Usage Guidelines 6-4 
+6.3 Roles and Responsibilities 6-4 
+===== PAGE 5 =====
+Engineering Tool Applications Quality Assessment Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+v 
+ 
+This image cannot currently be displayed.
+7. Design Verification, Validation and Risk Assessment 7-5 
+7.1 Design Reviews and Design Practices 7-5 
+7.2 Tool Application Improvement 7-5 
+7.3 Keeping Application Scores Current 7-5 
+8. Design Practice Checklists 8-1 
+8.1 Scoring Preparation Checklist 8-1 
+8.2 Application Scoring Checklist 8-2 
+8.3 Application Usage Checklist (Not required for Component DP’s that have been 
+updated to reflect the requirements of SYSDP057) 8-3 
+8.4 Pre-Test Prediction Checklist 8-4 
+9. Experiences and Lessons Learned 9-5 
+10. References 10-5 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature & Definitions 14-1 
+ 
+ 
+List of Figures 
+Figure 1: Tool Application Confidence Matrix (TACM) 2-1 
+Figure 2: Scoring Process and Roles and Responsibilities 2-2 
+Figure 3: Recommended presentation of comparison between predicted values and 
+tested values 5-3 
+ 
+List of Tables 
+Table 1: Scoring Preparation Checklist 8-1 
+Table 2: Application Scoring Checklist 8-2 
+Table 3: Application Usage Checklist 8-3 
+Table 4 : Pre-Test Prediction Checklist 8-4 
+===== PAGE 6 =====
+Engineering Tool Applications Quality Assessment Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+1-1 
+ 
+This image cannot currently be displayed.
+1. DP Scope 
+1.1 Background of DP 
+The intent of this Design Process is to improve design FTY by documenting and communicating the 
+reliability of modeling and simulation tool results so that appropriate actions can be taken to mitigate 
+current and future risk. These actions may include physical testing and appropriate design margins, but 
+also enhancements to the tool and/or its application to improve reliability in later use.   
+1.2 Scope of DP 
+This DP defines the process and organizational roles and responsibilities for: 
+1) Assessing confidence, and 
+2) Formulating guidelines for the use of results in design.   
+1.3 General Guidance for Use of DP 
+All design functions should be familiar with the content of this DP.  It is used to assess confidence in the 
+results of critical applications of our engineering tools.   
+An application is the use of a specified method embodied in a tool to solve a class of problems defined 
+by: 
+1) A characteristic geometry, and 
+2) A common engineering objective. 
+A critical application is one that is used to help guide the design in meeting the Product Requirements 
+Document (PRD) CTQ’s. 
+Examples of applications include: 
+1) Multi-Stage TACOMA to predict aerodynamic performance of compressors at the design point. 
+2) ANSYS® to predict frequency placements in compressor airfoils. 
+Classes of applications can also be defined by abstracting related uses of t he same tool  or process.  
+For example, the class of Compressor Aero applications for Multi -Stage TACOMA could include the 
+following distinct applications: 
+1) Multi-Stage TACOMA analyses to predict aerodynamic performance at the design point. 
+2) Multi-Stage TACOMA analyses to predict compressor surge. 
+Many methods are embodied in engineering software.  We take applications of the software together 
+with specified inputs (i.e., to select specific models or algorithms in the code) to be synonymous with 
+the corresponding methods. 
+The Engineering Tools Center of Excellence (ETCoE) uses ETAQA assessments to prioritize 
+investments to improve the reliability of results. 
+===== PAGE 7 =====
+Engineering Tool Applications Quality Assessment Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+2-1 
+ 
+This image cannot currently be displayed.
+ 
+Figure 1: Tool Application Confidence Matrix (TACM) 
+ 
+2. Design Concept 
+2.1 General Function 
+Our experience in using our engineering tools varies widely. The Engineering Tool Applications Quality 
+Assessment (ETAQA) provides a formal process to.   
+1. Document and communicate how reliable results are for product design. 
+2. Identify which tools and supporting materials and practices need improvement. 
+2.2 Philosophy of DP to Meet Function 
+Our confidence is determined by  how well the accuracy and reproducibility of the results meet the 
+CTQ’s for an intended use.  Accuracy and reproducibility are measured through validation and 
+controlled through best practices, design practices, and design templates. 
+The levels of Validation and Applicability/Usage/Expertise appear as axes  on the conf idence matrix.  
+See Figure 1: Tool Application Confidence Matrix (TACM).  
+This DP describes the process to 1)  score applications on the confidence matrix, 2) author usage  
+guidelines to document the suitability of results for a particular use. 
+Figure 2 provides a flowchart for the process and describes roles and responsibilities. 
+===== PAGE 8 =====
+Engineering Tool Applications Quality Assessment Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+2-2 
+ 
+This image cannot currently be displayed.
+Figure 2: Scoring Process and Roles and Responsibilities 
+Chief 
+Functional 
+Manager 
+Design 
+Engineer\CTH 
+Tools Comments 
+S O  
+S 
+The Functional Manager with assistance from the cognizant 
+Chief Consulting Engineer develops the list and schedule of 
+Classes of Critical Applications to score. ETCoE to store in a 
+shared repository. 
+S O S S 
+The Functional Manager or delegate organizes and hosts the 
+scoring session.  The scoring team defines the applications 
+that make up the designated classes and uses the ETAQA 
+scorecard to quantify the process capability for each.  
+Experienced design engineering personnel must be 
+represented. All participants should be familiar with:  
+i. The questions and scoring process. 
+ii. ETAQA SupportCentral. 
+iii. Design practices and templates regarding the 
+application. 
+iv. Specific examples of historical correlation between 
+application results and test and/or field data. 
+S O S S 
+The scoring team creates the usage guidelines. Guidelines 
+should refer to and be supportive of DP’s and templates. Be 
+as quantitative as possible.  Once scoring is complete, the 
+functional manager will submit to the CEO for review.   
+A O  
+S 
+The CEO will review and approve all scoring before it is posted 
+on eDRB.  Upon receiving CEO approval, the functional 
+manager will ensure that scores are permanently stored and 
+accessible at ETAQA SupportCentral. 
+A O  
+S Updates based on scoring should be part of roadmap 
+planning & priorities.  
+A S O S 
+The Design Engineer is responsible for: 
+i. Understanding scores, usage guidelines, appropriate 
+design practices, and templates. 
+ii. Balancing all requirements and recommendations of 
+each to choose appropriate design margins, request 
+additional data, and perform additional analyses. 
+Questions on design margins should be directed to a CTH or 
+the Chief Engineer. If no score exists, the Design Engineer 
+should contact the Functional Manager. Risk mitigations are 
+to be approved in Design Reviews.  
+S S S O ETCoE to review scores and suggestions to improve them, 
+and prioritize for S2. 
+Prioritization of Tool 
+Improvements 
+Scoring Session 
+Create Usage Guidelines 
+eDRB Approval 
+  
+Design 
+Application 
+Scoring       
+Requirements 
+Process 
+Key 
+Elements 
+DP and/or Process 
+Template Update 
+O = owner 
+S = supporter 
+A = approver 
+===== PAGE 9 =====
+Engineering Tool Applications Quality Assessment Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+3-1 
+ 
+This image cannot currently be displayed.
+3. Design Requirements and Criteria 
+3.1 Requirements 
+3.1.1 Tool scoring requirements 
+Critical applications shall be scored on the Tool Applications Confidence Matrix (TACM). The score for 
+an individual application shall reflect consensus among representatives from key stakeholder s 
+including, but not limited to: 
+i. Design and/or Systems Technology 
+ii. Engineering Tools, and 
+iii. Chief Engineer 
+In order to avoid redundancy, confusion and excessive burden, Engineering Tool Applications should 
+be assessed at the highest possible level for scoring which provides for sufficient differentiation on the 
+matrix.  Further detail and considerations on how to identify applications and initiate a scoring session 
+are provided in Section 4 of this document. 
+3.1.2 Usage guideline requirements 
+After scoring an application, usage guidelines shall be generated for the application.  Usage guidelines 
+should make recommendations pertaining to: 
+i. Design margin 
+ii. Confidence in relative vs. absolute predictions 
+iii. Calibration range, and  
+iv. The need for additional data to substantiate the design predictions. 
+3.1.3 Tool Validation Improvement 
+If newly acquired test data or future planned rig and/or engine tests data will be used for tool application 
+improvement, the Pre-test Prediction Checklist in Section 8.4 should be used. 
+3.2 Documentation 
+Tool application scoring and usage guideline records shall be available via the ETAQA SupportCentral  
+site. 
+  
+===== PAGE 10 =====
+Engineering Tool Applications Quality Assessment Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+4-2 
+ 
+This image cannot currently be displayed.
+4. Design Input  
+4.1 Identifying the Applications and Deciding Which to Score 
+4.1.1 “Application” vs. “Tool” 
+Many of our primary design tools have several different analysis capabilities, each of which may be 
+used for different applications . Example:  ANSYS is capable of performing many types of analyses 
+including, among other s:  structural static, structural dynamic, heat transfer, and electro -mechanical.  
+Each of these analyses is used for different applications. Example:  structural dynamic analysis can be 
+performed on rotating blading, static blading, cases, tubes, etc. 
+In order for the scoring process to be consistent, it is essential to delineate the applications.  
+Applications for which the confidence is expected to vary (i.e., design vs. off -design performance) 
+should be scored separately and have separate usage guidelines.   
+4.1.2 “Predictive” vs. “non-predictive” 
+Predictive tool applications generally involve some type of modeling, whether it is physics -based, 
+empirical, or some combination of both.  The model is used to predict key design parameters which are 
+then compared to design criteria or past performance to make design decisions. 
+Non-predictive tool applications are generally enablers to use of the predictive tool applications.  They 
+include applications such as geometry manipulation, geometry discretization, and data reduction. 
+In a typical design process, both predictive and non- predictive applications are essential. However, the 
+output of the non-predictive is most commonly used as input to a predictive. 
+The recommended practice is to score the predictive process used for design. 
+4.2 Assembling the scoring team 
+The Scoring Team should include experts from the technical discipline(s) knowledgeable in the 
+application of the tool and the use of results:  aeromechanics, aerodynamics, heat transfer, rotor 
+dynamics, etc.  Diversity of perspective is important to the ultimate success of the scoring session and 
+the implementation of the overall ETAQA process.  The interests of design, technology, engineering 
+tools, and systems should be well represented.  Experience level and c ross-functional expertise are 
+also important considerations in forming a team, as these provide the “sanity check” for relative scores 
+between applications. 
+Prior to participating in a new scoring session, the team should become familiar with how similar 
+applications were scored.  This will help reduce scoring bias between applications and ensure 
+consistency of subsequent use for review purposes. 
+4.3 Roles and Responsibilities 
+The roles and responsibilities of the Chiefs, Functional Managers, Design Engineers, and Tool owners 
+are shown in Figure 2. 
+ 
+ 
+===== PAGE 11 =====
+Engineering Tool Applications Quality Assessment Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+5-3 
+ 
+This image cannot currently be displayed.
+ 
+Figure 3: Recommended presentation of comparison between predicted values and tested values 
+ 
+5. Design and Optimization Procedures 
+5.1 Scoring predictive tool applications 
+The scoring team shall use the ETAQA scorecard to quantify the reliability of the tool for the specified 
+applications. 
+5.1.1 Overview of the scorecard 
+The two axes of the TACM are 1) Validation and 2) Applicability/Usage/Expertise. Each has its own set 
+of questions. 
+The Validation axis indicates how well an application has historically correlated with test data. 
+The Applicability/Usage/Expertise axis characterizes the process controls that are in place.  It is 
+determined by:  the quality of supporting documentation; understanding of the underlying model and its 
+applicability; and the application’s repeatability and reproducibility.  
+It is recommended that the process capability be communicated by comparing quantitative predictions 
+with test data when available, as shown in Figure 3. When doing so,  mean shifts and standard 
+deviations should be provided to help establish design margins and testing recommendations for both 
+products and tool calibration. 
+Nuances within a particular quadrant should be commented on in the Usage Guidelines. Guidelines to 
+interpret and use the results of a scoring session are provided in Chapter 6 of this DP. 
+5.1.2 Documentation 
+The Scorecard Tem plate and Training Documents can be found at ETAQA SupportCentral
+.  The 
+Scorecard Template contains relevant questions which, when answered, produce a numerical score.  
+Guidance in answering the questions is provided in the associated comment fields embedded within the 
+template.  
+Measurement 
+Error 
+𝑁 =  𝑛𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑚𝑒𝑎𝑠𝑢𝑟𝑒𝑚𝑒𝑛𝑡𝑠 
+ 
+𝑖 = 𝑖𝑡ℎ 𝑚𝑒𝑎𝑠𝑢𝑟𝑒𝑚𝑒𝑛𝑡 
+𝑒𝑖 = |𝑃𝑟𝑒𝑑𝑖𝑐𝑡𝑒𝑑 𝑣𝑎𝑙𝑢𝑒 − 𝑀𝑒𝑎𝑠𝑢𝑟𝑒𝑑 𝑉𝑎𝑙𝑢𝑒| 
+𝐴𝑣𝑔. 𝐸𝑟𝑟𝑜𝑟 𝜇 =  1
+𝑁 � 𝑒𝑖
+𝑁
+1
+ 
+ 
+𝑆𝑡𝑑. 𝐷𝑒𝑣. 𝐸𝑟𝑟𝑜𝑟 𝜎 = �1
+𝑁 ∑ (𝑒𝑖 −  𝜇)2𝑁
+1    
+45o line (zero error, 
+predicted = test) 
+===== PAGE 12 =====
+Engineering Tool Applications Quality Assessment Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+6-4 
+ 
+This image cannot currently be displayed.
+6. Design Output 
+6.1 Predictive Scorecard Usage Guidelines and Interpretation  
+6.1.1 Lower Left (Red, Class 3) 
+Do not use quantitatively; apply large safety margin; augment with empiricism and test data. 
+These applications are both limited in validation and maturity within the design process.  There are 
+many fac tors, and combinations of factors, that could lead to an application being scored in this 
+quadrant. The most likely factors are that 1) this is a new capability for either commercial or GE 
+software or 2) there is insufficient relevant test data to validate this application. 
+6.1.2 Lower Right (Yellow, Class 2) 
+Use on a delta basis to compare designs; use qualitatively; apply moderate safety margin. 
+These applications have reached, or nearly reached, full maturity and their use has become accepted 
+practice.  However, there are likely either significant deficiencies in the underlying model’s ability to 
+accurately capture the true behavior of the hardware or there is insufficient data to validate the 
+underlying model with high confidence.  As an example, many preliminary design tool applications used 
+for comparative design are likely to be scored in this quadrant.  
+6.1.3 Upper Left (Yellow, Class 2) 
+Use on a delta basis to compare designs; use qualitatively; apply moderate safety margin. 
+These applications have not reached full maturity and likely have not yet been fully accepted into 
+production design.  These applications are likely to have been heavily researched and validated outside 
+of GE by universities or commercial vendors and all indications are that the modeling met hod will be 
+production-worthy given the proper time for maturation and sufficient usage to build confidence. 
+6.1.4 Upper Right (Green, Class 1) 
+Use quantitatively; apply modest safety margin 
+We have an extensive history with these applications.  We have appreciable confidence in the absolute 
+results, and the practices for executing this application are well understood and consistent.  
+6.2 Application Specific Usage Guidelines 
+Usage guideline content may vary widely from application to application.  These guidelines s hould 
+reflect a healthy balance of understanding of tool strengths/limitations and design practices and 
+experience.  Usage guidelines should be as specific as possible, without over -constraining the design 
+space relative to experience captured in Design Practices and Templates. 
+6.3 Roles and Responsibilities 
+Roles and Responsibilities are shown in Figure 2. 
+ 
+===== PAGE 13 =====
+Engineering Tool Applications Quality Assessment Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+7-5 
+ 
+This image cannot currently be displayed.
+ 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Design Reviews and Design Practices 
+PW-120, Technical Review Instructions will require the following as a deliverable of Technical Reviews: 
+“Risk mitigation plans and design margins consistent with any modeling and simulation confidence 
+levels for critical tools used in the design or validation. ” In the event that concerns over the score arise 
+during a review, the reviewers should refocus discussion toward the design requirements and create an 
+action to reconvene a scoring team if deemed necessary. 
+PW-130, “Design Practice Instructions,” will require  that DP’s define as a minimum validation 
+requirement: “Risk mitigation plans consistent with any modeling and simulation confidence scores for 
+tools used in the design or validation.” 
+7.2 Tool Application Improvement 
+ETAQA scores also provide valuable data to prioritize improvements to tools and their applications.  
+The answers to the scorecard questions can quickly point out whether an application needs any or all 
+of:  
+a. Better user documentation 
+b. User training 
+c. Enhanced best practices 
+d. More validation 
+e. Enhanced modeling methods. 
+This data is used as part of a bigger return -on-investment calculation during the annual Session II 
+process to prioritize improvements to tools and their applications.   
+7.3 Keeping Application Scores Current  
+If no specific requests come from application users, the Functional Manager  should periodically (at 
+least once a year) consider whether the application should be rescored.   Specific events that may 
+trigger rescoring include: 
+i. New release of commercial software. 
+ii. Software tollgate 9 reviews. 
+iii. Best Practice authoring or updating. 
+iv. Design Practice and/or Template updating or authoring, and 
+v. Newly acquired validation data. 
+If newly acquired test data or future planned rig and/or engine tests data will be used for tool application 
+improvement, the Pre-test Prediction Checklist in Section 8.4 should be used. In the absence of any of 
+these events, and upon consultation with design engineering, it is acceptable to determine that no 
+rescoring is necessary.
+===== PAGE 14 =====
+Engineering Tool Applications Quality Assessment References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+8-1 
+ 
+This image cannot currently be displayed.
+8. Design Practice Checklists 
+8.1 Scoring Preparation Checklist 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+DP Number: 
+Design Review Title: 
+Design Review Number: 
+Completed By: 
+Date:  
+ 
+No. Question 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews 
+C = CDR 
+P = PDR 
+D = DDR 
+V = DVR 
+If other, list 
+review 
+type 
+R = PRR 
+Comply? 
+Put an X in the 
+appropriate box 
+ 
+Explain (if no or NA) Yes No NA 
+1 Did the Functional Manager and 
+cognizant Chief Consulting Engineer 
+develop the list and schedule of Classes 
+of Critical applications to score? 
+2.2, 1.3, 4.1, 
+3.1.1, R, D, P, D, V     
+2 Did the ETCoE post the list and schedule 
+in a shared repository? 2.2 R, D, P, D, V     
+Table 1: Scoring Preparation Checklist 
+ 
+===== PAGE 15 =====
+Engineering Tool Applications Quality Assessment References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+8-2 
+ 
+This image cannot currently be displayed.
+8.2 Application Scoring Checklist 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+DP Number: 
+Design Review Title: 
+Design Review Number: 
+Completed By: 
+Date:  
+ 
+No. Question 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews 
+C = CDR 
+P = PDR 
+D = DDR 
+V = DVR 
+If other, list 
+review 
+type 
+R = PRR 
+Comply? 
+Put an X in the 
+appropriate box 
+ 
+Explain (if no or NA) Yes No NA 
+1 Did a quorum of experts participate in the 
+scoring session? 4.2, 2.2 R, D, P, D, V     
+2 Were applications within the Class of 
+Critical Applications identified and 
+defined? 
+4.1, 2.2 R, D, P, D, V     
+3 Was the ETAQA Scorecard used? 5.1.1, 2.2 R, D, P, D, V     
+4 Have usage guidelines been created? 3.1.2, 2.2 R, D, P, D, V     
+5 Has the score been approved by the 
+CEO? 2.2 R, D, P, D, V     
+6 Has the score been formally documented 
+and stored? 2.2 R, D, P, D, V     
+Table 2: Application Scoring Checklist 
+ 
+===== PAGE 16 =====
+Engineering Tool Applications Quality Assessment References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+8-3 
+ 
+This image cannot currently be displayed.
+8.3 Application Usage Checklist (Not required for Component DP’s that have been updated to 
+reflect the requirements of SYSDP057) 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+DP Number: 
+Design Review Title: 
+Design Review Number: 
+Completed By: 
+Date:  
+ 
+No. Question 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews 
+C = CDR 
+P = PDR 
+D = DDR 
+V = DVR 
+If other, list 
+review 
+type 
+R = PRR 
+Comply? 
+Put an X in the 
+appropriate box 
+ 
+Explain (if no or NA) Yes No NA 
+1 Were the following DP Validation 
+Requirements satisfied per PW-130? 
+“Risk mitigation plans and design margins 
+consistent with any modeling and 
+simulation confidence levels for critical 
+tools used in the design or validation.” 
+7.1 R, D, P, D, V     
+2 Were the following deliverables provided 
+for the Technical Review per PW-120? 
+“Risk mitigation plans and design margins 
+consistent with any modeling and 
+simulation confidence levels for critical 
+tools used in the design or validation.” 
+7.1 R, D, P, D, V     
+Table 3: Application Usage Checklist 
+ 
+===== PAGE 17 =====
+Engineering Tool Applications Quality Assessment References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+8-4 
+ 
+This image cannot currently be displayed.
+8.4 Pre-Test Prediction Checklist 
+ 
+ 
+ 
+Table 4 : Pre-Test Prediction Checklist 
+No. 
+Question                                                                   All 
+questions must be written so that the correct answer is Yes. 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews          
+C = CDR               
+P = PDR              
+D = DDR                 
+V = DVR          
+If other, list 
+review type 
+Comply?   
+Put an X in the 
+appropriate box 
+Explain (if no or NA) Yes No NA 
+1.1 Preparation for the Assumptions Review: Was 
+the analysis process mapped? 3.1.3, 7.3 V     
+1.2 Preparation for the assumptions review: Were 
+all sources of input identified? 3.1.3, 7.3 V     
+1.3 Preparation for the assumptions review: Were 
+design owners identified to supply each input? 3.1.3, 7.3 V     
+1.4 Preparation for the assumptions review: Was a 
+table created to summarize all inputs? 3.1.3, 7.3 V     
+1.5 Preparation for the assumptions review: Is a 
+validation data plan in place at the test point? 3.1.3, 7.3 V     
+        2.1 Assumptions Review: Were all assumptions 
+outlined and agreed upon? 3.1.3, 7.3 V     
+2.2 Assumptions Review: Was the rig and test plan 
+reviewed? 3.1.3, 7.3 V     
+2.3 
+Assumptions Review: Were inputs, including 
+boundary conditions, and sources of uncertainty 
+identified and agreed upon? 
+3.1.3, 7.3 V     
+2.5 Assumptions Review: Were key inputs to perform 
+a sensitivity analysis identified and agreed upon? 3.1.3, 7.3 V     
+2.6 Assumptions Review: Was the analysis approach 
+agreed upon? 3.1.3, 7.3 V     
+        
+3.1 
+Boundary Conditions and Test Conditions: Did a 
+focal from design verify the boundary conditions 
+at the test point? 
+3.1.3, 7.3 V     
+        4.1 Analysis: Was the analysis conducted at the test 
+point? 3.1.3, 7.3 V     
+        
+5.1 Document Pre-Test Predictions: Did the Design 
+Team approve the results? 3.1.3, 7.3 V     
+        6.1 Validation Test: Was the validation data acquired 
+and stored? 3.1.3, 7.3 V     
+        7.1 Design Validation Review (DVR): Were the pre-
+test predictions compared with the test results? 3.1.3, 7.3 V     
+7.2 Design Validation Review (DVR): Did the Chief 
+Engineer approve the results? 3.1.3, 7.3 V     
+        8.1 Tool Confidence Scoring: Was the application 
+scored or rescored on the confidence matrix?  3.1.3, 7.3 V     
+        9.1 Design Practice: Were the appropriate Design 
+Practices Updated? 3.1.3, 7.3 V     
+DP Number: 
+Design Review Title: 
+Design Review Number: 
+Completed by: 
+Date: 
+===== PAGE 18 =====
+Engineering Tool Applications Quality Assessment References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+10-5 
+ 
+This image cannot currently be displayed.
+9. Experiences and Lessons Learned 
+Application scores reflecting our experience and lessons learned.  The ETCoE uses this guidance in 
+directing investments to improve our engineering tools.  See Section 7.2. 
+10. References  
+1. Engineering Tool Applications Quality Assessment SupportCentral: 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=59846  
+The ETAQA site originated with Jun Yang, who created it under the banner of the “Engineering 
+Tools Quality Initiative (ETQI)”. 
+===== PAGE 19 =====
+Engineering Tool Applications Quality Assessment Contributors 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+11-1 
+ 
+This image cannot currently be displayed.
+11. Contributors 
+Revision 2 
+Contributor Organization Contribution 
+Greg Stuckert Component Modeling Editor 
+Joe Cotroneo EED Chief Engineers 
+Office Consultation 
+Paul DiMascio EED Chief Engineers 
+Office Consultation 
+Robert Zacharias Engineering Tools Consultation, Direction of Effort 
+Shaun Egan Component Modeling Consultation 
+Vaira Saravanan Tool Applications 
+Classification Section Consultation 
+Revision 1 
+Contributor Organization Contribution 
+Andy Blair Component Modeling Author 
+Shaun Egan Component Modeling Co-Author 
+Robert Zacharias Engineering Tools Consultation, Direction of Effort 
+Paul DiMascio EED Chief Engineers 
+Office Direction of Design Practice Effort, Consultation 
+Jun Yang ATO EED ETQI Development 
+Clint Ingram Component Modeling Consultation 
+Christopher Noll Component Modeling Consultation 
+Bill McAllister Component Modeling Consultation 
+Amir Koradia Component Modeling Consultation 
+Gary Steuber Component Modeling Consultation 
+Khaled Abdel-Tawab Component Modeling Consultation 
+===== PAGE 20 =====
+Engineering Tool Applications Quality Assessment Recommendations 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+13-1 
+ 
+This image cannot currently be displayed.
+12. Revision History 
+ 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 12/17/2008 Andy Blair Original Issue               
+1 02/27/2012 Andy Blair reaffirmed               
+Description: Revision 1 
+2 7/31/13 Greg Stuckert Simplification x x x x x x x x x x x x x x 
+ 
+                  
+ 
+ 
+13. Recommendations 
+It is suggested that future revisions consider ways to measure and track “escapes” - incorrect usage of 
+engineering tools - with the goal of considering whether any  improvements in this DP would reduce 
+such escapes. 
+ 
+===== PAGE 21 =====
+Engineering Tool Applications Quality Assessment Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class III (Confidential) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+SYSDP 057          Revision 2          28 June 2013 
+14-1 
+ 
+This image cannot currently be displayed.
+14. Appendices 
+14.1 Nomenclature & Definitions 
+1. Application - use of a specified method to solve a class of problems defined by  a 
+characteristic geometry and a common engineering objective. 
+2. Application Class – See Class of Applications. 
+3. Application Usage Guidelines – Tool assessment and usage recommendations based on the 
+Confidence Level 
+4. CCE – Chief Consulting Engineer 
+5. CEO – Chief Engineers Office 
+6. Class of Applications – A group of applications that use the same tools and/or processes, but 
+which yield results of varying quality sufficient to justify different scores on the confidence 
+matrix.  If the difference in quality is unknown or in question, it is suggested to score each 
+application individually.  If the scores  of different applications are the same and expected to 
+remain so, the definition of the application can be broadened accordingly. 
+7. Confidence – Confidence in using the results obtained from an application. 
+8. COQ – Cost of Quality  
+9. Critical application – an application used to determine whether Product Requirements 
+Document (PRD) CTQ’s are being met. 
+10. CTH – Controlled Title Holder 
+11. CTQ – Critical To Quality 
+12. Engineering Tool Applications –  Applications of Engineering Tools per the definition of  
+Application provided herein. 
+13. ETAQA – Engineering Tool Applications Quality Assessment 
+14. ETAQA Scorecard – Tool used to rate the quality of engineering tools       
+15. ETCoE – Engineering Tools Center of Excellence 
+16. ETQI – Engineering Tools Quality Initiative 
+17. FTY – First Time Yield  
+18. FM – Functional Manager 
+19. Supporting documentation – Best Practices and Design Practice Guidelines 
+20. TACM – Tool Applications Confidence Matrix 

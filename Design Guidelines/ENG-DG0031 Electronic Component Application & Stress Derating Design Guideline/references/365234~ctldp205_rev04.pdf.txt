@@ -1,0 +1,3001 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+i 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP 205 
+Electronic Component Application & Stress Derating 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Electronic Component Application & Stress Derating Attributes 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+ii 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Attributes  
+DP TITLE: ELECTRONIC COMPONENT APPLICATION & STRESS DERATING 
+DP NUMBER: CTLDP 205 
+PLANNED/ISSUED DATE: 11/15/2012                    REVISION 4 
+HIERARCHY LEVEL: 3 - COMPONENT DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Export Control Strategic Technology 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to EEDI-220 Required. 
+DP APPROVALS: 
+APPROVING CE: FRED BOETTNER    11/15/2012 
+APPROVING FM:  PAUL SCHWEITZER    11/15/2012 
+CURRENT ORGANIZATIONAL GM:  ROB GARRY 
+DP AUTHOR:  ANDREW MCARTHUR    11/15/2012 
+DP TEAM MEMBERS: FRED BOETTNER 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ OIL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING    WIND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ OTHER  
+===== PAGE 3 =====
+Electronic Component Application & Stress Derating Attributes 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+iii 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+ 
+ 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+     X X 
+TOLLGATE 
+ASSOCIATION: 
+ 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - 
+    X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIREMEN
+TS REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+PROBABILISTIC 
+STATUS: 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+Electronic Component Application & Stress Derating Contents 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+iv 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Table of Contents 
+List of Figures vi 
+List of Tables vi 
+List of Equations vii 
+1. Scope 1-1 
+2. Design Concept 2-1 
+2.1 Component Selection 2-1 
+2.2 Component Application 2-1 
+2.3 Component Derating 2-1 
+3. Design Requirements and Criteria 3-2 
+3.1 Derated Capability 3-2 
+3.2 Applied Stress Condition 3-2 
+3.3 Maximum Case Temperature 3-2 
+3.4 Component Cost 3-2 
+4. Design Input 4-3 
+4.1 Component Ratings 4-3 
+4.2 Product Application and Operating Environment Requirements 4-3 
+4.3 Design Information 4-3 
+5. Design and Optimization Procedures 5-1 
+5.1 Resistors 5-1 
+5.1.1 Application Guidelines 5-1 
+5.1.2 Derating Guidelines 5-1 
+5.2 Capacitors 5-4 
+5.2.1 Application Guidelines 5-4 
+5.2.2 Derating Guidelines 5-6 
+5.3 Rectifier, SCR, Triac, Zener, LED 5-9 
+5.3.1 Application Guidelines 5-9 
+5.3.2 Derating Guidelines 5-9 
+5.4 Transistors 5-10 
+5.4.1 Application Guidelines 5-10 
+5.4.2 Derating Guidelines 5-12 
+5.5 Transformers and Inductors 5-12 
+5.5.1 Application Guidelines 5-12 
+5.5.2 Derating Guidelines 5-13 
+5.6 Electro-mechanical Relays and Switches 5-13 
+===== PAGE 5 =====
+Electronic Component Application & Stress Derating Contents 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+v 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.6.1 Derating Guidelines 5-13 
+5.7 Connectors 5-14 
+5.7.1 Application Guidelines 5-14 
+5.7.2 Derating Guidelines 5-14 
+5.8 Linear Integrated Circuits 5-15 
+5.8.1 Application Guidelines 5-15 
+5.8.2 Derating Guidelines 5-15 
+5.9 Transient Voltage Suppression Devices 5-17 
+5.9.1 Application Guidelines 5-17 
+5.9.2 Derating Guidelines 5-1 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+9.1 Fretting Corrosion 9-1 
+9.1.1 Failure Mode, Root Cause, Corrective Action 9-1 
+9.1.2 Failure Mechanism 9-1 
+9.1.3 Mitigation 9-1 
+9.2 Sensor Input Connection Fault 9-2 
+9.3 Calex DC-DC Power Supply Module Failures 9-5 
+9.4 Gas Discharge Tube Application Failure – No Turn Off 9-6 
+9.5 Schottkey Diode Failure - Thermal Runaway 9-7 
+9.6 Relay Application Failure – Excessive Mechanical Cycles 9-8 
+9.7 Tantalum Capacitor Failure 9-8 
+9.8 Silver Migration 9-8 
+9.9 Optical Isolator CTR 9-10 
+9.10 Operational Amplifier Output Instability 9-10 
+9.11 Contact Sensing Wetting Voltage 9-11 
+9.12 Power Supply Start-up Sequence Sensitivity 9-12 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Appendix A – Resistor Power Derating and Estimating Resistor Case 
+Temperature 14-1 
+===== PAGE 6 =====
+Electronic Component Application & Stress Derating Contents 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+vi 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+14.2 Appendix B - Surface Insulation Resistance 14-3 
+ 
+List of Figures 
+Figure 1 – Context Diagram for Component Application & Derating 1-1 
+Figure 2 - Conceptual Model for Probability of Component Failure Due to Stress 
+Exceeding Strength 2-1 
+Figure 3 - Derating Process - Apply to Each Component on the PWA 5-1 
+Figure 4 - DC and AC Capacitor Voltage 5-4 
+Figure 5 - Derated AC Voltage Capability of Mylar, Polystyrene, Polycarbonate Capacitors 5-7 
+Figure 6 - Derated AC Voltage Capability of Solid Tantalum Electrolytic Capacitors 5-8 
+Figure 7 - General transient voltage protection network 5-18 
+Figure 8 - MOV Key Characteristics 5-19 
+Figure 9 - Bidirectional TVS Key Characteristics 5-20 
+Figure 10 - GDT Key Characteristics 5-21 
+Figure 11- Polymer ESD Device Key Characteristics 5-22 
+Figure 12 – Sensor Input Connection Fault 9-2 
+Figure 13 - Multiplexer Output under Input Fault Condition 9-3 
+Figure 14 - Multiplexer Output with Reduced Input Voltage 9-4 
+Figure 15 – GDT Shorting a DC Power Supply 9-6 
+Figure 16 - HTRB Test Data for 40 V Schottkey Diode 9-7 
+Figure 17 - Power Derating Curves for KOA Speer RK73H Thick Film Chip Resistors 14-1 
+Figure 18 - Maximum Temperature Rise Curves for KOA Speer SMT ResistorsEIA power 
+and temperature rise data for other manufacturers’ SMT resistors is 
+expected to be similar for similar package sizes. 14-2 
+Figure 19 – Modeling Surface Insulation Resistance and Insulation Resistance for an 
+SMD Capacitor 14-3 
+ 
+List of Tables 
+Table 1- Design Inputs for Application and Derating Analyses 4-4 
+Table 2a- Derating Factors for Surface Mount Resistors 5-2 
+Table 2b- Derating Factors for Non-Surface Mount Resistors 5-2 
+Table 3 - Comparison of Dielectric Absorption 5-5 
+Table 4 - Derating Factors for Capacitors 5-6 
+Table 5 – Derated Ripple Current Capability of Aluminum Electrolytic Capacitors 5-7 
+Table 6 – Derating Factors for Rectifier, SCR, Triac, Zener, LED 5-9 
+===== PAGE 7 =====
+Electronic Component Application & Stress Derating Contents 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+vii 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Table 7 - Derating Factors for BJT and FET 5-12 
+Table 8 – Derating Factors for Transformers and Inductors 5-13 
+Table 9- Derating Factors for Electro-mechanical Relays and Switches 5-13 
+Table 10 - Derating Factors for Connectors 5-14 
+Table 11 - Derating Factors for Linear Integrated Circuits 5-15 
+Table 12 - Characteristics of High Voltage Transient Tests 5-17 
+Table 13 - Typical Characteristics of Transient Suppression Devices 5-1 
+Table 14 – Derating Factors for MOV, TVS, GDT, Polymer ESD Device 5-1 
+ 
+List of Equations 
+Equation 1 - Derated Zener Current 5-10 
+Equation 2 - Maximum Temperature Constraint for a Resistor 14-1 
+ 
+ 
+===== PAGE 8 =====
+Electronic Component Application & Stress Derating Scope 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+1-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+1. Scope 
+This DP focuses on selecting and applying electronic components with adequate stress to strength 
+margins, a PWA design activity.  The PWA design is part of the host system NPI.  Figure 1 illustrat es 
+how electronic component application and derating relates to PWA design and a host sytstem NPI. 
+         
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1 – Context Diagram for Component Application & Derating 
+This DP provides practical application guidelines  and recommended stress to strength margins 
+(derating) for electronic components, as required by EEDI-180, Design for Reliability Procedure, Stress 
+Analysis [2].  It is intended for the Electronics Design Engineer to use when designing a PWA.  It is not 
+intended as a substitute for the component manufacturer’s application recommendations.  This 
+document supercedes Reference 1. 
+References are indicated by a number within square brackets, e.g. [1] means “see reference 1”. 
+ 
+Host System  
+NPI 
+ 
+Software 
+Development 
+ 
+Firmware 
+Development 
+ 
+Hardware 
+Development 
+ 
+PWA Design 
+ 
+Component 
+Application & 
+Derating 
+ 
+===== PAGE 9 =====
+Electronic Component Application & Stress Derating Inputs 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+2-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+2. Design Concept 
+2.1 Component Selection 
+The primary goal is to select component parts that have the inherent capability to perform the required 
+functions reliably at minimum cost. 
+2.2 Component Application 
+Select devices that are designed to perform the intended function.  Misapplication of a device can lead 
+to erratic performance, performance degradation, and/or premature failure.  
+All device characteristics that are critical for required circuit operation shall be specified on the part 
+control drawing or data sheet , either GE’s or the manufacturer’ s.  Required circuit operation shall not 
+depend on unspecified device characteristics. 
+Care shall be taken to ensure that the expected steady -state and transient stresses shall not cause a 
+component to fail to meet requirements within the intended design life of the product. 
+Each component shall be capable of providing the required function over the full range of normal 
+operating conditions. 
+ 
+ 
+2.3 Component Derating 
+Derating is the reduction of applied electrical and thermal stresses below the manufacturer’s rated 
+stress limits to reduce the probability of failure and prolong the life of the component.  Derating 
+increases the margin between the operat ing stress level and the ultimate strength of the part and 
+reduces the rate of degradation of strength over time.  By limiting applied stresses to well below the 
+maximum levels for which the parts are designed, the probability of failure is reduced.  The concept of 
+component failure caused by stress exceeding strength is illustrated in Figure 2.  Lifetime maximum 
+stress and component strength may be thought of as probability distributions.  The true location and 
+shape of these distributions is generally unknown.  Failure occurs where a lifetime maximum stress 
+event exceeds the capability of the component to withstand the stress.  Stress can also cause reduction 
+of strength over time, an effect known as degradation. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2 - Conceptual Model for Probability of Component Failure Due to Stress Exceeding Strength  
+PROBABILITY DISTRIBUTION 
+OF LIFETIME MAXIMUM STRESS EVENT         
+ PROBABILITY DISTRIBUTION 
+OF COMPONENT STRENGTH 
+STRENGTH DEGRADES 
+OVER TIME 
+STRESS/STRENGTH AXIS 
+ PROBABILITY OF FAILURE INCREASES 
+WITH OVERLAPPING STRESS AND 
+STRENGTH DISTRIBUTIONS 
+===== PAGE 10 =====
+Electronic Component Application & Stress Derating Inputs 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+3-2 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+The goal of derating is to minimize the overlap of these two distributions for the entire design life of the 
+product.  This is accomplished by applying a set of experience- based rules to limit maximum applied 
+stress to some fraction (derating factor) of the manufacturer’s specifi ed capability to withstand that 
+stress (rating). 
+ 
+3. Design Requirements and Criteria 
+This section contains the complete set of CTQs for this process. 
+3.1 Derated Capability 
+The derated capability is defined as the product of the derating factor and the manufactu rer’s rating for 
+the parameter of interest.  Applied stress should not exceed the derated stress capability of the part. 
+3.2 Applied Stress Condition 
+Unless otherwise stated, the applied stress condition shall be defined as normal steady -state operation 
+in the typical environment.  This is the condition that predicts long term reliability. 
+Worst-case peak stress level, transient or abnormal operating conditions, or an unlikely stack up of 
+maximum tolerances shall not exceed the part manufacturer’s absolute maxi mum rating, with no 
+derating factor applied. 
+3.3 Maximum Case Temperature 
+Case temperature should be minimized to improve reliability.  The maximum case temperature of a 
+component whose case is in contact with or is in close proximity to the circuit board sh ould not exceed 
+100°C, to prevent browning the board.   Any component with a maximum case temperature that 
+exceeds 100 °C should be mounted with at least 1/8” of air space between the case and the board 
+surface.  The maximum case temperature of a component shall not exceed 135° C.  Calculate 
+maximum case temperature at maximum local ambient temperature. 
+3.4 Component Cost  
+Component cost increases with strength, capability, and size.  Cost should be minimized by selecting  
+components that provide the margin specified in this document but do not greatly exceed that margin. 
+===== PAGE 11 =====
+Electronic Component Application & Stress Derating Inputs 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+4-3 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+4. Design Input 
+4.1 Component Ratings 
+Stress ratings are the limits beyond which destruction or permanent degradation of a device may occur, 
+and typically include maximum voltages, currents, and temperatures.  
+Performance ratings describe the intended function and non- ideal characteristics of a device, and 
+typically include parameters such as nominal values, value tolerance, value stability, temperature 
+effects, and others, depending on the type of component. 
+For commercial off-the-shelf components, manufacturer’s data sheets may be used to determine stress 
+and performance ratings.  A part procurement drawing may also specify requirements for stress and 
+performance parameters, especially for custom components. 
+Stress and performance ratings may be tabulated in a database of approved components.  This 
+approach requires dedicated component engineering resources to maintain accurate information, but 
+has the benefit of enabling a high degree of control and automation of the design process.  An example 
+of such a database is the ODBC source “ Platinum”, which contains all the electronic components 
+approved for use in new PWA designs by the Energy Controls Technology COE. 
+4.2 Product Application and Operating Environment Requirements 
+Detailed information describing the product’s application and its operating environment is required to 
+determine the normal steady -state and the abnormal, transient, or worst -case operating conditions to 
+be evaluated.  This should include operating profiles, load profiles, duty factor, specified local  ambient 
+temperature range, descriptions of power supplies, input sources, output loads, physical dimensions, 
+and product packaging constraints.  This information should be specified in the requirements document 
+for the subject PWA, owned by the assigned system engineer [4]. 
+4.3 Design Information 
+Detailed design information is required to enable calculation or simulation of applied stresses, and 
+evaluate variation of performance parameters.  This in formation should be documented in the design 
+analyses and circuit schematics for the subject PWA, owned by the assigned design engineer. 
+===== PAGE 12 =====
+Electronic Component Application & Stress Derating Inputs 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+4-4 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Table 1- Design Inputs for Application and Derating Analyses 
+Input Source Document 
+Component Rated Stress Capabilities 
+• maximum voltage 
+• maximum current 
+• maximum power 
+• maximum temperature 
+Data sheet from manufacturer’s website 
+GE part procurement drawing 
+Approved component database 
+Expected Application and Operating Environment 
+• normal steady-state conditions 
+• abnormal, transient, worst-case conditions 
+• operating profiles 
+• load profiles 
+• duty factor 
+• local ambient temperature range 
+• power supplies 
+• input sources 
+• output loads 
+• physical dimensions 
+• packaging 
+PWA requirements document 
+ 
+Design Information 
+• applied stresses 
+Analyses and calculations 
+Circuit schematics 
+ 
+ 
+ 
+===== PAGE 13 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5. Design and Optimization Procedures 
+To select a component with adequate stress to strength margin, the de signer must first determine the 
+expected applied environmental and operating stress conditi ons, then determine the component 
+manufacturer’s rated environmental and operating stress capabilities and apply the recommended 
+derating factors.  The derated stress capability of the selected part should meet or exceed the expected 
+applied operating conditions.  The derating factors listed herein do not preclude further derating and 
+selection of components with greater capability, however component cost and size tends to increase 
+with capability. 
+ 
+ 
+ 
+Figure 3 - Derating Process - Apply to Each Component on the PWA 
+5.1 Resistors 
+5.1.1 Application Guidelines 
+5.1.1.1 Film Resistors and Power Pulses 
+Film resistors can be damaged in pulsed power applications by peak power dissipation even if the 
+average power dissipation is much less than the device’s power rating.  Conductive films used in small 
+resistors can change temperature very quickly in response to power pulses , causing a permanent  
+increase in resistance value.  Applications that subject film resistors to power pulses must be carefully 
+evaluated according to the manufacturer’s application guidelines  and pulse power ratings .  Only 
+resistors with specified pulse power ratings should be used in these applications. 
+ 
+Thin film resistors can also be damaged by ESD and should not be directly connected to unprotected 
+terminals that may be exposed to ESD. 
+ 
+5.1.1.2 Parasitic Inductance of Wire Wound Resistors 
+Parasitic inductance of wire wound resistors should be evaluated in all applications where the signal 
+bandwidth exceeds 1 MHz.  This equivalent series inductance (ESL) should be modeled as an inductor 
+in series with the resistor, appearing between its terminals. 
+5.1.2 Derating Guidelines  
+5.1.2.1 Temperature Coefficient of Resistance and Load Life Stability 
+The temperature coefficient of resistance (TCR) and load life stability (also known as relative resistance 
+change) should be considered in addition to resistance tolerance when evaluating total resistance 
+variation.  Derate the manufacturer’s specified TCR by a factor of 1.2.  For example, a 100 ppm / oC 
+part should be derated to 120 ppm / oC. 
+Determine 
+expected 
+applied 
+stresses 
+ 
+Apply derating factors to 
+rated stress capabilities 
+to determine derated 
+capabilities 
+Verify that expected 
+applied stresses do 
+not exceed derated 
+capabilities 
+Determine 
+manufacturer’s 
+rated stress 
+capabilities 
+===== PAGE 14 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-2 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.1.2.2 Applied Voltage 
+The derated voltage capability of a resistor shall be defined to be the least of either 75% of the 
+manufacturer’s voltage rating orV , where RPV =  and P  is the derated power capability. 
+5.1.2.3 Power Dissipation 
+The derated power capability of a resistor is the maximum steady-state power dissipation that does not 
+exceed the maximum allowed case temperature and remains below the EIA power derating curve. 
+See Appendix A for a detailed description of resistor derating calculations. 
+Table 2a- Derating Factors for Surface Mount Resistors 
+Device Type EIA Package 
+Size 
+Derating Factor 
+@ Local Ambient 
+Temperature Notes 
+70 oC 85 oC 
+Thick Film 
+0201 0 0 1 
+0402 1 0.5 2 
+0603 0.9 0.4 2 
+0805 0.7 0.3 2 
+1206 0.4 0.2 2 
+1210 (>1K) 0.4 0.2 2 
+1210 (<=1K) 0.7 0.3 2 
+2010 0.2 0.1 2 
+2512 0.2 0.1 2 
+Thin Film 
+0402 1 0.5 2 
+0603 1 0.7 2 
+0805 0.9 0.4 2 
+1206 0.9 0.4 2 
+1210 0.3 0.2 2 
+Notes: 
+1. 0201 is not yet an appropriate technology for systems requiring reliability 
+2. Derating for Tcase <= 100 oC at local ambient temperature 
+ 
+ 
+ 
+ 
+Table 3b- Derating Factors for Non-Surface Mount Resistors 
+ 
+Device Type Power Rating Derating 
+Factor 
+Wire wound < 5W 0.4 
+Wire wound => 5W 0.25 
+Metal Film 1/8 W 0.9 
+Metal Film 1/4 W 0.7 
+Metal Film 1/2 W 0.6 
+Cermet Network all 0.7 
+===== PAGE 15 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-3 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Variable all 0.5 
+===== PAGE 16 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-4 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+5.2 Capacitors 
+5.2.1 Application Guidelines 
+5.2.1.1 DC and AC Voltage Ratings 
+DC working voltage (WVDC) rating is the maximum continuous DC voltage that may be applied across 
+the capacitor at the rated temperature without damaging the dielectric. 
+Some capacitors have a surge voltage rating.  This is the maximum DC voltage that can be applied 
+across the capacitor under any conditions, including transients and peak ripple. 
+AC voltage rating (ripple voltage) is defined to be the maximum continuous root -mean-square (RMS) 
+voltage variation across the capacitor.  It is the voltage that produces the rated AC current (ripple 
+current), and causes internal power dissipation and self-heating of the capacitor. 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 4 - DC and AC Capacitor Voltage 
+ 
+5.2.1.2 Polarized Capacitors 
+The DC bias voltage applied across polarized (electrolytic) capacitors shall prevent voltage polarity 
+reversal due to the AC component. 
+5.2.1.3 Series Resistance 
+A series resistor should be provided in charge- discharge circuits to limit peak current.  Solid tantalums 
+shall have a minimum series resistor of 3 Ohms in applications up to 10 Volts, and 0.3 O hms per 
+applied Volt above 10 Volts. 
+5.2.1.4 Dielectric Absorption 
+Dielectric absorption (DA) is a measure of the tendency of a capacitor dielectric to become polarized 
+and retain a voltage.  It is expressed as the percentage of the charging voltage that is retained across 
+an essentially open-circuited capacitor after it has been charged and then discharged.  DA is usually an 
+unwanted effect, and is a critical factor in the accuracy of sample and hold circuits where the voltage 
+across the hold capacitor is measured or compared by an amplifier with a very high input impedance.  
+DC 
+AC 
+Vc 
+t 
+===== PAGE 17 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-5 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+As a rule of thumb, choose a capacitor with a DA that is no more than 0.1 of the required accuracy of 
+the application.  
+Table 3 shows approximate comparative values of DA for some typical diel ectrics at a given set of 
+conditions.  A change in any of the conditions will cause a change in the DA. 
+ 
+Table 4 - Comparison of Dielectric Absorption 
+Charging Voltage 200 VDC 
+Charging Time 1 minute 
+Discharge Time 2 seconds 
+Time after Discharge 1 minute 
+Temperature  25°C 
+Dielectric DA 
+(%) 
+Air 0 
+Polystyrene* 0.02 
+Teflon* 0.02 
+Polycarbonate* 0.08 
+Mylar* 0.20 
+Mica (Ruby) 0.70 
+Paper 
+(Oil impregnated) 2.0 
+Ceramic (X7R) 1.0 
+Ceramic (Z5U) 2.0 
+* The addition of oil impregnant will cause the DA to 
+become essentially that of the impregnant. 
+(Approximately 2.0 for most oils.) 
+ 
+===== PAGE 18 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-6 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+5.2.2 Derating Guidelines 
+Table 5 - Derating Factors for Capacitors 
+Capacitor Type Derated Parameter Derating Factor Notes 
+Mylar, Polystyrene & Polycarbonate 
+DC Voltage 0.5  
+AC Current 0.7  
+AC Voltage - 1 
+Insulation Resistance 0.9  
+Tolerance 1.2  
+Silver Mica 
+DC Voltage 0.5  
+AC Current 0.7  
+AC Voltage - 2 
+Insulation Resistance 0.9  
+Tolerance 1.2  
+Ceramic 
+DC Voltage 0.7  
+AC Current 0.7  
+AC Voltage - 3 
+Insulation Resistance 0.9  
+Tolerance 1.2  
+Tantalum Electrolytic 
+DC Voltage 0.5 7, 10 
+AC Voltage - 6 
+DC Leakage Current 10 4 
+Tolerance 1.2  
+Aluminum Electrolytic 
+DC Voltage 0.9 8, 9, 
+[8] 
+AC Current  - 5 
+DC Leakage Current 10 4 
+Tolerance 1.2  
+ 
+===== PAGE 19 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-7 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+1.  The derated AC voltage capability of mylar, polystyrene, or polycarbonate capacitors is defined to be 
+the product of the manufacturer’s DC voltage rating and the factor obtained from Figure 5, in units of 
+RMS Voltage. 
+ 
+Capacitance (uF)
+.001 .01 .1 1
+.1
+.2
+.3
+100Khz
+10Khz
+Derated VRMS = VDC max rated ∗
+60,400, 1000 Hz
+ 
+Figure 5 - Derated AC Voltage Capability of Mylar, Polystyrene, Polycarbonate Capacitors  
+2.  AC voltage peak shall not exceed 0.5 of maximum DC rating. 
+ 
+3.  AC voltage peak shall not exceed 0.25 of the maximum DC rating , except safety-rated line-to-line (X) and 
+line-to-ground (Y) capacitors may be applied at 100% of rated voltage.   Verify Y capacitor is rated by 
+manufacturer to withstand hi-pot test voltage. 
+4.  The expected DC leakage current for  electrolytic capacitors shall be 10 times the manufacturer’s 
+25°C specification. 
+5.  The derated ripple current capability of aluminum electrolytic capacitors shall be as specified in 
+Table 5. 
+Table 6 – Derated Ripple Current Capability of Aluminum Electrolytic Capacitors 
+ 
+Case 
+Diameter 
+(Inches) 
+Maximum Ripple Current in RMS Amps 
+( C  = capacitance in uF) 
+60 Hz 120 Hz 400 Hz 800 Hz 2400 Hz 
+¼ 0.009 X C  0.010 X C  0.011 X C  0.013 X C  0.014 X C  
+5/16 0.013 X C  0.014 X C  0.015 X C  0.018 X C  0.020 X C  
+3/8 0.018 X C  0.020 X C  0.022 X C  0.026 X C  0.028 X C  
+ 
+===== PAGE 20 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-8 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+6.  Derate AC ripple voltage of solid tantalum electrolytic capacitors as specified in Figure 6, in units of 
+RMS Voltage. 
+Frequency (Hz)
+10 100 1000 10000
+0.5
+1.0
+1.5
+RMS
+Maximum Applied
+AC Volts
+V
+100000
+2.0 35V Device
+20V Device
+10V Device
+47uF≥
+22uF<
+ 
+Figure 6 - Derated AC Voltage Capability of Solid Tantalum Electrolytic Capacitors  
+7.  Applied reverse polarity voltage shall not exceed 5% of the manufacturer’s DC voltage rating.  
+Reverse voltage should not be applied to solid tantalum capacitors for  long periods of time, as this 
+causes increased leakage current with re-applied forward voltage. 
+8.  Applied reverse polarity voltage shall not exceed 1 volt peak.  Reverse voltage should not be applied 
+to aluminum electrolytic capacitors for long periods of time. 
+9.  Aluminum electrolytic capacitor dielectrics will deform if not biased near rated voltage for long 
+periods of time, causing greatly increased leakage current.  Capacitor may fail catastrophically in low 
+impedance circuits when rated voltage is re-applied. 
+10.  Tantalum capacitors have a history of  short circuit failure and can burn.  They are restricted from 
+use in new designs. 
+ 
+===== PAGE 21 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-9 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+5.3 Rectifier, SCR, Triac, Zener, LED 
+5.3.1 Application Guidelines 
+5.3.1.1 Schottkey Diodes 
+Schottkey diodes with lower reverse voltag e (Vr) ratings have higher leakage currents at any given 
+temperature.  Devices with a Vr rating of 40V are also known to have higher part -to-part variation in 
+leakage current vs. temperature.  High Temperature Reverse Bias (HTRB) tests have shown that a 
+significant proportion of 40V parts exhibit high sensitivity of leakage current to temperature.  This 
+variation is much lower for devices rated for 60V and above.  For this reason, specify Vr of 60V or 
+higher for best HTRB leakage current temperature stability. 
+5.3.2 Derating Guidelines 
+Table 7 – Derating Factors for Rectifier, SCR, Triac, Zener, LED 
+Device Type Derated Parameter Derating Factor Notes 
+Rectifier, SCR, 
+Triac 
+Junction Temperature 0.75 2 
+Power 0.8 5 
+PIV or Vr Schottkey Diodes 0.5 6 All Others 0.8 
+Surge Current or I2t 0.9  
+Forward Current 0.8  
+Forward Voltage 0.9, 1.1 4 
+Leakage Current 2 1 
+Zener 
+Junction Temperature 0.75 2 
+Power 0.7 5 
+Forward Current 0.7  
+Zener Current - 3 
+Zener Voltage Initial Tolerance 
+& Temperature Coefficient 1.05  
+Zener Leakage Current 2 1 
+LED 
+ 
+Forward Current 0.5  
+Reverse Voltage 0.7  
+ 
+ 
+===== PAGE 22 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-10 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+1.  Derated zener leakage current shall be based on the manufacturer’s IR specified at the maximum 
+allowed junction temperature Tj.  If IR is s pecified at another temperature, estimate its value at 
+maximum Tj by assuming that IR doubles for every 9°C. 
+2.  Derated maximum junction temperature capability shall be based on the manufacturer’s rated 
+maximum Tj. 
+3.  The derated zener current IZ shall not exceed the average of IZnom and IZmax, where IZnom and IZmax are 
+the nominal and maximum operating currents used to specify Vz. 
+IZ  <= IZnom + 0.5*(IZmax - IZnom) = 0.5*(IZnom + IZmax) 
+Equation 1 - Derated Zener Current 
+4. For silicon diodes, to estimate min and max forward voltage drop V f, calculate Vf min at Tj max 
+and Vf max at Tj min, assuming a change of -2 mV/°C from the manufacturer’s specified Vf at 25°Cthen 
+multiply Vf min by 0.9, and Vf max by 1.1. 
+5. The derating req uirement for junction temperature is dominant, and may restrict maximum 
+power. 
+6. Include transient conditions in the reverse voltage calculation.  If derated PIV is exceeded, make 
+sure the expected junction temperature rise is acceptable. 
+ 
+5.4 Transistors 
+5.4.1 Application Guidelines 
+5.4.1.1 Applied Voltage 
+Applied voltage shall be defined as the peak voltage under worst case operating conditions, including 
+transient voltages. 
+5.4.1.2 Second Breakdown 
+Bipolar transistors exhibit a number of electrical and thermal instabilities know n collectively as second 
+breakdown.  Applications at higher risk of second breakdown include those where the operating mode 
+involves collector -emitter breakdown (breakdown sustaining mode), collector turn -off of an inductive 
+load with a reverse base drive (avalanche injection), collector turn -off of an inductive load with no or 
+weak reverse base drive (reverse bias second breakdown), collector turn- on into an inductive load 
+clamped with a free- wheeling diode (forward bias second breakdown), and high tempera ture forward 
+bias (lateral thermal instability).  The circuit designer should carefully investigate and prevent potential 
+second breakdown mechanisms if employing any of these operating modes. 
+5.4.1.3 Beta Degradation 
+Beta degradation occurs in bipolar transistors  when the emitter -base junction breakdown voltage is 
+exceeded.  Rate of degradation varies directly with magnitude and duration of reverse current and can 
+permanently reduce the beta to one third of its original value. 
+===== PAGE 23 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-11 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.4.1.4 Estimating Variance of Certain Transistor Parameters with Temperature 
+5.4.1.4.1 Leakage Current ICBO  
+Assume ICBO doubles every 9°C.  When ICBO is specified at 25°C assume that the half of the 
+specified leakage is temperature dependent.  That is, halve the 25°C leakage, multiply by the proper 
+factor and then add half the 25°C leakage.  When leakage is specified at 150°C assume that the 
+specified leakage is 100% temperature dependent and apply the temperature factor directly. 
+5.4.1.4.2 VBE(sat) 
+Assume a -2 mV/°C change in VBE(sat) with positive temperature change. 
+5.4.1.4.3 VCE(sat) 
+Assume a +75 mV change from  25°C to 70°C.  Assume a –30 mV change from 25°C to 0°C. 
+5.4.1.4.4 hFE  
+Assume hFE at 0°C = 0.75 * hFE at 25°C.  Assume hFE at 70°C = 1.3 * hFE at 25°C. 
+5.4.1.4.5 VCEO 
+Use 25°C value over the temperature range. 
+5.4.1.4.6 Turn on time 
+Assume turn on time decreases by factor of 1.5 to 2.0 from 25°C to 70°C. 
+5.4.1.4.7 Turn off time 
+Assume turn off time decreases by factor of 1.5 to 2.0 from 25°C to 70°C. 
+5.4.1.4.8 Storage time 
+Assume storage time increases by factor of 1.5 to 2.0 from 25°C to 70°C. 
+5.4.1.4.9 On and Off Base-Emitter Bias Voltage 
+For purposes of calculating emitter resistors, consider a transistor in the off state when the VBE(hot) is 
+0.3 V or less.  Consider a transistor in the on state when the VBE(cold) is 0.7 V or more. 
+===== PAGE 24 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-12 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.4.2 Derating Guidelines 
+Table 8 - Derating Factors for BJT and FET 
+Device Type Derated Parameter Derating Factor Notes 
+Bipolar Junction 
+Transistors 
+Breakdown Voltage 0.80  
+Power 0.60 1 
+Junction Temperature 0.75 2 
+Current 0.70  
+Leakage Current ICBO 2.00 3 
+Minimum Forward Voltage Drop 0.90  
+Maximum Forward Voltage Drop 1.10  
+Switching Characteristics 1.25  
+Beta 0°C rating 0.75  
+Beta 70°C rating 1.25  
+Field Effect Transistors 
+Breakdown Voltage 0.80  
+Power 0.60 1 
+Junction Temperature 0.75 2 
+Current 0.70  
+ 
+Notes: 
+1.  The derating requirement for junction temperature is dominant, and may restrict maximum 
+power. 
+2.  Junction temperature capability shall be 75% of manufacturer’s specified maximum. 
+3.  Leakage current shall be derated 200% at maximum operating junction temperature.  
+Estimate ICBO at maximum operating junction temperature using the method specified above. 
+ 
+5.5 Transformers and Inductors 
+5.5.1 Application Guidelines 
+5.5.1.1 Power Transformers and Inductors 
+Power transformers and power inductors must be designed or selected to be of industrial grade, survive 
+a minimum of 20 years continuous operation, be capable of surviving 10% over -current and over -
+voltage (not simultaneously), and meet NEMA standards. 
+===== PAGE 25 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-13 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.5.1.2 Signal and Pulse Transformers 
+Signal and pulse transformers shoul d be designed or selected to have 25% margin over the required 
+pulse width, droop, rise time, pulse voltage, repetition rate, source and load impedance, DC 
+component, or frequency response. 
+5.5.1.3 Hi-Pot Test 
+Power transformers must be capable of meeting a hi-pot test condition of 2 times the rated voltage plus 
+1000V for 60 seconds with no more than 1 mA leakage current. 
+5.5.1.4 Short Circuit Withstand 
+Power transformers must withstand a shorted load by means of either source impedance, circuit 
+breaker / fuse protection, other protective circuits. 
+5.5.2 Derating Guidelines 
+Table 9 – Derating Factors for Transformers and Inductors 
+Device Type Derated Parameter Derating Factor Notes 
+Power 
+Transformer, 
+Inductor 
+Maximum allowable conductor 
+temperature rise or hot spot 
+temperature of insulation 
+0.80 1 
+Voltage, current, KVA 
+(not simultaneous maximum 
+voltage and current) 
+0.90 1 
+Notes: 
+1.  Applied stress shall be calculated at worst -case ambient temperature, voltage, and 
+frequency. 
+5.6 Electro-mechanical Relays and Switches 
+5.6.1 Derating Guidelines 
+Table 10- Derating Factors for Electro-mechanical Relays and Switches 
+Device Type Derated Parameter Derating Factor Notes 
+Electro-
+mechanical 
+Relay, Switch 
+Contact Power 0.50  
+Switching Current 0.75  
+Mechanical Cycles 1  
+ 
+ 
+===== PAGE 26 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-14 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.7 Connectors 
+5.7.1 Application Guidelines 
+5.7.1.1 Low Voltage 
+Connector systems with male-female contact pairs applied at voltages below 24V should have at least 
+two points of contact, and contact points should be plated with a minimum of 30 µ in gold over 50 µin 
+nickel to avoid contact resistance failures due to fretting corrosion or corrosion of the base metal.  
+Contact pairs with four points of contact are recommended for applications in high vibration 
+environments. 
+5.7.2 Derating Guidelines 
+Table 11 - Derating Factors for Connectors 
+Device Type Derated Parameter Derating Factor Notes 
+Connector Voltage 0.80  
+Current 0.85  
+ 
+===== PAGE 27 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-15 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.8 Linear Integrated Circuits 
+5.8.1 Application Guidelines 
+5.8.1.1 Operational Amplifiers 
+For dynamic output stability,  consider adding 5 or 10 pF of capacitance between the output and the 
+inverting input of an  op amp gain stage to compensate for phase shift due to parasitic c apacitance at 
+the load and the inverting input. 
+ 
+5.8.1.2 Optical Isolators 
+Current Transfer Ratio (CTR) is  typically sensitive to input current and temperature.  To ensure 
+minimum CTR over the widest temperature range, always bias the optical diode at the current for which 
+the minimum CTR is specified. 
+To protect the optical diode from reverse voltage, c onsider adding an anti -parallel diode across the 
+input. 
+5.8.2 Derating Guidelines 
+ 
+Table 12 - Derating Factors for Linear Integrated Circuits 
+ 
+Device Type Derated Parameter Derating Factor Notes 
+Operational Amplifier, 
+Voltage Comparator, 
+Analog Switch, Linear 
+Multiplier 
+Supply Voltage 0.9 1 
+Power Dissipation 0.8 2 
+Junction Temperature 0.75 4 
+Input Voltage 0.9 3 
+Voltage Regulator 
+Supply Voltage 0.9 1 
+Junction Temperature 0.75 4 
+Input-Out Voltage Difference 0.9  
+Output Voltage Temperature 
+Coefficient 1.1  
+Optical Isolator 
+LED Forward Current 0.9 5 
+Open Collector Output Voltage 0.9 6 
+Open Collector Output 
+Leakage Current 2 7 
+Power Dissipation 0.8 2 
+Junction Temperature  0.75 4 
+Current Transfer Ratio 0.75 8 
+Isolation Voltage 0.8 9 
+===== PAGE 28 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-16 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Oscillator Output Current 0.8 10 
+Frequency stability 1.1 11 
+Phase Locked Loop 
+Supply voltage 0.8 12 
+Power Dissipation 0.75 2 
+Input Voltage 0.9 1 
+ 
+Notes: 
+1.  Derated supply voltage capability shall be based on the manufacturer’s absolute 
+maximum rating. 
+2.  Derated power dissipation capability shall be based on the manufacturer’s absolute 
+maximum rating. 
+3.  Derated input voltage capability shall be based on the manufacturer’s absolute 
+maximum ratings for common mode and differential mode. 
+4.  Derated junction temperature capability shall be based on the manufacturer’s 
+absolute maximum rating. 
+5.  Derated forward current capability for input LED shall be based on the manufacturer’s 
+absolute maximum rating. 
+6.  Derated voltage capability of open collector outputs shall be based on the 
+manufacturer’s absolute maximum rating. 
+7.  Derated leakage current of open collector outputs shall based on the manufacturer’s 
+specification at maximum junction temperature. 
+8.  Derated current transfer ratio shall be based on the manufacturer’s minimum 
+specification. 
+9.  Derated isolation voltage capability shall be based on the manufacturer’s minimum 
+rating. 
+10  Derated output current capability shall be based on the manufacturer’s absolute 
+maximum rating. 
+11.  Derated frequency stability shall be based on the manufacturer’s best specification. 
+12.  Derated supply voltage capability shall be based on the manufacturer’s absolute 
+maximum rating. 
+===== PAGE 29 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-17 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.9 Transient Voltage Suppression Devices 
+Many products require testing t o demonstrate immunity to high voltage transients.  There are three 
+types of high voltage transients that the circuit designer should be concerned about: 
+ Electrostatic discharge (ESD) 
+ Electrically fast transient (EFT) 
+ Lightning surge (Surge) 
+Each specific test will define the applied transient and success criteria, but the test transients can be 
+generally characterized as shown in Table 12 [7]. 
+Many products also require testing to demonstrate the integrity of electrical insulation.  This is 
+commonly called “High-pot” testing.  The High-pot test voltage is generally specified to be 2 x Vrated + 
+1000V. 
+Some products may require various high voltage transient and high- pot testing and must be designed 
+to withstand all specified test conditions. 
+ESD test transients are applied to the product enclosure.  EFT and Surge test transients are applied to 
+cables or wires that enter the product.  High-pot test voltage is applied across specific insulating layers. 
+Table 13 - Characteristics of High Voltage Transient Tests 
+Transient Type Peak 
+Voltage 
+Peak 
+Current 
+Rise Time Pulse Width / 
+Duration 
+Energy 
+ESD 4–8 kV 1–10s A 1 ns 60 ns 1–10s mJ 
+EFT (Single Pulse) 0.5–2 kV 10s A 5 ns 50 ns 4 mJ 
+EFT (Burst) 0.5–2 kV 10s A N/A 15 ms 100s mJ 
+Surge 0.5–2 kV 100s A 1.25 µs 50 µs 10–80 J 
+ 
+5.9.1 Application Guidelines 
+The general transient voltage suppression network configuration is shown in Figure 7.  It consists of a 
+series element (Z1) and a shunt element (Z2).  The shunt element is usually a nonlinear device that has 
+a high impedance during normal circuit operation and a very low impedance when its terminal voltage 
+exceeds the break point on its I vs. V curve.  During a transient event, the shunt element must divert 
+the transient energy source’s current away from the protect ed port and limit the port voltage to a safe 
+level.  The series element must limit the current to a safe level and sustain all of the transient voltage 
+not carried by the shunt element.  The series element could be a resistor, inductor, or ferrite, and 
+includes the impedance of the transient energy source and the parasitic series impedance of the 
+connecting circuit.  After a transient event has passed, the nonlinear shunt element must return to its 
+high impedance state and allow the system to return to normal operation. 
+Transient voltage suppression devices degrade with each transient event and therefore can only 
+provide protection for a limited number of events.  They are also designed to absorb only limited energy 
+and therefore should not be used in their on-state during normal steady-state operation. 
+ 
+===== PAGE 30 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-18 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+A transient voltage suppression network should have these characteristics: 
+ Limit the transient voltage of the protected port to a safe level 
+ Divert the transient current away from the protected port 
+ Limit the transient current to a safe level 
+ Operate faster than the transient rise time 
+ Safely handle the transient energy 
+ Have a negligible effect on normal system operation before and after a transient event 
+ Have minimal cost and size 
+ Require minimal or no maintenance 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 7 - General transient voltage protection network 
+ 
+Z1 
+ 
+Z2 
+ 
+ 
+ 
+ 
+Protected Port Transient 
+Energy 
+Source 
+===== PAGE 31 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-19 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.9.1.1 Metal Oxide Varistor (MOV) 
+An MOV is a bidirectional voltage clamping device similar to a pair of back -to-back Zener diodes, but 
+there are many parallel junct ions distributed throughout the bulk material of the device that gives it a 
+higher transient power rating and a higher capacitance.  The typical I -V characteristic is shown in 
+Figure 8.  Key characteristics are: 
+1. Maximum continuous DC voltage – do not exceed this for normal steady-state operation 
+2. Maximum clamping voltage at class current –  this must not exceed voltage capability of 
+protected port 
+3. Class current –  limit transient current to this value 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 8 - MOV Key Characteristics 
+I 
+V 1 
+2 
+3 
+===== PAGE 32 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-20 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.9.1.2 Transient Voltage Suppression Diode (TVS Diode) 
+A TVS diode is voltage clamping device similar to a Zener diode, but it has a larger junction area that 
+gives it a higher transient power rating and a higher capacitance.  Bidirectional and unidirectional TVS 
+diodes are available.  The typical I -V characteristic for a bidirectional device is shown in Figure 9.  Key 
+characteristics are: 
+1. Reverse standoff voltage – do not exceed this for normal operation 
+2. Maximum clamping voltage at peak pulse current – this must not exceed voltage capability of 
+protected port 
+3. Maximum Peak pulse current – limit transient current to this value 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 9 - Bidirectional TVS Key Characteristics 
+I 
+V 1 
+2 
+3 
+===== PAGE 33 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-21 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.9.1.3 Gas Discharge Tube (GDT) 
+A gas discharge tube is a bidirectional crowbar device with off -state capacitance <1 pF, off -state 
+resistance of 1010 Ohms, and on-state resistance <1 Ohm.  The triggering voltage is typically >1000 V, 
+with a clamping voltage of 25 V and a peak transient current rating of  200 A.  Because of their 
+extremely low capacitance, they can be used on high- speed signal lines up to 2 GHz.  The device 
+consists of a pair of electrodes separated by 10 to 15 mils inside a sealed gas -filled cavity.  When the 
+voltage between the electrodes exceeds the ionization potential of the gas, an avalanche breakdown 
+develops a discharge arc which creates a low resistance path between the electrodes.  The GDT will 
+remain in the on-state until its terminal voltage falls below its arc voltage.  The typical I -V characteristic 
+is shown in Figure 10.  Key characteristics are: 
+1. Minimum DC breakdown voltage – do not exceed this for normal operation 
+2. Maximum impulse breakdown voltage – this must not exceed capability of protected port 
+3. Arc voltage – on-state voltage (very insensitive to on-state current) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 10 - GDT Key Characteristics 
+V 1 3 
+2 
+I 
+===== PAGE 34 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-22 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+5.9.1.4 Polymer ESD Device 
+A polymer ESD device is a bidirectional crowbar device with off-state capacitance in the range of 0.1 to 
+0.2 pF, off -state resistance of 10 10 Ohms, and on- state resistance of a few Ohms.  The triggering 
+voltage is higher than the clamping voltage of most TVS diodes, typically 150 V, with a clamping 
+voltage of 35 V and a peak transient current rating of 30 A.  Because of thei r extremely low 
+capacitance, they can be used on high- speed signal lines up to 2 GHz.  The device consists of a 
+polymer embedded with conducting particles.  When the voltage exceeds the dielectric breakdown 
+potential of the polymer, arcs between particles create a low resistance path.  The polymer ESD device 
+will remain in the on- state until its terminal voltage falls below its minimum clamping voltage.  The 
+typical I-V characteristic is shown in Figure 11.  Key characteristics are: 
+1. Continuous operating voltage – do not exceed this for normal operation 
+2. Maximum Triggering voltage – this must not exceed capability of protected port 
+3. Maximum clamping voltage – maximum on-state voltage (measured at peak pulse current) 
+4. Peak pulse current – the current where the maximum clamping voltage is measured 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 11- Polymer ESD Device Key Characteristics 
+ 
+ 
+Typical characteristics of transient suppression devices and their application are summarized in Table  
+13 [7].  Other types of voltag e transient suppression devices are also available, including filters, 
+thyristors, selenium cells, Zener diodes, and silicon carbide varistors, but are not included in the scope 
+of this document. 
+V 1 
+3 
+4 
+2 
+I 
+===== PAGE 35 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Table 14 - Typical Characteristics of Transient Suppression Devices 
+Device I-V 
+Characteristic 
+Response 
+Time Capacitance Absorbed 
+Energy Advantages Disadvantages Types of 
+Transients 
+Typical 
+Applications 
+MOV, standard Clamp 100s ns 10–10,000 pF 
+<900 J 
+(PCB mount) 
+ 
+<30,000 J 
+(Base mount) 
+Low cost 
+Large power 
+handling capability 
+Higher clamping 
+voltages 
+Degrade over 
+multiple surges 
+Surge AC power lines 
+DC power lines 
+MOV, multilayer 
+(surface mount) Clamp <1 ns 10-2500 pF <30 J 
+Lower voltage rating 
+Fast switching 
+Small size (low 
+inductance) 
+Lower power 
+handling capability 
+ESD, EFT, 
+Surge 
+Signal lines 
+DC power lines 
+TVS Diode Clamp <1 ns >10 pF <20 J 
+ 
+Low cost 
+Low clamping 
+voltage 
+Limited power 
+handling capability 
+<100 A 
+ESD, EFT, 
+Surge (if 
+current is 
+limited) 
+Signal lines 
+DC power lines 
+GDT Crowbar <1 µs <1 pF <50 J 
+Very high surge 
+current capability 
+Very reliable 
+Most robust 
+High cost 
+Higher breakdown 
+voltage 
+Slow turn-on 
+Surge Telecom 
+Polymer ESD 
+Device Crowbar <1 ns <1 pF <50 mJ 
+Very low 
+capacitance 
+Fast switching 
+Higher clamping 
+voltages ESD, EFT High-speed 
+signal lines 
+===== PAGE 36 =====
+Electronic Component Application & Stress Derating Procedures 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+5-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+5.9.2 Derating Guidelines 
+ 
+Table 15 – Derating Factors for MOV, TVS, GDT, Polymer ESD Device 
+Device Type Derated Parameter Derating Factor Notes 
+MOV 
+ 
+Maximum continuous DC voltage 0.9  
+Maximum clamping voltage 1.1  
+Maximum energy for 1 x 8/20 µs pulse 0.8 2 
+TVS diode 
+Maximum standoff voltage 0.9  
+Maximum clamping voltage 1.1  
+Peak pulse power 0.8 1 
+GDT 
+Minimum DC breakdown voltage 0.9  
+Maximum impulse breakdown voltage 1.1  
+Arc voltage 0.9  
+Polymer ESD 
+device 
+Continuous operating voltage 1  
+Maximum triggering voltage 1.1  
+ 
+Notes: 
+1. Peak pulse power = maximum  clamping voltage X peak pulse current 
+2. Joules = integral of pulse power over one transient event 
+ 
+===== PAGE 37 =====
+Electronic Component Application & Stress Derating Outputs 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+6-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+6. Design Output 
+The design engineer should document the derating analysis and sum marize it with a spreadsheet 
+scorecard that contains the following information for each component: 
+Reference designator from schematic 
+GE or manufacturer’s part number 
+Description 
+For each stress: 
+Stress Name 
+Manufacturer’s Stress Capability Rating 
+Derating Factor or Derated Stress Capability 
+Applied Stress 
+Color coded flag: green, yellow, red 
+Each applied stress that is equal to or less than the derated stress capability should be flagged green.  
+Applied stresses greater than the derated capability but les s than the manufacturer’s rated capability 
+should be flagged yellow.  Applied stresses greater than the manufacturer’s rating should be flagged 
+red.  Include notes for non-green items to support review or future reference. 
+For the first -pass analysis, use quick conservative estimates for the applied stresses.  All non- green 
+stresses should be analyzed again in more detail and revised as needed.  Verify that the applied 
+stresses share the same units of measure as the rated stresses and that the correct derat ing factors 
+were used. 
+Archive the completed scorecard and supporting analysis along with the rest of the design 
+documentation for the PWA, as required by local ISO procedures. 
+A template for derating analysis output is the Salem Derating Analysis tab of t he Bellcore Reliability 
+Scorecard \\salmnf01\electronics\Bellcore Reliability Scorecard\ bellcore.xlsm. This tool is integrated 
+with the “platinum” approved component database mentioned in Section 4.  The analyst imports the list 
+of component part numbers for his design and enters the applied stresses.  The tool automatically 
+imports the derated stress capabilities, compares them with the applied stresses, and applies the 
+green, yellow, and red flags. 
+===== PAGE 38 =====
+Electronic Component Application & Stress Derating Validation 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+7-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+7. Design Verification, Validation and Risk Assessment 
+The design shall not be allowed to proceed with a red- flag stress.  These present an unacceptable risk 
+of product failure.  The applied stress must be reduced, a part with an acceptable stress rating must be 
+selected, or a design requirement must be changed to eliminate a red flag. 
+A yellow-flag stress should either be improved to green status, or noted with a comment explaining the 
+reason it should be permitted to remain y ellow.  For example: the component may have a successful 
+history of being used in the same application, a test may have shown the probability of failure to be 
+acceptable for the application, or a stress screen may be planned to select components that are 
+capable of reliable operation. 
+The derating analysis scorecard shall be reviewed prior to proceeding with PWA layout (physical 
+design).  Reviewers should include at least one peer engineer, the engineer who provided the design 
+requirements, and the project manager. 
+===== PAGE 39 =====
+Electronic Component Application & Stress Derating Checklists 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+8-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+8. Design Practice Checklist 
+ 
+DP Number: CTLDP205 
+Design Review Title: 
+Design Review Number: 
+Completed by: 
+Date: 
+No. 
+Question                                                                   
+All questions must be written so that the correct 
+answer is Yes. 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews 
+C = CDR 
+P = PDR 
+D = DDR 
+V = DVR 
+Comply? 
+Put an X in the 
+appropriate box Explain 
+(if no or NA) 
+Yes No NA 
+1 Have the component rated stress 
+capabilities been determined? 4.1 C     
+2 Is the product application defined and 
+understood? 4.2 C     
+3 Have the product operating environment 
+limits been determined? 4.2 C     
+4 Have the maximum component case 
+temperature limits been selected? 4.2 C     
+5 Is there sufficient design information to 
+estimate applied stresses? 4.3 C     
+6 
+Have the component derating factors and 
+derated stress capabilities been 
+determined? 
+5.0 P,D     
+7 Have the applied stresses been estimated 
+by calculation or simulation? 5.0 P,D     
+8 
+Have the applied stresses have been 
+compared to derated capabilities and 
+flagged? 
+6.0 P,D     
+9 Have all derating problems been 
+addressed and no red flags remain? 7.0 P,D     
+10 
+Has the derating analysis been reviewed 
+with the project team, and have all yellow 
+flags been explained and approved? 
+7.0 P,D     
+11 
+Has the derating scorecard and 
+supporting analysis been archived with the 
+rest of the design records? 
+6.0 P,D     
+===== PAGE 40 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+9. Experiences and Lessons Learned 
+9.1 Fretting Corrosion 
+9.1.1 Failure Mode, Root Cause, Corrective Action 
+Voltage drops across male- female contact pairs used in a 5 Volt control circuit caused undervoltage 
+detectors to activate and cause system malfunctions.  Voltage readings taken in the field were as low 
+as 4.5V.  These readings increased if the connector was moved slightly.  A centrifu gal blower attached 
+to the module containing the control circuit caused cyclic vibration. 
+The connector manufacturer analyzed the affected connectors.  Dark wear tracks were observed by 
+visual and optical inspection.  Fine particle debris were present, suggesting vibration- type wear.  
+Scanning Electron Microscopy images and elemental analysis confirmed the presence of fretting 
+corrosion and oxidation in the mating area of the contacts.  
+The corrective action was to add anti -fretting lubricant to the female contacts of the affected tin- plated 
+connectors during the manufacture of wire harnesses that used them, and to replace affected wire 
+harnesses in the field with new ones.  The specified lubricant was NyoGel 760G from Nye Lubricants. 
+9.1.2 Failure Mechanism 
+Fretting corrosion occurs when the interface between contacting surfaces undergoes repetitive low 
+amplitude relative motion.  Fretting corrosion is a characteristic failure mechanism of tin- plated male-
+female electrical contact pairs in low voltage circuits (below 24V).  Thin and brittle tin oxide film forms a 
+natural insulator on tin-plated contacts.  This film is easily broken initially, but eventually just 10 to 200 
+micrometer cyclic motion caused by vibration or temperature changes causes metal transfer, wear, and 
+a build-up of oxide debris.  Contact resistance increases as the motion cycle becomes less and less 
+able to break through the oxide build- up.  The appearance of a dark spot develops at the point of 
+contact, as the reflectivity of the metal surface c hanges from specular to diffuse with the accumulation 
+of wear and debris. 
+Usually, only a light tap is enough to temporarily restore normal conductivity.  At higher voltages, the 
+oxide film is broken down electrically and fretting corrosion usually has lit tle effect on the circuit.  If 
+forces normal to the contact surfaces are high enough to prevent micro- motion due to the relative 
+displacement forces, then the failure mechanism is not activated.  
+9.1.3 Mitigation 
+Gold plating is the only true solution for applic ations where fretting corrosion can be a problem: 
+repetitive low-amplitude relative motion due to vibration or temperature cycling and operating voltages 
+less than 24V.  Gold does not build up oxides, thereby eliminating one of the factors necessary for 
+fretting corrosion.  However, gold can wear away, exposing the base metal to corrosion.  For this 
+reason, gold plated connectors should be specified to have at least a 30 micro- inch gold plating over at 
+least a 50 micro -inch nickel plating.  The nickel layer  serves to protect the base metal from corrosion 
+due to pores in the gold layer and provides a hard substrate for the gold layer to improve durability.  
+Thinner gold is less durable and more porous.  The 30- over-50 plating specification is commonly 
+available, and provides a good combination of economy, durability, and corrosion protection for 
+industrial environments.  Gold and tin connectors should never be mated, as tin is transferred to the 
+harder gold surface where it oxidizes and resists disruption, causing rapid deterioration of contact 
+resistance. 
+===== PAGE 41 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-2 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Other methods have been used to mitigate fretting corrosion, including anti -fretting lubricants, high 
+normal force contacts, and vibration damping.  Although any one or combination of these methods may 
+reduce or nearly eliminate fretting, these methods usually only prolong the time required for fretting 
+problems to begin.  The amount of time gained depends on the end application.  For these reasons, 
+gold plating is the only solution that can be recommended to completely eliminate fretting corrosion. 
+9.2 Sensor Input Connection Fault 
+A nuclear reactor trip occurred in 2006 when a 4 -20 mA sensor power supply output was connected to 
+one of the associated 4 -20 mA sensor inputs on a Mark V TMR Large Steam turbine control during a 
+planned on- line calibration event.  Refer to Figure 12.  The customer’s service technicians followed 
+their own standard calibration procedure that required this connection.  Unfortunately, this caused a 
+fault condition because the sensor inputs were not designed to tolerate a direct connection to the 
+sensor power supply.  Though the fault was applied to only a single input, a false steam condenser 
+loss-of-vacuum signal was generated, which tripped the 1 GW steam turbine off -line and forced the 
+reactor to be shut down.  The customer reported there had been one prior calibration event that was 
+completed successfully.  At this time, it is not understood why a similar fault did not occur. 
+ 
+Figure 12 – Sensor Input Connection Fault 
+The opportunity for a faulty connection, like the one that caused the trip, existed for at least two 
+reasons.  The customer had the reasonable expectation that a sensor input channel could tolerate a 
+direct connection to its associated sensor power supply output.  There is no recommended calibration 
+procedure or restrictions that would prohibit this connection documented in the related Mark V product 
+manuals (GEH-5980E Maintenance Manual, GEH -6195G Application Manual).  The only reference to 
+input capability is in the Application Manual, Section 6- 11 ANALOG VOLTAGE AND CURRENT 
+INPUTS AND OUTPUTS, which states, “Each analog input can receive isolated 21 Volts DC excitation 
+power for the transducer from the Mark V”, indicating that the inputs can tolerate a connection to a 
+sensor power output.  Also, the close physical proximity of the sensor power output and signal input 
+===== PAGE 42 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-3 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+terminals and wiring, which share the same terminal board (TBQC), wiring conduit, and junction boxes, 
+presents a risk of accidental faults. 
+The redundant Mark V control was expected to reject a single input fault.  To understand how one 
+faulted input caused the failure of the redundant system, a test was run where one 4- 20 mA input was 
+overdriven with 24 V while all inputs were scanned normally.  The affected eight -input analog 
+multiplexer device (Harris/Intersil HI -508, GE part number 68A9256P2) was shown to be capable of 
+only operating within its power supply range of +/- 15 V.  Under normal input conditions, the multiplexer 
+output waveform appears as a repeating staircase pattern with eight levels, each level following one of 
+the eight inputs, and repeating once per scan period.  The overdriven multiplexer output waveform 
+appeared as a repeating sawtooth pattern.  The overdriven input appeared as a step clamped to the 
+positive power supply voltage and all the other input signals were severely distorted.  This type of 
+failure mode is sometimes called “energetic fault propagation” and can be destructive if the overdrive is 
+high enough.  Refer to Figure 13. 
+ 
+Figure 13 - Multiplexer Output under Input Fault Condition 
+One overdriven input caused all the other input channels that shared the same analog multiplexer to be 
+erroneous.  Unfortunately, the system was configu red so that all three redundant condenser vacuum 
+sensor feedback signals shared the same multiplexer.  When the 24 V overdrive was applied to that 
+multiplexer, all three feedbacks indicated loss of vacuum which caused the control to trip the steam 
+turbine. 
+The 24 V sensor power source (ON Semiconductor 78L24ACP, GE part number 68A9928P1, on the 
+TBQC) initially current -limited at approximately 100mA before it heated up and switched to a self -
+protecting thermal shutdown mode where its output voltage was reduced to within the normal operating 
+range of the multiplexer.  At this point, the sawtooth distortion went away and the normal staircase 
+waveform was restored.  Refer to Figure 14.  The transient nature of the distorted input signals and the 
+apparent recovery of normal operation in the presence of a continuing fault condition complicated fault 
+detection. 
+===== PAGE 43 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-4 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+Figure 14 - Multiplexer Output with Reduced Input Voltage 
+Further testing of the Mark VI control 4- 20 m A inputs (on the VAIC board) demonstrated normal 
+operation with 24 V overdrive applied to one input channel.  The VAIC uses a different analog 
+multiplexer device that is designed to tolerate input voltages up to 40 V (Analog Devices ADG439, GE 
+part number 44A770003-002). 
+From a device application perspective, the ADG439 is more robust against an input overvoltage fault 
+condition than the HI-508, and should be preferred in applications where input overvoltage is possible.  
+The HI -508 manufacturer’s data sheet states in the Absolute Maximum Ratings section that Analog 
+Signal Overvoltage should be restricted to no more than 2 V beyond the power supply range (+/ - 17 V 
+in the case of the TCQA).  It also includes a note that if an overvoltage condition is anticipated (analog 
+input exceeds either power supply voltage), the HI-548 multiplexer is recommended. 
+Lessons Learned: 
+ Routine confidence testing and equipment calibration procedures should be specified in the 
+standard product maintenance manual. 
+ Hardware input and output capabilities and restrictions should be specified in the standard 
+product application manual. 
+ Each input circuit connected to a device that is located externally to the control panel enclosure 
+should be designed to tolerate a direct continuous connection to any associated power supply 
+without causing permanent damage to the equipment or fault propagation to other inputs. 
+ Redundant signals should be physically separated where possible to avoid the possibility of a 
+single point failure affecting all of the redundant signals. 
+ FMEA should be performed on new designs to uncover and evaluate the effects of single point 
+failure modes, possible fault conditions, and discrepant operating conditions. 
+
+===== PAGE 44 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-5 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ All device data sheets and application notes should be car efully reviewed for application 
+recommendations and restrictions. 
+Detectability and repairabilty of faults is critical in a redundant system.  Single faults must be tolerated, 
+but also must be detected and repaired as soon as possible to restore redundancy  and reduce the 
+likelihood of a second fault causing a system failure. 
+9.3 Calex DC-DC Power Supply Module Failures 
+In 2002, the C&PE Controls product hardware design team selected the first Calex DC -DC power 
+supply module for use in a new line of distributed IO modules.  It was selected to provide a source of 
++15 Vdc and –15 Vdc power for analog circuits.  The module was a board- mounted device, consisting 
+of a small printed circuit board assembly potted in plastic, that was soldered to the host circuit board 
+using surface mount terminations in a convection reflow process.  Modules from the first run of 
+prototypes were found to have solder excreted from cracks in the case.  Failure analysis from Calex 
+determined that the solder alloy used to assemble the encapsulated circuit board had the same melting 
+point as the solder used to attach the module to the host card, and the potting material was 
+incompatible with the reflow process.  Calex corrected the problems by changing the potting material 
+and substituting a lead-free solder alloy with a higher melting point than the Sn63 solder used to attach 
+the device to the host circuit board. 
+Within a few years, a small percentage of these devices were found to consistently fail electrical testing 
+on the GE production line,  and fail in the field.  Calex analyzed a sample of failed devices and notified 
+GE that there had been an internal solder joint reliability problem that was corrected by changing the 
+surface finish specification for the internal circuit board and substitut ing a different lead- free solder 
+alloy.   Calex sourced this device from another manufacturer, and had not been notified of this problem 
+or of the corrective action.  GE responded with a multi -million dollar recall of IO modules that contained 
+devices manufactured prior to the corrective action. 
+In the next few years, several more different Calex DC-DC power supply modules were selected for use 
+in other new products and were added to the approved component list.  The convenience of selecting a 
+DC-DC power s upply module was a popular and attractive alternative to designing a custom power 
+supply.  Unfortunately, there has been a continuing series of quality problems and product failures 
+related to these devices, including: 
+ 
+ Output voltage instability, requiring the addition of an external capacitor 
+ 
+ Wash water ingress due to an unqualified encapsulation process change, resulting in product 
+failures 
+ 
+ Paint peeling from the case in the assembly wash process 
+ 
+ Internal transformer failures due to a crossed- wire ter mination design and excessive solder 
+process temperatures in the component manufacturing process 
+ 
+ 
+Lessons learned: 
+ 
+ Commercial off-the-shelf circuit board modules, especially those selected primarily for low price, 
+can have a very high quality risk, with highly complex supply chains where sub -tier suppliers 
+can make unqualified design and process changes without notification.  Any circuit board 
+module should be viewed as a very high quality risk, if GE does not control the design 
+configuration, supply chai n, and manufacturing process.  This quality risk should always be 
+considered and weighted heavily in make vs. buy decisions.  Any circuit board module selected 
+===== PAGE 45 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-6 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+for use in a GE product should first be verified to be under a documented control plan covering 
+the design configuration, the supply chain, and the manufacturing process, and that GE will at 
+least be notified in advance of any change to the control plan.  Compatibility with the host 
+product assembly process, especially soldering and washing, should also be verified. 
+ 
+ Commercial off-the-shelf power supply modules are very attractive to product designers facing 
+tight schedules, but the quality of these devices continues to be an issue, and complexity in 
+power supplies carries a high product quality risk .  Circuit designers need to take into account 
+power supply impact on product complexity and quality from the very beginning, rather than at 
+the end.  Designers should seek to minimize the number of different supplies and voltages, 
+particularly isolated and negative rails that require much more complex supplies than simple 
+buck converters or linear regulators.  Legacy circuits being migrated into new products should 
+be evaluated for re -design to simplify power supplies, rather than being simply copied forward.  
+A primary example of power supply simplification is the use of single- ended 5V analog power 
+rather than +/-15V supplies. 
+ 
+ Not all defective components can be detected and eliminated from GE products by testing.  
+Some will escape and fail in service.  It is vitally important that all the components used in GE 
+products are under formal quality control. 
+ 
+ Continuing low-rate component failures found at product test may be symptomatic of serious 
+quality problems that could result in a multi-million dollar product recall. 
+ 
+ Product quality cannot be improved without analyzing failures, eliminating root causes, and 
+controlling material and process quality. 
+ 
+ 
+9.4 Gas Discharge Tube Application Failure – No Turn Off 
+A gas discharge tube (GDT) with an arc voltage of 14 V was applied as a shunt element across the 24 
+Vdc power supply input port of a circuit board.  A number of system failures occurred where the GDT 
+was triggered by a transient voltage surge event and then remained in the on-state until its solder joints 
+melted.  After the transient event had passed, the GDT was unable to return to its high impedance state 
+because its arc voltage was less than the power supply voltage.  The fault current was limited only by 
+the short circuit current limit of the power supply.  The GDT continued to conduct a high current until the 
+fault current was interrupted when its solder joints opened.  This application failed to meet the 
+characteristic that a transient voltage suppression network should have a negligible effect on norm al 
+system operation before and after a transient event.  Figure 15 shows the fault configuration where a 
+GDT in its on-state is shunting a DC power supply that exceeds the arc voltage. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 15 – GDT Shorting a DC Power Supply 
+ 
++ 
+ 
+- 
+GDT 24 VDC 
+Power 
+Supply 
++ 
+  14 V 
+- 
+Fault 
+Current 
+===== PAGE 46 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-7 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Lesson learned: 
+ 
+ If a GDT is placed as the shunt protective element across a DC power source, its arc voltage 
+must exceed the maximum source voltage, or the GDT will remain in the on- state after a 
+transient trigger event has passed. 
+ 
+ 
+9.5 Schottkey Diode Failure - Thermal Runaway 
+A 40 V Schottkey diode was used in a product where it was required to block current in a reverse bias 
+condition over a wide operating temperature range.  A significant number of product failures occurred 
+where the Schottkey diode was found to have failed shorted due to thermal runaway.  High temperature 
+reverse bias (HTRB) leakage current stability testing revealed thermal runaway of a significant 
+proportion of parts and wide part -to-part variation of reverse leakage current wit h temperature.  60 V 
+parts showed much less variation under the same test conditions and no thermal runaway.  The test 
+data for the 40 V part is shown in Figure 15.  Note the cluster of devices that exhibited a dramatic 
+increase in current (thermal runaway) near the end of the test, and the increasing range of currents for 
+the remaining devices.  This indicates high temperature instability of leakage current and wide part -to-
+part variation in leakage current with temperature.  Wide part -to-part variation increases the likelihood 
+that in a large sample of parts, some may exhibit thermal runaway, even at lower temperatures. 
+ 
+Lessons learned: 
+ 
+ Schottkey diode reverse bias leakage current increases dramatically with temperature, and 40 V 
+devices have exhibited wider part-to-part variation than 60 V devices.  
+ 
+ 40 V Schottkey diodes are more likely to experience thermal runaway than 60 V devices under 
+the same operating conditions. 
+ 
+ 
+Figure 16 - HTRB Test Data for 40 V Schottkey Diode 
+ 
+ 
+Distribution Analysis Of Reverse Leakage Current of B160
+0
+0.001
+0.002
+0.003
+0.004
+0.005
+0.006
+0.007
+0.008
+0.009
+0.01
+18:28 18:30 18:31 18:33 18:34 18:36 18:37 18:38
+Time
+Current (A)
+60
+70
+80
+90
+100
+110
+120
+130
+Temperature(°C)
+Vr = 39V
+Ir D1:D30
+Oven Temp.
+===== PAGE 47 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-8 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+9.6 Relay Application Failure – Excessive Mechanical Cycles 
+An electromechanical relay was applied as the power switch for the yaw break on a wind turbine 
+generator.  Relays failed in service due to wear out.  The number of operating cycles exceeded the 
+maximum rated number of mechanical cycles, but no preventative maintenance interval was specified 
+to replace the relay before it failed. 
+ 
+Lesson learned: 
+ 
+ The rated maximum number of mechanical cycles for a relay must be greater than the expected 
+number of operati ng cycles, for the entire design life of the system, or else a preventative 
+maintenance interval must be specified to replace the relay before its mechanical cycles are 
+exceeded. 
+ 
+9.7 Tantalum Capacitor Failure 
+Solid tantalum capacitors have exhibited a short circuit failure mode on various circuit board types over 
+different in-service times.  If the short circuit fault cur rent is not limited sufficientl y, the failed capacitor 
+may burn.  The inherent non-uniformity of the dielectric of this capacitor technology and the likelihood of 
+a defective dielectric requires capacitor manufacturers to screen out the worst parts using a stress test 
+at elevated voltage.  This test is run for a limited time and if the number of failed units is not excessive, 
+the surviving capacitors are shipped.  The surviving capacitors are expected to have a lower probability 
+of failure at lower voltages , based on an acceleration factor model .  Using this method, KEMET has 
+reported that about 3 parts per thousand should be expected to fail shorted at rated voltage at startup , 
+based on test data from 27 lots of one of their products .  The larger devices, with higher C and V 
+ratings, are most susceptible to this failure mode.  Application conditions that are more likely to 
+contribute to this failure mode include high DC voltage relative to the part rating, high dV/dt  (high 
+frequency AC), a low impedance power source, and high temperature operation.  To avoid this failure 
+mode, tantalum capacitors have been restricted from use in new designs , and have been replaced in 
+several products with multilayer ceramic capacitors (MLCC). 
+ 
+Lessons learned: 
+ 
+ Tantalum capacitors have an inherent short circuit failure mode that can result in burning  and 
+therefore the power source should be sufficiently current-limited to prevent this. 
+ Don’t use tantalum when an alternative capacitor technology will meet the requirments. 
+ MLCC has been proven to be a more reliable alternative to tantalum in certain applications. 
+ 
+ 
+9.8 Silver Migration 
+A small ferrite common -mode choke (GE p/n 44A770098-011 and 63G4200-N63N10, Laird 
+Technologies p/n CM3322X630R -10) was applied as a filter component to block switch- mode power 
+supply noise from causing conducted EMI on the P28 power supply input cable.  This application circuit 
+was used on the BPPB IO processor board that was used in nearly all Mark Vie IO pack modules.  The 
+device was also used in a similar application on a number of other circuit boards.  A rash of in- service 
+IO pack failures revealed that this device can fail in a way that shorts the P28 power supply input to the 
+BPPB.  Analysis of failed common -mode chokes showed that the short circuit was caused by 
+electrochemical migration of the silver-bearing conductor material used inside the device. The design of 
+the device included a small open channel that ran along one axis of the ferrite case, parallel to the 
+mounting plane, and parallel to the two internal conductors .  This channel trapped ionic contaminants 
+used in the manufacturing process, e.g. soldering flux.  The small siz e and orientation of the channel 
+===== PAGE 48 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-9 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+made it resistant to being cleaned during the washing process.   In some devices, the silver -bearing 
+conductor material was exposed inside this channel.  When devices with exposed metal and trapped 
+contaminants inside the channel were also exposed to ambient water vapor and the electric field 
+imposed between the conductors by the 28V power supply, t he silver -bearing conductor material 
+migrated across the 0.044 inch gap of the channel and shorted the power supply.  See Figure 17 below 
+for details. 
+ 
+The electrical performance of this device in this application was also analyzed and determined to be 
+ineffective in attenuating the frequencies of interest, 100 to 300 MHz.  The impedance of the device 
+peaks around 1 GHz.  A wire- wound common-mode choke was determined to be effective and was 
+substituted for this device in this application. 
+ 
+Lessons learned: 
+ 
+ Silver-bearing conductors are very  susceptible to electrochemical migration across surfaces 
+exposed to electric fields, ionic contaminants, and moisture .  Exposed silver should be avoided 
+in electronic components. 
+ Parts with small open cavities can trap contaminants and are difficult to clean. 
+ Ferrite chokes may only be effective in the GHz frequency range.  Check the manufacturer’ s 
+data sheet and compare the impedance v. frequency characteristic with the frequency range 
+required for the filter application.  Wire-wound inductors may be more effective f or filters in the 
+MHz range. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 17 – Ferrite Common Mode Choke Device and Short Circuit Failure Mode 
+ 
+ 
+ 
+OPEN 
+CHANNEL 
+SHORT CIRCUIT PATH 
+ 
+ 
+ 
+INTERNAL 
+CONDUCTOR 
+2,3 PATH 
+INTERNAL 
+CONDUCTOR 
+1,4 PATH 
+===== PAGE 49 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-10 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+9.9 Optical Isolator CTR 
+The Mark VIe discrete input circuits used on BPDI and BDIO are optically isolated.  The optical diodes 
+on certain isolators that were used for self-diagnostic tests were biased at a current below the level at 
+which the minimum CTR was specified.   During HALT hot -step testing, functional failures of a few of 
+these isolators were observed.  The cause of the failures was found to be low CTR at high temperature.   
+But because only a small number of devices failed, and the temperatures at the point of failure 
+exceeded the maximum operating temperature specified for the product, the failure mode was 
+discounted and was not addressed with a design change.  Later, the same failure mode occurred under 
+normal operating conditions in customer equipment.  Design changes were made to increase the input 
+bias current for the optical diodes, which increased the CTR and eliminated the failure mode.   Large 
+numbers of modules were replaced at certain customer locations  as a result of this failure 
+mode.Lessons learned: 
+ 
+ To ensure the highest minimum CTR over the widest temperature range, always set the input 
+bias current for an optical isolator  input diode at the level for which the minimum CTR is 
+specified.  Resist the temptation to reduce the input current below this level to save power.  This 
+will only reduce CTR and its stability over temperature. 
+ A f ailure mode that occur s during HALT a t an out -of-spec operating condition should not be 
+discounted as being irrelevant.  HALT routinely reveals outlying members of device populations 
+that have widely varying performance characteristics.  A failure mode observed in a very small 
+sample that only occur s at temperatures that seem extreme may  also occur under norm al 
+operating conditions in a much larger sample. 
+ 
+ 
+9.10 Operational Amplifier Output Instability 
+The Mark Ve power supply interface board MVRP used an operational amplifier gain stage with a 
+reverse-biased diode connected to its inverting input and a ribbon cable on its output.  After the initial 
+production release, the feedback resistor connecting the output to the inverting input was increased in 
+value but the new circuit was not tested.  The production functional test only measured the average 
+output voltage.  At certain c ustomer locations, instability of the output voltage (“noise”) caused 
+operational problems.   Root cause analysis found that excessive phase delay in the feedback signal 
+due to the interaction of the amplifier output resistance with the cable capacitance and the interaction of 
+the increased feedback resistor with the capacitance of the reverse- biased diode on the inverting input 
+had reduced the stability of the amplifier.  Small amounts of noise coupled from a near by switching 
+power supply circuit appeared as much larger noise on the amplifier output.  A 15 pF capacitor was 
+added between the output and the inverting input to add phase compensation and improve the stability 
+of the amplifier.  This eliminated the problem. 
+ 
+Lessons learned: 
+ 
+ An operational ampl ifier gain stage depends on negative feedback to establish a stable gain.   
+The stability of this configuration is reduced by phase delay from the output  to the inverting 
+input, where higher frequency signal components can arrive at the input as positive feedback.   
+This phase delay is increased with higher output capacitance, higher feedback resistance, and 
+higher input capacitance.  A small amount of capacitance between the output and the input, in 
+parallel with the feedback resistor, can compensate for som e of the phase delay, bypassing the 
+feedback resistance at higher frequencies. 
+ Design changes should be substantiated by test where the effect of the change is not easily 
+predicted by analysis. 
+===== PAGE 50 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-11 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ Not all possible failure modes are detectable by a production test. 
+ 
+ 
+9.11 Contact Sensing Wetting Voltage 
+An EX2000 excitation system for a power plant generator was upgraded in the field by replacing the 
+EX2000 control electronics with new EX2100 controls (Digital Front End, or DFE).  The EX2000 power 
+converter and associated power modules were not replaced.  Included among the power modules were 
+4 contactors, each of which included an auxiliary contact used to report contactor status back to the 
+control electronics.  In the EX2000, two of the contacts were wired in seri es and connected to a control 
+input.  The remaining two contacts were wired in series and connected to another control input.   In the 
+upgrade to EX2100, all four auxiliary contacts were wired in series and connected to a single status 
+feedback control input as shown in the figure below.   Several months after successful site upgrades 
+had been commissioned, a few sites reported trips caused by a loss of the “contactor closed” status 
+feedback signal.  The EX2000 interface (through two auxiliary contacts in series) uses a contact wetting 
+voltage of 125V dc and a contact current of 7mA.  The EX2100e interface uses 70V dc and 5mA.  The 
+aux contacts are silver plated.  Over time, a thin oxide layer can form and at least 48V is needed to 
+break through this layer to establish a current path.  With 4 aux contacts in series, if more than one of 
+the contacts forms an oxide layer, the EX2100e circuit is likely not to break through and establish 
+continuity.  The long term corrective action is to provide a higher wetting voltage to the four series 
+contacts. 
+ 
+ 
+ 
+ 
+Lessons Learned: 
+ 
+===== PAGE 51 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-12 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ Reliable contact state sensing  requires high enough wetting voltage to break down the oxide 
+film on the contacts being sensed. 
+ When performing controls upgrades, do not neglect to analyze I/O specif ications, t o ensure 
+reliable performance. 
+ For more details refer to RCA case #24968 or DRB article number CSE-59716.A. 
+ 
+ 
+9.12 Power Supply Start-up Sequence Sensitivity 
+A repeating functional test failure mode was reported from the production line for the WETA
+1, where the 
+IP5_A power supply failed to power up on some boards, or under some conditions. 
+ 
+The IP5_A supply and IN5_A supply form a dual +5V/-5V power supply for six AD8220 instrumentation 
+amps and three OPA2277 op amps. 
+ 
+IP5_A is generated by a two-stage +24V to +5.5V to +5V supply, using a TPS73601
+2 LDO regulator for 
+the second stage.  IN5_A is generated by a two-stage -24V to - 15V to - 5V supply that uses LM337 
+linear regulators for both stages. 
+ 
+Root cause investigation found that the +5V and -5V regul ators didn ’t power up together, and the 
+positive supply lagged the negative supply.  When the -5V supply powers up before the +5V supply, the 
+amplifiers attempt to bias and the LDO regulator output gets pulled negative.  The regulator output may 
+not come up at all, depending on the delay of its +5.5V input power.   The reason for this failure to start 
+was due to the internal current limit function of the TPS73601, which is explained in the datasheet3. 
+ 
+ 
+===== PAGE 52 =====
+Electronic Component Application & Stress Derating Experience 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+9-13 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+ 
+Significant variation in the delay between the - 5V and +5.5V power supplies coming up and the 
+sensitivity of the +5V regulator to negative voltage on its output caused the failure mode. 
+ 
+The problem was eliminated by replacing the TPS73601 with a TPS7A8001 4 footprint-compatible 
+regulator, which also required a slight increase in the input and output voltages to compensate for its 
+higher minimum drop-out voltage and lower regulation accuracy.  The TPS7A8001 internal current limit 
+function is largely independent of its output voltage .  It does not prevent start up if the output is pulled 
+negative before its input voltage comes up. 
+ 
+Lessons Learned: 
+ 
+ The manufacturer’s datasheet contains valuable information about the operation and limitations 
+of a device and should be studied carefully for each new application to verify compatibility. 
+ Dual-rail positive and negative power supplies for amplifiers can be pulled toward the opposite 
+rail if they do not power up together.  This can prevent a regulator IC with fold-back current limit, 
+like the TPS73601, from starting up. 
+ Systems of multiple power supplies should be designed to have a predictable benign power up 
+sequence. 
+ 
+ 
+1) IS200WETAH1A, 1.5 MW WIND TURBINE ELECTRICAL SYSTEM SIMPLIFICATION (ESS) TOPBOX CONTROL I/O BOARD A, 
+version AA production release 2008-06-25 
+2) Texas Instruments TPS73601 Cap-Free, NMOS, 400mA Low-Dropout Regulator with Reverse Current Protection, GE p/n 44A770005-
+019 
+3) TI Datasheet for TPS736xx, SBVS038T, SEPTEMBER 2003, REVISED AUGUST 2010 
+4) Texas Instruments TPS7A8001 Low-Noise, Wide-Bandwidth, High PSRR, Low-Dropout 1A Linear Regulator, GE p/n 63G1050-A010 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 53 =====
+Electronic Component Application & Stress Derating References 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+10-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+10. References 
+[1] Derating Guidelines,  \\Salmnf01\Electronics\Procedures & 
+Guidelines\DesignForReliability\SalemDerating.doc 
+[2] EEDI-180, Design for Reliability Instructions  (withdrawn) 
+[4] CTLDP207, PWA Design 
+[5] IPC-9201A, Surface Insulation Resistance Handbook, 2007. 
+[6] IPC J-STD-001D, Requirements for Soldered Electrical and Electronic Assemblies, 2005. 
+ 
+[7] Electromagnetic Compatibility Engineering, Henry W. Ott, John Wiley & Sons, Inc., 2009. 
+ 
+[8] Reliable Application of Capacitors, Reliability Analysis Center, 1996. 
+ 
+ 
+ 
+===== PAGE 54 =====
+Electronic Component Application & Stress Derating Contributors 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+11-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+11. Contributors 
+Contributor Organization Contribution 
+Andrew McArthur GE Power & Water, Energy Controls Technology CoE Author 
+Fred Boettner GE Power & Water, Energy Controls Technology CoE Reviewer 
+Jim Feltner GE Power & Water, Energy Controls Technology CoE Lessons learned article 9.2 
+Jordan Casteel GE Power & Water, Energy Controls Technology CoE Lessons learned article 9.11 
+Ben Niemoeller GE Power & Water, Energy Controls Technology CoE Lessons learned article 9.12 
+ 
+===== PAGE 55 =====
+Electronic Component Application & Stress Derating Revisions 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+12-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+12. Revision History 
+Revision Date Author/Owner/Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 12/08/2005 Andrew McArthur DP Roadmap               
+Description:  Initial Issuance 
+1 02/05/2007 Andrew McArthur Lessons Learned         X   X   
+Description: Added Lessons Learned article 9.2. 
+2 10/31/2008 Andrew McArthur Lessons Learned         X X  X   
+Description:  Added Lessons Learned article 9.3.  Changed PG-180 reference to EEDI-180.  Updated table of 
+contents. 
+3 10/29/2010 Andrew McArthur Bi-annual update X X  X X   X X    X X 
+Description: 
+Section 1: Clarified relationship of DP to NPI. 
+Section 2: Added requirement that all critical device characteristics shall be specified on part control drawing.  
+Section 4: Clarified the meaning of stress and performance ratings. 
+Section 5: Changed “actual” to “expected” operating conditions.  Clarified pulsed power application of film 
+resistors.  Moved DC and AC capacitor voltage rating discussion from derating to application 
+section and added figure.  Added capacitor value tolerance derating.  Changed ceramic DC 
+voltage derating from 0.5 to 0.7.  Changed aluminum electrolytic derating from 0.7 to 0.8.  Revised 
+capacitor derating notes 2, 3, and 6 to the same wording as in reference 1.  Added application 
+guideline for Schottkey diodes.  Added 0.5 voltage derating for Schottkey diodes.  Added section 
+for transient voltage suppression devices and moved MOV from diode section to this section.  
+Section 8: Updated checklist to new format. 
+Section 9: Added Lessons Learned articles 9.4, 9.5, and 9.6. 
+Section 13: Added link to Signal Electronics Eng. Lessons Learned Wiki library and updated last paragraph. 
+Section 14: Added Appendix B on surface insulation resistance. 
+Formatting: Corrected header levels.  Moved table captions above tables. 
+===== PAGE 56 =====
+Electronic Component Application & Stress Derating Revisions 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+12-2 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+Revision Date Author/Owner/Leader Trigger Sections Changed 
+4 11/15/2012 Andrew McArthur Bi-annual update   X X X X   X X  X X X 
+Description: 
+Section 3: Deleted reference to T4 temperature and reference 3 (UL1604 – withdrawn). 
+Section 4: Changed Controls & Power Electronics  CoE to Energy Controls Technology  CoE.  Clarified design 
+inputs and requirements. 
+Section 5: Added note that thin film resistors can be damaged by ESD.  Clarified ESL of wire -wound resistors.  
+Changed title of section 5.1.2.3 from Derating Factors to Power Dissipation.  Split Table 2 into  
+Table 2a Derating Factors for SMT Resistors and Table 2b Derating Factors for Non-SMT 
+Resistors.  Revised SMT resistor derating factors to reflect higher thermal resistance values 
+specified by KOA Speer, and a new method for determining the derating factors (explained in 
+Appendix A).  Clarified definition of capacitor DC working voltage and added definition of capacitor 
+surge voltage.  Table 4 – Derating Factors for Capacitors, changed aluminum electrolytic derating 
+from 0.8 to 0.9.  Revised note 3 to allow X and Y caps to be applied at 100% of voltage rating.  
+Added note 10 for tantalum capacitors, restricted from use in new designs.  Table 6 – Derating 
+Factors for Rectifier, SCR, Triac, Zener, LED, revised note 4 for to correct the description for 
+calculating the forward voltage of silicon diodes.  Revised section 5.8 Linear Integrated circuits to 
+include application guidelines for op-amps and optical isolators. 
+Section 6: Updated hyperlink to Bellcore failure rate modeling and derating spreadsheet . 
+Section 9: Added lessons-learned articles for tantalum capacitor failure, silver migration, optical isolator CTR, 
+op-amp output instability, contact sensing wetting voltage, and power supply start-up sequence 
+sensitivity. 
+Section 10: Updated hyperlink to Salem Derating guideline.  Revised reference 3, UL 1604, which has been 
+withdrawn. 
+Section 11: Added Jordan Casteel and Ben Niemoeller for contributing Lessons Learned articles 9.11 and 9.12. 
+Section 12: Updated Revision History. 
+Section 13: Changed Controls & Power Electronics CoE to Energy Controls Technology CoE . 
+Section 14: Appendix A – Revised method for determining SMT resistor derating factors. 
+5                  
+Description:  
+6                  
+Description:  
+===== PAGE 57 =====
+Electronic Component Application & Stress Derating Recommendations 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+13-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+13. Recommendations 
+New components are captured in the Platinum approved components database.  This database should 
+be reviewed annually for any new component types that should be included in this DP. 
+Lessons learned are captured in the Signal Electronics Engineering Lessons Learned Wiki Library 
+http://libraries.ge.com/LibrariesWiki/9581128101/Home and the Field Returns & Failure Analysis 
+Tracking System http://pgc.salem.ge.com/tribal/qualitydiscussion/FRATS.  These should be r eviewed 
+annually and added to Section 9. 
+The Platinum approved component database and Bellcore failure rate modeling and derating 
+spreadsheet are significant productivity tools for PWA design, but are currently only configured for 
+components documented and maintained by the Energy Controls Technology COE in Salem, Virginia.  
+Other groups within GE Energy also do PWA design at a similar level of technology and for similar 
+applications and operating environments, and use similar components.  The possible extension of 
+these tools to serve all these groups should be investigated.  Possible synergy opportunities include: 
+shared component specification and qualification activity, shared component library work, avoidance of 
+duplicated effort, and shared lessons learned.
+===== PAGE 58 =====
+Electronic Component Application & Stress Derating Appendices 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+14-1 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+14. Appendices 
+14.1 Appendix A – Resistor Power Derating and Estimating Resistor Case Temperature 
+All resistor manufacturers provide a derating curve, sometimes called the EIA curve, which shows how 
+the power rating should be reduced as ambient temperature increases.  EIA power derating is based on 
+long-term stability tests.  Stay below the EIA curve for long-term stability of R value. 
+ 
+  
+Figure 17 - Power Derating Curves for KOA Speer RK73H Thick Film Chip Resistors  
+When evaluating component temperature,  calculations should include self -heating.  Internal power 
+dissipation causes resistor temperature to exceed local ambient air temperature.  Resistor temperature 
+can be estimated by adding this temperature rise to the local ambient air temperature.  Resistors are 
+rated to operate up to temperatures of 125 oC or higher, but resistor case temperature should not 
+exceed the maximum tem perature allowed in section 3 at the maximum local ambient operating 
+temperature.  Equation 2 shows this constraint. 
+Trise + TAmax <= TCmax 
+Trise = Temperature rise due to steady state power dissipation 
+TAmax = Maximum ambient operating temperature (local to resistor) 
+TCmax = Maximum allowed case temperature 
+Equation 2 - Maximum Temperature Constraint for a Resistor 
+Some resistor manufacturers provide a curve that shows how the surface temperature increases with 
+power dissipation due to self -heating.  For film resistors, this is the hot -spot film temperature  vs. the 
+power rating.  The temperature rise curves assume 0.063” thick FR4 laminate substrate material and 
+the manufacturer’s recommended pad geometry.  Stay below the temperature rise curve to limit 
+maximum case temperature. 
+===== PAGE 59 =====
+Electronic Component Application & Stress Derating Appendices 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+14-2 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+Figure 18 - Maximum Temperature Rise Curves for KOA Speer SMT ResistorsEIA power and temperature rise 
+data for other manufacturers’ SMT resistors is expected to be similar for similar package sizes. 
+===== PAGE 60 =====
+Electronic Component Application & Stress Derating Appendices 
+ 
+©  2005-2012 
+GENERAL ELECTRIC 
+COMPANY 
+ 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ 
+ 
+14-3 
+ CTLDP 205          Revision 4          15 November 2012  
+ 
+ 
+14.2 Appendix B - Surface Insulation Resistance 
+Every component mounted on a circuit board will be shunted by the board’s surface insulation 
+resistance (SIR) [5].  Standard SIR may be as low as 1011 Ohms per square on a pristine class 2 circuit 
+board assembly [6], and may decrease over time with exposure to ionic contaminants, water vapor, and 
+applied voltage.  Minimize circuit sensitivity to SIR by using lower-valued resistors when possible, or by 
+guarding exposed conductors.  Analyze the effect of SIR by estimating the resistance between surface 
+conductors.  If this resistance is significant, include it in the equivalent circuit model. 
+Example: A certain surface mount device (SMD) capacitor spans about 2 parallel squares of SIR.  The 
+SIR between the mounting pads can be modeled as a resistor of 0.5x1011 Ohms shunting the capacitor.  
+The data sheet for the capacitor specifies its insulation resistance (IR) as 10x10 9 Ohms.  The standard 
+derating factor for IR is 0.9, giving a derated IR of 9x10 9 Ohms.  The IR also shunts the capacitor, 
+giving an equivalent parallel resistance of 7.6x109 Ohms, a leakage of about 130 pA per Volt. 
+ 
+ 
+ 
+ 
+Figure 19 – Modeling Surface Insulation Resistance and Insulation Resistance for an SMD Capacitor  
+ 
+ 
+ 
+SIR 
+1011 
+SMD MOUNTING PADS 
+R 
+7.6x109 SIR 
+1011  

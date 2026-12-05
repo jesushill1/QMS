@@ -1,0 +1,2759 @@
+
+===== PAGE 1 =====
+GE ENERGY DESIGN PRACTICE 
+CTLDP003
+Control Application Software Coding
+i
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 2 =====
+Control Application Software CodingAttributes
+Attributes
+DPT :Control Application Software Coding
+DP N : CTLDP 003
+ITLE
+O I D :08/26/2005 
+UMBER
+L R 11/18/2013Revision 5
+H RIGINAL  L SSUED  :1–Plant Operations DP ATE
+Strategic Technology Level  T R :Controls/Operability (STL-I, II, III, IV) / Export Control Sections (Y / N):
+ATEST  EVISION
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T STLE C T STLE
+A)A IINB)T C IIN
+C)L F ,T IIN1.0DPS IIN
+2.0D C IIN3.0R IIN
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+4.0I IIN5.0P IIN
+TTRIBUTES ABLE OF  ONTENTS
+6.0O IIN7.0V ,V ,A R IIN
+8.0C IST OF  IGURES ABLES IIN9.0E ,L L COPE IIN
+DP Leadership Team: 10.0R IIN11.0C IIN
+ESIGN  ONCEPT EQUIREMENTS
+12.0R H IIN13.0R IIN
+NPUTS ROCEDURES
+14.0A IIN
+UTPUTS ERIFY ALIDATE SSESS ISK
+Compliance to EEDI-220 Required
+HECKLISTS XPERIENCE ESSONS  EARNED
+A CE:Joseph Law11/18/2013
+EFERENCES ONTRIBUTORS
+A FM:Sagar Khire11/18/2013
+EVISION  ISTORY ECOMMENDATIONS
+O GM:Rob Garry11/18/2013
+PPENDICES
+DPA :Matthew Mosley 11/18/2013
+DP :Matthew Mosley11/18/2013
+DPT M :Sam Wallin
+PPROVING 
+R D P :CTLDP002, CTLDP310
+PPROVING 
+RGANIZATIONAL 
+UTHOR
+COORDINATOR
+EAM EMBERS
+ELATED  ESIGN  RACTICES
+ii
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 3 =====
+Control Application Software CodingAttributes
+DP Applicability  (Owning Organization  = X, Potential User = U)
+X X X
+GEB GEB GEB
+U U U
+USINESS  OR USINESS  OR USINESS  OR
+A T
+A E C COE X
+O
+C &D E S - E S -
+DVANCED  ECHNOLOGY 
+T O E ERO  S NERGY H ONTROLS 
+PERATIONS
+E S -O E S -S
+EPEE
+S OMPONENT  EVELOPMENT  S G NERGY  ERVICES  NERGY  ERVICES 
+ESTING  PERATIONS NVIRONMENTAL  ERVICES ARDWARE
+G &IGCC G E
+G T T
+T COE
+NERGY  ERVICES  PTIMIZATION  NERGY  ERVICES  OFTWARE 
+NGINEERING
+H P G .S M E O &G S T
+ERVICES OLUTIONS  ROUP
+J O &G CONMECO &G RCC
+ASIFICATION  ENERATOR AND  LECTRICAL 
+AS URBINE  ECHNOLOGY
+O &G CCC O &G PIIO &G G T
+ECHNOLOGY
+O &G I P O &G C PPSD(PPE)
+YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING IL AS TEAM URBINE
+P A
+R /S R T
+ENBACHER S E IL AS IL AS OMPRESSORS
+S W T CCOE W S
+Tollgate Association
+IL AS OMPRESSORS IL AS IL AS AS  URBINE
+S T T T S O
+IL AS NDUSTRIAL  LANT IL AS ASE
+H BOP S H T COE
+LANT AND  CCESSORIES 
+ELIABILITY  AFETY EPAIR  ECHNOLOGY
+YSTEM  NGINEERING
+OLAR P TG3TG3TG4TG5TG6P IND URBINE  TG6O IND YSTEMS
+XXXXX
+TEAM  URBINE  ECHNOLOGY HERMAL  YSTEMS THER
+C YDRO  AND  YSTEMS YDRO  URBINE 
+F R
+P R P
+C P D D
+I R
+RE  D D D V OST  THER
+R C S
+R R R R
+R R
+ORRESPONDING 
+ORMAL  EVIEW 
+RODUCT  ISK  RODUCT 
+ONCEPTUAL  RELIMINARY  ETAILED  ESIGN 
+AND  NTRODUCTION AND  EQUISITION OR 
+ESIGN  ESIGN  ESIGN  ALIDATION 
+EQUIREMENTS  OMMERCIALIZATION  ERVICES
+EVIEW EVIEW EVIEW EVIEW
+EVIEWS EVIEWS
+iii
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 4 =====
+Control Application Software CodingContents
+Table of Contents
+Attributesii
+1. DP Scope1-1
+ 
+2. Design Concept2-1
+ 
+3.Design Requirements and Criteria3-1
+4. Design Input4-1
+5.   Design and Optimization Procedures5-1
+ 
+5.1   System Configuration5-3
+5.1.1   Customer Information5-3
+5.1.2   Time Synchronization5-4
+5.1.3   Format Specs5-4
+5.1.4   Plant Areas5-5
+5.1.5   Users and Roles5-5  
+5.2   Controller Configuration5-7  
+5.2.1   Description/ Requisition Information5-7  
+5.2.2   Scheduling5-7  
+5.2.3   Time Synchronization5-7  
+5.2.4   Ethernet Global Data (EGD)5-8  
+5.2.5   Control Options/Device Attributes5-8  
+5.3   Libraries5-8  
+5.3.1   DCS Standard Library5-9  
+5.3.2   Device Library5-9  
+5.3.3   Function Libraries5-9  
+5.3.4   Attributes5-10  
+5.3.5   Macros5-10  
+5.4   Coding Conventions -Organization5-11  
+5.4.1   Logic Sequencing Flow5-11  
+5.4.2   Program/Task Organization5-12  
+5.4.3   Block Execution Order5-15  
+5.4.4   Order-Dependent Sequencing5-16  
+5.4.5   Maintaining Order of Execution5-16  
+5.4.6   Graphical Layout5-17  
+5.4.7   Block Connections5-18  
+5.4.8   Use of Resident Features5-18  
+5.4.9   Algorithm and Data Protection5-19  
+5.4.10   Sequential Function Charts5-19  
+5.5   Coding Conventions -Variables5-19  
+5.5.1   Signal Naming Convention5-19  
+iv
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 5 =====
+Control Application Software CodingContents
+5.5.2   Signal Description Text Case5-20  
+5.5.3   Scale Types/Format Specs5-20  
+5.5.4   Naming Constants5-20  
+5.5.5   Using Control Constants5-21  
+5.5.6   Writing to Control Constants5-21  
+5.5.7   Using Tuning Variables5-23  
+5.5.8   Initializing States5-23  
+5.5.9   Initializing Booleans5-24  
+5.5.10   Non-Volatile Signals5-25  
+5.5.11   Change Management5-25  
+5.6   Coding Conventions -General5-27  
+5.6.1   Execution Enabling5-27  
+5.6.2   Multiple Writes5-28  
+5.6.3   Inversion Symbol5-28  
+5.6.4   Control Loops5-28  
+5.6.5   Latches5-29  
+5.6.6   Mode/State Logic5-30  
+5.6.7   Time Constants5-31  
+5.7   Coding Conventions -Specific5-31  
+5.7.1   Hardwired Inputs5-31  
+5.7.2   2/3 Voting in Relay Ladder Logic5-33  
+5.7.3   Network Inputs5-34  
+5.7.4   Hardwired Outputs5-34  
+5.7.5   Group Start/Stop Logic5-36  
+5.7.6   Unit Control Trips/Runbacks5-36  
+5.7.7   Historian5-37  
+5.7.8   Trip Logs5-37  
+5.7.9   Start Check and Protection Strings5-39  
+5.7.10   Isolating Alarm Signals5-40  
+5.7.11   Analog Input Alarms5-41  
+5.8   Alarms5-41  
+6. Design Output6-1
+5.9   Events/Sequence of Events (SOEs)5-41  
+7. 5.9.1 Design Verification, Validation and Risk Assessment7-1   Event Assignment5-41  
+8. 5.9.2 Design Practice Checklist8-1   Sequence of Event Assignment5-42  
+9.   Experiences and Lessons Learned9-1
+ 
+10.References10-1
+ 
+ 
+9.1   Lesson Learned 19-1
+v
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 6 =====
+Control Application Software CodingContents
+11.Contributors11-1
+12.Revision History12-1
+13.Recommendations13-1
+14.Appendices14-1
+14.1   Nomenclature / Keywords14-1
+14.2   Examples of Program/Task Organization14-3
+14.2.1   Gas Turbine Gas Fuel Auxiliary Stop Valve14-3  
+14.2.2   HRSG Feed Water System14-6  
+14.2.3   Steam Turbine Main Steam14-8  
+vi
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 7 =====
+Control Application Software CodingScope
+1.DP Scope
+This design practice defines application software coding practices for heavy-duty gas turbine controls, 
+large steam turbine controls, and ICS applications. Most of the practices are independent of the control 
+platform type (Mark V, Mark VI, Mark VIe). The practices that are specific to a control platform type are 
+clearly identified.
+Due to the lack of documented application software coding practices, software defects have resulted in 
+damaging or unnecessarily tripping turbines. Additionally, there is a lack of consistency in approach to a 
+number of common software operations, resulting in unnecessary confusion when reading the code.
+The intent of this design practice is to formalize common practices to improve the quality and 
+consistency of application control software.
+The most important use of this design practice is as a design checklist to be used in a peer-level quality 
+check to flag exceptions to the coding practices. Theseexceptions are to be reviewed at a design 
+review to obtain technical approval.
+This design practice should also be used to guide new application control software engineers through 
+the process of writing control software.
+1-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 8 =====
+Control Application Software CodingConcept
+2.Design Concept
+Control application software performs the following three basic functions:
+1.Protection –reliably take preventative action to avoid operation of the turbine and associated 
+systems in conditions that will harm personnel or damage equipment.
+2.Control –robustly and efficiently operate the turbine and associated systems within physical 
+boundaries defined by the engineering organizations that define the equipment.
+3.Monitoring –judiciously process information for display on Human-Machine Interface (HMI) to 
+facilitate real-time decision-making.
+This design practice defines the rules governing the creation of application software for execution in the 
+control system. Application-specific sequence and algorithm design considerations are not considered, 
+here, but rather softwareimplementation details. Also, control system platform software and firmware 
+are not addressed here.
+2-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 9 =====
+Control Application Software CodingRequirements
+3.Design Requirements and Criteria
+The CTQs of control application software are as follows:
+Protect personnel from harm and equipment from damage.
+Comply with all laws concerning the protection of export-controlled information.
+Protect GE intellectual property.
+Meet all of the defined functional requirements for the software.
+Provide HMI variables for efficient interface between the operator and the machine.
+Be structured for ease of requisition feature selection or integration into fleet software.
+Provide information to facilitate root-cause determination for abnormal events.
+Be easily understood by GE field services, plant engineering and maintenance personnel, and 
+other GE controls engineers.
+3-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 10 =====
+Control Application Software CodingInput
+4.Design Input
+Control application software coding is just one part of the software development process. For heavy-
+duty gas turbine and large steam turbine controls, the process is defined by CTLDP002, “Controls 
+Application Software Development”. For ICS applications, the process is defined by these two 
+documents:
+Plant Controls System Software Development –ToolboxST Software Configuration, CPE 7.3-
+1005 REQ
+Plant Controls Custom Logic Software Development, CPE 7.3-1006 REQ
+Design inputs come from the sources identified in these process documents.
+4-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 11 =====
+Control Application Software CodingProcedures
+5.Design and Optimization Procedures
+This section is the meat of the Design Practice. Each subsection defines a coding practice, and has a 
+corresponding item in the DP checklist in section 8. Deviations from these practices are permitted, but if 
+the practice includes the word “MUST”, the deviation must be approved via a DP Deviation Request in
+the Design Practice tool at http://inside.energy.ge.com/dpsynergyen/pages/index.jsf.
+System Hierarchy
+A defined system hierarchy is the basis for effective and consistent software organization across all of 
+the controllers in the plant. There are three steps to defining the hierarchy, as illustrated here:
+ESTABLISH A SYSTEM HIERARCHY IDENTIFY FUNCTIONS
+WITHIN SYSTEMS
+IDENTIFY HIGH LEVEL GT
+PLANT
+SYSTEMS
+For a total power plant:
+HRSG GT GEN ST BOP GAS FUEL
+GAS TURBINE
+STEAM TURBINE
+INLET HP TURB CIRC
+GENERATOR
+CONTROL VALVES
+Figure 1. Identification of System Hierarchy COMP IP TURB WATER
+HRSG
+SPEED RATIO VALVE
+COMB LP TURB COND
+BALANCE OF PLANT
+The first step is to identify the high level systems. This is usually pretty obvious, with each high level  GAS HEATER
+HP TURB CCW
+system generally having its own controller. GAS SCRUBBER
+EXST DEMIN
+AUX STOP VALVE
+The second step is to arrange the high levelsystems in a hierarchy, with “Plant” typically at the highest  PURGE AIR
+level, the high level systems next, and then sub-systems under those. 
+Step 1Step 2Step 3
+The last step isto identify the specific functions within the sub-systems.
+5-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 12 =====
+Control Application Software CodingProcedures
+Here are some examples. The physical layout ofthe plant could be something like this:
+PLANT
+HRSG GAS TURBINE GENERATOR STEAM TURBINE
+Figure 2. Plant Physical Layout
+BOP
+And this could be represented by the hierarchy in step 2 of Figure 1.
+The sub-systems of the gas turbine might be like this:
+GAS TURBINE
+WATER
+INJECTION
+STEAM
+INJECTION
+Figure 3. Gas Turbine Sub-Systems
+HYDRAULIC
+FUEL
+OIL
+WATER WASH
+COMBUSTION
+STARTING
+HP DEVICE
+EXHAUST COMPRESSOR
+INLET
+TURBINE and
+GENERATOR
+COOLING HEATING and FIRE
+LUBE OIL
+WATER VENTILATION PROTECTION
+5-2
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 13 =====
+Control Application Software CodingProcedures
+And this could be represented by the hierarchy here:
+GAS TURBINE
+COOL
+HP
+EXHAUST COMBUSTION COMPRESSOR INLET GENERATOR AUXILIARIES
+Figure 4. Gas Turbine Hierarchy DOWN
+TURBINE
+DEVICE
+The physical layout and separation between sub-systems should guide how the hierarchy is put 
+together, but some subjective decisions may have to be made. For example, in Figure 4,the water 
+wash system could be considered one of the auxiliaries, or the cooldown device could have been linked 
+to the starting device.
+All of the high level systems of Figure 1andFigure 2should have their own hierarchy like that of Figure 
+4. The resultingsystem hierarchy is referenced in later sections of the document.
+5.1System Configuration
+This section applies only to ControlST implementations. ControlST manages application software at the 
+WATER STEAM WATER STARTING
+system level, that is, at a level than can encompass multiple controllers. The configuration at this level 
+FUEL
+applies to all of the encompassed controllers. INJECTION INJECTION WASH DEVICE
+5.1.1Customer Information
+The customer information fields MUST be accurately completed.
+HEATING HAZARDOUS
+5-3
+©  2013GENERAL  HYDRAULIC COOLING FIRE
+LUBE OIL  and GAS
+ELECTRIC COMPANY OIL WATER PROTECTION
+ VENTILATION PROTECTION
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 14 =====
+Control Application Software CodingProcedures
+5.1.2Time Synchronization
+The time sync configuration should be set to “Site Unicast Time Reference” with NTP broadcasts 
+disabled.
+The primary time source should be set to a dedicated NTP server. The primary time source should be 
+identical for all controllers/HMIs in the system. See section 5.2.3for configuration guidance for the 
+secondary time source for a controller/HMI.
+5.1.3Format Specs
+For ICS applications:
+A set of format specs should be provided to cover the analog units and display ranges of all 
+analog signals in the system. All analog signals should have the proper format spec applied. 
+Each analog input should not have its own unique format spec. Ideally, many analog signals 
+should share the same format spec so that a efficient, manageable number of format specs will 
+reside in the system.
+Format Specs should be named using the following convention:
+Units_LoDisplay_HiDisplay_Precision
+For example, a format spec named  kPag_0_300_1 is configured with units of kPag and lower 
+and upper display units of 0 and 300, respectively, and a precision of 1.
+In the absence of customer guidance, the precision configuration for a format spec should be 
+such that a change of 0.1% of the full scale will be displayed.
+5-4
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 15 =====
+Control Application Software CodingProcedures
+5.1.4Plant Areas
+The system should be divided and sub-divided as necessary into plant areas, based on the system 
+hierarchy described in section5.
+Having the plant areas as attributes in instanced library objects should be used to achieve this 
+requirement.
+5.1.5Users and Roles
+The following roles should be configured:
+Administrator
+This user role has the highest level of privileges to create, modify system properties, and grant 
+rights to other users such as operator privilege, supervisory and Maintenance privilege. 
+Within Cimplicity and ToolboxST, this user role MUST have the following privileges:
+Live Data Privilege -Allows the user to change settings through use of the 
+CIMPLICITY™ screens. (For example, Start a pump using the pump faceplate.)
+Live Data Force Privilege –Allows the user to force live values from the controller while 
+in ToolboxST™.
+Alarm Privilege -Allows the user to acknowledge or reset alarms from the alarm 
+viewer.
+5-5
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 16 =====
+Control Application Software CodingProcedures
+Go To Definition From HMI Graphics Privilege -Allows the user to use the right-click, 
+Go To Definition In Logic feature to navigate from the HMI screen to the corresponding 
+logic in ToolboxST™.
+Tag Out Privilege -Allows the user to use the lockout feature in the device HMI objects 
+in Cimplicity.
+Maintenance
+This user role accounts for support andtroubleshooting purposes only, and unauthorized 
+modifications are not supported.
+Within Cimplicity and ToolboxST, this user role should have the same privileges as the 
+Administrator user, except for  Tag Out Privilege .
+Operator
+Within Cimplicity and ToolboxST, this user role should have the following privileges:
+Live Data Privilege -Allows the user to change settings through use of the CIMPLICITY™ 
+screens. (For example, Start a pump using the pump faceplate.)
+Alarm Privilege -Allows the user to acknowledge or reset alarms from the alarm viewer.
+Viewer
+Within Cimplicity and ToolboxST, this user role should have none of the privileges mentioned 
+above.
+The following users should be configured:
+UserRole
+AdministratorAdministrator
+MaintenanceMaintenance
+OperatorOperator
+ViewerViewer
+OnSiteAdministrator
+5-6
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 17 =====
+Control Application Software CodingProcedures
+5.2Controller Configuration
+5.2.1Description/ Requisition Information
+The controller description and requisition information fields MUST be accurately completed.
+5.2.2Scheduling
+For ICS applications:
+The controller frame period MUST be 80 ms. The background period MUST be 0.5 seconds. 
+The frame multiplier for each task should be set to 2. 
+The schedule offset should be the same for each task within a function. However, the schedule 
+offset should alternate between 0and 1 for the different functions within the controller. Inputs 
+and outputs for a particular control loop should have the same schedule offset.
+For heavy-duty gas turbine and large steam turbine applications:
+The controller frame period MUST be 40 ms. Allsoftware functions/modules/tasks MUST be 
+scheduled to execute every frame of the controller.
+Other applications:
+In many smaller frame turbine applications, idle time optimization is required, and therefore task 
+scheduling must be implemented. In these cases, this checklist item must be flagged as an 
+exception and the details of the task scheduling must be reviewed. In particular, the following 
+requirements apply:
+a)Create a "Task scheduler" to have execution order and scan rate clearly defined
+b)Tasks that generate variables used by other tasks have to be executed first (unless an 
+implicit unit delay is wanted)
+c)Multiple tasks involved in the same control loop must run in the same scan time and time 
+frame (i.e. same skew)
+Pay particular attention to Booleans generated in a task and used in other tasks. In particular, 
+duration of variables generated by pulses, compare or logical blocks used outside the task 
+where it is generated MUST be considered.
+5.2.3Time Synchronization
+The time sync configuration for controllers should be set to “Site Unicast Time Reference” with NTP 
+broadcasts disabled.
+The time sync configuration for HMIs should be set to “Site Unicast Time Reference” with NTP 
+broadcasts disabled. HMIs configured to serve as time sources to PLCs should be set to broadcast and 
+unicast mode.
+The primary time source should be set to a dedicated NTP server. The primary time source should be 
+identical for all controllers/HMIs in the system. The secondary time source should be set to an 
+HMI/workstation locatedin a close proximity to the controller.
+5-7
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 18 =====
+Control Application Software CodingProcedures
+5.2.4Ethernet Global Data (EGD)
+For ICS applications:
+HMI Page
+An EGD page should be configured named PAGE1 whose cycle time MUST be 480 ms. 
+This page should contain controller broadcasted signals not used by another controller. 
+If more pages are required, they should be named HMI2, HMI3, and so forth.
+Turbine Control/DCS Peer-To-Peer Page
+An EGD page should be configured named TURB_DCS whose cycle time MUST be no 
+greater than 80 ms. This page MUST only contain controllerbroadcasted signals used 
+by gas and steam turbine controllers. 
+DCS/DCS Peer-To-Peer Page
+An EGD page MUST be configured named FAST whose cycle time MUST be no greater 
+than 80 ms. This page MUST contain only controller broadcasted signals used by other 
+DCS. 
+5.2.5Control Options/Device Attributes
+For heavy-duty gas turbine and large steam turbine applications:
+Optimize the use of control options (Mark VI) or device attributes (Mark VIe). Rather than 
+creating a new control option, review existing control optionsto see if one or some combination 
+will perform the same function. Submit new control options through the Turbine Control 
+Software Change Request (TCSCR) entry form at the following link:
+http://supportcentral.ge.com/caseforms/form_new_request.asp?form_id=108352&prod_id=1753
+3
+Reason for Requirement: Minimize the configuration options for a particular application of code.
+Example: Atomizing air is only applied to units with liquid fuel. Rather than creating a new 
+control option to include atomizing air control software, notice that a control option called 
+Fuel_Sel already exists. Apply this existing control option to include (instance) the atomizing air 
+software when the value of Fuel_Sel is [1] Liquid_Only or [2] Dual_Fuel.
+5.3Libraries
+For ICS applications:
+Each system MUST have library container of DCS libraries. This library container should be 
+named “CustomerName_Library_DCS”. 
+5-8
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 19 =====
+Control Application Software CodingProcedures
+5.3.1DCS Standard Library
+For ICS applications:
+Each system DCS library container should have library of DCS standard macros/tasks. This 
+library should be named “DCS Standard”. This library should containing items such as lead/lag, 
+simulation, and sequencing tasks and macros.
+5.3.2Device Library
+For ICS applications:
+Each system DCS library container should have library of device tasks. This library should be 
+named “Device”. This library should containing tasks for at least the following:
+SOV device
+MOV device
+MOV device with jog capability
+Main Breaker device
+Single element PID/MA controller
+Cascaded/Override PID/MA controller
+Simplex analog input
+Dual analog input
+Median analog input
+Quad analog input
+5.3.3Function Libraries
+For ICS applications:
+Each system DCS library container should have libraries of DCS functions. Examples of these 
+libraries are as follows:
+BOP (Pump seq tasks, water recirc controls, etc.)
+HRSG (Drum level control tasks, feedwater tasks, etc.)
+Electrical (Breaker sync tasks, trip swap over, etc.) 
+5-9
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 20 =====
+Control Application Software CodingProcedures
+5.3.4Attributes
+For ICS applications:
+Each device task resident in the library should have sufficient attributes defined such that the 
+application software can be conveniently configured.
+5.3.5Macros
+5.3.5.1Use
+Make use of macros instead of duplicating code.
+Reasons for Requirement:
+Consistency –Similar functions implemented identically 
+Maintainability –Library function is maintained rather than each instance 
+Quality –Simple is better. Allows quality focus on fewer items. 
+Modularity –Minimizes coupling between functions, allowing easier troubleshooting and 
+maintenance. 
+Abstraction –Allows engineering focus on important function essentials while temporarily 
+ignoring surrounding details. 
+Testability –Once a macro is tested, it need not be re-tested for additional instances.
+5.3.5.2Revision Control
+When creating or modifying macros, rigorously maintain the name and version of a macro. Mismatches 
+have been observed among frame applications. If a modification has been made, update the Version 
+identification (VID) accordingly.The Version Identification Procedure defines the VID naming 
+convention. This procedure is available here:
+http://pdweb.salem.ge.com/softwareprocess/softwareprocessvss/cm/cm020.doc
+Reasons for Requirement:
+Prevent mismatch between applications.
+Share bugs discovered by application.
+5.3.5.3Input Default Values
+The macro input default value is the value to which a macro input is set if no link connection is made to 
+that input. Macro input default values should be set such that proper operation is most likely to occur 
+with the least possible connections.
+5-10
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 21 =====
+Control Application Software CodingProcedures
+5.3.5.4Pins
+Pins used in common or complementary functions within the macro should be grouped together on the 
+macro graphical representation. For example, open andclose pushbutton inputs should be grouped 
+together.
+5.4Coding Conventions -Organization
+5.4.1Logic Sequencing Flow
+At any level of hierarchy, the order of software execution should be:
+1.Input variable management 
+2.Software function execution
+3.Output variable management.
+4.Data capture (e.g. trip history)
+Group application code conditioning software for common I/O points (i.e. I/O used by more than one 
+software task) at the top of the software stack.
+Reasons for Requirement:
+Ensures maximum level of time coherence, andminimum execution delay.
+Reduces risk of run-order dependency.
+Ensures that captured data contains final values, including, for example, trip logicals.
+Readability of software.
+Avoids duplication of input conditioning.
+Example(s):  
+Perform median selection of (3) compressor discharge pressure transmitters and then 
+calculation of the compressor pressure ratio and then execution of regulator and then rate limit 
+of the valve output.
+When a Proportional plus Integral regulator is used, place the software thatgenerates the 
+setpoint before the regulator in execution order.
+5-11
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 22 =====
+Control Application Software CodingProcedures
+5.4.2Program/Task Organization
+For FE50 and newer plant designs following that standard:
+The programs and tasks should follow this form:
+Figure 5. Program/Task Organization
+The general format for naming of the programs and tasks is:
+Programs:  {System Name}
+Input task:  {Type}_ + INPUTS_ + {Segment Name}
+System master control task: MASTERCONTROL
+Function task: FNCTN_{Function name}
+Start Permissive: STARTPERMISSIVE
+Shutdown: SHUTDOWN
+Trip: TRIP
+Sequential Function Chart (SFC) tasks: SFC+_{SFC name}
+Actuator task: ACTUATOR_+{ Device Name }         
+Output task:  {Type}_ + OUTPUTS_ + {Segment Name}
+5-12
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 23 =====
+Control Application Software CodingProcedures
+where:
+{}{System name}= FuelGas, FuelGasHeater, Feedwater,  LubeOil,etc.
+{}{Type}= FF (Foundation Fieldbus), SOFTWARE, HARDWIRE, PR (Profibus), etc.
+{}{Function name} = Examples: AuxiliaryStopValve, ModifiedWobbeIndex, Purge, etc.
+{}{Device}= 20FG1, 65GC1, 88QE, etc.,or afunctional description such as
+GasControlValve.
+{}{Segment Name} = For fieldbus tasks this will be the name of the linking device segment 
+onwhich the fieldbus device is connected.
+All systems are to use the format of Figure 5. However, not all systems will require all of the 
+tasks shown. If the system has no IO then input and output tasks would not be required and not 
+all systems will possess control start checks, shutdowns and trips. Any task not required should 
+be omitted.
+The system name, function name, and device name should be explicit text so as to provide 
+unambiguous information about the content. However, when the context of the system prevents 
+any possible confusion as to the meaning, abbreviations may be used if judged necessary or 
+prudent, such as the use of ‘Vlv’ in place of ‘Valve.’
+The system name may identify a system at any level in the hierarchy. As an example, the LCI 
+as part of the starting system may be located within program StartingMeans and a task LCI. 
+However, it may be more convenient to code within a program StartingMeansLCIor 
+StartingMeansStaticStarter.
+The input and output tasks may be for hardwired devices, Foundation Fieldbus devices, 
+Profibus devices or some other type if different. The input tasks calculate the measured variable 
+to be used globally. Any necessary modification of the inputs such as voting, scaling or 
+decoding should be performed in these tasks. The output tasks write the final value for a device 
+that will be connected to the hardware output or fieldbus device. If the value requires encoding 
+as with Profibus, the necessary calculations are to be performed in this task.
+The master control task contains the primary enabling logic, permissives and trips for the entire 
+system.
+The function tasks contain the control for specific control loops.The function name should be
+limited to 25 characters.
+The actuator tasks perform the final validation and calculations to be performed on output 
+commands. The device name may be the actual device tag name or a functional description.
+The start permissive task contains a consolidated logic of all of the system start permits that will 
+be used in the unit control start permissive logic.
+The shutdown task contains a consolidated logic of all of the system shutdown signals that will 
+be used in the unit control shutdown logic.     
+The trip task contains a consolidated logic of all of the system trip signals that will be used in the 
+unit control trip logic.
+5-13
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 24 =====
+Control Application Software CodingProcedures
+The Sequential Function Chart feature of ToolBoxST provides a state diagram of a sequential 
+function that may be started, paused or reset in ToolBoxST or the HMI. This feature may be 
+used to perform sequential functions such as the gas fuel purge test where the test is initiated 
+by the operator and all tests must pass prior to allowing the unit to start or the plant sequencer.
+See CTLDP314 for guidance on the usage of Sequential Function Charts.
+See section 14.2for examples of the above.
+For ICS applicationsnot following the FE50 standard:
+Each major function of the software should be organized into a program group. Each program 
+group should contain an input program, a computation program, and an output program, 
+sequenced in that order.
+Input Program
+The input program of a major function program group should contain a task for each analog 
+input used by the program group. The tasks should be instanced from the device task library 
+and should remain linked to the library for as long as practical.
+The input program should be named “function_INPUTS”. Each input program task should be 
+named for the particular device(s) being read. For example, if the input task reads three 
+pressure transducers for loop “1234” and performs a median select, the task should be named 
+“PI1234”. A similar process should be used for different naming conventions. A brief description 
+may be appended to the indicator name.
+Computational Program(s)
+The computational program(s) of a major function program group should contain application 
+software that computes values used by the device tasks in the output program described below. 
+This logic should include:
+Controller references selection
+Auto start/stop commands
+Multiple actuator lead/lag software
+Group start/stop command logic
+Sequencing logic (SFCs)
+Override and forcing logic
+Output Program
+The output program of a major function program group should contain a task for each device 
+output driven by the program group. The tasks should be instanced from the device task library 
+and should remain linked to the library for as long as practical.
+The output program should be named “function_OUTPUTS”. Each output program task should 
+be named for the particular device(s) being driven. For example, if the output task drives a main 
+5-14
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 25 =====
+Control Application Software CodingProcedures
+breaker for loop “HS1234”, the task should be named “HS1234”. A similar process should be 
+used for different naming conventions. A brief description may be appended to the name.
+5.4.3Block Execution Order
+Blocks should be orderedto execute so that the calculation of each signal occurs before all usages of 
+that signal. In other words, all of the inputs to a block should be calculated before that block executes. If
+it is necessary to use the value of signal as calculated in a previous frame, such usage should be made 
+conspicuous by, for example, creating and naming a “previous value” signal.
+Reason for Requirement: Using a signal before it is calculated can lead to logical errors and difficulty in 
+debugging.
+5-15
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 26 =====
+Control Application Software CodingProcedures
+Examples:
+BAD (block 30’s output is used before it is calculated):
+5.4.4Order-Dependent Sequencing
+Avoid the use of order-dependent sequencing, particularly when the order-dependent operations span 
+multiple control tasks/modules. When an exception to this is required, take the following precautions:
+Insert a commentin the code to highlight the order dependency.
+Structure the code to ensure correct order of execution.
+Document the timing diagram in the appropriate Controls Design Standard, or a comparable 
+document.
+Reason for Requirement: Ensure intended operation of software, regardless of where it is inserted into 
+the control sequence.
+Examples:  
+Insert a comment at the beginning of a task “Task must execute after Spdld task and before Trip 
+task”.
+Create a macro to implement order-dependent sequencing.
+5.4.5Maintaining Order of Execution
+Any time the order of execution is modified at any level in a control software file, a re-validation should 
+be done.
+Reason for Requirement: There have been occasions where altering the order of module/task 
+execution has changed software functionality.
+Example: Do not re-organize the modules/tasks in a software file into alphabetic order, if the software 
+was validated in another order.
+5-16
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 27 =====
+Control Application Software CodingProcedures
+5.4.6Graphical Layout
+5.4.6.1Program Flow
+For ICS applications:
+The program flow (order of execution) of the module should proceed from left to right, and then 
+from top to bottom.
+5.4.6.2Functional Groups
+For ICS applications:
+Small groups of objects that perform a function or sub-function should reside on an isolated 
+portion of a sheet. A text comment should accompany the logic. 
+5.4.6.3Sheet Information Density
+For ICS applications:
+The amount of information residing on a single sheet (text, primitives, macros, links) should 
+contribute to the overall readability of the logic. 
+The information density of a single sheet should be sufficiently high to fully contain reasonable 
+sub-functions, but sufficiently low to facilitate accurate logic interpretation, testing, maintenance, 
+and troubleshooting. Sufficient space on a sheet should be provided for minor logic changes 
+that may occur in future revisions.
+Blocks and connections should be composed to minimize the crossing ofconnection lines. 
+Connecting lines should not cross over the text of any other signal. Input and output rails should 
+be used to minimize crossing of lines.
+5.4.6.4P&ID/Logic Sheet Cross Reference
+For ICS applications:
+Each logic sheet should contain the P&ID andLogic Sheet numbers that provided guidance for 
+the software.
+5.4.6.5Input/Output Rails
+For ICS applications:
+Each logic sheet MUST contain an input rail on the left side and an output rail on the right side. 
+Inputs and outputs on the sheet should be brought to the rails. The layout mode for each sheet 
+MUST be set to Manual.
+5.4.6.6Ladder Logic
+For ICS applications:
+The use of relay ladder logic should be avoided.
+5-17
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 28 =====
+Control Application Software CodingProcedures
+5.4.7Block Connections
+All signals passing between blocks MUST be named or illustrated graphically.
+Reason for Requirement: Readability of code, mistake proofing.
+Examples:
+BAD (the signal passing between the blocks is neither named nor illustrated graphically):
+GOOD (the signal passing between the blocks is illustrated graphically):
+GOOD (the signal passing between the blocks is named):
+5.4.8Use of Resident Features
+For ICS applications:
+The use of features resident in the ToolboxST product and its associated blockware should take 
+priority over the replication design logic sheets. 
+Examples:
+5-18
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 29 =====
+Control Application Software CodingProcedures
+If the logic design sheets show override logic and switching in a PID controller, the 
+override feature of the PID_MA block should be employed rather than adding discrete 
+logic and switching primitives shown in the design software drawing.
+Output Bad Quality signalsfrom signal select objects should be used instead of creating 
+external logic to perform the same function.
+The PROP_GAIN object should be used rather than external code to perform the 
+dynamic gain function.
+5.4.9Algorithm and Data Protection
+5.4.9.1Algorithm Hiding
+Hide definition of export-controlled or GE trade-secret algorithms to prevent viewing by non-GE 
+personnel. The preferred method for hiding the algorithm is to have it hard-coded control platform 
+runtime block.
+Reason for Requirement: Prevent competitors from understandingand duplicating GE design.
+Example: Create a password-protected macro in Mark VI or create a BBL in Mark V to implement a 
+trade-secret clearance control strategy.
+5.4.9.2Export-Controlled Values
+Prevent viewing of export-controlled values by unauthorized persons. In Mark VI, do not create a global 
+level pin definition for any export-controlled parameter.
+Reason for Requirement: Prevent unauthorized access.
+Example: Apply an undisclosed scaling factor to the output of a password-protected macro in Mark VI 
+to disallow the viewing of individual steam cooling flow rates, which are export-controlled values.
+5.4.10Sequential Function Charts
+Refer to CTLDP314 for guidance on the usage of sequential function charts.
+5.5Coding Conventions -Variables
+5.5.1Signal Naming Convention
+For heavy-duty gas turbine and large steam turbine applications:
+Refer to CTLDP014.
+For ICS applications:
+Software signal names should conform to the naming convention established by the requisition 
+customer.
+5-19
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 30 =====
+Control Application Software CodingProcedures
+5.5.2Signal Description Text Case
+For ICS applications:
+Signal descriptions should be made in mixed case with the first letter of each word capitalized. 
+The use of all upper case in signal descriptions should be avoided.
+5.5.3Scale Types/Format Specs
+A scale type (or format spec in Mark VIe) MUST be defined for every named variable. Scale types are 
+used to assign engineering units to a value. For variables with obtuse units, non-dimensional or ratio is 
+an acceptable scale definition. When creating scale types, name them consistent with the engineering 
+units. Be carefulabout defining temperature differentials versus temperatures, as the conversion 
+definition from English to Metric and therefore scale type definition must be different.
+Reasons for Requirement:
+Ensure proper constant value is entered, and there is no confusion over required units.
+Ease of on-line software readability.
+Readability, avoid confusion between numerous scale types.
+Ensure HMI is correctly driven.
+Examples: 
+BTU
+Constant KMWI_DES has a scale type of N_D (non-dimensional). True units are:
+lbm R
+Average exhaust temperature TTXM should have a scale type of TC (degF), since the 
+conversion to degC is (degF -32)*5/9. Exhaust temperature spread TTXSP1 should have a 
+scale type of TC_DIF (degF differential), since the conversion to degC differential is simply 
+(degF)*5/9.
+When creating scale type definitions, rather than calling a scale type “PRESSG” or “PRESSA”, 
+use the scale name “psig” and “psia”, respectively, to avoid confusion.
+5.5.4Naming Constants
+3
+Constants are ALWAYS to be named EXCEPT forthe following cases:
+2
+Units conversion factors
+Analog values of 0 or 1 when they are used to define a block’s configuration.
+Logical TRUE or FALSE bits when they are used to configure a library block that will always be 
+configured that way.
+5-20
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 31 =====
+Control Application Software CodingProcedures
+Reasons for Requirement:
+Ability to adjust identical software to the application by altering only constant values.
+Provide explicit identification for simple adjustment instructions.
+Constant values that may seem to be fixed by design may still change as a design evolves.
+Traceability of constant changes.
+Examples of exceptions:  
+Conversion factor from Fahrenheit to Rankine
+Several examples cited in the Mark VI macro here:
+5.5.5Using Control Constants
+Control constants should be used in at least the following applications:
+For values that could be field tuned. For example, PID gains and valve configuration curves.
+For values in library objects that make the object configurable without breaking the link to the 
+library. For example, a library task that reads analog inputs andperforms a median select would 
+have the alarm setpoints configured as control constants so that the instanced task could be 
+used in many applications.
+Control constants should be tied to global signals rather than using immediate values in the 
+code.
+Control constants should have entry limits, where applicable, so that accidental out-of range 
+assignments can be minimized.
+5.5.6Writing to Control Constants
+One MUST not write to a variable that is defined (or named) as a control constant. Review code to 
+identify written control constants, and rename them as variables. 
+5-21
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 32 =====
+Control Application Software CodingProcedures
+*Noted exception: Mark V BBL’s sometimes force the use of patches to temporarily write to a variable 
+named as a constant, because the PROM release hard-codes the definition of that variable, and a new
+PROM release would be required to adhere to this rule. Flag these cases as exceptions to this 
+requirement for design review approval.
+Reasons for Requirement:
+Avoid improper use of that variable elsewhere under the faulty impression that it is a constant,
+and avoid misunderstanding of software functionality.
+Avoid mismatch or gap when using Automation Tools (workbook). Consistent control constants 
+between code and workbook.
+Examples:
+ORIGINAL CODE:
+GOOD MODIFICATION:
+BAD MODIFICATION:
+5-22
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 33 =====
+Control Application Software CodingProcedures
+5.5.7Using Tuning Variables
+Tuning variables MUST be configured as such, and range limits MUST be defined, to clamp the value 
+within an acceptable range.
+Reasons for Requirement:
+Allow tabulation and easy identification of tuning variables.
+Prevent personnel harm, equipmentdamage, or limiting operational performance due to 
+constant value entry error.
+5.5.8Initializing States
+A design choice must be made for the initial value of all logical or analog states at boot up. States are 
+variables whose next value depends on the previousvalue. Pay special attention to initial conditions on 
+integrators.
+Reason for Requirement: Ensure intended operation of software.
+5-23
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 34 =====
+Control Application Software CodingProcedures
+Examples:
+Here is an example of a MISTAKE made by not properly initializing the variable G3\TTKXCOEF, 
+which is a scale multiplier applied to each of the exhaust temperature readings. The 
+consequence of this mistake is that upon controller boot-up, the exhaust temperature values are 
+0, and then ramp up to their true reading at a slow rate (G3\TTKXCOEF_RT) as G3\TTKXCOEF 
+ramps from 0 to its final value.
+In the following example, whether the engineer is aware of it or not, a design choice has been 
+made to have the controller boot up in manual mode. See example 5.5.9for further elaboration.
+5.5.9Initializing Booleans
+The boot-up value of a Boolean variable MUST be 0 (FALSE).
+Reasons for Requirement:
+Convention to avoid confusion and promote readability of code.
+5-24
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 35 =====
+Control Application Software CodingProcedures
+Unreadable code can lead to errors when someone modifies it later.
+Example:
+Recall the second example in section 5.5.8. That rung of code could be made to boot up in auto 
+mode by setting the initial value of “AUTO” to 1. However, it would not be clear from inspection 
+of the rung, without looking into the variable attributes of “AUTO” to see the initial value.
+5.5.10Non-Volatile Signals
+For ICS applications:
+Signals whose value must be preserved through a controller power cycle MUST be configured as 
+non-volatile. Such signals MUST include (where calculated):
+Device lock status
+Device operating hours
+Device number of starts
+Device number of trips
+Number of breaker closures
+Process totalized values (watt-hours, fuel flow, water flow, etc)
+5.5.11Change Management
+When modifying existing application code, avoid altering the meaning or function ofan existing variable 
+(including input/output signals and control constants). Rather, create a new variable. If it is necessary to 
+alter the meaning or function of an existing variable used elsewhere in code, carefully consider each 
+use of that variable for impact.
+Reasons for Requirement:
+Equipment has been damaged due to careless changes in one area of code without considering 
+its effect elsewhere.
+Avoid miscalculation of control constant values.
+Avoid confusion due to differences between what a given constant means in two different 
+applications.
+5-25
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 36 =====
+Control Application Software CodingProcedures
+Avoid confusion in control sequences.
+Avoid confusion due to differences between what a given IO means in two different applications.
+Example 1:  
+POOR APPLICATION. In this example, the sequencing below was defined originally, with the 
+variable G1\COPLTH_LL serving a “local” purpose in the lube oil sequencing task, but also was 
+used externally in a clearance control system task.
+A modification was made, where the “enable” pin of the compare block was only enabledwhen 
+the lube oil system was on. That was acceptable for the lube oil system protection, but the 
+variable G1\COPLTH_LL was also used to permit operation of an auxiliary compressor.  As a 
+result of this sequencing change, the auxiliary compressor was destroyed due to 
+operation when the lube oil system was not operating.
+Example 2:
+POOR APPLICATION:
+7FA+e:  L14HP is used for field breaker flashing sequence
+9E:  L14HP is used for turning gear sequence
+Mismatch in 9E code: L14HP is used for field flashing (EX2100) and turning gear sequence, but 
+speed level for turning gear is wrong. 
+5-26
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 37 =====
+Control Application Software CodingProcedures
+Appropriate Corrective Action: create a speed level variable for turning gear specific to 9E 
+application.
+5.6Coding Conventions -General
+5.6.1Execution Enabling
+5.6.1.1Tasks
+For ICS applications:
+Task enable bits should be set TRUE or FALSE, but NOT driven dynamically by logic.
+For heavy-duty gas turbine and large steam turbine unit controls:
+Task enable bits MUST be set TRUE or FALSE, but NOT driven dynamically by logic.
+Reasons for Requirement:
+Readability of code, mistake proofing.
+Specifically, it may be unclear what the value in the memory location represents, causing 
+unexpected results.
+5.6.1.2Blocks
+For heavy-duty gas turbine and large steam turbine unit controls:
+Block enable bits are to be set TRUE or FALSE, but NOT driven dynamically by logic. A known 
+exception is for an analog capture function, as shown in the example below.
+Reasons for Requirement:
+Readability of code, mistake proofing.
+Specifically, it may be unclear what the value in the memory location represents, causing 
+unexpected results.
+Examples:  
+EXCEPTION: The following example captures the last value of G1\tnh_v during an 
+overspeed test.
+5-27
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 38 =====
+Control Application Software CodingProcedures
+See also section 5.5.11, for an example where an enable bit added confusion to the 
+code.
+5.6.2Multiple Writes
+Do NOT write to the same variable in a given control system more than once (“multiple writes”). In NO 
+case, are multiple writes to I/O acceptable. Recognize that a “write” can also occur via EGD. Review 
+instanced software for multiple writes. (Macro/Module libraries may have multiple writes for 
+implementing control options).
+Reasons for Requirement:
+The variable will have a different logical/functional make-up, depending on where in the rest of 
+software it is used.
+Thecontrol system trending tools will only have visibility to the last write of that variable.
+Difficulty in understanding software.
+5.6.3Inversion Symbol
+Do NOT use the “~” character in Mark VI and Mark VIe to invert a logical variable. ALWAYS use an 
+inverted contact or an inversion/not block to clearly indicate inversion of the variable.
+Reasons for Requirement:
+Software comparison tools have been shown to miss these characters.
+Software is not readable when “~” is used.
+5.6.4Control Loops
+5.6.4.1Time Response
+Sequencing scan times for control loops should be no greater (slower) than 10% of the time response 
+of the loop being controlled.
+5.6.4.2Tracking
+Continuous (analog) and digital process control loops should be configured such that the automatic 
+control output tracks the actual output when the control loop is not in the automatic mode. This practice 
+allows bumpless transfers between the manual mode and the auto mode to occur.
+5.6.4.3Control Deviation Detection
+Both discrete and continuous (analog) process control loops should detect deviation between the 
+commanded output and the corresponding feedback.
+5-28
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 39 =====
+Control Application Software CodingProcedures
+5.6.4.4Manual Mode
+For ICS applications:
+Any of the following conditions should place a control loop in the manual mode:
+Operator selection (at any time)
+Bad quality process variable
+Trip conditions (motor or breaker controller)
+A control loop that has rejected to manual MUST not automatically return to the auto mode once the 
+rejection condition has cleared. Operator action MUST be required.
+5.6.4.5Scale Factors
+For ICS applications:
+The scale factor on a PID loop should be used to normalize the process variable and setpoint to 
+units of percent. The following equation should be used:
+SF = b/a
+where:
+b = the range of the control output (typically, for single element control, this value 
+is 100%)
+a = the range of the process variable.
+5.6.4.6Valve Chatter Protection
+Control software used to drive a valve command output should be configured such that the valve is not 
+operated in the region in which the valve is nearly closed.
+5.6.4.7Valve Characterization
+For ICS applications:
+Control software used to drive a valve command output should be configured to include a valve 
+characterization transfer function relating the command output to the required valve position.
+5.6.5Latches
+5.6.5.1Latch Dominance
+Latch dominance should be evaluated for the safe condition, either set or reset dominant.
+5-29
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 40 =====
+Control Application Software CodingProcedures
+5.6.5.2Latches in Relay Ladder Logic
+For heavy-duty gas turbine and large steam turbine controls:
+When implementing a latch in relay ladder logic, adhere to the following conventions:
+The first contact(s) in the upper left is the activating contact
+The first contact in the bottom string is the latched variable.
+The last contact in the bottom string is the reset contact (SET-dominant), OR the reset is the last 
+contact before the output coil in the main string (RESET-dominant). Please see the example below 
+for clarification.
+Reason for Requirement: Readability of code
+Example:
+In the following example, G1\L60FSGH (“Startup gas fuel stroke high”) is the activating 
+contact, subject to the permissive conditions defined by G1\L2WX and G1\L3GLT. 
+G1\L86MR1 is the master reset, which unlatches G1\L2SFTG (“Startup gas fuel flow 
+excessive”) when the pushbutton is pressed. Note that there are two possible 
+configurations:
+A) In this configuration (SET dominates), the downstream logic remains locked out if a 
+master reset is pressed and the fault condition remains:
+B) In this configuration (RESET dominates), the latched logic is temporarily reset, even if the 
+activating logic remains. This configuration is useful, for instance,if it is desired to retrigger 
+an alarm when a reset is pressed but the condition remains. CAUTION: THIS OPTION 
+SHOULD ONLY BE USED WITH EXTREME CARE TO BE SURE THAT A RESET DOES 
+NOT MOMENTARILY ALLOW EQUIPMENT TO OPERATE WHEN IT SHOULD BE 
+LOCKED OUT.
+5.6.6Mode/State Logic
+When defining mode/state logic, ensure that every logical condition results in one and only one active 
+mode. Avoid any 2 or more states being TRUE at the same time. Ensure that 1 state is TRUE at all 
+times, so that a “modeless” condition is NEVER possible.
+5-30
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 41 =====
+Control Application Software CodingProcedures
+Reason for Requirement: Numerous instances of equipment damage can be traced to “modeless” 
+operation.
+5.6.7Time Constants
+Set all time constants to values at least 10 times the block execution period. Do not set time constants 
+to 0 or to negative values.
+Reasons for Requirement:
+Time constants typically act through an exponential function of the form exp(- t/tau), where  t is 
+the block execution period and tau is the time constant. Some blocks assume that  t is much 
+smaller than tau so that exp(- t/tau) simplifies to (1- t/tau). The error in this simplification is less 
+than 1% as long as tau >= 10* t.
+Non-positive values for time constants have no clear meaning.
+5.7Coding Conventions -Specific
+5.7.1Hardwired Inputs
+5.7.1.1Processing
+For ICS applications:
+All hardwired analog inputs MUST be processed with an appropriate conditioning object (analog 
+Input objects for simplexinputs; dual, median, or quad select object for redundant inputs) prior 
+to usage in control code.
+5.7.1.2Default Value for Redundant Inputs
+For ICS applications:
+A default value for redundant inputs should be provided for situations in which an insufficient 
+number of good quality inputs are available. In the absence of design guidance, the default 
+value should be set to a value which will disable the system to which the input is associated. 
+For example, if redundant sensors are used to monitor a tank level, the default level value 
+should be 0 so that pumps using the tank will trip on lo level.
+5.7.1.3Deviation Alarms for Redundant Inputs
+For ICS applications:
+Redundant inputs MUST have deviation alarms indicating when a single input deviates from the 
+output value. In the absence of design engineering guidance, the deviation alarm limit and 
+deadband should be set to 0.5% and 0.2% of transmitter range, respectively. 
+5-31
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 42 =====
+Control Application Software CodingProcedures
+5.7.1.4Scaling
+For ICS applications:
+The scaling configuration of analog hardware inputs from native units (i.e., 4-20 ma) to 
+engineering units should be performed in the hardware tab of ToolboxST rather than in the 
+Analog Input (AI) block. The AI block should normally be configured in the Direct mode. 
+The AI block may be used to convert from one engineering unit to another engineering unit, 
+such as differential pressure to flow, using indirect or SQRT modes. In such cases, the output of 
+the AI block should have a different format spec than the original input.
+When compensation on redundant transducers is required, such as steam, water, and air flows, 
+the compensation should be performed prior to the dual, median, or quad select processing.
+5.7.1.5Partitioning
+For ICS applications:
+Hardwired inputs which are redundant in nature MUST be connected to separate I/O cards and 
+power supplies such that a single component failure will impact at most only a single instance of 
+the redundant inputs.
+For more information on hardware design, the DCS hardware design standard should be 
+consulted.
+5.7.1.6Disable Status for Redundant Inputs
+For ICS applications:
+Each individual sensor of a redundant group MUST be disabled upon bad quality of the sensor. 
+When disabled by virtue of bad quality, a sensor may be automatically re-enabled if all of the 
+following conditions are true. 
+1.Bad quality condition should be false for greater than 30 seconds
+2.Deviation from the selected output MUST be within deviation alarm deadband.
+The operator MUST be prevented from disabling a sensor in a redundant group if doing so 
+would force the sensor group to a bad quality condition. See Lesson Learned 1.
+5.7.1.7Redundant Sensor Output Selection
+For ICS applications:
+When three or more analog sensors are being used in a redundant configuration, the median 
+value should be used as the output. 
+When only two analog sensors are being used in a redundant configuration, the either the 
+minimum or maximum value should be used as the output, depending on the most likely sensor 
+failure mode. For example, if the most likely sensor failure mode is to fail low, the maximum 
+value should be chosen as the dual selection output.
+5-32
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 43 =====
+Control Application Software CodingProcedures
+For thermocouple and RTD inputs, the most likely failure mode is high failure. For all other 
+analog hardware inputs, the most like failure mode is low failure.
+5.7.1.8Minimum Allowed Sensors
+For ICS applications:
+For configurations of three or more sensors used in a redundant fashion, the selected output 
+should be a pre-configured default value if only a single sensor is enabled.
+5.7.1.9Status Feedbacks
+For ICS applications:
+Where applicable, device digital status feedbacks should be read from the output of the device 
+control block rather than directly from the I/O.
+For example, if a motor operated valve (MOV) is controlled by an MOV device control block, the 
+MOV block will receive as feedback the hardwired status opened and closed inputs. All other 
+application software requiring the status of the MOV should use the status outputs of the MOV 
+block rather than the direct hardwired status.
+5.7.22/3 Voting in Relay Ladder Logic
+For heavy-duty gas turbine and large steam turbine unit controls:
+When implement 2 out of 3 voting in relay ladder logic, use the standard implementation shown 
+below. Refer to CTLDP061 for additional detailed requirements for digital sensor fault detection.
+Reason for Requirement: Quality, consistency, and readability of software.
+5-33
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 44 =====
+Control Application Software CodingProcedures
+Examples:  
+5.7.3Network Inputs
+For ICS applications:
+External signals from peer controllers received via a network should be moved through an 
+analog or digital software block and renamed to internal signal names for use inthe controller. 
+For example, G11.DWATT becomes DWATT or GT_DWATT.
+Default values to network signals should be applied when the EGD link is unhealthy to a 
+particular peer controller.
+5.7.4Hardwired Outputs
+5.7.4.10% = Closed
+Configure analog output-driven valves such that a signal-space value of 0% corresponds to a closed 
+valve.
+Reason for Requirement: Quality, consistency, and readability of software.
+Example:
+5-34
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 45 =====
+Control Application Software CodingProcedures
+5.7.4.2ICS Practices
+For ICS applications:
+Provision
+Hardwired analog outputs to drive control valves MUST be processed with an Analog Output 
+object, whose output drives an analog output channel
+Scaling
+The scaling of analog outputs from engineering units to native units (e.g., 4-20 ma) should be 
+done in the hardware tab of ToolboxST.
+If a valve is designed to fail open, the inverted valve characterization should be configured in the 
+hardware tab (e.g., 4-20ma = 100-0%).
+Partitioning
+Hardwired outputs which are redundant in nature (such as motor starters for lead/lag pump or 
+fan systems) MUST be connected to separate I/O cards and power supplies such that a single 
+component failure will impact, at most, only one of the redundant outputs.
+For more information on hardware design, the DCS hardware design standard should be 
+consulted.
+5.7.4.3Unit Controls Practices
+For heavy-duty gas turbine and large steam turbine unit controls:
+Do NOT use I/O relay output variables anywhere else in software, other than where they are 
+generated. Where it is practical, design in test software to support commissioning procedures 
+such that logic forcing is not required during commissioning.
+Reasons for Requirement:
+5-35
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 46 =====
+Control Application Software CodingProcedures
+Ability to force logic and test equipment during unit commissioning without actuating 
+other equipment.
+Readability of software.
+Example:  
+Logic G1\L4TG defines when the turning gear relay contact is to be closed. However, 
+since this logic is to be used elsewhere in software, a _MOVE_B block was used to 
+duplicate this variable into G1\l4tg1x, which drives the relay contact closure and nothing 
+else.
+5.7.5Group Start/Stop Logic
+For ICS applications:
+Group starting and stopping logic should be provided for groups of devices to aid the operator 
+and the auto sequencing software development. Group start/stop HMI buttons should be added 
+as well.
+5.7.6Unit Control Trips/Runbacks
+For ICS applications:
+Logic used to trip or runback the unit controls (gas or steam turbine) MUST reside in a function 
+such that it is executed after all other control logic has completed. Unit control trip/runback logic 
+MUST execute at the controller frame rate (frame multiplier = 1).
+5-36
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 47 =====
+Control Application Software CodingProcedures
+Per CTLDP310, all unit trip/runback signals processed by the DCS MUST be alarmed. See 
+Lesson Learned 1.
+Hardware trips and runbacks MUST be composed of three separate relay outputs. Three 
+separately cabled outputs should be wired to the unit controls such that the TMR voting occurs 
+in the unit controller.
+This configuration MUST also be applied for trip signals originating in one controller going to 
+another (for example, HRSG signals going to BOP for ST trip).
+All trip/runback hardwired outputs MUST be fail-safe such that a closed contact represents the 
+run command and an open contact represents the trip command.
+Regarding trips communicated via EGD, see CTLDP304, DCS/Turbine Controls Integration, 
+section 5.2.2.
+5.7.7Historian
+For ICSapplications:
+In the absence of customer guidance, the following signals should be configured for historian 
+logging:
+All analog hardware inputs, downstream of AI block processing
+All analog hardware outputs
+All selected input results (i.e., outputs of dual, median, quad selects)
+All compensated flows and drum levels
+Open/close limit switches on valves and hi tension breakers
+Motor running status.
+Analog values configured for historian collections should have the deadband set to 0.5 and the 
+historian deadband definition set to “Percent of Range”.
+5.7.8Trip Logs
+For ICS applications:
+Trip log logic MUST be provided in ICS controllers. The tasks containing the trip logs MUST 
+execute each scan after all other application software has executed.
+Trip logs provided in ICS controllers should contain at least the following process signals:
+All HRSG drum levels, temperatures, and pressures.
+All steam turbine bypass valve positions and commands.
+All HRSG drum level control element commands and feedbacks
+5-37
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 48 =====
+Control Application Software CodingProcedures
+Feedwater temperature, pressure, and flow.
+The ICS trip logs MUST trigger on at least each of the following conditions:
+Gas turbine trip
+Steam turbine trip
+Gas turbine runback command
+Gas turbine trip to full speed/no load command
+Duct burner trip
+The ICS trip logs should be configured with the following parameters:
+Auto upload
+Three minutes of pre-trigger sampling
+Forty-five seconds of post-trigger sampling
+For heavy-duty gas turbine and large steam turbine unit controls:
+The following parameters MUST be added to the trip history capture function:
+Any sensed or calculated parameter that has a trip value (if the sensors are redundant, 
+the selected value is acceptable).
+The following parameters SHOULD be added to the trip capture function:
+Any sensed input that will help drill down to the particular malfunction
+Any key operating parameters that can help define the machine conditions leading up to 
+the trip.
+Reasons for Requirement:
+Provide sufficient details for the operator or GE engineering to identify abnormal trends.
+Provide details for plant operators to identify and correct the root cause for the trip event.
+Example:  
+For a gas turbine the following types of variables are typically included in trip capture 
+functions:
+sensed seismic vibration parameters, which if they exceed 1.0 inches/second will 
+initiate a trip, capture to allow identification of trends leading up to the trip event.
+5-38
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 49 =====
+Control Application Software CodingProcedures
+all individual GT exhaust temperatures which are used to calculate a “spread” 
+compared against an acceptable limit. All are captured so that root cause can be 
+drilled down to the offending combustion can level (location of problem can be 
+narrowed down to a specific can).
+compressor bleed valve limit switches on all valves, to identify which valve 
+caused the “compressor bleed valve position troubletrip”.
+5.7.9Start Check and Protection Strings
+For heavy-duty gas turbine and large steam turbine controls:
+Incorporate software-generated start check logics into the master string as Normally Open (NO). 
+Incorporate software-generated protection logics (trip, soft trip, shutdown, load runback, step to 
+spinning reserve, sequential load rejection, etc.) into the master string as Normally Closed 
+(NC).Note that digital I/O points (not software-generated) are not subject to this rule. The sense 
+of digital I/O pointsincorporated into these master start/protective strings must follow the fault-
+tolerant practice outlined in CTLDP061.
+Reason for Requirement:
+Since the master string is typically in another section of software, there is a chance that 
+the individual contact will be included in the master string, but the software that writes 
+that contact is not included. Another failure mechanism is that automation/configuration 
+tools such as control options could be configured incorrectly such that a key protection 
+logic isnot written to. In these cases, the intended protection is missing, but the unit is 
+allowed to start. This requirement will ensure that missing start check or protective 
+software is identified the first time a start is requested (hopefully on a simulation), since a 
+start will not be permitted if the contact is not written to.
+Example(s):  
+POOR EXAMPLE:
+The following is one of 4 master start check rungs. Start check logic L86MP must be 
+FALSE to allow a start. There are multiple control options that can select different 
+software to write to L86MP. If a mistake is made in that control option automation, there 
+is a chance that no software may end up writing to L86MP. In this situation, the unit will 
+be allowed to start (since L86MP will be FALSE when not written to) and no one will 
+know that start check protection is missing, potentially leading to equipment failure or 
+personnel harm.
+5-39
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 50 =====
+Control Application Software CodingProcedures
+5.7.10Isolating Alarm Signals
+Do NOT use an alarm logic variable elsewhere in software, other than where it is generated.
+Reasons for Requirement:
+Readability of software.
+Troubleshooting, ease of locating sequencing when alarm appears.
+Ability to force logic and test alarm displays during unit commissioning without actuating 
+equipment.
+Example:
+Logic G1\L28FDT is the loss of flame trip variable. However, since this logic is to be used 
+elsewhere in software, a _MOVE_B block was used to duplicate this variable into 
+G1\L28FDT_ALM, which is not used anywhere else.
+5-40
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 51 =====
+Control Application Software CodingProcedures
+5.7.11Analog Input Alarms
+5.7.11.1Simplex Analog Inputs
+For ICS applications:
+A process alarm applied to a simplex analog input should be alarmed directly from the signal 
+definition of the output of the AI block itself. 
+The level setpoints, time delays, and hysteresis values should be configured as control 
+constants.
+5.7.11.2Redundant Analog Inputs
+For ICS applications:
+Process level alarms applied to redundant analog inputs should not be alarmed directly from the 
+signal definitions themselves. Instead, the level alarms should be applied to the output of the 
+connected select block.
+Bad quality alarms should originate from the AI block rather than the redundant sensor select 
+logic.
+The level setpoints, time delays, and hysteresis values should be configured as control 
+constants. Sensor deviation limits should be configured as control constants.
+5.7.11.3Process Alarm Hysteresis Values
+For ICS applications:
+All process alarms generated from analog signals MUST have a non-zero hysteresis applied to 
+avoid needless alarm toggling. In the absence of engineering guidance, the hysteresis should 
+be set to 0.5% of the transducer span.
+5.8Alarms
+Alarm management practices are now defined in CTLDP310, Alarm Management.
+5.9Events/Sequence of Events (SOEs)
+5.9.1Event Assignment
+Boolean signals should be configured as events if the knowledge of their time occurrence would be 
+useful in plant trouble-shooting or operational analysis. Events do not, by themselves, signify faults or 
+require operator action. Examples of such signals include:
+HMI logical operator inputs (pushbuttons, mode selections)
+Key sequence indicators
+Equipment starts and stops.
+5-41
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 52 =====
+Control Application Software CodingProcedures
+Boolean signals MUST not be configured as both alarms and events.
+5.9.2Sequence of Event Assignment
+Sequence of Events (SOEs) are configured at the hardware level and provide high speed and accuracy 
+reporting of contact closures. The choice of SOE configuration is largely left to the customer. In the 
+absence of guidance, the following signals should be configured as SOEs:
+High voltage breaker status inputs
+ESTOP and Trip inputs.
+5-42
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 53 =====
+Control Application Software CodingOutput
+6.Design Output
+The design output is the application software that feeds into the software development process, defined 
+by the documents identified in section 4.
+6-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 54 =====
+Control Application Software CodingVerification / Validation / Risk
+7.Design Verification, Validation and Risk Assessment
+Design verification, validation, and risk assessment takes place in the software development process, 
+defined by thedocuments identified in section 4.
+7-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 55 =====
+Control Application Software CodingChecklists
+8.Design Practice Checklist
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P  
+Q u e s t i o n C = CDR
+a p p l i c a b i l i t y
+P a r a g r a p h  
+P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s N o N A E x p l a i n  ( i f  n o  o r  N A )
+D = DDR
+Does the software comply with the  Put an X in the 
+V = DVR
+5.1.1 section on Customer Information? 5.1.1DDR appropriate box
+All questions must be written so that the  If other, list 
+Does the software comply with the 
+correct answer is Yes. review type
+5.1.2 section on Time Synchronization? 5.1.2DDR
+Does the software comply with the 
+5.1.3 section on Format Specs? 5.1.3DDR
+Does the software comply with the 
+5.1.4 section on Plant Areas? 5.1.4DDR
+Does the software comply with the 
+5.1.5 section on Users and Roles? 5.1.5DDR
+Does the software comply with the 
+section on Description/ Requisition 
+5.2.1 Information? 5.2.1DDR
+Does the software comply with the 
+5.2.2 section on Scheduling? 5.2.2DDR
+Does the software comply with the 
+5.2.3 section on Time Synchronization? 5.2.3DDR
+Does the software comply with the 
+section on Ethernet Global Data 
+5.2.4 (EGD)? 5.2.4DDR
+Does the software comply with the 
+section on Control Options/Device 
+5.2.5 Attributes? 5.2.5DDR
+Does the software comply with the 
+5.3 section on Libraries? 5.3DDR
+Does the software comply with the 
+(continued)
+5.3.1 section on DCS Standard Library? 5.3.1DDR
+Does the software comply with the 
+5.3.2 section on Device Library? 5.3.2DDR
+Does the software comply with the 
+5.3.3 section on Function Libraries? 5.3.3DDR
+Does the software comply with the 
+5.3.4 section on Attributes? 5.3.4DDR
+Does the software comply with the 
+5.3.5.1 section on Macro Use? 5.3.5.1DDR
+Does the software comply with the 
+5.3.5.2 section on Macro Revision Control? 5.3.5.2DDR
+8-1
+©  2013GENERAL  Does the software comply with the 
+ELECTRIC COMPANY
+section on Macro Input Default 
+5.3.5.3 Values? 5.3.5.3DDR
+Does the software comply with the 
+5.3.5.4 section on Macro Pins? 5.3.5.4DDR
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 56 =====
+Control Application Software CodingChecklists
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P   C = CDR
+Q u e s t i o n
+a p p l i c a b i l i t y
+P a r a g r a p h   P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s D = DDR N o N A E x p l a i n  ( i f  n o  o r  N A )
+Put an X in the 
+Does the software comply with the  V = DVR
+appropriate box
+5.4.1 section on Logic Sequencing Flow? All questions must be written so that the  5.4.1DDR If other, list 
+Does the software comply with the  correct answer is Yes. review type
+section on Program/Task 
+5.4.2 Organization? 5.4.2DDR
+Does the software comply with the 
+5.4.3 section on Block Execution Order? 5.4.3DDR
+Does the software comply with the 
+section on Order-Dependent 
+5.4.4 Sequencing? 5.4.4DDR
+Does the software comply with the 
+section on Maintaining Order of 
+5.4.5 Execution? 5.4.5DDR
+Does the software comply with the 
+5.4.6.1 section on Program Flow? 5.4.6.1DDR
+Does the software comply with the 
+5.4.6.2 section on Functional Groups? 5.4.6.2DDR
+Does the software comply with the 
+section on Sheet Information 
+5.4.6.3 Density? 5.4.6.3DDR
+Does the software comply with the 
+section on P&ID/Logic Sheet Cross 
+5.4.6.4 Reference? 5.4.6.4DDR
+Does the software comply with the 
+5.4.6.5 section on Input/Output Rails? 5.4.6.5DDR
+Does the software comply with the  (continued)
+5.4.6.6 section on Ladder Logic? 5.4.6.6DDR
+Does the software comply with the 
+5.4.7 section on Block Connections? 5.4.7DDR
+Does the software comply with the 
+5.4.8 section on Use of Resident Features? 5.4.8DDR
+Does the software comply with the 
+5.4.9.1 section on Algorithm Hiding? 5.4.9.1DDR
+Does the software comply with the 
+5.4.9.2 section on Export-Controlled Values? 5.4.9.2DDR
+Does the software comply with 
+CTLDP314 regarding the usage of 
+5.4.10 sequential function charts? 5.4.10DDR 8-2
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 57 =====
+Control Application Software CodingChecklists
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P   C = CDR
+Q u e s t i o n
+a p p l i c a b i l i t y
+P a r a g r a p h   P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s D = DDR N o N A E x p l a i n  ( i f  n o  o r  N A )
+Put an X in the 
+Does the software comply with the  V = DVR
+appropriate box
+section on Signal Naming  All questions must be written so that the  If other, list 
+5.5.1 Convention? correct answer is Yes. 5.5.1DDR review type
+Does the software comply with the 
+section on Signal Description Text 
+5.5.2 Case? 5.5.2DDR
+Does the software comply with the 
+section on Scale Types/Format 
+5.5.3 Specs? 5.5.3DDR
+Does the software comply with the 
+5.5.4 section on Naming Constants? 5.5.4DDR
+Does the software comply with the 
+5.5.5 section on Using Control Constants? 5.5.5DDR
+Does the software comply with the 
+section on Writing to Control 
+5.5.6 Constants? 5.5.6DDR
+Does the software comply with the 
+5.5.7 section on Using Tuning Variables? 5.5.7DDR
+Does the software comply with the 
+5.5.8 section on Initializing States? 5.5.8DDR
+Does the software comply with the 
+5.5.9 section on Initializing Booleans? 5.5.9DDR
+Does the software comply with the 
+5.5.10 section on Non-Volatile Signals? 5.5.10DDR
+Does the software comply with the 
+5.5.11 section on Change Management? 5.5.11DDR
+Does the software comply with the 
+(continued)
+5.6.1.1 section on Task Enabling? 5.6.1.1DDR
+Does the software comply with the 
+5.6.1.2 section on Block Enabling? 5.6.1.2DDR
+Does the software comply with the 
+5.6.2 section on Multiple Writes? 5.6.2DDR
+Does the software comply with the 
+5.6.3 section on Inversion Symbol? 5.6.3DDR
+Does the software comply with the 
+section on Control Loop Time 
+5.6.4.1 Response? 5.6.4.1DDR
+Does the software comply with the 
+5.6.4.2 section on Tracking? 5.6.4.2DDR
+Does the software comply with the  8-3
+©  2013GENERAL 
+section on Control Deviation 
+ELECTRIC COMPANY
+5.6.4.3 Detection? 5.6.4.3DDR
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 58 =====
+Control Application Software CodingChecklists
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P   C = CDR
+Q u e s t i o n
+a p p l i c a b i l i t y
+P a r a g r a p h   P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s D = DDR N o N A E x p l a i n  ( i f  n o  o r  N A )
+Put an X in the 
+Does the software comply with the  V = DVR
+appropriate box
+section on Control Loop Manual  All questions must be written so that the  If other, list 
+5.6.4.4 Mode? correct answer is Yes. 5.6.4.4DDR review type
+Does the software comply with the 
+section on Control Loop Scale 
+5.6.4.5 Factors? 5.6.4.5DDR
+Does the software comply with the 
+section on Control Loop Valve Chatter 
+5.6.4.6 Protection? 5.6.4.6DDR
+Does the software comply with the 
+5.6.4.7 section on Valve Characterization? 5.6.4.7DDR
+Does the software comply with the 
+5.6.5.1 section on Latch Dominance? 5.6.5.1DDR
+Does the software comply with the 
+section on Latches in Relay Ladder 
+5.6.5.2 Logic? 5.6.5.2DDR
+Does the software comply with the 
+5.6.6 section on Mode/State Logic? 5.6.6DDR
+Does the software comply with the 
+5.6.7 section on Time Constants? 5.6.7DDR
+Does the software comply with the 
+section on Hardwired Input 
+5.7.1.1 Processing? 5.7.1.1DDR
+Does the software comply with the 
+section on Hardwired Input Default 
+5.7.1.2 Value for Redundant Inputs? 5.7.1.2DDR
+(continued)
+Does the software comply with the 
+section on Hardwired Input Deviation 
+5.7.1.3 Alarms for Redundant Inputs? 5.7.1.3DDR
+Does the software comply with the 
+5.7.1.4 section on Hardwired Input Scaling? 5.7.1.4DDR
+Does the software comply with the 
+section on Hardwired Input 
+5.7.1.5 Partitioning? 5.7.1.5DDR
+Does the software comply with the 
+section on Hardwired Input Disable 
+5.7.1.6 Status for Redundant Inputs? 5.7.1.6DDR
+Does the software comply with the  8-4
+©  2013GENERAL 
+section on Hardwired Input 
+ELECTRIC COMPANY
+5.7.1.7 Redundant Sensor Output Selection? 5.7.1.7DDR
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 59 =====
+Control Application Software CodingChecklists
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P   C = CDR
+Q u e s t i o n
+a p p l i c a b i l i t y
+P a r a g r a p h   P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s D = DDR N o N A E x p l a i n  ( i f  n o  o r  N A )
+Put an X in the 
+Does the software comply with the  V = DVR
+appropriate box
+section on Hardwired Input Minimum  All questions must be written so that the  If other, list 
+5.7.1.8 Allowed Sensors? correct answer is Yes. 5.7.1.8DDR review type
+Does the software comply with the 
+section on Hardwired Input Status 
+5.7.1.9 Feedbacks? 5.7.1.9DDR
+Does the software comply with the 
+section on 2/3 Voting in Relay Ladder 
+5.7.2 Logic? 5.7.2DDR
+Does the software comply with the 
+5.7.3 section on Network Inputs? 5.7.3DDR
+Does the software comply with the 
+section on Hardwired Outputs 0% = 
+5.7.4.1 Closed? 5.7.4.1DDR
+Does the software comply with the 
+section on Hardwired Outputs ICS 
+5.7.4.2 Practices? 5.7.4.2DDR
+Does the software comply with the 
+section on Hardwired Outputs Unit 
+5.7.4.3 Controls Practices? 5.7.4.3DDR
+Does the software comply with the 
+5.7.5 section on Group Start/Stop Logic? 5.7.5DDR
+Does the software comply with the 
+section on Unit Control 
+5.7.6 Trips/Runbacks? 5.7.6DDR
+Does the software comply with the 
+5.7.7 section on Historian? 5.7.7DDR
+(continued)
+Does the software comply with the 
+5.7.8 section on Trip Logs? 5.7.8DDR
+Does the software comply with the 
+section on Start Check and Protection 
+5.7.9 Strings? 5.7.9DDR
+Does the software comply with the 
+5.7.10 section on Isolating Alarm Signals? 5.7.10DDR
+5.7.11. Does the software comply with the 
+1 section on Simplex Analog Inputs? 5.7.11.1DDR
+5.7.11. Does the software comply with the 
+2 section on Redundant Analog Inputs? 5.7.11.2DDR
+Does the software comply with the  8-5
+©  2013GENERAL 
+5.7.11. section on Process Alarm Hysteresis 
+ELECTRIC COMPANY
+3 Values? 5.7.11.3DDR
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 60 =====
+Control Application Software CodingChecklists
+GE Proprietary Information
+DP Number: CTLDP003, revision 5
+Design Review Title:
+Design Review Number:
+Completed by:
+Date:
+A p p l i c a b i l i t y
+C o m p l y ?
+D P   C = CDR
+Q u e s t i o n
+a p p l i c a b i l i t y
+P a r a g r a p h   P = PDR
+N o . u n i t I C S R e f e r e n c e Y e s D = DDR N o N A E x p l a i n  ( i f  n o  o r  N A )
+Put an X in the 
+Does the software comply with  V = DVR
+appropriate box
+5.8 CTLDP310, Alarm Management? All questions must be written so that the  5.8DDR If other, list 
+Does the software comply with the  correct answer is Yes. review type
+5.9.1 section on Event Assignment? 5.9.1DDR
+Does the software comply with the 
+section on Sequence of Event 
+5.9.2 Assignment? 5.9.2DDR
+8-6
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 61 =====
+Control Application Software CodingExperience
+9.Experiences and Lessons Learned
+9.1Lesson Learned 1
+GE Energy Customer Issue Resolution CaseID-8490494:  Two separate issues where (1) multiple 
+analog transmitters were disabled in the DCS unknowingly by operations personnel resulting in a an 
+"Output Bad Quality" trip signal processed by the DCS and (2) the DCS trip signal to the GT was not 
+alarmed.
+9-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 62 =====
+Control Application Software CodingReferences
+10.References
+CTLDP002, Controls Application Software Development
+CTLDP014, Signal Naming Convention
+CTLDP029, Turbine Protection
+CTLDP061, Sensor Fault Detection
+CTLDP304, DCS/Turbine Controls Integration
+CTLDP310, Alarm Management
+CTLDP314, Usage of Sequential Function Charts
+Plant Controls System SoftwareDevelopment –ToolboxST Software Configuration, CPE 7.3-1005 
+REQ
+Plant Controls Custom Logic Software Development, CPE 7.3-1006 REQ
+10-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 63 =====
+Control Application Software CodingContributors
+11.Contributors
+Contributors to Revision 3:
+Contributor Organization Contri bution
+Plant Controls 
+Sam Wallin Major new content reflecting ICS practices
+Applications&Services
+Plant Controls  Via document ESBWR -Software Re-use Design 
+John Petzen
+Applications&Services Guidelines
+Contributors to previous revisions:
+Contributor Org anization Contribution
+Rob ArnoldControls & Power  Contributed requirements.  Reviewer.
+Electronics COE –NPI 
+Controls Application
+Dean BakerControls & Power  Contributed requirements.
+Electronics COE -
+Fulfillment
+Antonio BaldassarreOil & Gas Engineering  Contributed requirements.  Reviewer.
+Controls Development
+Dave BowersControls & Power  Contributed requirements.
+Electronics COE -
+Fulfillment
+Eric ButterfieldControls & Power  Contributed requirements.
+Electronics COE –NPI 
+Controls Application
+Robby ChhatwalControls & Power  Contributed requirements.
+Electronics COE -
+Fulfillment
+Kirk ElliotControls & Power  Contributed requirements.
+Electronics COE -
+Fulfillment
+Bobby IasilloControls & Power  Contributed requirements.  Reviewer.
+Electronics COE –NPI 
+Controls Application
+Joe LawChief Engineer’s OfficeReviewer.
+Christian SolacoluControls & Power  Contributed requirements.  Reviewer.
+Electronics COE -
+Fulfillment
+Jonathan ThatcherControls & Power  Author.
+Electronics COE –NPI 
+Controls Application
+Pascal ThomasControls & Power  Contributed requirements.  Reviewer.
+Electronics COE -
+Fulfillment
+11-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 64 =====
+Control Application Software CodingContributors
+Contributor Org anization Contribution
+Dave TillieControls & Power  Contributed requirements.  Reviewer.
+Electronics COE -
+Fulfillment
+Randy HurstControls & Power  Contributed requirements.  Reviewer.
+Electronics COE -
+Fulfillment
+Scott SzepekControls & Power  Contributed requirements.
+Electronics COE –NPI 
+Controls Application
+Giovanni TonnoOil & Gas Engineering  Contributed requirements.  Reviewer.
+Controls Development
+11-2
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 65 =====
+Control Application Software CodingRevisions
+12.Revision History
+Author / Owner /  Sections Changed
+Revision Date Trigger
+Leader
+008/26/2005Jonathan ThatcherDP Roadmap
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Description:Initial Issue
+109/21/2006Jonathan ThatcherPlanned UpdateXXXXXXXX
+Description:Planned update to incorporate enhancements identified through use
+203/19/2009Matthew MosleyISO Revision ScheduleX
+Description Re-affirmed now as agreed by Matthew Mosley, Chris Harshbarger, Joe Law, Al Ritter. Revision wil l 
+be completed within 1 year.
+305/03/2010Matthew MosleyISO Revision ScheduleXXXXXXXXXXXXXX
+Description:Incorporated practices for ICS applications
+411/18/2010Matthew MosleyDP Revision RequestXX
+Description:Added section on Block Execution Order. Updated checklist to latest standard format.
+511/18/2013Matthew MosleyISO Revision ScheduleXXXXX
+Description: Incorporated practices from FE50 regarding software organization. Referred to CTLDP314 for the 
+usage of sequential function charts. Moved alarm management content to CTLDP310.
+6
+Description:
+12-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 66 =====
+Control Application Software CodingRecommendations
+13.Recommendations
+Revision 3 is the first attempt to define unit controls and ICS coding practices in a single document. It 
+identifies many of the practices as common to both applications. Future revisions can probably identify 
+or establish even more common practices, with the right level of engagement from both teams.
+Future efforts to establish a single coding standard for the entire power plant should use this document 
+as a baseline.
+13-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 67 =====
+Control Application Software CodingAppendices
+14.Appendices
+14.1Nomenclature / Keywords
+Parameter  Unit of 
+Paragraph Description
+or Keyword Measure
+Application  Software that is tailored to a particular equipment model or to a 
+1N/A
+software particular job, as distinguished from platform software
+A parameter of a library object that is used to customize a particular 
+Attribute5.2.5N/A
+instance of the object
+In Mark V, a “big block” or BBL is a hard-coded function with a 
+BBL5.4.9.1N/A
+pictorial representation of block functionality.
+Basic control functions, defined in block libraries, that are connected 
+Blocks5.2.2N/A together in Mark VI and Mark VIe to form the required machine or 
+process control
+Constant5.5.4N/AA control variable that is not written to by software
+A constant used to configure a software algorithm to a particular 
+Control 
+5.5.5N/A application, but is NOT required to be adjusted in the field, as 
+constant
+distinguished from tuning variables
+A collection of hardware and software objects used together to 
+control a device or process.  A control loop can be analog (such as 
+Control Loop5.6.4N/A
+control valve and process variable feedback) or digital (such as a 
+solenoid valve or motor starter) in nature.
+Configuration parameters used in Mark VI and Mark VIe control 
+Control 
+5.2.5N/A systems to determine which library software will be executed in a 
+options
+given application
+DCS5.2.4N/ADistributed Control System
+A physical element containing a logic controller or other 
+Device5.3.2N/A
+communication gateway into the control system
+A logical variable that is used for context in trip capture functions and 
+Event5.9.1N/A alarm reports to aid in troubleshooting.  Mark VI and Mark VIe 
+platforms allowconfiguration of a logical variable as an event.
+Firmware1N/ASoftware that is executed at the I/O board level
+Specification defining the presentation format for an analog signal,
+Format spec5.1.3N/A
+including its units, display range, and precision
+A single execution period of the controller.  Used synonymously with 
+Frame5.2.2N/A
+scan.
+Function5.2.2N/AIn Mark VI, a function is the highest levelof blockware hierarchy.
+Defined in a programming language, such as C or C++, rather than 
+Hard-coded5.4.9.1N/A
+built from available library blockware
+A copy of a library sof tware entity, applied to a specific purpose, and 
+Instance or 
+5.1.4N/A configured via control options or other means. The instance may 
+Instanced
+remain linked to the library, or not.
+Logical 
+5.6.3N/AAny variable whose value is expressed as TRUE or FALSE
+Variable
+14-1
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 68 =====
+Control Application Software CodingAppendices
+Parameter  Unit of 
+Paragraph Description
+or Keyword Measure
+A selection of primitive objects used as a discrete, collective, 
+standardized group –stored in a library –and typically used multiple 
+times in a software task and program. The logic programmer can 
+Macro5.3.5N/A modify only the Macro’s Device configurable constants. The logic 
+Objects and interconnections cannot be modified. Macros are also 
+used hide details or prevent modification at various password-
+protected privilege levels.
+Mark VI: A collection of tasks that have a defined scheduling period 
+Module5.2.2N/A in the controller
+Mark VIe: A term that includes Macro, template, or task
+A software entity that has an interface, data (also called properties), 
+Object 5.1.4N/A
+and/or functionality (also called methods or functions).
+In Mark VI, a pin is a block, macro, or module parameter that creates 
+Pin5.3.5.4N/A
+a variable used to make interconnections.
+Platform  Software that is part of the control system product, including runtime 
+1N/A
+software library blockware
+The most fundamental programming object used in logic 
+programming.  Visually oriented programs that use block-type 
+Primitive5.4.6.3N/A
+objects connected by visible signal path lines are known collectively 
+as block ware.
+A software collection that is composed of tasks.  Provides 
+Program5.4.2N/A
+organization of software within higher-level collections.
+PROM5.5.6N/AProgrammable Read-Only Memory
+Also known as product code, applies to Mark VI and Mark VIe.  
+Runtime5.4.9.1N/A Runtime is software stored in controller’s Flash memory that 
+converts application code (pcode) to executable code.
+Engineering units assignment that can be made for any variable in 
+Scale type5.5.3N/A Mark VI and Mark VIe.  A scale type definition includes units 
+conversion information for HMI display.
+A single execution period of the controller.  Used synonymously with 
+Scan5.2.2N/A
+frame.
+A Mark VI term, which, along with the period multiplier, defines the 
+frame in which a task is executed.  For instance, if atask executes 
+with a period multiplier of 8, it will only execute every 8 frames of the 
+Skew5.2.2N/A controller.  The skew defines which frame of the 8 the task will 
+execute in.  To level load the control processor, 8 tasks of 
+approximately equal execution time would be distributed with skew 
+offsets of 0 through 7.
+State5.5.8N/AControl variable whose next value depends on its previous value
+A definable software object that is individually scheduled for 
+completion by the control system run-time environment.  The 
+Task5.4.2N/A
+structure of the software is based on objects (both Primitives and 
+Macros) interacting with each other to accomplish a task.
+Tuning  A constant that  is adjustable in the field.  Also called “tunable 
+5.5.7N/A
+variable constant” in CTLDP014.
+14-2
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 69 =====
+Control Application Software CodingAppendices
+Parameter  Unit of 
+Paragraph Description
+or Keyword Measure
+Generic term referring to any parameter in the control system that is 
+written by the control system.  This term is used in place of “signal”, 
+Variable5.4.10N/A
+due to the Oil & Gas convention that “signal” refers to an I/O 
+variable.
+14.2Examplesof Program/Task Organization
+This section contains examples that follow the FE50 standard in section 5.4.2.
+14.2.1Gas Turbine Gas Fuel Auxiliary Stop Valve
+Figure 6provides an overview of the gas fuel system and illustrates how each of the P&ID’s come 
+together to identify the system. The system can then be further subdivided into functions that allow for 
+isolation of control loops and ease of identification. The gas fuel purge air system, for example, could 
+be identified separately, especially if the control software is complex or may be used for multiple 
+applications,like the 7FA, 9FA, and9FB. Such segregation allows for ease of automation of the 
+function as well. As a further example, the purge air cooling system used on the 9FB should be 
+considered for separation from the primary purge function since this system is not applied on the 7FA 
+and 9FA. And noting also, since the sole purpose for having the purge air cooling is for gas fuel, it 
+would be identified as part of the gas system and not the cooling water system.
+14-3
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 70 =====
+Control Application Software CodingAppendices
+FROM CLG
+FTG-1A 90SR-1 65GC-1
+AND SLG AIR
+FTG-1B 96FG-1D 20VS-4 96SR-1 96GC-1
+FTG-2A 96FG-1E 33VS4-1 96SR-2 96GC-2
+FTG-2B 96FG-1F 33VS4-2 96SR-3 96GC-3 96GN-1
+96FGD-1
+FROM GAS
+SUPPLY D5
+ MAN
+MLI 0422
+VS4-1 VSR-1 VGC-1
+20PG-2
+VENT
+65EP-G1P
+PT-HX-1A 33PG-3
+PT-HX-1B 20PG-1 63PG-1A 20VG-2 33PG-4
+PT-HX-2A 33PG-1 63PG-1B 33PG-15
+PT-HX-2B 33PG-2 63PG-1C 33PG-16
+VA13-8
+FROM CLG
+AND SLG AIR
+FROM CLG
+65GC-2
+VA13-1 AND SLG AIR
+VA13-2
+96GC-4
+96GC-5
+71PG-1A
+96GN-2
+96GC-6
+71PG-1B
+HX4-2
+71PG-1C
+VENT
+PM1
+MAN
+20PG-20 63PG-3A 20VG-4 20PG-21
+VGC-2
+33PG-9 63PG-3B 33PG-17
+33PG-10 63PG-3C 33PG-18
+VA13-13
+FROM CLG
+65GC-3
+VA13-20 VA13-21
+90LT-5 20PG-28
+AND SLG AIR
+96GC-7
+96GC-8
+96GC-9 96GN-3
+VA32-4 VA13-28
+Figure 6. Gas Fuel System VENT
+PM3
+MAN
+20PG-3 63PG-2A 20VG-3 20PG-4
+VGC-3
+33PG-5 63PG-2B 33PG-7
+33PG-6 63PG-2C 33PG-8
+MLI 0420
+VA13-12
+FROM CLG
+65GC-4
+VA13-3 VA13-4
+AND SLG AIR
+96GC-10
+96GC-11
+14-4 96GC-12 96GN-4
+©  2013GENERAL 
+ELECTRIC COMPANY VENT
+MLI 0477 PM2
+MAN
+20PG-23 63PG-4A 20VG-6 20PG-24
+GE Proprietary Info rmation  – Class II (Internal) VGC-4
+33PG-19 63PG-4B 33PG-21
+Company Proprietary: This document contains GE proprietary information and may not 
+33PG-20 63PG-4C 33PG-22
+be used or disclosed to others, except with the written permission of GE.
+63HG-1 VA13-22
+Uncontrolled when printed or transmitted electronically
+63HG-2
+63HG-3
+CTLDP 003          Revision 5           18 November 2013
+VA13-23 VA13-24
+FROM LO
+20FG-1
+DEVICE -- Input to contol
+DEVICE -- Output from contol
+MLI 0418
+===== PAGE 71 =====
+Control Application Software CodingAppendices
+Figure 7illustrates the application of the structure principles for the auxiliary stop valve of the fuel gas 
+system of Figure 6:.
+Figure 7. Fuel Gas Auxiliary Stop Valve Software
+In this case the stop valve limit switch logic for 33VS4-1 and 2 would be copied into global variables in 
+task HARDWIRED_INPUTS to be used as needed.
+The MASTERCONTROL task contains the primary enabling logic, run permissives andtrips  for the gas 
+system.
+The FNCTN_AuxiliaryStopVlvControl task is the functional logic for the stop valve control.
+Task STARTPERMISSIVE is a consolidation of all of the gas fuel system gas turbine start permits into 
+a single logic to be used in the start sequence.
+Task SHUTDOWN is a consolidation of all of the gas fuel system gas turbine shutdowns into one logic 
+signal to be used in the shutdown sequence.
+Task TRIP is a consolidation of all of the gas fuel system gas turbine trips into one logic signal to be 
+used in the trip sequence. 
+Task ACTUATOR_20VS4 is the actuator logic for the 20VS-4 solenoid operated valve. The actuator 
+code is built using the ICS S_O_V block listed in Appendix 14.1. Alternatively this could be named 
+ACTUATOR_AuxiliaryStopValve.
+The final command to the solenoid output is located in the HARDWIRED_OUTPUTS.
+14-5
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 72 =====
+Control Application Software CodingAppendices
+14.2.2HRSG FeedWater System
+Figure 8is a schematic for the feed water pump system for a steam turbine plant adapted from a P&ID 
+to illustrate only the devices that interface to the control for the system. 
+MOV
+11LAB11AA801
+ZOCL
+11LAB11CG801
+ZOCL PDT PT
+11LAB11CG101 11LAB11CP003 M 11LAB11CP001
+FEEDWATER FROM
+HRSG LP DRUM
+MOV
+11LAB11AA802
+ZOCL
+11LAB11CG802
+LUBE OIL SUPPLY
+M
+PT TT
+HRSG 11
+11LAB20CP002A 11LAB20CT002
+FEEDWATER
+HRSG 11 AUX LUBE
+ PUMP-A
+OIL
+Figure 8. HRSG Feed Water System
+11LAC11AP001
+ PUMP-A FEEDWATER TO
+Application of the structure principles for the feed water system results in the software illustrated in  11LAV11AP002 HRSG 11 IP
+Figure 9. ECONOMIZER
+MOV
+PT
+11LAB12AA801
+11LAB20CP001A
+ZOCL
+PT TT
+11LAB12CG801
+M
+11LAB20CP001B 11LAB20CT001
+FEEDWATER TO
+HRSG 11 HP
+ECONOMIZER
+ZOCL PDT PT
+11LAB12CG101 11LAB12CP003 11LAB12CP001
+FEEDWATER FROM
+HRSG LP DRUM
+14-6 MOV
+©  2013GENERAL 
+11LAB12AA802
+ELECTRIC COMPANY
+ZOCL
+11LAB12CG802
+LUBE OIL SUPPLY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. M
+HRSG 11
+Uncontrolled when printed or transmitted electronically
+FEEDWATER
+HRSG 11 AUX LUBE
+ PUMP-B
+CTLDP 003          Revision 5           18 November 2013 OIL
+11LAC12AP001
+ PUMP-A
+11LAV12AP002
+===== PAGE 73 =====
+Control Application Software CodingAppendices
+Figure 9-HRSG Feed Water System Software
+In this example task MASTERCONTROL contains the overall feed water system group control logic to 
+start and stop the individual sub-groups and the logic for lead/lag selection between sub-group A and 
+sub-group B.
+Task FNCTN_PumpA contains logic to operate the group A components main feed water pump A, aux 
+lube oil pump A, and discharge isolation valve A and the discharge isolation bypass valve A.  
+Task FNCTN_PumpB contains logicto operate the group B components main feed water pump B, aux 
+lube oil pump B, and discharge isolation valve B and the discharge isolation bypass valve B.
+Task STARTPERMISSIVE is a consolidation of all of the feed water system unit start permits into a 
+single logic to be used in the startupsequence.
+Task TRIP is a consolidation of all of the feed water system unit trips into one logic signal to beused in 
+the trip sequence.
+Task ACTUATOR_AuxLubeOilPumpA contains the start and stop control logic, permits and trips for the 
+lube pump of main feed water pump A.
+Task ACTUATOR_AuxLubeOilPumpB contains the start and stop control logic, permits and trips for the 
+lube pump of main feed water pump B.
+Task ACTUATOR_PumpA contains the start and stop control logic, permits and trips for the main feed 
+water pump A.
+14-7
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+===== PAGE 74 =====
+Control Application Software CodingAppendices
+Task ACTUATOR_PumpB contains the start and stop control logic, permits and trips for the main feed 
+water pump B.
+Task ACTUATOR_PumpAIsolationValver contains the open and close permits and overrides for the 
+isolation valve of pump A.
+Task ACTUATOR_PumpBIsolationValve contains the open and close permits and overrides for the 
+isolation valve of pump B.
+Task ACTUATOR_PumpABypassValver contains the open and close permits and overrides for the 
+bypass valve of pump A.
+Task ACTUATOR_PumpBBypassValver contains the open and close permits and overrides for the 
+bypass valve of pump B.
+14.2.3Steam Turbine MainSteam
+Figure 10is a schematic for the main steam system for a steam turbine adaptedfrom a P&ID to 
+illustrate only the devices that interface to the control.
+IV1 RSV1
+IP HP
+LP
+Figure 10.Steam Turbine Main Steam
+IV2 RSV2
+CV1 SV1
+14-8
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013
+FROM REHEATER
+FROM MAIN STEAM
+===== PAGE 75 =====
+Control Application Software CodingAppendices
+Application of the structure principles for the main steam system results in the softwareillustrated 
+in Figure 11:
+Figure 11-Steam Turbine MainSteam Software
+In this example taskFNCTN_FlowMinSelect establishes the flow reference for the control valve tasks 
+based on outputs from other ST control modules.
+Task FNCTN_FlowControlRH processes module basic inputs and permits required for the control valve 
+tasks and intercept valve flow reference.
+Task FNCTN_CVReference and FNCTN_CVChar2 establish ST HP Flow Mode permissives and limits 
+and CV specific flow reference for characterize to match valve position vs. flow relationship, valve 
+enabling and position tracking.
+Task FNCTN_IVChar establishes IV specific characterize to match valve position vs. flow relationship, 
+valve enabling and position tracking.
+Task FNCTN_CVTrig2 and FNCTN_IVTrig establishes permissives for fast closing the control valves
+andintercept valves.
+TasksACTUATOR_CV1, ACTUATOR_IV1, and ACTUATOR_IV2establish logic for actuation of fast 
+close solenoids and positioncommands to control valvesandintercept valves.
+Task FF_Outputs_320ms and HARDWIRED_OUTPUTS are for final position or fast close commands 
+out to the control valvesandintercept valves.
+14-9
+©  2013GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Info rmation  – Class II (Internal)
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+CTLDP 003          Revision 5           18 November 2013

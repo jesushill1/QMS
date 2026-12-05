@@ -1,0 +1,802 @@
+
+===== PAGE 1 =====
+g 
+GE ENERGY         DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 031 
+   
+EGD Networks 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+gGEE 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+Engineering 
+ 
+===== PAGE 2 =====
+CTLDP 031 - EGD Networks ATTRIBUTES 
+Attributes  
+DP TITLE: EGD NETWORKS 
+DP NUMBER: CTLDP 031 
+PLANNED/ISSUED DATE: 09/27/2006  
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: CONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: JOSEPH LAW 
+APPROVING FM:  ERIC BUTTERFIELD 
+CURRENT ORGANIZATIONAL GM:  JAMES MAUGHAN 
+DP AUTHOR:  WILLIAM HURST 
+DP TEAM MEMBERS:  
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ OIL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING    WIND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+ii
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 3 =====
+CTLDP 031 - EGD Networks ATTRIBUTES 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ OTHER  
+ 
+ 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+CHECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+X       
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+         
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+ Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+X  
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+iii
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 4 =====
+CTLDP031 EGD Networks TABLE OF CONTENTS 
+TABLE OF CONTENTS 
+ 
+1. Scope  1-1 
+1.1 DP Scope 1-1 
+1.2 Background 1-1 
+1.3 General Guidance for use of DP 1-1 
+2. Design Concept 2-1 
+3. Identify Design Requirements and Criteria 3-1 
+3.1 Design Constraints 3-1 
+3.2 CTQs for this design practice are as follows: 3-1 
+4. Design Input 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 UDH Network Traffic Assessment 5-1 
+5.2 Evaluation of Network Redundancy 5-1 
+5.3 Application of Standard Ethernet IP Addressing 5-3 
+6. Design Output 6-1 
+7. Design Verification, Validation, and Risk Assessment 7-1 
+7.1 Verification & Validation 7-1 
+8. Design Practice Checklist 8-1 
+9. Field Experiences/Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Future Work 13-1 
+13.2 Improvement Strategy 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature 14-1 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+iv
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 5 =====
+CTLDP031 EGD Networks TABLE OF CONTENTS 
+ 
+List of Figures 
+Figure 2.1: UDH Architectural Block Diagram 2-1 
+Figure 4.1: Example of UDH network topology 4-1 
+Figure 5.1:  Redundant Networks For Different Applications 5-2 
+ 
+List of Tables 
+Table 5.1:  Ethernet IP Addressing 5-3 
+ List of Equations 
+Equation 5.1:  Network Load Calculation Spreadsheet 5-1 
+ 
+ 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+v
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 6 =====
+CTLDP 031 - EGD Networks SCOPE 
+1. Scope 
+1.1 DP Scope 
+This design practice will focus on the Unit Data Highway (UDH) for Mark VI & Mark VIe control systems. 
+The UDH is an Ethernet-based network, which provides direct or broadcast peer-to-peer communications 
+between controllers, as well as between controllers and one or more operator/maintenance interfaces. It 
+uses Ethernet Global Data (EGD), a message-based producer/consumer protocol that provides data 
+exchange with multiple nodes on the network based on the UDP/IP standard. 
+1.2 Background 
+Since the onset of Mark VI turbine controls, the EGD protocol has been utilized for communications 
+between controllers, HMIs, Historians and Fanuc PLCs.  With the development of DCS plant controls, 
+all control layer communications plant wide can be across the UDH. As the DCS systems have grown in 
+size, network issues have been observed.   
+1.3 General Guidance for use of DP 
+This design practice provides EGD network guidelines for generating standards and requisitions.  The 
+most important use of this design practice is as a checklist in a peer-level review to flag exceptions. 
+These exceptions are to be reviewed at PDR (for NPI development) or Pre-FAT unit testing (for DCS 
+requisition execution) to obtain technical approval.  
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+1-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 7 =====
+CTLDP 031 - EGD Networks CONCEPT 
+ 
+2. Design Concept 
+This design practice will provide guidance for developing Unit Data Highway EGD Networks, in an effort 
+to establish common practice within the Controls & Power Electronics (C&PE) COE. This will include: 
+1. Clear definition of the maximum UDH bandwidth to understand when multiple networks may be 
+required.  
+2. UDH redundancy requirements. This is necessary on the control layer to ensure that a single point 
+failure will not cause a turbine trip.  Figure 1 is an example of a logically redundant UDH. 
+3. Definition of when to use hardwire vs. EGD for peer-to-peer communication. Historically, 
+communications between TCP and plant DCS has been hardwired only. Now, for sites that have 
+GE DCS, hardwired signals are typically only trip signals.  
+4. Definition of standard UDH IP addressing. 
+ 
+Figure 2.1: UDH Architectural Block Diagram 
+ 
+`
+ `
+Unit Data Highway  Switch A
+Unit Data Highway  Switch B
+Mark VI\VIe 
+R
+Mark VI\VIe 
+S
+Mark VI\VIe 
+T
+Turbine 
+Control TMR
+HMI Servers
+GPP
+Generator 
+Protection
+EX2100
+Exciter
+LS2100
+Static Starter
+Mark VIe
+ R
+Mark VIe
+ S
+DCS Control 
+Dual (BOP\
+HRSG)
+ 
+ 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+2-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 8 =====
+CTLDP 031 - EGD Networks REQUIREMENTS 
+3. Identify Design Requirements and Criteria 
+3.1 Design Constraints 
+• Only devices that are approved by the Controls & Power Electronics COE may be on the 
+UDH. Some examples include, Mark VI, Mark VIe, EX2100 (Exciter), LS2100 (Static 
+Starter), Cimplicity HMI Servers, Engineering workstations, Historians, and GE PLCs or 
+Multilins. A list of approved devices is documented in GII-100012. 
+• Based on network IP addressing, there is a physical limit on the number of nodes allowed 
+on the UDH. This limit is 254. 
+3.2 CTQs for this design practice are as follows: 
+• Network traffic on the Unit Data Highway should not to exceed 1,000 packets per second. 
+Test data taken from Endesa Mark VIe DCS system FAT showed that data was not 
+updating properly in one of the HMIs at network traffic levels exceeding 3,000+ packets 
+per second. 
+• No single point failures of any UDH components or equipment on a redundant network 
+system may result in a plant level trip.  
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+3-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 9 =====
+CTLDP 031 - EGD Networks INPUTS 
+ 
+4. Design Input 
+The main design input required for this DP will be a network topology drawing. Some sources for this 
+input would be a network configuration drawing from a technical proposal or a preliminary release of the 
+4108 Network drawing per CFM with the customer. This will provide an understanding of all equipment 
+that is going to be connected to the UDH, controller & HMI quantities and locations of each across the 
+plant. From this, the UDH network traffic can be calculated, redundancy requirements understood, and IP 
+addressing assigned accordingly. 
+ 
+Figure 4.1: Example of UDH network topology 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+4-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 10 =====
+CTLDP 031 - EGD Networks OPTIMIZATION PROCEDURES 
+ 
+5. Design and Optimization Procedures 
+5.1 UDH Network Traffic Assessment 
+Based on data taken from the Endesa  As Pontes stage test, a spreadsheet has been developed to 
+calculate the UDH network traffic. This can be used to evaluate the amount of traffic on the UDH. The 
+Notes sheet in the spreadsheet attached below gives direction for using this tool:  
+Equation 5.1:  Network Load Calculation Spreadsheet 
+"Network Load 
+Calculation.xls"  
+ 
+This takes into account the quantity of each type of network loading component on the UDH (GT, ST, 
+HRSG, BOP, etc), their EGD exchange sizes, and exchange rates to provide a pass\fail result for an 
+upper spec limit of 1,000 packets per second. The USL was determined per UDH stress testing 
+performed on the Endesa project stage test. Endesa was a 250 packet per second system that was 
+stressed to network levels exceeding 3,000+ packets per second. Test results show that data was not 
+updating properly on one of the HMIs at traffic levels of ~3,300 packets per second, although the test 
+indicated that there was no problem with data transfer on the network. To allow margin, 1,000 will be 
+used as the USL for the initial release of this DP, as it is expected that large system designs such as 
+IGCC and ESBWR will not exceed this level. This USL can be reviewed and updated in future revisions 
+of this document based on further system design, investigation, and testing.  
+5.2 Evaluation of Network Redundancy 
+The UDH should provide continuous operation of the plant equipment without interruption. Redundancy 
+is necessary on this layer to ensure that a failure of any single component does not cause a turbine trip. 
+The UDH network use Fast Ethernet switches. The system components (controllers, HMIs, etc) are 
+cabled into the switches to create star-type network architecture. Redundancy is obtained by using two 
+switches with an interconnecting crossover cable. Redundant switches are used to provide redundant 
+communication links to devices on the network. If a link fails, the switches automatically calculate a new 
+path to the device(s) without interruption to network operation. The proposed network topology should be 
+reviewed to insure that network redundancy is sufficient such that a failure of a single switch, Ethernet 
+cable, or power source does not cause plant level trip. Figure 3 shows some examples of redundancy for 
+different applications.  
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+5-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 11 =====
+CTLDP 031 - EGD Networks OPTIMIZATION PROCEDURES 
+ 
+Figure 5.1:  Redundant Networks For Different Applications 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+5-2
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 12 =====
+CTLDP 031 - EGD Networks OPTIMIZATION PROCEDURES 
+ 
+5.3 Application of Standard Ethernet IP Addressing 
+Each component on the network such as a controller, server, or viewer, must have an IP address. To 
+establish a common practice and provide consistency, a recommended procedure for assigning IP 
+addresses is illustrated in the following table. The standard IP address is: 192.168.ABC.XYZ, (A typical 
+subnet mask is 255.255.255.0). This is a recommended practice, however, if this is a custom 
+configuration, then the requisition takes precedence and an exception may be reviewed and taken. 
+ 
+Table 5.1:  Ethernet IP Addressing  
+192.168.ABC.XYZ  
+ 
+Network A BC X Y Z 
+Type Type Network 
+Number 
+Controller/Device Number Unit Number Type of Device 
+1 = Unit 1 
+2 = Unit 2 
+. 
+. 
+9 = Unit 9 
+ 
+1 = R0 
+2 = S0 
+3 = T0 
+4 = HRSG A 
+5 = HRSG B 
+6 = EX2000 or EX2100 A 
+7 = EX2000 or EX2100 B 
+8 = EX2000 or EX2100 C 
+9 = Not assigned 
+0 = Static Starter 
+ 
+UDH 1 01-99 1 = Gas Turbine Controllers 
+2 = Steam Turbine Controllers 
+ 
+0 = DCS Controllers, Servers, 
+Workstations, Historians 
+ 
+02 - 15 = Servers 
+16 - 25 = Workstations 
+26 - 37 = Other stations (Viewers) 
+38 = Turbine Historian 
+39 = OSM 
+40 - 99 = DCS Controllers 
+ 
+ 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+5-3
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 13 =====
+CTLDP 031 - EGD Networks DESIGN OUTPUT 
+ 
+6. Design Output 
+The outputs of this design practice are as follows, and must be presented to the review board at PDR or 
+C&PE COE Reliability and\or Structuring & DCS teams prior to customer DCS FAT:  
+• A completed network calculation spreadsheet that validates the proposed UDH network topology 
+and/or 4108 Network drawing meets required network traffic CTQs. This would be to be 
+uploaded to eDRB or archived as part of the requisition checklist. 
+• Completed CTLDP031 checklist and technical review at PDR or DCS Pre-FAT test and 
+documented explanation of exceptions taken. 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+6-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 14 =====
+CTLDP 031 - EGD Networks DESIGN VERIFICATION & VALIDATION 
+ 
+7. Design Verification, Validation, and Risk Assessment 
+7.1 Verification & Validation 
+• To validate the design, the network would be staged per 4108 network drawing, and the control 
+system brought up to a running state. Network traffic can then be measured using EtherPeek 
+software to verify packet per second load on the UDH. Detailed procedure can be acquired from 
+C&PE COE Product Structuring Team.  
+• With all equipment staged, redundancy testing can be performed to insure that the network is not 
+susceptible to single point failures. C&PE COE Quality Validation & Product Structuring Teams 
+can validate detailed redundancy testing. 
+• IP addressing can be physically confirmed on the requisition hardware at this time. 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+7-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 15 =====
+CTLDP 031 - EGD Networks CHECKLIST 
+ 
+8. Design Practice Checklist 
+The following checklist is to be reviewed with C&PE COE Network and Structuring teams prior to PDR or 
+customer DCS FAT test. Any exceptions taken to the requirements MUST be raised for approval at that 
+time. See the referenced section of this design practice for further details.  
+ 
+Section  Design Requirement  Yes  N/A  Exception 
+3.1 Are there any UNAPPROVED devices on the 
+network? 
+   
+5.1 Does the total UDH traffic fall below 1,000 packets 
+per second? (Completed Calc Spreadsheet) 
+   
+5.2  No single point failures that have the potential to trip 
+any plant equipment? 
+   
+5.3  Is the network IP addressing consistent with 
+recommended DP guidelines?  
+   
+9.0 Has Lessons Learned database been reviewed for 
+network problems and corrective actions? 
+   
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+8-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 16 =====
+CTLDP 031 - EGD Networks FIELD EXPERIENCE/LESSONS LEARNED 
+9. Field Experiences/Lessons Learned 
+This section is to be updated as CTLDP031 is applied. Particular examp les have been incorpor ated into 
+section 5, to help communicate the intent of the requirements. Reference Section 13.2 for a link to submit 
+specific exa mples and Lessons Le arned that may be incorporated to  enhance fu ture revisio ns of th is 
+Design Practice.  
+Past lessons learned can be referenced from the Issue Resolution Dashboard database. 
+Link: http://pgc.salem.ge.com/tribal/qualitydiscussion/IRD 
+Current related issues for this DP are: 
+• #10323 
+• #10325  
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+9-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 17 =====
+CTLDP 031 - EGD Networks REFE RENCES 
+ 
+10. References 
+ 
+GII -100012 - Network Standards 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+10-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 18 =====
+CTLDP 031 - EGD Networks CONTRIBUTORS 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Miller   
+Caffrey   
+Bowers   
+Whitfield   
+Selvey   
+Harshbarger   
+Arnold   
+Law   
+   
+   
+   
+   
+   
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+11-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 19 =====
+CTLDP 031 - EGD Networks REVISION HISTORY 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 09/27/2006 Randy Hurst DP Roadmap               
+Description  Initial Release 
+1                  
+Description 
+2                  
+Description 
+3                  
+Description 
+4                  
+Description 
+5                  
+Description 
+6                  
+Description 
+7                  
+Description 
+8                  
+Description 
+9                  
+Description 
+10                  
+Description 
+11                  
+Description 
+12                  
+Description 
+13                  
+Description 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+12-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 20 =====
+CTLDP 031 - EGD Networks RECOMMENDATIONS 
+13. Recommendations 
+13.1 Future Work 
+Currently this DP utilize s a newly developed network load calculation spreadsheet in a preliminary form. 
+Going forward with this design practice, this should facilitate discussions across the C&PE COE teams 
+with regards to the ownership and revision control of this document.  
+13.2 Improvement Strategy 
+It is impossible to identify all variations and applicati ons of the UDH network configur ations in the initial 
+release of this design practice. As it is used in the design process, it is expected that this DP will evolve. 
+The technical reviews will generat e revisions to this DP as action it ems to incorporate the lessons 
+learned.  
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+13-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 
+===== PAGE 21 =====
+CTLDP 031 - EGD Networks APPENDICES 
+ 
+14. Appendices 
+14.1 Nomenclat ure  
+ 
+Variable or 
+Term 
+Units Description 
+Unit Data 
+Highway 
+UDH Control layer EGD network for peer-to-peer communications 
+Ethernet 
+Global Data 
+EGD Pproducer / consumer protocol that provides data exchange 
+between nodes at a nominal frame rate of 25 Hz 
+Distributed 
+Control 
+System 
+DCS Control system also referred to as balance of plant, is the plant controls 
+outside of the power block (turbine control).  
+Turbine 
+Control Panel 
+TCP Mark VI or Mark VIe panel. 
+Controls 
+Finalization 
+Meeting 
+CFM Controls Finalization Meeting 
+Factory 
+Acceptance 
+Test 
+FAT Equipment testing performed for the customer prior to equipment 
+shipment. 
+ 
+ 
+ 
+ 
+COMPANY PROPRIETARY: This document contains GE proprietary 
+information and may not be used or disclosed to others, except with the 
+written permission of GE. 
+14-1
+2006 GENERAL 
+ELECTRIC COMPANY 
+ 

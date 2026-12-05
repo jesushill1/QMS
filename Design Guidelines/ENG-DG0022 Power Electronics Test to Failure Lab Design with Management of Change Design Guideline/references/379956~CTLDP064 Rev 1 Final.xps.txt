@@ -1,0 +1,1235 @@
+
+===== PAGE 1 =====
+GE ENERGY DESIGN PRACTICE 
+CTLDP064
+Power Electronics Test to Failure Lab Design with 
+Management of Change (MOC)
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+i
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 2 =====
+Power Electronics Test to Failure Lab Design with MOCAttributes
+Attributes
+P E T F L D
+DPT :
+M C (MOC)
+OWER  LECTRONICS  EST TO  AILURE  AB ESIGN WITH 
+DPN :
+ITLE
+ANAGEMENT OF  HANGE 
+O I D :10/29/2010  CTLDP064
+L R UMBER 11/15/2013                    Revision 1
+H L :0
+RIGINAL  SSUED  ATE
+Strategic Technology Level  T R :Power Electronics (STL-I, II, III, IV) / Export Control Sections (Y / N):
+ATEST  EVISION
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+C T STLE C T STLE
+A)A B)T C
+C)L F ,T 1.0DPS
+2.0D C 3.0R
+HAPTER  ITLE XPORT HAPTER  ITLE XPORT
+4.0I 5.0P
+6.0O TTRIBUTESIIN 7.0V ,V ,A ABLE OF  R ONTENTSIIN
+8.0C 9.0E ,L L
+IST OF  IGURES ABLESIIN COPEIIN
+DP Leadership Team: 10.0R 11.0C
+ESIGN  ONCEPTIIN EQUIREMENTSIIN
+12.0R H 13.0R
+NPUTSIIN ROCEDURESIIN
+14.0A
+UTPUTSIIN Compliance to EEDI-220 Required ERIFY ALIDATE SSESS ISKIIN
+HECKLISTSIIN XPERIENCE ESSONS  EARNEDIIN
+A CE:Al Ritter10/29/2010
+EFERENCESIIN ONTRIBUTORSIIN
+A FM:Mark Sigurdson10/29/2010
+EVISION  ISTORYIIN ECOMMENDATIONSIIN
+O GM:Albert Stuck08/12/2013
+PPENDICESIIN
+DPA :John Patrick08/12/2013
+DP :Bill Armstrong08/12/2013
+Technician(Eplan)Rick Gintz (Analysis)
+DPT M :
+John Patrick (Consulting)
+PPROVING 
+See section 10.References-CDTDP200, CTLDP204,
+R PPROVING  D P :
+CTLDP205, CTLDP209, CTLDP065
+RGANIZATIONAL 
+UTHOR
+©
+COORDINATOR
+Company Proprietary: This document contains GE proprietary information and 
+EAM EMBERS
+may not be used or disclosed to others, except with the written permission of GE.
+ii
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+ELATED  ESIGN  RACTICES
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 3 =====
+Power Electronics Test to Failure Lab Design with MOCAttributes
+DP Applicability  (Owning Organization  = X, Potential User = U)
+X X X
+GEB GEB GEB
+U U U
+USINESS  OR USINESS  OR USINESS  OR
+A T
+U A E U
+O
+C &D E S - E S -
+DVANCED  ECHNOLOGY 
+X
+ERO  NERGYENERGY MANAGEMENT
+T O E S H
+PERATIONS
+E S -O E S -S
+EPEE
+S OMPONENT  EVELOPMENT  S G NERGY  ERVICES  NERGY  ERVICES 
+ESTING  PERATIONS NVIRONMENTAL  ERVICES ARDWARE
+G &IGCC G E
+G T T U
+T COE
+NERGY  ERVICES  PTIMIZATION  NERGY  ERVICES  OFTWARE 
+NGINEERING
+H P G .S M E O &G ,S T
+ERVICES OLUTIONS  ROUP
+J O &G CONMECO &G ,RCC
+ASIFICATION  ENERATOR AND  LECTRICAL 
+AS URBINE  ECHNOLOGY
+O &G CCC O &G PIIO &G ,G T
+ECHNOLOGY
+O &G I P O &G C PPSD(PPE)
+YBRID  OWER  EN YSTEMS ATERIALS  NGINEERING IL AS TEAM  URBINE
+P A
+R /S R T
+ENBACHER S E IL AS IL AS OMPRESSORS
+S U W T CCOE U W S U
+Tollgate Association
+IL AS OMPRESSORS IL AS IL AS AS URBINE
+S T T T S O
+IL AS NDUSTRIAL  LANT IL AS ASE
+H BOP S H T COE
+LANT AND  CCESSORIES 
+ELIABILITY  AFETY EPAIR  ECHNOLOGY
+YSTEM  NGINEERING
+OLAR P TG3TG3TG4TG5TG6P IND URBINE  TG6O IND YSTEMS
+TEAM  URBINE  ECHNOLOGY HERMAL  YSTEMS THER
+C YDRO  AND  YSTEMS YDRO  URBINE 
+F R
+P R P
+C P D D
+I R
+RE  D D D V OST  THER
+R C S
+R R R R
+R R
+ORRESPONDING 
+ORMAL  EVIEW 
+RODUCT  ISK  RODUCT 
+© ONCEPTUAL  RELIMINARY  ETAILED  ESIGN 
+AND  NTRODUCTION AND  EQUISITION OR 
+ESIGN  ESIGN  ESIGN  ALIDATION 
+EQUIREMENTS  OMMERCIALIZATION  ERVICES
+EVIEW EVIEW EVIEW EVIEW
+Company Proprietary: This document contains GE proprietary information and 
+EVIEWS EVIEWS
+may not be used or disclosed to others, except with the written permission of GE.
+iii
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 4 =====
+Power Electronics Test to Failure Lab Design with MOCContents
+Table of Contents
+Attributesii
+List of Figuresvi
+List of Tablesvi
+1. DP Scope1-1
+ 
+2. Design Concept2-1
+ 
+2.0   General Function of Application2-1
+2.1   Philosophy of DP to Meet Function2-1
+2.2   Reason for DP Existence2-1
+3. Design Requirements and Criteria3-1
+2.3   Functional Block Diagram2-1  
+ 
+3.0   What are the possible failure modes of the component system to be tested?3-1
+3.1   Specific, Quantitative requirements and limits3-1
+3.2   Design Constraints3-1
+3.3   Design Guidelines3-1
+3.4   Standardized Quality Flow Down diagrams (QFDs) and Generic (CTQs)3-1  
+3.5   Reliability/ Availability/ Maintainability Requirements3-1  
+4. 3.6 Design Input4-2   Product Quality Scoreboard (PQS) Structure3-1  
+3.7   Applicable Codes and Standards3-2  
+ 
+4.0   Operational Input Requirements4-2
+5. Design and Optimization Procedures5-4
+4.1   Inputs from other organizations4-3  
+4.2   Process Capability Data Requirements4-3  
+ 
+5.0   Lab Usage Permission steps Error! Bookmark not defined.  
+5.0.1   Test Planning Discussion5-4
+5.1   Proposal Stage Requirements –Tollgate 05-4
+5.1.1   Additional requirements5-4
+5.1.2   Approval5-5
+5.1.3   Work Permit Addendum5-5  
+5.2   Design and Optimization Process–Tollgates 1-55-5  
+5.2.1   Step 1 –Conceptual Design –Approvals to Proceed –Tollgate 15-5  
+5.2.2   Step 2 -Preliminary Design –Tollgate 25-7  
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+iv
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 5 =====
+Power Electronics Test to Failure Lab Design with MOCContents
+5.2.3   Step 3 –Detail Design –Tollgate 35-10  
+5.2.4   Step 4 –Construction-Inspections and Commissioning Plan –Tollgate 45-11  
+5.2.5   Step 5 –Energized Electrical Lab Operation Permit –Tollgate 55-13  
+5.3   Step 6: Energized Commissioning and Test Tollgate 65-14  
+6. Design Output6-15
+ 
+6.0   Power flow6-15  
+6.1   Floor Plan6-15  
+7. Design Verification, Validation and Risk Assessment7-16
+ 
+7.0   Component Test7-16  
+7.1   HALT Tests7-16  
+7.2   Vibration tests7-16  
+7.3   Functional test7-16  
+8. Experiences and Lessons Learned8-1
+7.4   System test7-16  
+ 
+8.0   Field Experience8-1
+9. References9-1
+8.1   Lessons Learned8-1
+10.Contributors10-2
+ 
+11.Revision History11-1
+12.Recommendations12-1
+13.Appendices13-1 11.0   Revision History for Template and Content Guide11-1
+13.0   Appendix A, Required Electrical Equipment and Cable Information13-1
+13.1   Nomenclature / Keywords13-5
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+v
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 6 =====
+Power Electronics Test to Failure Lab Design with MOCContents
+List of Figures
+Figure 1, GE Salem Power Labs Design and Optimization Process2-2  
+Figure 2, Detailed Power Flow Diagram (example)5-9  
+List of Tables
+Table 1, Cable/Conductors13-1  
+Table 2,Power Transformers13-1  
+Table 3,Ac Generators13-2  
+Table 4, Dc Generators13-2  
+Table 5, Low Voltage Circuit Breakers13-3  
+Table 6, High and Medium Voltage Breakers13-3  
+Table 7, Fuses13-3  
+Table 8, Fused Switches13-4  
+Table9, Unfused Switches13-4  
+Table 10, Fused Contactors13-4  
+Table 11, Switch Gear13-5  
+Table 12, Current Limiting Reactors13-5  
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+vi
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 7 =====
+Power Electronics Test to Failure Lab Design with MOCConcepts
+1.DP Scope
+The scope applies to all Salem Power Electronics labs where test to failure is test requirement.
+Related design practices and procedures
+o Identify relationships to CDTDP200 document  (Validation Laboratory Facility Design)
+o Identify relationship to EHS 14 (Management of change)
+o 2009NFPA70E addition of Article 350 which is a requirement for R&D and Test 
+laboratory environments to adhere to all Articles in NFPA70E.
+o 2008 National Electrical Code or current version of NEC recognized by City of Salem, 
+VA
+Background of DP: Vital assets have previously overlooked critical parts, installation code 
+compliance, and drawings for permanent modifications. Temporary solutions become 
+questionable later in the modification process resulting in schedule delays and cost overruns.
+Probabilistic Methods: The design of lab facilities for the stress to failure of power electronic 
+components and/or devices often involve setbacks to schedule and testing. Experimental and 
+one-off lab designs must comply with EHS-14 (Management of change),  NFPA 70E and NEC
+o Management of change (MOC) is one tool to mitigate these issues, but it often 
+influences late in the process.
+established 
+o Systematic application of design steps practiced in the commissioning of lab 321 and lab 
+requirements for reviews, approvals, 
+750 in conjunction with MOC andCDTDP200(Validation Laboratory Facility Design)
+helped to movetoward an improved test to failure environment, 
+issues, distributions and revisions.
+Sources Of Variations*
+o No one lab contact person for guidance or procedures
+o Unplanned installation of equipment
+o No disposition plan for removing equipment and wiring after testing is complete
+o Lack of LOTO procedures
+o No up to date lab drawings/ layouts
+o Lack of limited access to lab areas
+o Lack of test planning
+o Incomplete or lack of branch circuit and electrical hazard analysis
+* The items above have all contributed to safety near misses, missed schedules, unplanned 
+costs and hazardous events.
+Evidence Of Improvement:
+o Defined Lab Managers/ Support personnel, planned installations and disposition plans 
+included in lab permit documentation. 
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 8 =====
+Power Electronics Test to Failure Lab Design with MOCConcepts
+o LOTO procedures in place and followed, one location for lab drawings that are kept up to 
+date, lab access defined and followed, test plans documented before permitting allowed 
+and a cleaner / safer work environment.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+1-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 9 =====
+Power Electronics Test to Failure Lab Design with MOCConcepts
+2.Design Concept
+Identify data to be collected and circumstances to be controlled
+Identify affected lab equipment
+Identify context for information to be collected (one line diagram)
+Identify the quality of data necessary to support ties to requirements
+Identify detail design choice for test unit location within lab 
+Identify engineering controls opportunities for addressing the risk involved in unit under test 
+failures where reasonable and customary failures are allowed for the unit under test
+Identify opportunities to increase information capture surrounding test conditions, performance, 
+stress, and conditions at point of failure that have been used successfully, with special attention 
+to areas where monitoring has been used in conjunction with protection.
+People and facility protected
+Test to failure for all products under test
+Context of failure captured
+Quantify and Mitigate Hazard Risk 
+Avoidance of Urgent schedule interruptions due to rework
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+2-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 10 =====
+Power Electronics Test to Failure Lab Design with MOCConcepts
+Figure 1, GE Salem Power Labs Design and Optimization Process
+Proposal Stage :  Tollgate 0 Modify Using Existing Work Permit 
+or Addendum including schedule 
+Review: Request for new test capability  and risk assessment
+Electrical –Mechanical and SpaceRequirementsdefined.
+Limited to Minor Modifications 
+Reject:  Incomplete Information -Action Items-Additional  Reviewed
+Design Approved or Rejected
+Work required
+Approval –Begin Design and Optimization Process
+INPUTS
+Salem Power Conversion Labs
+Design and Optimization Process  EHS Requirements
+Codes and Standards
+Electrical Hazard and Branch Circuit 
+Risk Assessment, Design & Installation Reviews 
+Analysis:  Reference  CTLDP065
+Hazard Analysis Review and Inspections
+Facility Operating Instructions (FOIs)
+Reference – CDTDP200,Validation Laboratory Facility 
+Design Practices (DPs)  
+Design
+Step 1 –Conceptual Design –Budget –Schedule
+Preliminary Hazard Assessment –Conceptual Design  Facility and Test Area Modification
+Review-Approvals to Proceed –Tollgate1
+Step 2 –Completed Process Design (Electrical and 
+mechanical one line) –MOC Review –Preliminary 
+Design Review –Tollgate 2 Design Engineering
+Project and Construction Management
+Step 3 –Completed DetailDesign –Detailed Design  Plans-Procedures-Instructions
+Review –Tollgate 3 Construction Implementation
+Verifications
+Step 4 –Construction –  Inspections& Commissioning  Documentation Control
+Plan Review –Electrical Hazard Analysis Review –
+Approval of Protective Settings –Tollgate 4
+Energized Commissioning and Test
+Step 5–Energized Electrical Lab Operation Permit –
+Final Review of MOC –Construction Verification 
+Documentation –LOTO and Grounding –Final Walk 
+Design and Optimization Process Outputs
+Through of system –Tollgate 5
+Design Validation Review -Tollgate 6
+Action Items –Approvals –Permitting
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+2-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 11 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+3.Design Requirementsand Criteria
+3.0What are the possible failure modes of the component system to be tested?
+The possible failure modes for a test cell FMEA can include: over voltage, over current, high  
+low temperature ranges, proper component torques, coolant leaks, connections, and any other 
+failure modes listed in the system FMEA.
+3.1Specific, Quantitative requirements and limits
+Part life conforms to specific design criteria, size or shape, history of voltage, current, 
+temperature, and any other special requirement or limit that affects the life of the part.
+.
+3.2Design Constraints
+Life cycle requirements, task to be performed, physical requirements and preventative 
+maintenance  can all be design constraints.
+3.3Design Guidelines
+Care should be taken to minimize intrusion to adjacent test activities in the same test cell or in 
+neighboring test cells.
+The requirements should include any customer requirements including environmental 
+requirements
+3.4Standardized Quality Flow Down diagrams (QFDs) and Generic (CTQs)
+Design limits of operation
+Used for consistency in products, component life, historical design requirements
+Help to drive repeatability
+3.5Reliability/ Availability/ Maintainability Requirements
+Not easily broken or damaged, facility protected for applied voltage, over-current, frequencies 
+and temperatures
+Parts in stock or easily obtainable, industry standards
+Easy to repair and/or maintain
+3.6Product Quality Scoreboard (PQS) Structure
+Pre-test predictions
+Scripts, automatic data collection, test monitoring
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+3-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 12 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Table of requirements(standard deviation, CTQs, failure modes)
+Safe haven
+3.7Applicable Codes and Standards
+Current NEMA, OHSA and US EPA Standards
+State and local environmental agencies, State/local building and fire codes 
+2008 National Electrical Code (or current NEC code observed by Salem, VA), 2009NFPA 
+codes and Insurance underwriting requirement codes
+4.Design Input
+4.1Operational Input Requirements
+What inputs are required from others
+Where possible like kind examples and differences
+Reliability
+Time expectations
+Manufacturability
+Interface requirements, test unit schedule and responsibility
+Safety
+FEMA
+Mitigation Plan
+Personnel
+NPI
+FA
+RTS
+Product Safety
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+4-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 13 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+4.3Inputs from other organizations
+Sales
+PHA
+ASR
+HAZOP
+Manufacturing
+Customer 
+4.4Process Capability Data Requirements
+Timeline
+Testability
+Sales margins
+P&E
+Data to be collected
+Circumstances to be duplicated
+Halt Plan
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+4-3
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 14 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.Design and Optimization Procedure
+Link to Facility Operating Instructions (FOI), Test Operating Instructions, Method booksand 
+Level –3 Quality Procedures:
+C&DT Power Conversion Labs -Salem Quality System
+5.0Test Planning Discussion
+The design process begins with the identification and full characterization of all hardware to be 
+tested. The full testing requirements are identified, including test to failure. Approximate timing 
+of tests is identified. The engineering team must work closely together to ensure that all facility 
+requirements are properly understood and incorporated into the design. 
+5.1Proposal Stage Requirements –Tollgate 0
+A Test Leader (TL) and an alternateTL are required for 24 hr contact coverage. The TL is the 
+point person for the project. Aformal request should be made with the Lab Managerfor any new 
+test requestsusing eTOS.
+Link to the C&DT Power Conversion Labs Salem (PCLS) Test Request via eTOS: 
+eTOS (electronic test operating system)
+5.2Additional requirements
+Apre-approval walk thru ofthe proposed testarea with theLab Manager or designee (if 
+needed)
+Proposed operational requirements: Operational minimum and maximum limits must be 
+established in order for a Facility capability study, and sizing of equipment to be completed.
+Identify proposed space requirements or existing test area
+Pre-Approvalwalk thru of area with Lab Manager or designee
+Tollgate 0 documents will be submitted to the Lab Manager. The Lab Manager and support 
+team will review.                     
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-4
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 15 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.3Approval
+The PCLS eTOS Test Request may be rejected and action items assigned. This would include 
+items such as incomplete information, or additional design work required. All Proposal Action 
+Items must be completed prior to approval. A determination will be made as to whether or not 
+the entire Design and Optimization process is required, such as areas with 115 V plug power 
+and low power storage or like and kind testing using an existing work permit. Other than those 
+cases, approval of the proposal initiates the beginning of the entire Design and Optimization 
+process.
+5.4Lab OperationPermit Addendum
+ALab OperationPermit Addendumis the way to document change toan active Lab Operation 
+Permit. Change requests that will be considered are:
+Request a Date Extension
+Addauthorized personnel to the permit
+Add Safety Enhancements
+minor modifications and/or project enhancements
+Project relocation
+Use this link to theaddendum:
+EE Lab Operation Permit Addendum
+5.5Design and OptimizationProcess–Tollgates 1-5
+During the design and optimization process the Lab Manager/Operations Technical Lead, EHS 
+Manager or Designee, Chief Engineer or Designee, Electrical Hazard Analysis Lead, and Test 
+Leader are required for review and approval of the tollgates unless otherwise stated. Refer to 
+CDTDP200, Validation Laboratory Facility Design .
+Step 1 –Conceptual Design –Approvals to Proceed –Tollgate 1
+Define and/or collect information listed in Tollgate 1 and schedule a Conceptual Design 
+Review meetingwhen all of the information is available.
+The electrical and/or mechanical one-line of proposed system, with proposed sizing of 
+equipment includes items such as raceways, feeders, branch circuit conductors, grounding 
+conductors.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-5
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 16 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Identify proposed space requirements or existing test area Identify potential equipment vendors 
+–equipment performance specifications 
+Identify potential equipment vendors –equipment performance specifications 
+Identify required civil work such as excavation, concrete work, and crane work
+Identify if outside architectural -engineering services will be required if possible
+Preliminary Hazard Assessment
+o TheEHS MOCScreening Checklist to be completed, and reviewed by Lab Manager and 
+EHS
+Link to EHS 14 MOC Change Request: 
+EHS 14 MOC Change Request
+o Identified ingress, egress and barrier points
+o Preliminary hazard assessment is completed and permitting requirements identified
+o Proposed branch circuit protection settings and cable/component sizing information is 
+required when a Preliminary Electrical hazard analysis is required for the design phase of 
+the system. Refer to Appendix A, Required Electrical Equipment and Cable Information.
+o Preliminary Electrical Hazard Analysis -Branch Circuit Protection (when applicable)and
+performed by the Electrical Hazard Analysis Lead
+Conceptual construction and test schedule
+Conceptual Budget
+Operational Requirements and Limits Reviewed
+Applicable 2008 NEC and 2009NFPA70E Codes and Standards to be reviewed.
+Approvals  
+o System One-Line Approval 
+o Proceed with design, specifications, budget, and schedule 
+o Applicable Codes and Standards reviewed 
+o EHS MOC Screening Checklist completed andsigned
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-6
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 17 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.6Step 2 -Preliminary Design –Tollgate 2
+The approved system one-line diagrams are developed into detailed diagrams of the power system, 
+mechanical system, instrumentation system, civil requirements, and procurement specifications. Large 
+or complex equipment have extremely long lead times, so requests for major pieces of equipment 
+should be sent out for quoteas specifications are finalized. The project schedule is developed as the 
+project complexity and equipment lead times are determined. EHS will be informed of any changes to 
+HAZOP or HAZCOM if they differ from the preliminary hazard assessment as the design matures.
+Two reviews are required for this tollgate. Codes and Standards review, and Preliminary Design 
+Review. The items listed below arerequired to be completed prior to the PDR.
+Submit Detailed one-line diagrams for all systems –refer to  Figure 2: Detailed Power Flow 
+Diagram (example)  and data sheets to Electrical Hazard Analysis Leader. This begins the 
+required electrical hazard analysis. Adequate margin should be in place for all testing modes 
+and test to failure protection. Refer to  Appendix A, Required Electrical Equipment and Cable 
+Information .
+Equipment Specifications: send for bid large or complex equipment with long lead times
+Updated schedule base on equipment delivery or other variables
+o Updated budgetif required
+o Update Required Resource Planif required
+EHS will be informed of any changes to HAZOP or HAZ/COM where they differ from the 
+preliminary hazard assessment as the design matures. Identify abnormal modes of operation 
+with mitigation plan as needed. 
+FMEA items identified.These are failure modes pertaining to the lab test cell setup and are in 
+addition to the DUT system level failure modes.
+Identify LOTO points –temporary safety grounding points –Isolation Points  -Barriers–
+Signage -Egress
+The Test Controls Plan includes control equipment specifications. Safety related functions are 
+identified with a mitigation plan.  (e.g. Local stops, trip interlocks, Switchgear pendants)
+The Data Collection Plan verifies that adequate instruments and controls are in place to test the 
+system per all requirements. 
+Conduct applicable NEC & NFPA70E Codes and Standards Compliance Review with Electrical 
+Hazard Analysis Lead 
+Business and Technical Risks are defined with a contingency plan asappropriate.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-7
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 18 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Preliminary Design Reviewwith required approvers:
+o Lab Manager and/or Ops or Test Engineering Technical Leader
+o EHS and/or Chief/Consulting engineer
+o Electrical Hazard Analysis Lead
+o Test Lead
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-8
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 19 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Figure 2,Detailed PowerFlow Diagram (example)
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-9
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 20 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.7Step 3 –Detail Design –Tollgate 3
+In order for thedetailed design to becompleted,include the following items: 
+Any action items for the PDR completed
+Procurement of long lead-time equipment
+LabFMEA is completed. This is crucial where test to failure of equipment is conducted. 
+The Applicable NEC & NFPA70E Codes and Standards review has been completed.
+Final Electrical Equipment and protective settings submitted to Electrical Hazard Analysis Lead. 
+All equipment, cable and wire labeling is established.   
+Electrical Hazard Analysis Completed and reviewed with Chief/Consulting Engineer. 
+Cable schedule established where applicable.
+Structural load analysis will be done for large raceway, cable supports systems, and equipment 
+where applicable. Civil and Mechanical structural and load analysis is completed where 
+applicable.
+EHS will be informed of any changes to HAZOP or HAZ/COM where they differ from previous 
+hazard assessments for the completed design. Locations of safeguards arein the correct 
+location to mitigate hazards. Items such as motor coupling covers will be analyzed for strength 
+of construction and containment of flying parts. Refer to  EHS-SAL-008 EHS Audit Checklist and 
+EHS-SAL-004Electrical Safety Barrier and Sign Usage .
+Final LOTO points, temporary safety grounding points, Isolation points, barriers, signage, and 
+Egress are identified.
+Schedule updated for completed design
+Budget is updated for completed design
+Resources: Completed required resource plan
+Business and Technical Risk: Final Mitigation plan
+Calibration of required test instruments verifiedto be “In Calibration” and not come due for re-
+calibration till the end of the permit
+Documentation and Revision Control should be established for the test cell one-line which will 
+be reflected on the Arc Flash Hazard Analysis.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-10
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 21 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Detailed Design Review with required approvers:
+o Lab Manager and/or Ops or Test Engineering Technical Leader
+o EHS and/or Chief/Consulting engineer
+o Electrical Hazard Analysis Lead
+o Test Lead
+5.8Step 4 –Construction-Inspections and Commissioning Plan –Tollgate 4
+DDR Action Items must be completed prior to approval of Tollgate 4
+The approved detail design is prepared and released for construction or construction bid 
+package. 
+o Construction Management –Required city permitting, management ofconstruction 
+activities and schedule will be coordinated by Operations Technical Leader
+Safety requirements
+o Installation of Electrical-Mechanical-Civil and Architectural : PPE will be used in 
+accordance with applicable EHS requirements such as EHS-13B and OSHA 
+requirements. 
+o Construction signage will be posted to warn of dangerousareas. Refer  to EHS-SAL-004 
+Electrical Safety Barrier and Sign Usage .
+o Personnel will be trained and authorized for the task involved. Refer to  EHS 10 
+Contractor Safety
+Installation and verification of cabling, grounding, code compliance, and civil and mechanical 
+verification has been completed. This will include documented wire checks, and documented 
+meggering and high potential testing. Refer to  IEEE 400.1.
+Equipment Inspection –reference  FOI-CDT-006Enclosure Inspections
+Electrical Protection Relay Setup and Verification.  Refer to  FOI-SAL-009 Determining MIFII 
+Settings
+Electrical Hazard Warning Labels: Electrical Hazard labeling is applied when inspections are 
+completed.
+Commissioning Plan including Required Resources is developed.
+Authorized Personnel for commissioning and test are identified.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-11
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 22 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+TrainingRecords are verified for authorized personnel. Required training has been completed.
+Safety related functions such as Lab E-Stopsand Test AreaLocal-Stops should beverified.
+Lab Facility Drawings Updated -Any pertinentlab drawings will  be submitted to and updated by 
+the EPLAN team.
+Labeling of all equipment–Equipment should be labeled with the equipment name that exactly 
+corresponds to the equipment name listed on the Arc flash label.
+Documentation and Revision Controlestablished in TG3 should be reviewed and validated 
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-12
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 23 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.8.1Step 5 –Energized Electrical Lab Operation Permit –Tollgate 5
+The following reference links are used to complete required documentationsupporting the 
+Energized Electrical Lab Operation Permit:
+FOI-SAL-003Lab Permit Walk Through Checklist –Completing this checklist and verifying 
+completion of all the documentation listed on this checklist is essential to passing TG5 and 
+achieving a signed energized electrical lab operation permit.
+LOTO Template -Forms –Used to document the LOTO procedure with LOTO points identified 
+in TG3.
+EHS 21 LOTO –Reference to verify LOTO procedure compliance with site LOTO policy EHS 21
+EHS-SAL-002 LOTO Ground Cable Usage –Used to aid in documenting grounding procedures 
+identified in TG3when required.
+EHS-SAL-003 Electrical PPE Selection Guide
+Energized Electrical Lab Operation Permit -All fields complete except final signatures.
+The following items should be completedas deliverables for TG5:
+Any action Items from TG4 must be completed prior to approval of TG5
+Electrical Hazard Warning Labels Applied and Spreadsheet available for referenceas part of 
+the permit documentation
+All Electrical Hazard Analysis documentation stored in  arc flash folder and in the eTOS Test 
+Request documentation
+All pertinent infrastructure labfacility drawings have been updated
+System Elementary Drawing should be reviewed verifying megger and wire check results
+All PermitDocumentation should bestored with the revision controlagreed upon in TG4
+Final LOTO and Temporary Grounding Procedures reviewed
+Start-upCommissioning Plan establishedin TG4 is reviewed
+Test Controls Plan established in TG2 isreviewed
+Fire Extinguishers and PPE availability verified. Service expiration dates verified.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-13
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 24 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+5.9Step 6: Energized Commissioning and Test Tollgate 6
+All authorized personnel must be familiar with the Commissioning,test and safety related procedures. 
+The approved Commissioning Plan and Test ControlsPlan are used with the approved LOTO and 
+Temporary Grounding Procedures to commission and test the equipment. Before energizing 
+equipment, all barriers,guards, and signage will be in place. Calibrated instrumentation and monitoring 
+equipment will be used in accordance with the approved commissioning and Test Controlsplan. 
+Allaction items from TG5 should be completed before commissioning commences
+Allraw data acquired in PCLS will be uploaded to the PCLS DBGet database server
+When using the Testman data acquisition system, identification of circumstances where 
+data was outside analysis marginwill be facilitated using the Testman design limit alarm 
+capability
+Design Validation Review–Any acquired data used for post processing in support of any 
+NPIrelated to testing in PCLS shall be downloaded from the Salem DBGet server
+Reference applicableTOIsthat relate to PCLS testingin order to achieve repeatability and 
+reproducibility
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+5-14
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 25 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+6.Design Output
+Acceptance of Lab Capabilities
+o List of Lab Deliverables
+Design specifications
+Schematics
+Mechanical drawings
+Assembly drawings
+Sourced partsdrawings
+Bill of Materials
+Design validation plan
+Operation documentation
+Test procedures
+6.0Power flow
+Diagram detailing conductors
+Insulation
+Protection settings
+Equipment names
+Applicable FOI’s
+Inspections
+6.1Floor Plan
+Equipment location
+Permitted controls
+Paths of egress
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+6-15
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 26 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+7.Design Verification, Validation and Risk 
+Assessment
+Refer to  EEDI-180 .
+7.0Component Test
+All new components shall be tested to verify adherenceto critical specifications. It is also 
+recommended that the capability beyond specifications be explored to determine margin and failure 
+modes. Typical tests might include:
+Relay and contactor life tests at expected loads
+Voltage and current capability of power semi-conductors
+Cycling and vibration
+7.1HALT Tests
+All circuit boards shall be HALT tested at temperature and vibration extremes to flush out design 
+weaknesses. Sourced components must also be HALT tested if there are any concerns over 
+temperature or vibration susceptibility. Refer to  CTLDP206 Halt for Electronic Assembles .
+7.2Vibration tests
+Enclosures shall undergo vibration testing to determine ability to meet the specified vibration 
+requirements such as seismic and shipping vibration profiles (typically  IEC 60721-3-3 3M5 ).
+7.3Functional test
+Functional testing shall demonstrate correct operation and verify all requirements are met.  It is also 
+desirable to test to capability to determine design margin.  
+Key items to verify include:
+System thermal performance at rated conditions
+System thermal performance during transients
+CSA/UL/CE tests
+7.4System test
+System test shall be performed:
+Assembly techniques
+Mechanical mounting and component fit
+Conduit and cable lengths
+Cable tie down methods
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+7-16
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 27 =====
+Power Electronics Test to Failure Lab Design with MOCValidation
+Noise immunity
+CE Marking emission and susceptibility tests
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+7-17
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 28 =====
+Power Electronics Test to Failure Lab Design with MOCExperience
+8.Experiences and Lessons Learned
+8.0Field Experience
+The Equipment should not go to the customer without 100% product verification.
+8.1Lessons Learned
+Bad data collected due to improper or non-calibrated test equipment 
+o Mitigated by adherenceto C&DT PGTL-913 “Nonconformance Control”
+Improper sized wiring used resulting in facility failure or equipment failure
+o Mitigated by adherence to CTLDP064 Tollgate 1&2
+Lack of appropriate safety procedures resulting in equipment failure
+o Mitigated by adherence to all safety related deliverables in CTLDP064 Tollgate 1, 2 
+and 3.
+Lack of appropriate safety procedures causing near misses to lab personnel
+o Created several Safety quality documents to be used in conjunction with site EHS 
+policies including:
+EHS-SAL-002 LOTO Ground Cable Usage
+EHS-SAL-003 Electrical PPE Selection Guide
+EHS-SAL-004 Electrical Safety Barrier & Sign Usage
+EHS-SAL-008 EHS Audit Checklist
+Lab 750 incidentinvolving arc blast and fire
+o Mitigated by adherence to CTLDP064 including
+Comprehensive branch circuit protection system
+Adherence to NEC Code
+No unauthorized un-manned tests
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+8-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 29 =====
+Power Electronics Test to Failure Lab Design with MOCExperience
+Lab 321 lab incidentinvolving arc blast
+o Mitigated by adherence to CTLDP064 including
+Comprehensive branch circuit protection system
+Adherence to NEC Code
+Adherence to EHS-SAL-002 LOTO Ground Cable Usage
+Solar efficiency delays
+o Mitigated by adherence to quality documents:
+MB-019 “Set-Up for Yokogawa WT3000 with FTP Server
+TOI-081 “Efficiency Testing for Wind Converter with PMG” (This TOI includes 
+in-depth setup procedures for the WT3000 which could be used by other 
+efficiency applications”
+34 KV insulation history
+o Certified Training by Raychem and Gexpro for PCLS lab technicians regarding high 
+voltage stress cone installation.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+8-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 30 =====
+Power Electronics Test to Failure Lab Design with MOCContributors
+9.References
+CDTDP200    Validation Laboratory Facility Design
+CTLDP204Power Electronics Grounding Practices 
+CTLDP205 Electronic Component Application & Stress De-rating
+CTLDP209EMC Grounding Practices
+CTLDP065     Design of Shock and Burn Hazard in Laboratories using Electrical Analysis
+National Electrical Code 2008
+NFPA 70E Electrical Safety in the Work Place 2009Edition
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+9-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 31 =====
+Power Electronics Test to Failure Lab Design with MOCContributors
+10.Contributors
+Contributor Organization Contribution
+Gary StultzC&DTCOEOriginal Author
+Rick GintzC&DTCOESection 5,6,7,8,Appendix
+John PatrickC&DT COERev 1 Author/ Block Diagram
+Mark DurlingC&DTCOEBlock Diagram
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+10-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 32 =====
+Power Electronics Test to Failure Lab Design with MOCRevisions
+11.Revision History
+11.0Revision History for Template and Content Guide
+Author / Owner /  Sections Changed
+Revision Date Trigger
+Leader
+010/29/2010Gary Stultz
+Description:Initial Issuance 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+111/15/2013John PatrickXXX
+Description:
+Section 6 – Updated to include lab deliverables 
+Section 5 –Changed tollgate titles and added eTOS
+Section 8 -  Added mitigation detail to lessons learned  
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+11-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 33 =====
+Power Electronics Test to Failure Lab Design with MOCRecommendations
+12.Recommendations
+Design practice lessons learned should be updated following testing.
+Power electronics are beginning to be used in a higher number of energy products. Continued success 
+in this growth appears to be enabled by reliable, low cost and increased ratings. While the reliability of 
+power electronics are often evaluated using “random” failure rates. The elimination of early life failures 
+also relies on understanding how random failure modes as well as the influences stress/ strain 
+variation.
+Probing the limits of capability of electric solutions where electronic power conversion is a major source 
+of possible failures will need to “catch up” to the detail data. Collection and regression testing offered in 
+the turbo equipmentdesign and validation.
+Continuingto move the power limits up as well as the applications where variable speed relates to 
+variable frequency or voltage. Power electronics both serve to  put increasedattention to schedule and 
+cost of reliability. Adding this practice to the normal MOC is a first step.
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+12-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 34 =====
+Power Electronics Test to Failure Lab Design with MOCAppendices
+13.Appendices
+13.0Appendix A, Required Electrical Equipment and Cable Information
+In addition to the online, more specific data is required for many of the devices and cables used in the 
+analysis of arc flash hazards. This data can be in the form a manufacturer data sheet or in a 
+spreadsheet format. 
+Table1, Cable/Conductors
+ID Name: Where cables do not have an ID name to-from will be used
+Voltage Rating:
+Operating Voltage:
+Cable Type: (armored, etc) 
+No. of conductors per phase: 
+No. of conductors per cable (Multi-conductor cables)
+Conductor material: (Copper –Alum)
+Conductor Size:
+Circuit Length:
+Conductor Insulation Material (such as THHN –EPR):
+Shielded or non-shielded cable: 
+Raceway Type: Cable Tray Steel -Cable Tray Alum -Conduit -Flexible Conduit –Seal
+                          Tight Conduit etc.
+Function: Phase Conductor –Neutral –EGC -PE
+Cable geometry: Triplex –Quadruplex -etc.
+Table2,Power Transformers
+ID Name –use transformer nameplate or test data
+KVA Rating
+Primary Voltage
+Secondary Voltage
+% impedance
+Type (Oil, gas, dry)
+Class (Type of cooling)
+Force cooled rating (where applicable)
+Primary Winding Connection
+Secondary Winding Connection
+Tap setting if other than nominal
+Special features (Autotransformer, Dual Secondary etc. supply drawing)
+R1 (Positive sequence resistance) if available (required for dual secondary)
+X1 (Positive sequence reactance) if available (required for dual secondary)
+R0,X0 (zero sequence impedance) if available (required for dual secondary)
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-1
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 35 =====
+Power Electronics Test to Failure Lab Design with MOCAppendices
+Table3,Ac Generators
+ID Name:
+Rated KV
+Service Factor
+Nominal MV A or kV A
+Type of prime mover
+Power Factor
+Efficiency
+RPM
+X/R
+MW output
+MVAR (min max)
+X”dv                               Sub-Transient Reactance
+X’dv                               Transient Reactance
+Xov
+Lock Rotor Impedance when available
+Capability curve when available
+Excitation Type
+Ground Resistance: (where applicable)
+Applied % of Rating
+Table4, Dc Generators
+ID Name:
+Rated Armature Voltage
+Service Factor
+Prime Mover Type
+Nominal KW
+Rated Amps
+RPM 
+IR total drop at rated current
+Excitation Type
+Field Voltage
+Type: (Shunt -Compound-Series)
+Cooling: TENV etc.
+Applied % of Rating
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-2
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 36 =====
+Power Electronics Test to Failure Lab Design with MOCAppendices
+Table5, Low Voltage Circuit Breakers
+ID Name
+Class: LVPCB -Low Voltage Power Circuit Breaker
+ICCB –Insulated Case Circuit Breaker
+MCCB-Molded Case Circuit Breaker
+Breaker Manufacturer:
+Breaker Type:  Model 
+Breaker Style:  Frame Size
+Interrupting kA: AIC rating of breaker
+Trip: For LVPCB class, select  Solid State Trip or  Non - Solid State Trip .
+For ICCB and MCCB classes, select  Solid State Trip or  Thermal Magnetic .
+When Trip is Solid State:
+Sensor is the sensor rating of the trip unit for the style chosen. The sensor feeds the trip unit with a 
+current proportional to the current in circuit.
+Plug / Tap is the plug or tap values available for the sensor selected.
+Selected plug or tap value may be used to determine trip pickup.
+Trip Setting
+Table6, High and Medium Voltage Breakers
+ID Name:
+Manufacturer
+Type:
+Style:
+Continuous Current
+Max kV: Maximum voltage for which the breaker is designed and the upper limit for operation.
+Rated kA @ Max kV: rated interrupting kA of the breaker at the breaker’s maximum voltage
+Interrupting (kA): interrupting rating of the breaker
+Close & Latch (kA): close & latch rating of the breaker
+K-factor: Ratio of rated maximum voltage to the lower limit of the range of
+operating voltage in which the required symmetrical and asymmetrical
+interrupting capabilities vary in inverse proportion to the operating voltage
+Cycles: interrupting time of the breaker in cycles Table7, Fuses
+ID Name:
+Manufacturer
+Manufacturer Fuse Number
+Size (amps)
+Rated Voltage
+Operating Voltage
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-3
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 37 =====
+Power Electronics Test to Failure Lab Design with MOCAppendices
+Table8, Fused Switches
+ID Name
+Manufacturer
+Model Number
+Continuous Current Rating: Amps
+Interrupt Rating kA
+Voltage Rating
+Operating Voltage
+Fuse Manufacturer
+Fuse Cat. Number
+Table9,Non-Fused Switches
+ID Name
+Manufacturer
+Model Number
+Continuous Current Rating: Amps
+Interrupt Rating kA
+Voltage Rating
+Operating Voltage
+Table10, Fused Contactors
+ID NAME
+Manufacturer
+Model Number
+Fuse Manufacturer 
+Fuse Cat. Number
+Continuous Current Rating
+Interrupt Rating kA
+Voltage Rating 
+Operating Voltage
+Type: Air –Vacuum
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-4
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013
+===== PAGE 38 =====
+Power Electronics Test to Failure Lab Design with MOCAppendices
+Table11, Switch Gear
+ID Name
+Manufacturer
+Main Bus Material: Copper or Alum
+Main Bus short circuit withstand rating: kA
+Main Bus continuous current rating: amps
+Vertical Bus Material: Copper or Alum
+Vertical Bus short-circuit withstand rating: kA
+Vertical Bus continuous current rating: amps
+Voltage Rating
+Operating voltage
+Input configuration: 3 phase 3 wire or 3 phase 4 wire
+Close and Trip Control Voltage
+Control Voltage Source: If from a PT, KVA and voltage data
+Note Enter sectional equipment data per type: Fused Contactor, Circuit Breaker etc. with individual ID 
+Name and data fields
+Table12, Current Limiting Reactors
+ID Name
+Manufacturer
+Amperage
+Voltage
+X1
+X0
+X/R
+Impedance kV A
+13.1Nomenclature / Keywords
+Impedance kV A = 3( I ) (X )/1000
+PPE–Personal Protective Equipment
+FMEA –Failure Mode and Effects Analysis
+LOTO –Lock Out Tag Out 
+FOI –Facility Operating Instruction
+TOI –Test Operating Instruction
+PHA –Preliminary Hazard Assessment
+HAZOP –Hazardous Operation
+HAZCOM –Hazard Communication
+MOC –Management Of Change
+2 
+L ohm
+©
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE.
+13-5
+2010 GENERAL 
+ELECTRIC COMPANY Uncontrolled when printed or transmitted electronically
+CTLDP064               Revision 1               NOV 2013

@@ -1,0 +1,1487 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+CTLDP 028 
+Analog Sensor Fault Detection 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+===== PAGE 2 =====
+Analog Sensor Fault Detection Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+Attributes 
+DP TITLE: Analog Sensor Fault Detection 
+DP NUMBER: CTLDP 028 
+ORIGINAL ISSUED DATE: 12/11/2007  
+LATEST REVISION 12/11/2007            Revision 0 
+HIERARCHY LEVEL: 2 – System/Sub-System DP 
+TECHNOLOGY ROADMAP: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) L IST OF FIGURES, TABLES II N 1.0 DP S COPE II N 
+2.0 D ESIGN CONCEPT II N 3.0 R EQUIREMENTS II N 
+4.0 I NPUTS II N 5.0 PROCEDURES II N 
+6.0 O UTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 C HECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 R EFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N 
+14.0 A PPENDICES II N    
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE: Joseph Law 12/11/2007 
+APPROVING FM:  Jonathan Thatcher 12/11/2007 
+ORGANIZATIONAL GM:  Robert Garry  
+DP AUTHOR:  Paul Mitchell 12/11/2007 
+DP COORDINATOR:  Allen Ritter  
+DP TEAM MEMBERS: Joseph Law 
+Robert Iasillo 
+ 
+RELATED DESIGN PRACTICES: 
+Reference Section 10 of this document.  
+  
+  
+ 
+===== PAGE 3 =====
+Analog Sensor Fault Detection Attributes 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS U AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP U EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE U PPSD (PPE)  
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE U WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE    
+ 
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ X X X X
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Analog Sensor Fault Detection Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+Table of Contents 
+Attributes ii 
+List of Figures v 
+List of Tables v 
+1. DP Scope 1-1 
+1.1 Scope of DP 1-1 
+1.2 Background 1-1 
+1.3 General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+2.1 Definitions and Terminology 2-1 
+2.2 Systems Approach 2-1 
+3. Design Requirements and Criteria 3-1 
+3.1 Failure Mode Definitions 3-1 
+3.1.1 Hard (Availability) Failures 3-1 
+3.1.2 Soft Failures 3-1 
+3.2 Specific Requirements and Limits 3-3 
+4. Design Input 4-1 
+4.1 Operational Input Requirements 4-1 
+5. Design and Optimization Procedures 5-1 
+5.1 Basic Assumption Guidelines 5-1 
+5.2 Development and Usage of Sensor Models 5-1 
+5.3 Fault Detection Algorithm Metrics 5-1 
+5.4 Components of an Analog Sensor FDIA System 5-3 
+5.5 Fault Detection/Isolation Methods 5-3 
+5.5.1 Hard (Availability) Failures 5-4 
+5.5.2 Soft Failures 5-4 
+5.5.3 Persistence Timers 5-8 
+5.6 Fault Accommodation Methods 5-8 
+5.6.1 Sensor Confidence Fusion 5-9 
+5.6.2 Selection Strategy 5-9 
+5.6.3 Alarming and Protective Strategy 5-10 
+5.6.4 Fault Latching and Reintroduction 5-11 
+5.6.5 Sensor Switching 5-11 
+5.7 Recommendations for the Analog Sensor FDIA Design Process 5-11 
+6. Design Output 6-1 
+===== PAGE 5 =====
+Analog Sensor Fault Detection Contents 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+7. Design Verification, Validation and Risk Assessment 7-1 
+7.1 Technical Risk Assessment Guidelines 7-1 
+7.2 Validation Process 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1 
+12.1 Revision History for Template and Content Guide 12-1 
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1 
+ 
+List of Figures 
+Figure 1: Typical Inlet Steam Thermocouple System 2-2 
+Figure 2: Sensor Soft Failure Types 3-2 
+Figure 3: Fault Indicator Matrix 5-2 
+Figure 4: Variable Time Delay Model 5-8 
+ 
+List of Tables 
+Table 1: Operational Inputs 4-1 
+Table 2: Fault Detection Algorithm Metrics 5-2 
+Table 3: Range Check Advantages and Disadvantages 5-5 
+Table 4: Difference Check Advantages and Disadvantages 5-6 
+Table 5: Rate Check Advantages and Disadvantages 5-6 
+Table 6: Backup Curve Advantages and Disadvantages 5-7 
+Table 7: MMDB Algorithm Advantages and Disadvantages 5-7 
+Table 8: Potential Protective Actions due to Failed Analog Sensor(s) 5-10 
+Table 9: Summary of Signal-Based Soft Failure Detection Methods 5-12 
+ 
+ 
+ 
+===== PAGE 6 =====
+Analog Sensor Fault Detection Scope 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+1. DP Scope 
+1.1 Scope of DP 
+• This design practice (DP) defines software coding practices for heavy-duty gas turbine and 
+combined cycle controls applications, with respect to analog (continuous) sensor processing 
+and fault detection.  This DP provides an extension of CTLDP003 through more detailed 
+explanation and sets of examples in the areas of analog sensor processing and fault detection.   
+ 
+• This is the second of two related DPs on sensor processing and fault detection.  For a more 
+general background of principles underlying sensor processing and fault detection as well 
+specifics on how they apply to digital (discret e) sensors, see CTLDP017.  It is assumed the 
+reader of this DP has already read CTLDP017. 
+ 
+• This DP is not about sensor or instrumentation design; it assumes that the type and number of 
+sensors has already been determined based upon application needs (hardware redundancy).  
+For further details, refer to CTLDP217 on redundancy and input/output (I/O) landing. 
+ 
+• This DP is generally applicable to any control system, but the examples are specific to Mark VI 
+and VIe control systems.  Specific fault detection methods for single, double, and triple-
+redundant sensor inputs are covered (ex. no zone measurement estimation), but many of the 
+general guidelines provided in this document appl y universally to any redundancy of sensors.  
+Analog sensor fault detection provided through onboard firmware will be discussed, but the 
+primary focus of this DP will be on control and monitoring in application software. 
+ 
+1.2 Background   
+• Due to the lack of documented application software coding practices, software defects have 
+resulted in damaging or unnecessarily tripping turbines in the past.  Analog sensor failures, 
+especially in-range failures, have not always been detected in a timely manner due to these 
+software defects.  Additionally, there is a lack of consistency in approach to a number of 
+common software operations, resulting in unnecessary confusion when reading the code.   
+ 
+• Mark VI and newer control platforms contain greater memory and processing capabilities that 
+are required for many of the algorithms in this document.  Most current generation application 
+software has not been updated to take advantage of the greater fault detection potential on the 
+newer platforms. 
+ 
+• The intent of this design practice is to formalize common practices to improve the quality and 
+consistency of control software in the area of analog sensor processing and fault detection.   
+ 
+1.3 General Guidance for Use of DP 
+• This DP should be applied whenever any output with feedback or sensor input is added as part 
+of code development, as sensor processing and fault detection must be incorporated to improve 
+software robustness to failures.  It may also be used to retroactively improve upon existing 
+analog sensor processing and fault detection methods in current generation software. 
+ 
+• This DP supports the application software coding practices of CTLDP003, and is a step in the 
+overall design process defined in CTLDP002, Controls Software Development Process.   
+===== PAGE 7 =====
+Analog Sensor Fault Detection Concepts 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+2. Design Concept 
+This DP describes the specific application code procedures necessary to increase robustness to analog 
+sensor input failures.  These fault detection methods can provide many potential benefits to any 
+controls application: 
+ 
+• Increases in machine reliability and availability. 
+• Decreased input variability that can enable tighter control to target boundaries, potentially 
+allowing increased performance and range of operability. 
+• Consistent application of fault detection, isolation and accommodation, improving 
+standardization, and thus code readability and engineering productivity. 
+• Prevention of catastrophic failures through earlier detection of soft failures. 
+ 
+2.1 Definitions and Terminology 
+Fault tolerance in the context of a control system is the ability for the controls to continue to operate 
+properly in the presence of faults, and implies that there is specific fault detection and accommodation 
+logic to handle these failures.  Fault tolerance is comprised of three separate steps: 
+ 
+1. Detection – The controller determines a fault has occurred. 
+2. Isolation – The controller finds the cause or source of the fault. 
+3. Accommodation – The controller takes corrective action to contain or mitigate the fault. 
+ 
+The general term to describe this set of processes is abbreviated FDIA.  It is often the case that these 
+steps are not distinct. 
+Fault masking is a similar concept, but the difference is that FDIA is not implied.  A system with fault 
+masking ability means that it is able to keep functioning despite the fault, and no corrective action is 
+taken.  Fault masking is typically associated with hardware redundancy such as triple modular 
+redundant (TMR) systems.   
+A control system topology defines how a control system degrades in the presence of faults.  One of 
+the main differences between fault tolerance and fault masking are the potential control system 
+architectures each allows.  For example, current  generation triple modular redundant (TMR) systems 
+have a 3-2-0 architecture, which means that in the presence of a single sensor fault, the control 
+reliability degrades but remains operational with 2 available inputs instead of 3.  A second fault triggers 
+a protective action which is often a trip.  A 3-2-1-0 architecture degrades from triplex to duplex to 
+simplex before total failure, which is robust to 2 faults instead of 1.  Current TMR systems employ the 3-
+2-0 architecture associated with fault masking, while true system level fault detection might enable a 3-
+2-1-0 architecture. 
+2.2 Systems Approach 
+When designing analog sensor fault detection algorithms, it is important to consider the entire input 
+signal processing (ISP) subsystem rather than just the sensor itself.  For example, consider the control 
+system components for a inlet steam temperature thermocouple (TC) in Figure 1 .  The thermocouple 
+itself is contained within a well.  The raw voltage outputs are wired to a junction box and routed to an 
+I/O board in the control system panels.  It is here that the sensor inputs are processed into a 
+temperature reading through the use of a lookup table and the cold junction temperature.  Finally, the 
+reading is passed through an analog to digital conv erter before being sent through the control system 
+communications network and controllers to the application software. 
+===== PAGE 8 =====
+Analog Sensor Fault Detection Concepts 
+Faults can occur at any point in this system that will propagate and affect operation of the application 
+software.  Some potential faults include loose screws on the junction box or I/O board, broken wires at 
+many different points, breakage of or mechanical stress applied to the weld point in the TC, leakage or 
+improper installation of the well conductive material, and insertion to the wrong depth in the well.  
+Designing an application software fault detection system with only the TC in mind could result in 
+undetectable failure modes and result in misclassification of failures. 
+ 
+Figure 1: Typical Inlet Steam Thermocouple System 
+Junction Box I/O Board
+Cold Junction
+A/D Converter
+Thermocouple
+Air
+Well
+Sensor Input 
+to Application 
+Software
+Junction Box I/O Board
+Cold Junction
+A/D Converter
+Thermocouple
+Air
+Well
+Sensor Input 
+to Application 
+Software
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+===== PAGE 9 =====
+Analog Sensor Fault Detection Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+3. Design Requirements and Criteria 
+3.1 Failure Mode Definitions 
+Analog sensor failure modes may be classified into unavailability or hard failures, and soft failures.  
+Hard failures are relatively easy to detect while soft failures present greater challenges, and are the 
+focus of continued development efforts.   Any type of fault may be intermittent or permanent.  An 
+intermittent fault may be a precursor to a more permanent fault condition. 
+ 
+3.1.1 Hard (Availability) Failures 
+Hard failures, most accurately described as unavailability failures but often described as out-of-range or 
+saturation failures, occur because of a loss of communications or power, mis-termination, open circuit 
+or total failure of the input sensor itself.  They may occur high or low, and are generally easy to detect 
+with simple firmware tests. 
+3.1.2 Soft Failures 
+In contrast to hard failures, soft or in-range failures are more varied and more difficult to detect.  Some 
+examples of what might cause in-range sensor failures are degraded sensor materials, faulty or loose 
+electrical connections, dirty pneumatic or sensing li nes, mis-calibration, or interference from other 
+electrical devices.   
+Figure 2 shows examples of the potential in-range failure modes of sensors, the major categories of 
+which are described below: 
+1. Noise
+  
+A certain amount of noise is expected in any electronic analog signal, as the signal itself consists of 
+random fluctuations of electric current in a c onductor, and current is carried by discrete electron 
+charges.  Even if there is relatively little noise in the analog signal, the analog-to-digital (A/D) converter 
+may introduce some due to its own accuracy limitations.  Significant changes in the noise amplitude of 
+the input signal can indicate an in-range failure.  This can manifest in 3 different ways: An increase in 
+the amount of noise present in the signal, called precision degradation ( Figure 2a), a decrease (b), and 
+a special case of low noise fault called senility (c).  Senility occurs when all noise suddenly disappears 
+from a signal and there is no movement whatsoever, which may be the result of a “stuck” or frozen 
+sensor providing stale data. 
+2. Abrupt in-range
+ . 
+There are two types of abrupt in-range failures.  A spike is a transient or intermittent bias where the 
+measurement steps up or down for one or several data scans before returning to a more accurate value 
+(Figure 2d).  An offset or shift fault is defined by a sudden, persistent, and systematic deviation of the 
+sensor reading from its true or reference value (Figure 2e).   
+3. Slow in-range (drift)
+ 
+Drift is a form of time-varying bias resulting in gradual movement of the sensor reading relative to true 
+value.  It occurs over a longer period of time than an abrupt in-range failure ( Figure 2f).  It may be the 
+case that a sensor can drift closer towards true value before moving away again. 
+===== PAGE 10 =====
+Analog Sensor Fault Detection Requirements 
+Figure 2: Sensor Soft Failure Types 
+True 
+Sensor 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+ (b) Low Noise                                                  
+(e) Shift                                                                  (f) Drift 
+ (a) High Noise                                                    
+(c) Senility                                                              (d) Spike 
+
+===== PAGE 11 =====
+Analog Sensor Fault Detection Requirements 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+The CTQs of control application software are as follows (flowing from CTLDP003): 
+• Protect personnel from harm and equipment from damage. 
+ftware design intent defined by the control system requirements, 
+collected per CTLDP016.   
+• Be structured for ease of requisition feature selection or integration into fleet software. 
+• Be easily understood by GE field services, plant engineering and maintenance personnel, and 
+tection are: 
+• All analog sensors critical to control shall be checked for every in-range and out-of-range failure 
+29). 
+• Analog sensor FDIA shall provide information facilitating root-cause determination for abnormal 
+events. 
+• When appropriate, all analog sensors are to have relevant pre-start, pre-fire, and/or and 
+synchronization checks (see Section 5.6.3.1). 
+ 
+ 
+ 
+3.2 Specific Requirements and Limits 
+ 
+• Carry out all details of the so
+other GE controls engineers. 
+The CTQs for analog sensor fault de
+• A standardized approach to sensor processing must be taken for all analog sensor inputs. 
+mode defined in section 3.1.  Sensor faults must be detected, isolated, annunciated and proper 
+control action taken (FDIA). 
+• No single analog sensor failure should result in loss of protection or system shutdown/trip (see 
+CTLDP0
+• All redundant analog sensors are to be wired to independent networks and control cores (see 
+CTLDP217). 
+===== PAGE 12 =====
+Analog Sensor Fault Detection Inputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+4. Design Input 
+4.1 Operational Input Requirements 
+Prior to creating controls application software, a detailed understanding of the algorithms to be 
+implemented are required.  This process is defi ned in CTLDP002 and CTLDP016.  In particular, the 
+inputs in Table 1 are needed to define an analog fault detection strategy.  Each input shall be captured 
+in the Controls Requirements Specification (CRS) fo r approval by the cross-functional design team per 
+CTLDP016. 
+Table 1: Operational Inputs 
+INPUT SOURCE 
+Control algorithm definition  
+ With what existing application software will these algorithms 
+interface? 
+CRS – Functional Block Diagram 
+ What control modes are require d? CRS – Operational Mission Fit 
+What is the upper specification limit for sensor fault false detection 
+rates? (Section 5.3) 
+CRS 
+What is the required fault detection sensitivity, in terms of maximum 
+missed, minimum caught, detection delay? (Section 5.3) 
+CRS 
+What are the starting reliability requirements? CRS 
+Protection strategy – CTLDP029  
+ What equipment protection ac tions will be triggered? CRS  
+Control system platform strategy  
+ To what control system platform(s) will these algorithms be applied? CRS 
+Hardware I/O definition – CTLDP217, CTLDP023  
+What input sensors are used by this application?  How do they 
+behave as part of the overall control system? 
+CRS, Device Summary and 
+Schematics 
+What effectors/actuators are being driven or affected by changes to 
+input sensor fault detection? 
+CRS 
+Application strategy  
+What configuration options need to be defined for a particular 
+requisition? 
+CRS 
+What settings (constants) need to be modified to tailor the software 
+to a particular requisition or turbine model? 
+CRS 
+What settings (constants) need to be  field adjusted, subject to what 
+acceptable limits? 
+CRS 
+HMI strategy – CTLDP013  
+ What alarms are required, and at what importance level? CRS  
+ What operator interface commands are required? CRS  
+===== PAGE 13 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+5. Design and Optimization Procedures 
+5.1 Basic Assumption Guidelines 
+The types of analog sensors that will be considered in this design practice are as follows: 
+ 
+• Thermocouples (TCs) and resistance temperature detectors (RTDs) 
+• 4 – 20mA feedback. 
+• 0 – 5V feedback. 
+• Frequency or pulse inputs, such as for speed measurements. 
+• Linear variable differential transformers (LVDTs) and rotary variable transformers (RVTs) 
+• Digitally transferred information. 
+ 
+5.2 Development and Usage of Sensor Models 
+More complex sensor processing methods often require a way to mitigate or isolate potential in-range 
+sensor failures.  This is done primarily through independent sensor models.  Models can range from 
+extremely simple transfer functions, to component level models (the term surrogate is in common use 
+for this), to high fidelity, full engine simulators such as ARES (Adaptive Real-time Engine Simulation).  
+The development of these models is out of the scope of this DP, but general guidelines in their 
+development and use are as follows: 
+ 
+• Models must be robust to machine-to-machine variation and degradation, regardless of whether 
+they are based on physics or empirical in nature. 
+• The accuracy and range of applicability of the model must be explicitly known and quantified, 
+under nominal conditions as well as when sensor inputs to the model itself have failures.  This 
+ensures appropriate usage of the model. 
+• Consideration must be given to the potential impact of erroneously high or low surrogates being 
+passed to dependent downstream systems. 
+ 
+Some other design practices that provide more detailed model development guidance are GTDP301 
+(Flange-to-Flange Gas Turbine Cycle Decks and Pe rformance Analysis) and SYSDP038 (Probabilistic 
+Gas Turbine Cycle Evaluation - Machine to Machine Variation and Design Uncertainty). 
+ 
+Models can be used in various ways to perform fault detection, isolation, and accommodation tasks.  
+For example, a common use is to predict the approximate range a sensor should be within, taking into 
+account knowledge of the accuracy and range of applicability of that model.  In the case where a failure 
+is observed, the degree to which the individual sensors agree with the model can be used to isolate 
+which sensor is faulted, or at least which one to trust proportionally less than the others.  Other times 
+the model is used as a replacement for actual sens ors when there are no longer any sensors available.  
+Specific examples of model usage in FDIA will appear in later sections of this DP. 
+ 
+5.3 Fault Detection Algorithm Metrics 
+All fault detection algorithms involve a test of hypothesis against an indicator.  Figure 3 shows all of the 
+potential outcomes of this test.  A false alarm or false positive occurs when the test shows there is a 
+failure when in reality there is none.  A missed detection occurs if there truly is a fault but the test 
+misses it.  All fault detection algorithms are probabilistic
+, and therefore there are tradeoffs between the 
+rate of false alarms and the possibility of a missed detection and/or detection delay.  Too many false 
+alarms can make a fault detector unreliable and reduce customer trust in its results, but reducing them 
+typically decreases sensitivity to failures and/or results in greater probability of a missed detection.  For 
+===== PAGE 14 =====
+Analog Sensor Fault Detection Procedures 
+example, hard fault detection uses variable range thresholds so wide that a false alarm is near to 
+impossible, but the sensor is likely to be faulty well before crossing these limits.   
+Figure 3: Fault Indicator Matrix 
+Detection
+No 
+Detection
+No Fault Fault
+False 
+Alarm
+(False 
+Positive)
+Missed 
+Detection
+(False 
+Negative)
+Correct 
+Detection
+Correct
+Negative
+ 
+ 
+ 
+Table 2  describes other considerations for evaluating fault detection algorithms.  These primarily 
+involve operability or applicability concerns, but also take into account ease of fulfillment across a large 
+fleet. 
+Table 2: Fault Detection Algorithm Metrics 
+METRIC QUESTIONS TO BE ASKED 
+Range of operability • Can it work during transients as well as at steady 
+state conditions? 
+• Does it apply at all loads, combustion modes, flow 
+regimes, control modes? 
+• Is it valid at part speed or full speed only? 
+Range of applicability • Is a sensor model required? 
+• Is it suitable for simplex, duplex, triplex 
+configurations? 
+• Does it have fault isolation and/or accommodation 
+capability? 
+False alarms • What is the minimum detected error? 
+• What is the expected probability of a false alarm? 
+Missed detections • What is the maximum missed error? 
+• What is the expected probability of a missed 
+detection? 
+Detection delay • What are the minimum, maximum, and average 
+detection delays from the onset of faults? 
+Tuning complexity • Is tuning required?   
+• If required, can it auto-tune itself? 
+• Will tuning be required for each frame size, site, or 
+individual unit? 
+• Will tuning be required only at commissioning or 
+at periodic intervals as well? 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+===== PAGE 15 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+5.4 Components of an Analog Sensor FDIA System 
+A complete analog sensor FDIA system contains 4 main features: 
+1. Individual fault detection and isolation tests  -  There is no single fault detection test that is ideal 
+for every situation.  Multiple tests are generally required to ensure all potential failure modes of 
+a sensor are detectible/isolatable, and the combination of methods used have adequate 
+performance (Section 5.5).  This first step is fundamental to the process and should be the 
+focus of any developmental effort. 
+2. Sensor confidence fusion
+ - A methodology must then be defined to combine the results of all 
+detectors to obtain an overall confidence in the readings of every sensor (Section 5.6.1).  This 
+may be a discrete or probabilistic decision, or combination of both.   
+3. Selection strategy  -  Processing must then be done to combine the raw sensor inputs and 
+individual confidences to calculate a single selected value  to be used in application software 
+(Section 5.6.2). 
+4. Alarming and protective strategy  - The last required feature is a coherent alarming and 
+protective strategy for failures (Section 5.6.3).   
+Optional but highly recommended components are: 
+5. Fault latching and reintroduction  - The ability to easily reintroduce sensor inputs back into the 
+selected value calculation when their signals pass all available failure checks (Section 5.6.4). 
+6. Sensor smoothing  - A snap smoother  to avoid step changes in the control inputs (Section 
+5.6.5). 
+Each of these topics will now be discussed in greater detail. 
+5.5 Fault Detection/Isolation Methods 
+There are several general principles that apply to all fault detection and isolation methods.  The first is 
+that these checks should always be actively running when they are valid, and not only at specific times, 
+such as startup or synchronization.  Spot checks might miss intermittent failures.  If desired, the fault 
+annunciation may be suppressed during critical phases of operation or if no operator action is required.  
+Second, for maximum detectability and enhanced isolation capability, all appropriate fault 
+detection/isolation tests should be applied to individual sensors and not the combined output of multiple 
+sensors.  This means, for example, that in the case of compressor discharge pressure (CPD) the 
+individual sensors cpd1a, 1b, and 1c should be tested instead of the combined output CPD whenever 
+possible. 
+There are two main types of fault detection and isolation methods: model-based and signal-based.  
+Model-based techniques rely on the presence of a high  fidelity, robust sensor model to make FDIA 
+decisions.  In general, this method trusts the model over individual sensor outputs and declares sensor 
+failures if their inputs vary too much from the model.  The level of performance attainable can be the 
+highest available, and thus these methods are recommended when available, but they require 
+significant effort to develop appropriate models (Section 5.2).  In contrast, the other fault detection 
+methodology is to design signal-processing techniques testing for specific failure modes or sets of 
+failure modes.  These techniques may or may not make use of lower fidelity models.  Their advantages 
+are that they can be more universally applied and provide more diagnostic information about failure 
+===== PAGE 16 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+modes.  This design practice will focus on signal-based techniques, as the majority of work in applying 
+model-based techniques is the model development itself.  Regardless of the methods used, the central 
+design principle in any analog sensor fault detection strategy is to ensure that the combination of 
+methods utilized for each set of sensor inputs covers all potential failure modes. 
+5.5.1 Hard (Availability) Failures  
+I/O firmware in Mark VI/VIe provides analog sensor hard failure detection.  At present, outputs only 
+receive a basic communications (transport) check.  Inputs usually receive an additional firmware signal 
+limit test based on high and low levels near the ends of the hardware operating range, and occasionally 
+additional application specific tests such as a suicide relay status check on a servo regulator module.  
+These checks are performed on the raw input signal before conversion to engineering units.  For 
+example, on Mark VIe analog input cards (PAIC) the hard limits on a standard 4-20mA input default to 
+3-22.5mA, and there are additional built-in limits to the internal hardware A/D converter.   
+ 
+The communication check, and sometimes the result of the hard failure checks (if they exist) are built 
+into a composite variable commonly referred to as a health or availability bit.  In Mark VI, this bit is 
+designated by a “#” symbol that is placed in front of  the relevant I/O signal.  For example, a vibration 
+monitor signal called “bb1” would have a corresponding health bit “#bb1”.  In Mark VIe, the 
+VAR_HEALTH runtime block must be used to find the health bit of the input signal.  Note that for 
+specialized I/O such as the combustion dynamics monitoring probes, additional hard fault checks have 
+been incorporated into can health boolean feedback signals separate from the availability bit.  For 
+complete details on hard failure checking performed on different types of I/O see GEH-6421 (Mark VI) 
+and GEH-6721 (Mark VIe).   
+ 
+When available, the results of hard failure checks should be used in all input signal processing.  A 
+sensor that has failed an availability test must be  immediately removed from consideration for use in 
+the application software.  This helps with error proofing and saves the computational overhead of 
+testing for meaningless soft failures.  An availability test failure should be clearly communicated to the 
+rest of the application software through a boolean signal unique to each sensor input called the 
+availability status (AST).  An availability status signal shall be identified in software with an “AST” suffix. 
+ 
+5.5.2 Soft Failures 
+5.5.2.1 In-range Check 
+Tighter range checks than those imposed by hardware s hould be provided for all critical control inputs.  
+These limits come from knowledge of the standard operating envelope and the process.  Generally, 
+static in-range limits may be used for atmospheric sensor inputs such as ambient temperature, 
+pressure, and dew point temperature.  For example, the expected ambient pressure (AFPAP) range is 
+well defined for all units.  Therefore, for any AFPAP sensor, if the reading moves outside of the 24-32 
+inHg limits the sensor input is declared unusable, even though the transmitter is capable of 
+broadcasting a larger range into software. 
+ 
+A more sophisticated approach to range limits is to dynamically update them based upon transfer 
+functions or sensor models.  One danger with this approach is the dependency that can develop 
+between dissimilar sensor sets that allows failures to propagate.  Use of multiple sensors in a range 
+check may also drive the probability of system failure above that of the original sensor set.   Therefore, 
+in order for process-based range checks to effectiv ely protect the machine and avoid misclassification 
+of failures, the sensors used in the check must be of higher reliability than the sensor set the check is 
+applied to.  For example, the general range of compressor discharge pressures (CPD) throughout the 
+operating envelope for all 7FA+e heavy-duty gas turbines is well known.  Hence, the following low 
+===== PAGE 17 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+boundaries are placed upon the CPD transmitters to indicate a range failure in some applications: 
+ 
+• 4psi when below 95% speed 
+• 35psi when above 95% speed 
+ 
+In units with bleed heat, there are pressure measurements upstream and downstream of the valve used 
+to calculate bleed heat flow in the application software.  A check on the upstream pressure 
+measurement (CPBH1) looks at the difference between CPD and CPBH1.  As CPBH1 measures a flow 
+that has been bled off of the compressor discharge, the pressure difference between the two should not 
+become too great, else CPBH1 is declared faulted.  If this logic detects a failure, the assumption is that 
+CPBH1 has faulted rather than CPD because CPBH1 is simplex and CPD is triple-redundant.  Note 
+that the correctness of the CPD range checks above were dependent on accurate speed 
+measurements, which in turn have a higher re liability than CPD due to their dual-redundant TMR 
+configuration.   
+ 
+Some in-range checks are one-sided.  It could be that the failure modes of a particular type of sensor 
+are well known, and all in the opposite direction.  It may also be the case that the consequences of 
+failing in the unprotected direction may be loss of performance or operability instead of potential for 
+machine damage, safety risk or trip.  One example of this is CPD, which is only protected against a low 
+failure in nominal controls.  This is because if CPD were to fail low, the controls could erroneously think 
+compressor pressure ratio was lower than it actually was and significant over-firing could result.  On the 
+other hand, if CPD failed high then the consequences are less severe in that performance decreases 
+until the problem is fixed.   Both failure directions can cause similar problems with DLN split scheduling.  
+Additionally, low failure of a pressure transmitter is the predominant failure mode. 
+ 
+Table 3 shows a summary of the advantages and disadvantages of range checks. 
+Table 3: Range Check Advantages and Disadvantages 
+Advantages Disadvantages 
+• Simple to implement. 
+• Can be developed for a wide variety of conditions; all 
+speeds, loads, and during transients. 
+• Models can be used for fault isolation and 
+accommodation as well. 
+• Sometimes difficult to obtain high fidelity and level 
+of confidence in models/transfer functions, 
+especially across an entire fleet. 
+• May require significant tuning for every frame size, 
+site, or individual units. 
+ 
+5.5.2.2 Difference Check 
+Due to their simplicity of implementation, in-range difference checks should be applied to all redundant 
+sensor inputs.  This test sets a maximum allowable spread limit between a set of redundant sensors 
+measuring the same process condition.  Table 4  shows the advantages and disadvantages of the 
+difference check.  By itself, this test may not always be able to isolate a fault to a particular sensor, and 
+cannot differentiate between a noise, spike, shift or drift failure.  However, it identifies a potential 
+problem and may be used in conjunction with sensor models to isolate the fault. 
+ 
+The differential limit that is set must take into account natural measurement variation between sensors 
+due to different physical locations as well as gage repeatability and reproducibility (R&R).  For example, 
+the standard differential limit for compressor inlet temperature (CTIM) sensors on the 9FB is 10 
+degrees Fahrenheit.  This assumes a standard configur ation where all three sensors are equidistant 
+from the turbine centerline at the same vertical height.  In some cases, the plant configuration does not 
+allow the placement of instrumentation in these locations, and so they must be mounted in the floor and 
+roof of the inlet plenum.  In this case, as heat rises, the roof sensor continually reads a higher 
+===== PAGE 18 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+temperature than the other two sensors, potentially causing frequent false positive differential alarms 
+unless this limit is adjusted to account for these special circumstances. 
+Table 4: Difference Check Advantages and Disadvantages 
+Advantages Disadvantages 
+• Simple to implement; no sensor model or tuning 
+required unless isolation capability is desired. 
+• Valid for all speeds, loads, and during transients. 
+• May not be able to isolate a fault to a single 
+sensor. 
+• Not applicable to simplex sensors. 
+• Provides no information on sensor failure modes. 
+ 
+5.5.2.3 Rate Checks 
+Rate checks are another type of simple in-range test that sets a maximum and/or minimum allowable 
+change in a sensor input over a short period.  This can protect against sudden in-range shifts and spike 
+failures, as well as sensors that are stuck.  For high rate failures, the maximum allowable rate is 
+generated from the highest believable rate of change for a particular sensor, both positive and negative, 
+given the process measurement being made and the response time of the instrumentation itself.  Low 
+rate tests can only detect failures during transients when correlated sensors do not move in the 
+expected directions relative to one another.   
+Current generation application software uses rate checks in only two applications.  The TTXMV5 
+runtime block for exhaust thermocouples uses a high rate check, and in some frames, CPD is checked 
+for senility at part speed by being compared to movement in the inlet guide vanes (IGVs).  However, to 
+ensure complete coverage of in-range failure modes, it is recommended that both high and low rate 
+checks be implemented for all sensors and applications unless more specialized checks for spikes, 
+shifts, and senility are used instead.  Table 5 lists the advantages and disadvantages of the high and 
+low rate checks. 
+ Table 5: Rate Check Advantages and Disadvantages 
+Advantages Disadvantages 
+• Simple to implement; no sensor model required. 
+• Valid for all speeds, loads, and during transients. 
+• Applicable to all types of sensor sets. 
+• Provides some information on in-range failure modes. 
+High rate failure is a shift or spike; low rate failure is 
+senility.  Also provides fault isolation. 
+• Some tuning required on a per frame basis and 
+when instrument hardware changes.  Potential for 
+many false positives if tuned incorrectly (high rate 
+check catches noise). 
+• Low rate check not applicable to steady state 
+conditions. 
+ 
+5.5.2.4 Backup Curves 
+A backup schedule provides an indirect indication of failure, as it is designed to never control a machine 
+under nominal conditions.  Therefore, if a properly implemented backup curve ever becomes the active 
+control mode, a failure has occurred.  For example, the DWATT/FSR backup curve on heavy-duty gas 
+turbines prevents an in-range CPD low failure from driving the turbine to an extreme off-nominal 
+condition.  Under such a condition, the primary control schedule selects an exhaust temperature target 
+based upon a falsely low CPD reading.  However, the backup curve instead takes over because the 
+DWATT/FSR level is too low for the given exhaust temperature.  Backup curves often have a designed 
+offset that is ramped out when they become active. 
+ 
+Table 6 summarizes the advantages and disadvantages of backup curves or schedules.  While backup 
+curves provide some level of in-range FDIA, they are often problematic to effectively implement as they 
+===== PAGE 19 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+attempt to map out a static boundary across a wide range of ambient temperatures and levels of 
+machine deterioration.  Consequently, they are likely to have higher rates of false positives and missed 
+detections than other more direct fault detection methods.  They also require unit-specific tuning.  For 
+these reasons, backup curves are not a recommended fault detection method and should only be used 
+in the absence of any other type of robust fault detection mechanisms. 
+Table 6: Backup Curve Advantages and Disadvantages 
+Advantages Disadvantages 
+• Can provide in-range FDIA in cases where there is 
+no other form of failure detection in place, or 
+additional checks are desired. 
+• Applicable to all types of sensor redundancies. 
+• An indirect failure detection mechanism prone to 
+high rates of missed detections and false positives. 
+• Requires tuning on a per unit basis. 
+• Provides no information on sensor failure modes. 
+ 
+5.5.2.5 Multi-Model Drift and Bias (MMDB) Algorithm 
+Another form of in-range fault detection that has been used on GE heavy-duty gas turbines is a 
+combined drift and bias check called the Multi-Model Drift and Bias (MMDB) algorithm that was first 
+used with 7FA+e and 9FB model-based controls.  In its form used for these two frame types, this 
+algorithm detects drift and bias failures by com paring the simultaneous outputs of multiple ARES 
+models to each other.  Normally, ARES matches actual unit performance on a real-time basis through 
+auto-tuning of 4 data match multipliers (or knobs) until the output of the model matches a small subset 
+of actual sensor readings -- CPD, CTD, DWATT, and TTXM.  The MMDB algorithm runs 4 instances of 
+truncated models using only 3 tuning inputs, each skipping a different one, instead of the nominal set of 
+4 in the main filter.   
+ 
+The algorithm examines two sets of residuals: The amount of variation in the 4 truncated ARES filter 
+knob states, and the difference between the main ARES model output and the values of variables 
+skipped from the tuning process for each individual truncated model.  Should the amount of variation be 
+higher than expected, a fault is flagged because it is assumed that ARES should not have to tune a 
+great deal to match a gas turbine with no failures.  The fault is isolated to CPD, CTD, DWATT, or TTXM 
+based upon which of the truncated filters “sees” the failure.  If all of the truncated filters see it, then it is 
+isolated to one of the selected set of fundamental sensors based upon a fault signature that has been 
+determined beforehand through Monte Carlo probabilistic analysis. 
+ 
+There are significant advantages and drawbacks associated with this algorithm.  It is the most sensitive 
+shift/drift failure detection method currently availabl e on GE heavy-duty gas turbines, but it is limited to 
+steady state conditions with a small sensor set,  and requires significant computational overhead and 
+frame-to-frame tuning (Table 7).  It is recommended only for software applications using ARES with the 
+greatest sensitivity to analog sensor failures.  For more information on this algorithm, see eDRB GTT-
+9169. 
+Table 7: MMDB Algorithm Advantages and Disadvantages 
+Advantages Disadvantages 
+• High sensitivity at steady state conditions. 
+• Pinpoints failure mode to bias/drift. 
+• Valid for all loads. 
+• Isolates failures to a particular sensor set and may 
+also be used for accommodation. 
+• Not applicable at part speed. 
+• Low detectability during transients. 
+• Only able to detect faults if they occur when the 
+algorithm is active. 
+• Computationally intensive. 
+• Requires significant tuning for every frame size. 
+===== PAGE 20 =====
+Analog Sensor Fault Detection Procedures 
+5.5.2.6 Other Potential Tests 
+One of the primary CTQs of analog sensor fault detection is to check for all potential failure modes.  
+This is not attainable with current generation application controls software.  Work is ongoing to meet 
+this goal through the development of noise analyzers, spike/rate detectors, and drift/shift checks that 
+consume less computational overhead and are more widely applicable.  Details on these methods will 
+appear in a future revision of this design practice.  As FDIA for analog sensors is an area of active and 
+ongoing research, new algorithms potentially suitable for use in GE heavy-duty gas turbines and 
+combined cycle applications will become available in the future.  These should be individually evaluated 
+against the criteria in Section 5.3. 
+ 
+5.5.3 Persistence Timers 
+In order to minimize false alarms while maintaining greater sensitivity to actual failures, it is often 
+necessary to apply time delays or filtering to fault detection and isolation algorithms.  A fault is declared 
+only after detection thresholds are passed for a set time.  This is particularly important for methods 
+comparing redundant sensors to one another (ex. difference check) or using independent sensors for 
+model comparisons (ex. range checks) to account fo r process lags.  While widely applicable, a time 
+delay shall not be used in conjunction with any fault detection method that must process raw signal 
+inputs in order to work correctly, such as rate or spike checks. 
+Best practice for implementing a time delay is to make it a function of how far the test results are above 
+the detection thresholds, as illustrated in Figure 4.  If the test produces a result far in excess of the 
+designed threshold, a fault is immediately declared, whereas a result just above the threshold must 
+persist for the maximum time delay.  The delay can be linearly interpolated between the two endpoints, 
+take the form of a first order lag as shown in Figure 4 , or found through an alternative method as 
+appropriate for the application. 
+Figure 4: Variable Time Delay Model 
+ 
+ 
+ 
+ Time 
+Delay 
+ 
+ 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+ 
+ 
+Test Result Delta to Threshold
+ 
+5.6 Fault Accommodation Methods 
+The final step of the FDIA process is to accommodate faults.  This is where the outputs of all the 
+individual fault detection and isolation algorithms are fused together, and the decision made as to what 
+===== PAGE 21 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+inputs will be used in the controls application software (sensor selection, or processing), and what 
+control actions to take based on this information. 
+5.6.1 Sensor Confidence Fusion 
+When soft and hard failure checks are applied to a sensor, their results must be fused into an overall 
+confidence value that can be used for subsequent processing steps such as alarming and selection.   
+This is indirectly done in many application software implementations today through conditional select 
+logic blocks.  As stated in Section 5.5.1, if a sensor fails a hard failure check its output should not be 
+used in any further sensor processing.  Soft failure detector confidences can be combined through a 
+minimum select or by multiplying them together to obtain an overall confidence value.  Both methods 
+have the same results if the output of the detectors is boolean (0 or 1), but differ for analog values (ex. 
+0-1 or 0-100%).  In this case, multiplying the outputs results in a lower overall confidence value, and 
+thus biases results towards greater sensitivity and more false alarms.  It is often difficult to fully 
+decouple similar but different failure modes such as spikes and shifts, so this method has the 
+disadvantage of potentially generating artificially low sensor confidences.  Minimum select does not 
+have this problem and biases away from false alarms, but is less sensitive to failures.  
+5.6.2 Selection Strategy 
+5.6.2.1 Median Select 
+Median select is the most common sensor selection strategy used for triple-redundant sensor sets.  It is 
+not a true fault accommodation strategy because it cannot respond to failures.  It is instead an example 
+of fault masking; while median select ensures that the first failure minimally affects the control system, 
+handling of additional failures is not possible.  Since it is extremely easy to implement, this is a good 
+solution for sensor sets where a standard TMR level of reliability is acceptable and the highest possible 
+level of reliability and robustness to multiple failures is not required. 
+ 
+5.6.2.2 Minimum or Maximum Select 
+The sensor processing strategy for duplex sensors in GE heavy-duty gas and steam turbines is usually 
+a minimum or maximum select, depending upon the failure modes of the particular sensor, and the 
+impact of artificially high or low inputs to the control system.  This offers the same fault masking 
+properties as median select but with a lower level of reliability. 
+ 
+5.6.2.3 Average and Weighted Average 
+A less commonly employed selection method for GE heavy-duty gas and steam turbines is to use an 
+average or weighted average.  Highly redundant s ensor sets, such as exhaust temperature 
+measurement, and special cases of dual sensor inputs using the XIOCK00 runtime block currently use 
+this technique.  It is the preferred method at GE Marine (LMS) and GE Aviation.  Averaging has the 
+advantage of damping the selected value calculation, providing filtering with no loss of time response, 
+but it has no fault masking ability by itself and thus is not robust to single point failures.  For this reason, 
+sensor-processing methods using averages must be paired with fault detection and isolation algorithms 
+(Section 5.5).  If the output of the FDI methods used are probabilistic, then a weighted average of the 
+individual sensor inputs can be used that takes into account relative confidence in those signals.  In the 
+presence of robust FDI algorithms, averaging and the use of weighted averages is the preferred sensor 
+processing method over median or min/max select, as it takes advantage of all available real-time 
+sensor information.   
+===== PAGE 22 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+5.6.2.4 Fail-Safes 
+In the context of analog sensor failures, a fail-safe is a signal designed to provide a safe or 
+conservative operating reference for a sensor set under conditions when there is insufficient sensor 
+information to maintain robust control.  Whenever failure detection software has determined that there 
+are no longer enough available sensor inputs, or confidence in those inputs is below a minimum 
+threshold, fail-safes are used.  A fail-safe is usually a sensor model (ex. exhaust pressure), backup 
+curve (ex. dew point temperature/specific humidity), constant (ex. ambient pressure), or the last known 
+good value.  A common example of this is range lim its applied to a sensor reading that has already 
+been min, max, or median selected.  If the reading falls outside of the defined range limits, the failsafe 
+is used as the control input instead of the sensor readings.  This is because it is assumed that a 
+majority of a set of redundant sensor inputs has failed in order for the range check to fail, as a single 
+point failure would not pass beyond the min, max or median select. 
+5.6.2.5 Selection Status 
+For each unique sensor measurement, the sensor or combinations of sensors used in the selection 
+algorithm to generate the final selected value should be explicitly identified in the software through a 
+controlled enumerated state called the selection status.  For example, a double-redundant set of 
+sensors using the weighted average sensor processing method might use the following naming 
+convention: 
+ 
+• 1 = both sensors available, use weighted average 
+• 2 = only sensor A available, use sensor A  
+• 3 = only sensor B available, use sensor B 
+• 4 = no available sensors, use fail-safe 
+A sensor selection status signal shall be identified in software with a “SST” suffix. 
+5.6.3 Alarming and Protective Strategy 
+Table 8  lists the various corrective actions that can be taken to protect a machine in response to a 
+degraded or completely unavailable set of sensor inputs.  They range from immediate trip to an alarm 
+on the HMI with no operating restrictions, depending on the level of incremental risk incurred by running 
+with the failure(s).  The risk is proportional to the accuracy and robustness of the failure 
+accommodation strategy, as well as the potential consequences resulting from inaccurate inputs to the 
+control system if it breaks down.  Refer to CTLDP029 on turbine protection for detailed guidelines on 
+the appropriate protective actions to take when sensor failures are detected.  Alarming strategy should 
+be consistent and provide potential causes of failures and recommended actions to the operator. 
+Table 8: Potential Protective Actions due to Failed Analog Sensor(s) 
+Protective Action 
+• Trip 
+• Standby (steam turbine trip only) 
+• Fired shutdown (immediate or time-delayed) 
+• Runback, both fast and nominal rates 
+• Fail degraded mode (biasing of targets – MBC only) 
+• Loss of permissive/lockout (synch, start, etc) 
+• Alarm 
+ 
+ 
+===== PAGE 23 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+5.6.3.1 Pre-start, Pre-fire, and Synchronization Checks 
+It is recommended that particular attention be paid and more conservative protection be applied to pre-
+start analog sensor failure checks, as failures detected at this time are more easily addressed than after 
+the unit has rolled.  Any detected failure must be alarmed to alert the operator prior to the start, and all 
+critical control instrumentation must be healthy as a permissive to start.  For example, the automatic 
+turbine start (ATS) for HEAT steam turbines implements this philosophy.   
+Additional sensor checks can be performed before firing and full speed no load prior to breaker closure, 
+as many systems should show predictable input/output values at these running conditions.  While the 
+benefit is less than for pre-start checks, a review of the system should be done at these conditions to 
+determine if a permissive to fire or synchronize is required.  Permissives should only be used when 
+their protection benefit outweighs their impact to starting reliability.   
+5.6.4 Fault Latching and Reintroduction 
+After a failure has been detected, it may be cleared through corrective actions taken by plant personnel, 
+or it may even clear itself if an intermittent fault occurred.  An analog sensor fault detection system 
+should allow reintroduction of the sensor into the selected value calculations when its readings have 
+passed all available checks for a period of time.  It is recommended that this occur automatically as part 
+of the software design, but may also be accomplished through the use of a discrete manual diagnostic 
+reset (not a master reset). 
+5.6.5 Sensor Switching 
+Abrupt failures and/or changes in the selected sensor can sometimes cause step changes in the signal 
+inputs to the control system.  This can cause ex cessive wear on plant equipment and system upset, 
+increasing trip potential if not mitigated.  To avoid sudden changes in the sensor inputs to the controls, 
+a ramp block or first order lag should be used.  Another name for this is a snap smoother. 
+5.7 Recommendations for the Analog Sensor FDIA Design Process 
+The primary CTQ of an analog sensor FDIA strategy is to ensure that all failure modes of critical control 
+sensors are detected, isolated, and accommodated in application software.  Therefore, all available 
+hard failure checks should be performed and a cross-section of soft failure detection methods used to 
+provide complete coverage of all failure modes.  Table 9  summarizes the various signal-based soft 
+failure detection methods that have been discussed in this design practice and which failure modes 
+they can potentially be used for.  Multiple checks for the same failure mode can be applied, but the 
+benefits of doing so must be weighed against the additional level of input signal processing complexity.  
+In addition, application of model-based FDIA techniques covering many different failure modes may 
+also be considered where there is a high level of confidence in the fidelity and robustness of the model 
+being used. 
+With basic FDIA capability established, adjustments of algorithm settings can take place in order to 
+trade-off the false alarm rate against frequency of missed detections.  More safety critical applications 
+such as nuclear will bias towards greater sensitivity, while traditional combined cycle applications will 
+typically choose to minimize false alarms.  Unless explicitly contradicted by specific application 
+requirements, designers should heavily bias towards minimization of false alarms for soft failures, with 
+the goal of zero false alarms. 
+Best practice is to identify analog sensor failures of particular risk and development focus for a 
+particular application through a failure modes and effects analysis (FMEA).  For the most accurate 
+===== PAGE 24 =====
+Analog Sensor Fault Detection Procedures 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+quantification of risk in the construction of the FMEA, input from a simulation-based sensitivity study is 
+recommended in which both in-range and out-of-range failures are comprehensively tested. 
+While this design practice has described how to  design and implement a comprehensive analog sensor 
+FDIA system, significant benefits can be realized through a partial but standardized application of these 
+principles to existing control software.  Implementation of the hard failure checks as well as soft failure 
+checks for range and difference are the recommended first steps. 
+Table 9: Summary of Signal-Based Soft Failure Detection Methods 
+Test Failure Modes Detected 
+In-range Spike, shift, drift 
+Difference Spike, shift, drift 
+Rate Spike, shift, senility 
+Backup Curves Spike, shift, drift 
+MMDB Shift, drift 
+ 
+ 
+===== PAGE 25 =====
+Analog Sensor Fault Detection Outputs 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+6. Design Output 
+The outputs of the control application software coding task are as follows, and must be presented to the 
+review board at Preliminary Design Review (in draft form) and Detailed Design Review (in final form): 
+• Completion and documentation of a software validation test plan. 
+• Completion of software validation using the highest fidelity simulation that is available. 
+• Structured software for application in the target control system(s). 
+• Completed CTLDP003 checklist, with explanation of exceptions taken. 
+• Macro/Module/Library revision number updates and log file entry for revision control. 
+• Creation of, or update to the protection matrix of the affected systems, per CTLDP029. 
+===== PAGE 26 =====
+Analog Sensor Fault Detection Validation 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Technical Risk Assessment Guidelines 
+• Control application software design verification is performed through following the procedures 
+for control system development as specified in CTLDP002 – Controls Software Development 
+Process. 
+• Specifically addressing the application software design, all of the outputs defined in Section 6 
+are required at the Preliminary Design Review (in draft form), and at the Detailed Design 
+Review (in final form). 
+7.2 Validation Process 
+• Hardware-in-the-loop simulation may be required (not ARTEMIS) for testing of algorithms 
+affected by signal filtering characteristics of the control system hardware.  Likely candidates are 
+algorithms looking at noise characteristics of signals and extremely quick, transient events such 
+as spikes. 
+• Field validation will also be required, as hardware performs differently in the field on a running 
+unit.  Validation should be passive at first, as it is difficult to simulate realistic sensor failures and 
+it is not possible to comprehensively simulate and test all possible analog sensor failure modes 
+and scenarios.  The largest possible sub-set of fault injection testing should be performed when 
+the opportunity presents itself. 
+• Fault detection algorithm performance must be measured against the original operational input 
+metrics at Validation Design Review, with specific emphasis on measured false alarm rates and 
+their effect on customer operations. 
+ 
+===== PAGE 27 =====
+Analog Sensor Fault Detection Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+8. Design Practice Checklist 
+The use of this DP will be primarily in Tollgates 4 & 5 (preliminary / detailed design), but also in 
+Tollgates 6 & 7. 
+Section Design Requirement Yes N/A Exception 
+5.2 
+Are the fidelity, robustness and range of applicability of all 
+sensor models being used in application software explicitly 
+known? 
+   
+ 
+5.3 
+Have all fault detection tests being used in application 
+software been validated and evaluated against the appropriate 
+metrics, such as false detection rates? 
+   
+5.5 
+Have all appropriate sensor failure checks been applied to 
+individual sensors instead of their selected value? 
+   
+5.5 
+Do all critical control sensors have fault detection tests applied 
+to them that provide protection against all known potential 
+failure modes? 
+   
+5.5.1 
+Does each individual sensor have an availability status signal?    
+5.5.3 
+Have time delays been applied to all appropriate fault 
+detection methods and threshold values? 
+   
+5.6.1 
+Have the outputs of all fault detection tests been combined to 
+provide a single confidence value for each sensor reading? 
+   
+5.6.2 
+Have sensor selection methods and the reasons for choosing 
+them been defined for every sensor set? 
+   
+5.6.2.4 
+Do all sensors have a failsafe that can be used by the control 
+system if that sensor becomes invalid? 
+   
+5.6.2.5 
+Does each sensor set have a selection status signal?    
+===== PAGE 28 =====
+Analog Sensor Fault Detection Checklists 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+Section Design Requirement Yes N/A Exception 
+5.6.3.1 
+Have pre-start, pre-fire, and synchronization checks been 
+applied to all appropriate sensors? Are permissives required if 
+the sensor fails the check?  Has the impact of the permissives 
+on starting reliability been assessed? 
+   
+5.6.4 
+Is there a method to automatically or manually reintroduce 
+previously failed sensor inputs to the control system if the 
+problem is resolved? 
+   
+5.6.5 
+Are there snap smoothers such as a ramp or 1st order lags 
+downstream of all sensor selections? 
+   
+5.7 
+Has an FMEA been conducted to assess the relative impact of 
+sensor failures on the control system? 
+   
+6 
+Has a protective matrix been created for any new systems, or 
+updated for existing ones? 
+   
+ 
+ 
+===== PAGE 29 =====
+Analog Sensor Fault Detection Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+9. Experiences and Lessons Learned 
+Fault detection is an area that has and will continue to evolve over time according to application needs 
+and capability of the control platform.  The following example of CPD inputs is a good illustration.   
+The compressor discharge pressure transducer is a 4-20 mA device typically calibrated from zero to 
+300 psig.  Early Mark IV systems had hardware out-of-range sensor tests to confirm the device was 
+properly connected and powered.  Failure of these tests showed up as a diagnostic alarm.  A second 
+test in software was done when the unit reached operational speed (95%), making sure that the CPD 
+output was greater than a constant.  Failure of this test resulted in an alarm and latching of a sensor 
+problem in software.  At this time, CPD was used only as an input to the turbine firing temperature 
+control limit transfer function.  Protection was limited to a backup curve using a FSR (fuel demand) or 
+DWATT (power out) transfer function to limit the over-firing if the CPD transducer failed low.  Failure 
+high resulted in a reduction of performance. 
+In the 1980s the addition of dry low NOx (DLN) com bustion systems increased the criticality of the CPD 
+input.   Failures high or low resulted in not knowing how to operate the fuel staging for the DLN system, 
+which potentially lead to hardware damage or unit trip.   It was decided to increase the reliability of the 
+CPD input through greater sensor redundancy, changing from simplex to TMR.  The median value of 
+was used as the input signal, and the same hardware out-of-range checking was performed for each 
+individual sensor.   With Mark IV and V control sy stems, the median value was calculated in firmware 
+on the I/O board level, and CPD appeared to be a single sensor input to the control software.   The pre-
+voted data had to be accessed to even read the different sensor values, and the input was treated just 
+like a single sensor.   There was no surrogate which could be used for the DLN calculation at this 
+technology level.  The failure low test was switched from an alarm to a trip to prevent hardware 
+damage, and the backup curve was retained to limit t he unit over-firing in the event of a transient 
+failure. 
+With the Mark VI control system, each of the sensor outputs became available in software, allowing an 
+additional check on the system where the difference between the highest and lowest sensor compared 
+to a constant (approximately 10psi).  If the difference was greater than the constant, a sensor problem 
+was alarmed.  There was no timer filter put on the difference value logic to allow for transient lagging 
+between sensors, which prevented moving the threshold down any further.   The output of the median 
+selection block had the same low threshold check at operational speed as done in earlier controls.         
+ 
+More recently, additional CPD range check improvements have been made.  One test checked to see if 
+the output of each CPD sensor was greater than a low constant (approximately 4-12psi dependent on 
+application).  If the unit was above 50% speed but not synchronized with 2 of 3 sensors not above this 
+threshold, the unit was shutdown automatically.   If one sensor was below the threshold while above 
+operational speed, then an alarm indicated a low CPD sensor.  This checking prevented a trip if 2 or 
+more transducers were failed or not correctly connected. 
+ 
+Despite these precautions, there are still undetectable CPD sensor failures in current generation 
+application software.  For example, an event occurred on a unit that had been in outage where the 
+three calibration blocks were left in the calibration position with 100psi pressure to check the 
+transducers.   The unit was started and loaded before this error was detected, causing $250 thousand 
+worth of combustion hardware damage.  The unit passed both of the minimum threshold tests 
+described above as well as every other form of failure detection operating on the unit at the time.  Such 
+an event should have been avoided with a more comprehensive fault detection strategy.  In this case, a 
+rate of change check since been developed would have detected this failure and initiated a fired 
+shutdown before synchronization.  A pre-start check comparing each CPD sensor reading to zero while 
+on turning gear also could have prevented the unit from rolling until the problem was fixed. 
+===== PAGE 30 =====
+Analog Sensor Fault Detection Experience 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+ 
+With the addition of DLN and now compressor surge protection, reliance on an accurate CPD 
+measurement is more critical than ever.  Future im provements to CPD failure detection should include 
+a prediction of CPD value generated from other reliable signals into a surrogate that can represent the 
+entire operational design space, not just a boundary.  This should be used to do earlier in-range sensor 
+failure detection and to limit the consequences of that failure.  
+===== PAGE 31 =====
+Analog Sensor Fault Detection References 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+10. References 
+CTLDP002 – Controls Software Development Process 
+ 
+CTLDP003 – Controls Software Application Coding 
+ 
+CTLDP013 – HMI Screen Development 
+ 
+CTLDP014 – Signal Naming Conventions 
+ 
+CTLDP016 – Control System Requirements Process 
+CTLDP017 – Digital Sensor Fault Detection 
+CTLDP023 – Control Sensor Process Capability 
+CTLDP029 – Turbine Protection 
+CTLDP217 – Redundancy and IO Landing 
+GEH-6421 – Mark VI System Guide 
+GEH-6721 – Mark VIe System Guide 
+GTDP301 – Flange-to-Flange Gas Turbine Cycle Decks and Performance Analysis 
+GTT-9169 – 7FA+e Model-Based Sensor Fault Detection, Isolation and Accommodation Logic Detail 
+Design 
+SYSDP038 – Probabilistic Gas Turbine Cycle Evaluation - Machine to Machine Variation and Design 
+Uncertainty 
+ 
+ 
+===== PAGE 32 =====
+Analog Sensor Fault Detection Contributors 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+11. Contributors 
+Contributor Organization Contribution 
+Robert Iasillo ATO Contributor/Reviewer 
+Alexander Moiseev ETEC Contributor 
+Joseph Law CEO Reviewer 
+Jonathan Thatcher Controls COE Reviewer 
+Robert Arnold Quality Reviewer 
+Leonid Matrosov ETEC Reviewer 
+Mikhail Vershinin ETEC Reviewer 
+Kelly Graf Controls COE Reviewer 
+Christopher Long Controls COE Reviewer 
+Neil Finkbeiner Controls COE Reviewer 
+Craig Moyer Controls COE Reviewer 
+===== PAGE 33 =====
+Analog Sensor Fault Detection Revisions 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Sections Changed Revision Date Author / Owner / 
+Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/11/2007 Paul Mitchell DP Roadmap               
+Description: Original Issue 
+1                   
+Description: 
+2                   
+Description: 
+3                   
+Description: 
+4                   
+Description: 
+5                   
+Description: 
+6                   
+Description: 
+ 
+ 
+===== PAGE 34 =====
+Analog Sensor Fault Detection Recommendations 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+13. Recommendations 
+Future revisions of this design practice should include: 
+• Expanded in-range fault detection coverage to include techniques for noise (high and low), 
+spike and rate failures, as well as more adaptable shift/drift checks, once they have been fully 
+developed and validated. 
+• More on hardware (firmware) fault detection, and what is possible/recommended. 
+• Details on how the failure modes identified in the design practice manifest in field data for 
+various sensor types, and appropriate corrective actions for operators. 
+• Expansion of material on fault latching, reintroduction, and reset guidelines as appropriate 
+procedures are developed. 
+• HRSG and BOP examples and relevant fault detection techniques. 
+• Content on special fault detection techniques for greater than triple-redundant sensor sets (zone 
+measurements), such as exhaust temperature, combustion dynamics, and speed probes. 
+• How to address system failures, for example, LVDT feedback and servo valve tracking. 
+• Greater detail on the distribution architecture and unique failure modes of remote I/O, including 
+network communication faults. 
+• Integration with a future design practice currently being developed for Model-Based Controls. 
+ 
+===== PAGE 35 =====
+Analog Sensor Fault Detection Appendices 
+ 
+©  2007 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+CTLDP 028                       Revision 0                      11 December 2007 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Application software:  Software that is tailored to a particular equipment model or to a particular job, 
+as distinguished from platform software. 
+ARES: Adaptive Real-Time Engine Simulation.  A reduced order full engine system model based upon 
+Gas Turbine Performance (GTP) data, that adapts to match actual machine conditions on a real-time 
+basis through tuning. 
+ARTEMIS: Accelerated Realtime Engine Model Interactive Simulation.  A software program that 
+integrates a virtual controller emulator and various engine models to create a complete simulation 
+platform that does not require physical control hardware. 
+Firmware:  Software that is executed at the I/O board level. 
+HMI: Human Machine Interface.  A dedicated computer terminal with a graphical user interface through 
+which operators monitor and control a plant. 
+Runtime:  Also known as product code, applies to Mark VI and Mark VIe.  Runtime is software stored 
+in flash memory of a controller that converts application software to executable code. 
+Snap smoother: A software function that smoothes an output value so as to prevent sudden or snap 
+changes present in an input signal.  Examples: ramps and 1st order lags. 
+Variable: A generic term referring to any parameter in the control system that is written by the control 
+system.  This term is used in place of “signal”, due to the Oil & Gas convention that “signal” refers to an 
+I/O variable. 
+ 
+ 
+ 
+ 
+ 
+ 

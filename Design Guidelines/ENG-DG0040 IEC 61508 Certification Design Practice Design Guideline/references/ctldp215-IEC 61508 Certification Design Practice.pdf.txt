@@ -1,0 +1,2260 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP215               Revision 1                20 May 2009 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 215 
+ 
+IEC 61508 Certification Design Practice 
+ 
+ 
+g 
+===== PAGE 2 =====
+IEC 61508 Certification for E/E/PE Equipment Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP215               Revision 1                20 May 2009 
+s  
+Uncontrolled when printed or transmitted electronically 
+Attribute
+DP TITLE: IEC 61508 CERTIFICATION DESIGN PRACTICE 
+DP NUMBER: CTLDP  215 
+PLANNED/ISSUED DATE: EVISION 1  05/20/2009                R
+HIERARCHY LEVEL: 3 - COMPONENT DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to EEDI220 Required.
+DP APPROVALS: 
+APPROVING CE: F RED BOETTNER                                                   05/20/2009 
+APPROVING FM:  S AGAR KHIRE                                                         05/20/2009 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  9 MICHAEL WISE                                                        05/20/200
+DP TEAM MEMBERS: R,ROBERT GRUBBS,PETER ANDREWS,JOHN 
+PETZEN 
+FRED BOETTNER,KENNETH BOGGS,ANDREW 
+MCARTHU
+ 
+DP App ning Orga zation  = X  = U)  
+GE Business  
+U 
+GE Business  
+U 
+GE Business  
+U 
+licability: (Ow ni
+X 
+or 
+, Potential User
+X 
+or 
+X 
+or 
+GAS TURBINE TECHNOLOGY  O IL & GAS RC COMPRESSORS  
+ES 
+ ENERGY SERVICES-
+OPTIMIZATION SERVIC
+GENERATOR TECHNOLOGY  O IL & GAS CC COMPRESSORS  
+E SOLUTION 
+ROUP 
+ ENERGY SERVICES - 
+SOFTWAR
+G
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM  O IL & GAS INDUSTRIAL PLANT    
+ENGINEERING 
+CONTROLS COE X OIL & GAS GAS TURBINE  YDRO TURBINE COE H  
+RELIABILITY/SAFETY  IL & GAS CASE  O   
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY  O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+OPERATIONS 
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  
+ENVIRONMENTAL SERVICES 
+ WER GEN. 
+SYSTEMS 
+ ENERGY SERVICES - HYBRID PO
+===== PAGE 3 =====
+IEC 61508 Certification for E/E/PE Equipment Attributes 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+   X X X X   
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED A SSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+  
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+X
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+X 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 4 =====
+IEC 61508 Certification Design Practice Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+Table of Contents 
+List of Figures vi 
+List of Tables vi 
+List of Equations vi 
+1. Scope 1-1 
+1.1 Scope and Objectives 1-1  
+1.2 Background 1-1 
+1.3 General Guidance for Use of Design Practice 1-1  
+1.4 Related Design Practice 1-2  
+2. Design Concept 2-1  
+2.1 General Function of Application 2-1  
+2.2 Philosophy/Reason for Design Practice 2-1  
+2.3 Reason for this Design Practice 2-1  
+2.4 Functional Block Diagram 2-2  
+3. Design Requirements and Criteria 3-1  
+3.1 Risk Analysis / HAZOP 3-1  
+3.2 FMEDA 3-1 
+3.3 Specific, Quantitative Requirements and Limits 3-2  
+3.4 Design Constraints leading to the SIL 3-3  
+3.5 Design Guidelines 3-3  
+3.6 Safety Requirements Specification 3-4  
+3.6.1 Safety Requirements Specification Contents 3-5  
+3.6.2 SRS Format 3-6 
+4. Design Input 4-1  
+4.1 Concept 4-1 
+4.2 Overall Scope Definition 4-1  
+4.3 Hazard and Risk Analysis 4-1  
+4.4 Overall Safety Requirements 4-2  
+4.5 Safety Requirements Allocation 4-2  
+5. Design and Optimization Procedures 5-1  
+5.1 V-Design Model 5-1 
+5.2 Requirements for E/E/PE Safety Related Systems (Part 2 of IEC 61508) 5-2  
+5.3 Software Requirements (Part 3 of IEC 61508) 5-3  
+5.4 Design and Evaluation Process 5-4  
+===== PAGE 5 =====
+IEC 61508 Certification Design Practice Contents 
+5.5 Material Selection Guidelines 5-5  
+5.6 IEC 61508 Safety Lifecycle and NPI Tollgate 5-6  
+6. Design Output 6-1  
+6.1 Documentation Requirements 6-1  
+6.1.1 Required Documentation (minimum) 6-1  
+6.1.2 Configuration Management 6-2  
+6.2 Specific Design Outputs 6-2  
+6.2.1 Safe Failure Fraction (SFF) 6-3  
+6.2.2 Probability of Failure on Demand average (PFDavg) 6-3  
+6.2.3 Mean Time to Failure Spurious (MTTFS) 6-3  
+6.2.4 Simplified Equations for Critical System Parameters 6-4  
+7. Design Verification, Validation and Risk Assessment 7-1  
+7.1 Overall Validation 7-1  
+7.2 Hardware Integration and Validation 7-3  
+7.2.1 Integration 7-3 
+7.2.2 Validation 7-4 
+7.3 Software Integration and Validation 7-4  
+7.3.1 Integration 7-4 
+7.3.2 Validation 7-5 
+7.4 Periodic Maintenance 7-5  
+7.4.1 Inspections 7-5 
+7.4.2 Proof Tests 7-6 
+7.5 Modifications 7-7 
+7.5.1 E/E/PE 7-7 
+7.5.2 Software 7-7 
+8. Design Practice Checklist 8-1  
+9. Experiences and Lessons Learned 9-1  
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1  
+13. Recommendations 13-1  
+14. Appendices 14-1  
+14.1 Nomenclature / Keywords 14-1  
+14.2 Glossary of Other Abbreviations Commonly Used In The Literature 14-1  
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 6 =====
+IEC 61508 Certification Design Practice Contents 
+List of Figures 
+Figure 1 Risk Reduction 2-1 
+Figure 2 Overall Safety Lifecyle from IEC 61508 2-2  
+Figure 3 FMEDA Example page 3-2  
+Figure 4 Analysis Activities of Safety Lifcycle 4-1  
+Figure 5 Realization Activities of Safety Lifecycle 5-1  
+Figure 6 V-Design Method 5-1  
+Figure 7 Table A.1 From IEC 61508:2000 Part 2 (partial listing) 5-2  
+Figure 8 Software V-Model Design 5-3  
+Figure 9 Validation Test Plan Spreadsheet (partial listing) 7-2  
+Figure 10 SRS to Derived Requirements Cross Reference 7-3  
+Figure 11 Probability of Failure on Demand for 2 Test Periods 7-6  
+ 
+List of Tables 
+Table 1 Minimum Hardware Fault Tolerance of PE Logic Solvers 3-3  
+Table 2 Recommendations to avoid mistakes during specification of E/E/PES 3-4  
+Table 3 Communication Hazards 5-4  
+Table 4  Table A.3 Electronic Subsystems IEC 61508 Part 2 5-5  
+Table 5  Table A.4 Processing Units IEC 61508 Part 2 5-5  
+Table 6 Safety Lifecycle Phase - NPI Tollgate Alignment (from FSM Plan) 5-6  
+Table 7 Simplified Equations for PFD & MTTFS 6-4  
+Table 8 Techniques and Measures to Avoid Mistakes During Integration 7-4  
+ 
+List of Equations 
+Equation 6-1 Safe Failure Fraction 6-3  
+Equation 6-2  PFDavg Formal Equation 6-3  
+Equation 6-3  Approximation for PFD(t) 6-3  
+Equation 6-4  Simplified PFDavg 6-3  
+Equation 6-5  MTTFS (1oo1) 6-4  
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+vi 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 7 =====
+IEC 61508 Certification Design Practice Scope 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+1. Scope 
+This design practice is specific to the development  of International Electrotechnical Committee IEC 
+61508 certified safety processes.  This document is a stand-alone DP. It is not dependent on other GE 
+design practices employed for process (non-safety) hardware design applications unless specifically 
+noted in this document. 
+1.1 Scope and Objectives 
+This design practice covers the requirements to ac hieve International Electrotechnical Committee (IEC) 
+61508 certification for electrical/electronic/programmable electronic (E/E/PE) equipment to be used in 
+safety related systems.  The IEC 61508 safety standar d addresses the issue of how to design a control 
+system that has electrical and electronic components and is also programmable.  While many electrical 
+and electronic parts have well-established failure char acteristics and these characteristics are available 
+in published databases the more versatile, programmable components have failure modes that are not 
+as clearly established. The IEC 61508 standards provi des a means of establishing a design practice 
+that is recognized by international standards as a “ best practice” for achieving reliable, safe functioning 
+of control devices that are composite integrated systems of hardware and software.  The objective of 
+this Design Practice is to develop key input requirements and process steps for use by Design 
+Engineers to meet the requirements of IEC 61508. 
+1.2 Background 
+Since the introduction of IEC 61508 in 1998 the demand for control systems to have a layer of 
+protection that includes a safety control that is certified to the IEC standard has been increasing. The 
+standard itself is a result of a concerted effort to provide a scientific-numeric approach to quantifying the 
+relative safety integrity of a control system to perfo rm it’s prescribed action in the event of a demand on 
+the system.  While the design process described by IEC 61508 is not new, the general acceptance of a 
+standard of design practice is becoming more wide spread even to the point of becoming mandatory in 
+some municipalities.    
+ 
+1.3 General Guidance for Use of Design Practice 
+It is important to become familiar with the component parts of the IEC 61508 Standard.  In particular 
+system design engineers will be concerned with Parts 1,2,3 and 5, hardware design engineers will be 
+most interested in Part 2 and Software design enegineers will be most interested in Part 3.  
+Supplamentary information to support the requirements in parts 1-3 of the standard can be found in 
+parts 4-7.   
+Part 1: General Requirements 
+Part 2: Realization for E/E/PE Safety Related Systems 
+Part 3: Realization for Safety Related Software 
+Part 4: Definitions and Abreviations 
+Part 5: Methods for Determining Safety Integrity Levels (SIL) 
+Part 6: Guidlines for Application of Parts 2 and 3 
+===== PAGE 8 =====
+IEC 61508 Certification Design Practice Scope 
+Part 7: Overview of Techniques and Measures 
+ 
+Each of the first three parts are similarly organized in order of: 
+1. Scope 
+2. Normative Reference 
+3. Definitions 
+4. Conformation to Standard 
+5. Documentation 
+6. Management of Functional Safety 
+7. Overall Safety Lifecycle 
+8. Functional Safety Assessment 
+9. Annex 
+The format concept of IEC 61508 is similar to the GE Design Practice in that each of the parts follows a 
+consistant format that includes scope, concept, requirements, inputs, procedure, outputs, verification & 
+validation and check lists.   
+1.4 Related Design Practice 
+The companion standard to IEC 61508 is IEC 61511.  IEC 61511 gives requirements for the 
+specification, design, installation and operation of safety E/E/PE equipment in the process industry.  
+General Electric Power Systems design practice CTLDP030 and 
+EEDP-400-IEC61511 will address IEC 
+61511. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 9 =====
+IEC 61508 Certification Design Practice Concepts 
+2. Design Concept 
+2.1 General Function of Application 
+The basic principle in safety related systems is t he implementation of an instrumented system that will 
+quantitatively reduce the risk factor inherent in process or machinery control.  Since achieving zero risk 
+is not realistic, the goal is to analyze the inherent risk of a process and reduce the risk to a tolerable 
+level.  The concept is referred to as ALARP (as low as reasonably practical).   
+ 
+Figure 1 Risk Reduction 
+Process Risk: Risk arising from the process co nditions caused by abnormal events (including BPCS 
+malfunction). 
+Tolerable Risk: Risk which is accepted in a given context based on the current values of society. 
+Residual Risk: Risk remaining after protective measure have been taken. 
+In terms of a quantitative risk reduction IEC 61508 defines safety integrity as the likelihood of a safety 
+instrumented system (SIS) performing in it’s pr escribed manner in the event of hazardous condition 
+within a stated period of time.  A safety instrumented system is analyzed and assigned a safety integrity 
+level (SIL) based on the assessed reliability of the system to perform its intended task. 
+2.2 Philosophy/Reason for Design Practice 
+The basic philosophy of the IEC61508 standard is that while the reliability of hardware design can be 
+measured statistically through component reliability databases and standard techniques of failure 
+modes and effects analysis (FMEA) the reliability of  software is not so easily quantified.  Software 
+reliability is more readily evaluated by metrics associated with good design practices. The combination 
+of hardware and software in a control system r equires a systematic approach to the design and 
+validation of the system.  From this approach the IEC es tablished a concept of safety lifecycle.  It is not 
+a new concept but a formalization of known successful practices.   
+2.3 Reason for this Design Practice 
+While IEC 61508 is comprehensive in the design requirements for a safety related system, due to the 
+generic approach of IEC 61508 it is not always clear in its intended purpose or a method to achieve the 
+required design requirements.  This document provi des a practical approach to implementing the IEC 
+61508 standard in a General Electric design process.   
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 10 =====
+IEC 61508 Certification Design Practice Concepts 
+2.4 Functional Block Diagram 
+6
+Overall Planning
+Realization
+External Risk
+Reduction Facilities
+Realization
+Safety Related Systems
+E/E/PES9
+Overall Installation and
+Commissioning12
+Overall Safety Validation13
+Overall Operation and
+Maintenance and Repair14
+Decommissioning or
+Disposal16
+Realization
+Safety Related
+Systems:
+Other Technologies10 11
+Overall Installation
+and
+Commisioning
+Planning
+8
+Overall
+Validation
+Planning
+7
+Overall
+Operation &
+Maintenance
+Planning
+Overall Modification
+and Retrofit15
+Back to
+Appropriate
+overall safety
+lifecycle phase
+Concept1
+Overall Scope Definition2
+Hazard and Risk Analysis3
+Overall Safety Requirements4
+Safety Requirements Allocation5
+ 
+Figure 2 Overall Safety Lifecyle from IEC 61508 
+Note 1: Overall verification and functional safety management activities are not shown but 
+understood to be comprehensive over all phases of the safety lifecycle. 
+Note 2: Box 10 & 11 are outside the scope of IEC 61508. 
+Note 3: Box 9, realization, is further broken down in IEC 61508 parts 2 and 3 for hardware and 
+software components.    
+Note 4: See section 5.6 for alignment to NPI tollgate process. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 11 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+3. Design Requirements and Criteria 
+3.1 Risk Analysis / HAZOP 
+Hazard and risk analyses determine the necessary safety functions and the required levels of risk 
+reduction (see IEC 61508-5:1998 ). The IEC 61508 recommended safety life cycle stipulates the 
+completion of a hazard and risk analysis early in the process.  Prior to proceding into the Safety 
+Requirements Specification (SRS) the interaction of the equipment under control and the hazards, 
+within the scope of the design, must be analysed to provide the input requirements to the SRS (see box 
+3 and 4 in Figure 2).     
+Hazard analysis, the identification of potential sources of harm, is intended to determine the causes and 
+consequences of hazardous events. A team of systems engineers and hardware/software design 
+engineers who are familiar with both the equipement  to be controlled and safety related systems 
+typically conducts the hazard analysis.  
+Risk analysis is typically defined in three stages:  hazard identification, hazard analysis, and risk 
+assessment. Risk analysis, like hazard analysis, requires a spectrum of expertise and a team effort is 
+required to produce a viable result.  
+In the context of designing an IEC 61508 compliant component, hazard and risk analysis are required 
+on both hardware and software subcomponents. PG T Product Safety Process PG-170 provides 
+guidance in the conduct of a product safety review (section 7 in Rev:1.4)    
+Reliability Engineering Analysis Procedure REAP010:  
+http://nyschi07psge.sch.ge.com/eng/reliability/Quality/REAP10_files/REAP10.htm
+  
+Provides additional guideance in requesting a System Safety Review by an individual from any GE 
+Energy organization.   
+ 
+3.2 FMEDA 
+The process known as Failure Modes Effects and Diagnostic Analysis (FME DA) provides a standard 
+approach to considering hardware failure modes, their effects on the process, and the diagnostic 
+coverage provided to detect failures. While Design For Reliability PG180  provides the process 
+methodology for conducting a FMEA an FMEDA is an extension of a FMEA to include subdivision of 
+failure rates (
+λ’s) into safe detected, safe undetected, dangerous detected and dangerous undetected. 
+FMEDA analysis also includes annotation for detectability, diagnostic coverage and method of 
+diagnostic.  Each E/E/PE component will require a FM EDA.  The numeric results of the FMEDA yield a 
+safe failure fraction (SFF) for the component. The SFF score indicates what percentage of all possible 
+failures do not result in a dangerous undetected condition. The IEC standard specifies quantized levels 
+of acceptable SFF for each safety integrity level. While FMEA’s have been common practice during 
+electronic design the inclusion of diagnostic analysis is  a new practice.  Experts in the field of FMEDA’s 
+are particularly helpful in expediting this analysis. 
+Procedures for conducting an FMEDA can be found in IEC 61508 Part 2 Annex C.  The Controls and 
+Power Electronics (C&PE) ISO procedure WI 4004.31. 6 also addresses the methods for conducting a 
+FMEDA on electronic PWA’s using Exida’s FMEDA tool software. 
+===== PAGE 12 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+While credit for the diagnostic coverage (DC) is described in IEC 61508 Part 2 Table A.1 familiarity and 
+experience with determining the level of diagnostic coverage that can be allocated for each component 
+is invaluable when presenting the argument to the certification agency to justify the DC and circuit 
+lambda’s.  It is highly recommended that FMEDA’s be contracted out to a suitable consulting firm, it is 
+faster and the expertise provided by the consulting firm will expedite acceptance of the analysis with the 
+certifying agency.  Exida, a certified functional sa fety consulting firm, provided the FMEDA analysis for 
+Controls and Power Electronics. 
+Diagnostic coverage is often a product of interaction between a hardware design and firmware in a 
+related controller. The SFF may often be improved through firmware diagnostic features without making 
+changes and adding cost to product hardware. It is im portant to consider this interaction during the 
+design of equipment intended for IEC61508 certification. 
+ 
+Figure 3 FMEDA Example page 
+ 
+3.3 Specific, Quantitative Requirements and Limits 
+The following table, from IEC 61511, shows the minimum hardware fault tolerance for programmable 
+electronic (PE) logic solvers.  A hardware fault tolerance is: the ability for the safety instrumented 
+function (SIF) to perform in the event of a dangerous failure in hardware, it represents the minimum 
+redundancy required to achieve a SIL based of the SFF of the logic solver used in the SIF. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 13 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+Table 1 Minimum Hardware Fault Tolerance of PE Logic Solvers 
+Safe Failure Fraction Hardware Fault Tolerance 
+ 0 1 2 
+< 60 % Not Allowed SIL 1 SIL 2 
+60 % < 90 % SIL 1 SIL 2 SIL 3 
+90 % < 99 % SIL 2 SIL 3 SIL 4 
+< 99 % SIL 3 SIL 4 SIL 4 
+ 
+3.4 Design Constraints leading to the SIL 
+An important concept in the IEC 61508 standard is architectural constraint. The final SIL of a safety 
+function cannot exceed the SIL of its lowest subsystem.  In the context of a safety function the 
+subsystems are considered to be the sensor, logic solver and final element.  Subsystems are further 
+categorized as type A and type B.  Type A subsyste ms are electrical/electronic devices where the 
+failure characteristics are well known (resistors, capacitors, transistors etc.) type B subsystem are 
+comprised of more complex electronic components such as programmable logic and microprocessors 
+who’s failure modes are not as well known.  For the purposes of this design practice the logic solver is 
+clearly a type B subsystem. It must achieve a SIL capable rating which will not constrain the 
+requirements for the minimum required SIL of the safety functions in which it will be used.  While SIL 
+rating may be elevated with hardware fault tolerance, economic practicality limits such an approach 
+beyond a Triple Modular Redundant (TMR) system.   
+3.5 Design Guidelines 
+Early in the design process a Functional Safety Management (FSM) Plan must be drafted. Between the 
+concept and the overall scope phase is an ideal time to prepare the FSM Plan, it should be available for 
+review at tollgate 3.  The contents of the FSM Plan are specified in IEC 61508 Part 1 clause 6.  The 
+purpose of the FSM Plan is two fold: 
+1. To specify the management and technical activities during the overall design process. 
+2. To specify the responsibilities of the persons, departments and organizations responsible for 
+each phase of the safety lifecycle. 
+The FSM Plan is a required document for IEC 61508 certification and it should address the following 
+points: 
+A. The policy and strategy for achieving functional safety. 
+B. Description of overall safety lifecycle phases. 
+C. Identify the persons that are responsible for carrying out and reviewing the hardware and 
+software lifecycle phases. 
+D. The ways and means for information structure and documentation. 
+E. The selected measures and technique used to meet the requirements of IEC 61508 Part 2 
+and 3. 
+F. The functional safety assessment activities, in most cases an independent organization such 
+as TUV, will be required to be contracted to perform the assessment. 
+G. Define procedures for ensuring prompt follow-up on issues to resolve: 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-3 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 14 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+• Hazard and risk analysis. 
+• Functional safety assessment. 
+• Verification activities. 
+• Configuration management. 
+H. Procedures for insuring competencies of persons working on the project. 
+I. Procedures for hazardous incident documentation, analysis and reducing probability of repeat 
+occurrence. 
+J. Procedures for analyzing operations and maintenance performance:  
+• Recognize systematic faults that can impact functional safety, including routine maintenance 
+procedures that can be used to detect recurring faults. 
+• Assess whether the demand and failure rates in actual operation match assumptions made 
+during the design of the system. 
+K. State requirements for periodic functional safety audits. 
+L. Procedures for initiating modifications to the safety related system. 
+M. Required approval procedure and authorization for modifications. 
+N. Procedures for maintaining accurate data on potential hazards and safety related systems. 
+O. Procedures for configuration management. 
+Details for implementing the above requirements is available in the IEC standard.  Of particular value 
+are the tables of measures and techniques to  be used for achieving functional safety.  These measures 
+and techniques are the metrics by which the functional safety assessor evaluates the design process 
+for certification.  The minimum level of independence required for the role of functional safety assessor 
+is dictated in IEC 61508 part 1 clause 8.2.14 tables 4 & 5 and is a function of the hazards associated 
+with the E/E/PE and SIL being evaluated.  For SIL 3 an independent orginization is required. TUV is 
+widely accepted as an accredited functional safety assessment agency.   
+The Functional Safety Management Plan by it’s nature will be dynamic during the life span of the 
+project.  It is a required document for certification and must be maintained under the perscribed 
+configuration management protocol.  SourceSafe is used by C&PE for configuration management.  See 
+section 6.1.1 for a hyperlink to an example FSM Plan. 
+3.6 Safety Requirements Specification 
+The Safety Requirements Specification (SRS) is a required document and is core to the design for 
+functional safety.   The format for the SRS is not specified in IEC 61508 and a variety of formats are 
+used.  The objective of the SRS is to specify all requirements of an safety instrumented system (SIS) 
+needed for a detailed engineering design.  The table below (IEC 61508-2 Table B.1) lists the 
+techniques and measures recommended in the standard to avoid mistakes while drafting the Safety 
+Requirements Specification. 
+  
+Table 2 Recommendations to avoid mistakes during specification of E/E/PES 
+Technique/Measure See Annex 
+IEC 61508-7 SIL 1 SIL2 SIL3 SIL4 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-4 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 15 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+Project management B.1.1 HR 
+Low 
+HR 
+Low 
+HR 
+Medium 
+HR 
+High 
+Documentation B.1.2 HR 
+Low 
+HR 
+Low 
+HR 
+Medium 
+HR 
+High 
+Separation of E/E/PE safety-related 
+systems from non-safety-related 
+systems
+ 
+B.1.3 HR 
+Low 
+HR 
+Low 
+HR 
+Medium 
+HR 
+High 
+Structured specification B.2.1 HR 
+Low 
+HR 
+Low 
+HR 
+Medium 
+HR 
+High 
+ 
+ Inspection of the specification B.2.6 - 
+Low 
+HR 
+Low 
+HR 
+Medium 
+HR 
+High 
+ 
+Semi-formal methods 
+B.2.3 also 
+see 61508-3 
+table B.7 
+R 
+Low 
+R 
+Low 
+HR 
+Medium 
+HR 
+High 
+ Checklists B.2.5 R 
+Low 
+R 
+Low 
+R 
+Medium 
+R 
+High 
+ Computer aided specification 
+tools
+ 
+B.2.4 - 
+Low 
+- 
+Low 
+R 
+Medium 
+R 
+High 
+ Formal Methods B.2.2 - 
+Low 
+- 
+Low 
+R 
+Medium 
+R 
+High 
+Note 1: HR – Highly Recommended; requires detailed justification for not implementing. 
+               R – Recommended; technique/measures highlighted by grey bar are replaceable, at least one 
+technique/measure marked R is required. 
+Note 2: Levels of effectiveness low, medium, high and mandatory, describe the extent to which the 
+technique/measure must be used.   
+3.6.1 Safety Requirements Specification Contents 
+IEC 61508 describes the contents of the SRS as “specification of overall safety requirements 
+comprising overall safety functions and overall safety integrity” (Table A.1, Part 1).” 1  From this 
+description the SRS has two components: 
+1. Functional Requirements: A description of the required safety function (some examples): 
+• Define safe state 
+• Energized to trip or de-energized to trip 
+• Response time requirements 
+• Mode of operation (low demand, high demand or continuous) 
+• Response action on power failure 
+• Operator interface 
+2. Integrity Requirements: The risk reduction and integrity requirements (some examples): 
+• Required SIL 
+• Diagnostics 
+• Reliability requirements 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-5 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 16 =====
+IEC 61508 Certification for E/E/PE Equipment Requirements 
+ 
+3.6.2 SRS Format 
+There is no prescribed format for the SRS but a logical presentation adds clarity.  A recommended 
+format would have:  
+1. Introduction with: 
+• Overview of the system 
+• Description of operation 
+ 
+2. General requirements section with requirements common to all safety functionality 
+3. Safety function requirements: 
+ 
+• Functional requirements 
+• Integrity requirements 
+The SRS should be presented at the tollgate 4 Preliminary Design Review.  The SRS is a required 
+document for certification and must be maintai ned under configuration management, SourceSafe 
+provides one mechanism for that purpose.  See section 6.1.1 for a hyperlink to an example SRS. 
+The SRS is a high level document for the system design and focuses on the above components and 
+does not address specific architecture requirements.  The architecture and topology necessary to 
+implement the the SRS should be addressed in separate hardware and software “Architecture” design 
+documents.  A complete clear, precise SRS is the foundation to a clear architectural design.  See 
+section 6.1.1 for a hyperlink to an example architectural design. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-6 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 17 =====
+IEC 61508 Certification for E/E/PE Equipment Inputs 
+4. Design Input 
+Analysis portion of safety lifecycle: 
+ 
+Concept1
+Overall Scope Definition2
+Hazard and Risk Analysis3
+Overall Safety Requirements4
+Safety Requirements Allocation5
+ 
+Figure 4 Analysis Activities of Safety Lifcycle 
+4.1 Concept 
+The concept phase corresponds to the NPI Process tollgate 3. The purpose of the concept phase is to 
+establish a level of understanding of the equipment under control (EUC) and its environment (physical, 
+economic, legislative) to a sufficient degree to allow the other lifecycle phases to be entered into.   
+The requirement of this phase is to understand the control functions to be implemented and the 
+operating environment.  There is a requirement to determine likely sources of hazards to the proper 
+operation of the equipment. Information about current safety regulations should be acquired.  The 
+information accumulated in this section should be documented. 
+4.2 Overall Scope Definition 
+The overall scope defines the boundaries of the proposed design and the scope of the hazard and risk 
+analysis.  This is the phase at which the equipment to be included in the design is specified. It provides 
+the basis for the extent of the risk and hazards  analysis.  CTLDP016 Control System Requirements 
+Process provides a design practice for establishing the overall scope of the design. 
+4.3 Hazard and Risk Analysis 
+The hazards and risk analysis phase has three objectives.  To determine the hazards that could effect 
+the EUC and EUC control system, in all modes of operation, for any foreseeable circumstances 
+including faults and misuse.  To determine event sequences that can lead up to a hazard event and to 
+determine the risks associated with the hazards discovered in this phase. 
+A hazard and risk analysis shall be conducted for both the hardware and software to be designed in the 
+scope of the project.  In the case of software hazards a safety criticality analysis (SCA) is also required.  
+The purpose of the SCA is to determine the level of safety criticality for each of the subcomponents in 
+the software architecture.  Similarly for hardware a FMEDA is required. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 18 =====
+IEC 61508 Certification for E/E/PE Equipment Inputs 
+The hazard and risk analysis shall investigate hazard mitigation for the purpose of risk reduction.  In the 
+case of hardware subsystems, component selection may be a remedy for inherent hazards.  In some 
+cases enhanced diagnostic capabilities via software may provide the desired level of safety integrity.  
+The results of the hazard and risk analysis shall be documented. 
+The standard does not specify the format for the hazard and risk analysis.  SILcap, a software tool 
+purchased from Exida, was used to assist in organizing and documenting the initial HAZOP for the 
+Mark* VIeS.             
+4.4 Overall Safety Requirements  
+This is the phase in which the Safety Requirements Specification is drafted.  The inputs from the 
+concept, scope and hazard/risk analysis phases provides the basis for the overall safety requirements. 
+Section 3.6 describes the Safety Requirements Specification.  
+4.5 Safety Requirements Allocation 
+In the safety requirements allocation phase a detailed system architecture can be designed.  At this 
+point the hardware and software necessary to implem ent the SRS into safety functions and achieve the 
+required safety integrity is defined.  This is the phase in which a systems level design takes place 
+leading into the realization portion of the safety lifecycle. 
+ 
+ 
+ 
+(* Trademark of the General Electric Company) 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 19 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+5. Design and Optimization Procedures 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+6
+Overall Planning
+Realization
+Safety Related Systems
+E/E/PES9
+Overall Installation and
+Commissioning12
+Overall Safety
+Validation13
+Overall
+Installation
+and
+Commisioning
+Planning
+8
+Overall
+Validation
+Planning
+7
+Overall
+Operation &
+Maintenance
+Planning
+Realization
+Safety Related
+Systems:
+Other Technologies10
+Realization
+External Risk
+Reduction Facilities11
+ 
+Figure 5 Realization Activities of Safety Lifecycle 
+The realization activities of the safety lifecycle include the design and validation of the actual hardware 
+and software.  These activities are addressed in Part 2 (hardware) and Part 3 (software) of IEC 61508.  
+In the above diagram blocks 10 and 11 refer to layers of protection other than E/E/PE control systems 
+(concrete barriers, physical placement etc.) and are not addressed in the IEC 61508 standard (beyond 
+the scope).     
+5.1 V-Design Model 
+In practice the V-design approach is not only recommended but evidence to support the general 
+concept of this method may be requested by the Functional Safety Assessor: 
+Risk Analysis
+Safety Requirements
+Specification Validation Planning Safety  Validation
+Software Design
+Realization:
+Coding
+Plan:
+Software Module Test Software Design Tests
+Hardware Design
+& Implementation
+Plan:
+Hardware Module Test Hardware Module Tests
+System/Product
+Planning
+Plan:
+System Test System/Product Test
+ 
+Figure 6 V-Design Method 
+===== PAGE 20 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+5.2 Requirements for E/E/PE Safety Related Systems (Part 2 of IEC 61508) 
+Part 2 of the standard provides guidance to what is required for an E/E/PE device to be certified for use 
+in a safety instrumented system.  When designing a hardware device for certification the design 
+engineer must become familiar with the techniques and measures required by the standard in Annex A 
+of Part 2.  An example table illustrating diagnostic coverage is shown below: 
+Safe Failure Fraction Claim 
+Component 
+Also 
+see 
+table  Low 60% Medium 90% High 99% 
+Electromechanical 
+Devices  
+A.2 Does not energize or de-
+energize 
+ 
+Welded Contacts 
+Does not energize or de-
+energize 
+ 
+Individual contacts 
+welded 
+Does not energize or de-
+energize 
+ 
+Individual contacts welded 
+No positive guidance of 
+contacts 
+ 
+No positive opening 
+ 
+Discrete hardware 
+ 
+Digital I/O 
+ 
+Analog I/O 
+ 
+Power Supply 
+A.3, A.7, 
+A.9, A.11 
+ 
+ 
+Stuck at 
+ 
+Stuck at 
+ 
+Stuck at 
+ 
+ 
+DC fault model 
+ 
+DC fault model drift and 
+oscillation 
+DC fault model drift and 
+oscillation 
+ 
+ 
+DC fault model drift and 
+oscillation 
+DC fault model drift and 
+oscillation 
+DC fault model drift and 
+oscillation 
+Bus 
+General 
+ 
+Memory management 
+unit 
+ 
+Direct memory access 
+ 
+ 
+ 
+Bus arbitration 
+A.3 
+A.7 
+ 
+A.8 
+ 
+ 
+Stuck at of the 
+addresses 
+Stuck at for data or the 
+addresses 
+ 
+No or continuous access 
+ 
+ 
+ 
+Stuck at of arbitration 
+signals 
+ 
+Time out 
+ 
+Wrong address 
+decoding 
+ 
+DC fault model for data 
+and addresses 
+Wrong access time 
+ 
+No or continuous 
+arbitration 
+ 
+Time out 
+ 
+Wrong address decoding 
+ 
+ 
+All faults which effect data in 
+memory 
+Wrong data or addresses 
+Wrong access time 
+No or continuous or wrong 
+arbitration 
+CPU 
+Register, internal RAM 
+ 
+ 
+ 
+ 
+ 
+oding and execution 
+including flag register 
+Address calculation 
+Program counter, stack 
+pointer 
+A.4, A.10  
+Stuck at for data or the 
+addresses 
+ 
+ 
+ 
+ 
+Wrong coding or no 
+execution 
+Stuck at 
+Stuck at 
+ 
+DC fault model for data 
+and addresses 
+ 
+ 
+ 
+ 
+Wrong coding or wrong 
+execution 
+DC fault model 
+DC fault model 
+ 
+DC fault model for data and 
+addresses 
+Dynamic cross over for 
+memory cells 
+No, wrong or multiple 
+addressing 
+No definite failure assumption 
+ 
+No definite failure assumption 
+DC fault model 
+Interrupt handling  A.4 No or continuous 
+interrupts 
+No or continuous 
+interrupts 
+Cross-over of interrupt 
+No or continuous interrupts 
+Cross-over of interrupt 
+Figure 7 Table A.1 From IEC 61508:2000 Part 2 (partial listing) 
+Annex B of Part 2 provides a set of 6 tables of techniques and measures to be used to avoid systematic 
+failures during the design of hardware.  An example of one of these tables (to avoid mistakes during 
+specification requirements) was shown in Table 2 section 3.6. 
+Hardware design practices at the Controls & Power Electronic COE employing the documented ISO 
+procedures for PWA product development are compliant with IEC 61508 standards for safety related 
+systems.  WI4004.31.6 How to Generate a FMEDA was added to support safety related system design.    
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 21 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+5.3 Software Requirements (Part 3 of IEC 61508) 
+Part 3 of IEC 61508 deals with the requirements for safety related software in E/E/PE systems. The 
+scope of the requirements covers: 
+• Operating systems 
+• System software 
+• Communications systems software 
+• HMI functions 
+• Embedded firmware 
+• Application programs 
+Because software failure modes are not clearly established, design processes for software design and 
+development must be more closely examined.  A we ll-defined software design process is essential to 
+safety critical deployment.  
+The V-design model is expected by the functional safety assessor to be used in software design: 
+Software
+Safety
+Requirements
+Specification
+Software
+Architecture
+Software
+System
+Design
+Coding
+Integration
+Testing
+(module)
+Integration
+Testing
+(components,
+subsystems,
+programmable
+electronics)
+Validation
+Testing
+Module
+Design
+Module
+Testing
+System
+Architecture
+Validation
+System
+Safety
+Requirements
+Specification
+Validated
+Software1 1a
+2 2a
+3
+4
+3a
+4a 5
+6
+7
+8
+ 
+Figure 8 Software V-Model Design 
+Software design practices at the Controls & Po wer Electronic COE employing the documented ISO 
+procedures for NPI software are compliant with IEC 61508 standards for safety related systems.  The 
+IEC 61508 standard requires a high level of documentation of software module and integration testing. 
+The following additional procedures, not addressed in the ISO procedures, are required: 
+• Safety Criticality Analysis 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 22 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+• HAZOP 
+• Color coding of software criticality in architecture bubble diagram 
+• Evaluation of the operating system for use in a safety related system 
+• Evaluation of the Tools used during development as “fit for use” or certified by a third party 
+• Software coding standard employed for all developers 
+• Static code checking (PC-Lint) to validate safety critical software. 
+• Communications Analysis 
+A Note on Communications Analysis: 
+IEC61508-2 section 7.4.8 provides the basic requirements for data communications in 
+safety applications. The following list of potential types of failure must be included in the 
+analysis for probability of undetected failures due to the communications:  transmission 
+errors, repetitions, deletion,  insertion,  re-sequencing,  corruption, delay and 
+masquerade. 
+The table below provides a mapping of the required fault modes to diagnostic measures 
+in the designed communication protocol. It is important to note the hardware and software 
+implementing the communications needs to be considered safety critical to be able to 
+count these measures for safety integrity. 
+Table 3 Communication Hazards 
+Transmission faults Existing diagnostic for detection of fault 
+Repetitions Sequence Number 
+Deletion Sequence Number 
+Insertion Sequence Number 
+Re-sequencing Sequence Number 
+Corruption Ethernet Packet level 32 bit CRC plus CRC16 Safety 
+CRC 
+Delay Time slot monitoring and sequence number 
+Masquerade Closed transmission system plus independent 
+identification information within CRC16 protected data 
+packet that is verified at the safety critical application 
+layer 
+In the event that the established design procedures are not covered or documented in the ISO 
+procedures, supplemental procedures can be annotated in the FSM Plan.   
+IEC 61508 Annex A of Part 3 has 10 tables of techniques and measures to be used in the software 
+design process.  These 10 tables are further supplem ented with an additional 9 tables in Annex B.  The 
+tables of techniques and measures are incorporated into the FSM Plan. 
+5.4 Design and Evaluation Process 
+When the functional safety assessor evaluates the system for IEC 61508 certification he will examine 
+how the system meets all the requirements of t he standard.  Currently there are approximately 230 
+requirements to be met by the developer to meet the standard.  For the system developer it is a 
+daunting task to discern all the requirements from the standard and further establish that the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-4 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 23 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+requirement has been met.  To that end a database program such as Exida’s SafetyCaseDB is a 
+valuable tool.  Moreover the use of a software tool to verify compliance with the standard is credited in 
+the techniques and measures for design!  The software tool, SafetyCaseDB, was not purchased; rather 
+it was used by a consultant from Exida to collect the data for C&PE’s safety case to be presented to the 
+functional safety assessor (TUV).   
+5.5 Material Selection Guidelines 
+• Table A.3 and A.4 of Part 2 IEC 61508 provide a listing of enhanced diagnostic coverage 
+and should be considered during the hardware design phase.  The following is a sample 
+listing of subcomponents that can enhance the SFF of the E/E/PE device. 
+Table 4  Table A.3 Electronic Subsystems IEC 61508 Part 2 
+Technique/Measure Also see in Part 7 Max Diagnostic Credit 
+Failure detection by online 
+monitoring A.1.1 
+Low (low demand mode) 
+Medium (high demand 
+/continuous mode) 
+Comparator A.1.3 High 
+Majority voter A.1.4 High 
+Test by redundant hardware A.2.1 Medium 
+Dynamic principle A.2.2 Medium 
+Standard test access port and 
+boundry scan architecture A.2.3 High 
+Monitor redundancy A.2.5 High 
+Hardware with automatic clock A.2.6 High 
+Analogue signal monitoring A.2.7 Low 
+Table 5  Table A.4 Processing Units IEC 61508 Part 2 
+Technique/Measure Also see in Part 7 Max Diagnostic Credit 
+Comparator A.1.3 High 
+Majority voter A.1.4 High 
+Self test by software: limited 
+number of patterns (1 channel) A.3.1 Low 
+Self test by software: walking 
+bit (1 channel) A.3.2 Medium 
+Self test supported by hardware  
+(1 channel) A.3.3 Medium 
+Code processing (1 channel) A.3.4 High 
+Reciprocal comparison by 
+software A.3.5 High 
+ 
+Some widely used components in safety subsytems are: 
+• Error correcting code (ECC) memory 
+• Force guided relays 
+• Precision voltage reference 
+• Voltage monitoring circuits 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-5 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 24 =====
+IEC 61508 Certification for E/E/PE Equipment Procedures 
+5.6 IEC 61508 Safety Lifecycle and NPI Tollgate 
+The NPI tollgate process addresses several arguments in the safety case.  In particular the NPI tollgate 
+process provides a formal lifecycle structure requiring completion of one phase of development before 
+proceeding into the next.  The NPI Tollgate checklist format puts forth a formal procedure that is 
+consistent with the techniques and measures approach in IEC 61508.   
+Table 6 Safety Lifecycle Phase - NPI Tollgate Alignment (from FSM Plan) 
+IEC 61508 Phase Phase 
+Number 
+Phase Description GE Toll Gate 
+Conceptual Process 
+Design 
+1 Select hardware to be included in scope of 
+project 
+TG3 
+2 HAZOP – Software Criticality Analysis TG3 Identify Potential 
+Hazards 2a Hardware FMEDA TG4 
+Specification of  3 Safety Requirements Specification TG4 
+Requirements 3a System Derived Requirements TG4 
+ 3b System Architecture Requirements TG4 
+Design & Development 4 Detailed Software Design & Review TG5 
+ 5 Software Test Plan TG5 
+ 6 Software Coding and Module Test TG5 
+Integration 6a Hardware, Firmware and Software 
+Integration/Debug 
+TG5 
+ 7 Safety System Validation Test Plan TG5 
+Validation 8 Safety System Validation Testing TG6 
+Operation and 8a Additional Safety Specific Testing TG6 
+Maintenance Procedures 9 Generate Safety Manual and User Guide TG6 
+ 10 Safety Assessment TG6 
+ 11 Beta Unit Test & Feedback TG7 
+N/A 12 Release to Production TG7 
+ 13 Initial Production Shipment TG7 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-6 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 25 =====
+IEC 61508 Certification for E/E/PE Equipment Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+6. Design Output 
+6.1 Documentation Requirements 
+IEC 61608 Part 1 Annex A provides a sample documentation structure.  The standard does not, in 
+general, specify any particular format or form for documentation.  The objective is to provide sufficient 
+information for each phase of the safety lifecycle to implement the requirements for that phase and to 
+provide the functional safety assessor sufficient information for him to effectively conduct his activities.  
+There are two important rules in documentation: 
+1. Document everything. Keep a record of all meeting minutes, documentation: review, 
+revision and feedback and all action items and their resolution. 
+2. Provide a means of traceability from the SRS to the Verification and Validation 
+Each clause of IEC 61508 specifies what documentation requirements are associated with the 
+requirements in the clause.  The use of a tool such as SafetyCaseDB to list the required documentation 
+and insure compliance is met is very helpful.  Process documentation is a central focus in the IEC 
+61508 effort to reduce systematic faults.      
+6.1.1 Required Documentation (minimum) 
+A process audit by the functional safety assesso r or his agent will examine the design process 
+employed by the equipment manufacturer.  The result s are stored in the safety case argument.  The 
+following listing of (minim um) formal documentation will be requested  to support the case for SIL 
+certification: 
+• FSM Plan : Documentation of the management, techniques and measures used in the 
+overall development process to assure functional safety. 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_03 Project Plan, 
+Schedule\Mark VIe Safety Control Functional Safety Plan.doc 
+• Hazard and Risk Analysis: Documented analysis of process or equipment under control to 
+which the safety related system will be applied. 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_04 Project 
+Documentation\GE Energy Mark VIe SCA project report.doc   
+• SRS: High level safety requirements specific ation, an architecturally independent set of 
+requirements to achieve functional safety (see section 3.6). 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_02 Requirements 
+Specification, Change Requests\ Mark VIe Safety Control SRS.doc 
+• System Derived Requirements : Document describing how the safety requirements will be 
+implemented into the hardware/software architecture. (This document was incorporated into 
+the Verification and Validation test plan see Validation & Verification Test Plans below). 
+• Architectural Content: Hardware and Software design implementation of the SRS including 
+subsystem design documentation. 
+o Hardware 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_02 Requirements 
+Specification, Change Requests\Mark VIe Safety Control Architectural Overview.doc 
+===== PAGE 26 =====
+IEC 61508 Certification for E/E/PE Equipment Outputs 
+o Software 
+\\vasald03\NoteBooks\NextGen\Runtime\MarkVIeS\Tab_04 Project Documentation\Design 
+Specifications\MarkVIe System Diagram.vsd 
+• FMEDA: Failure Modes Effect & Diagnostic Analysis report provides the analysis (failure 
+modes and rate data “lambdas”) for determining the safe failure fraction. 
+ 
+• Fault Injection Tests: Actual testing of the system subcomponents to substantiate FMEDA 
+reliability assumptions.  These test are annotated as mandatory in IEC61508-2, Annex B, 
+Table B.5 for a SIL 3 certification. 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_04 Project 
+Documentation\GE Q060512 R001 V004 Mark VIe Fault Injection Test.doc 
+• Markov Model (or other reliability analysis): One method to determine probability of failure 
+on demand (PFD) and Mean time to failure (MTTF), to required parameters for certification.  
+Reliability analysis requires the results of the FMEDA and fault injection tests.  
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_04 Project 
+Documentation\GEP 06-05-12 R003 v20 Mark VIeS Markov Model.doc 
+• Validation & Verification Test Plans & Results :  Test plans to validate the SRS and verify 
+that all the safety requirements are met and validated (design closed loop).  Traceability is a 
+very important concept in IEC 61508. 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_07 Test and 
+Verification Plans and results\Mark VIe Safety Validation and Verification Test Plan.xls 
+• Safety Manual: Technical manual that provides guidance for configuration, testing intervals 
+and other safety related topics for proper use in a safety related system. 
+http://techpubs.salem.ge.com/docs/gedocs/GEH/6723/GEH-6723.pdf 
+• Safety Case : Overall arguments and evidence of ac hieving necessary requirements for 
+certification. 
+\\vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_04 Project 
+Documentation\GEP 06-03-40 R001 v11 SafetyCase Review.pdf 
+ 
+6.1.2 Configuration Management 
+Configuration management (version control) is an ess ential part of avoiding systematic faults.  IEC 
+61508 Part 1 clause 6.2.1 directs configuration management to follow the procedures as outlined in the 
+project FSM Plan and further references ISO procedures.   
+6.2 Specific Design Outputs 
+There are three required outputs from the design process: (1) safe failure fraction (2) probability of 
+failure on demand average and (3) mean time to failure spurious.  These parameters are the figures of 
+merit for using a device in a safety related control system.    
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 27 =====
+IEC 61508 Certification for E/E/PE Equipment Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-3 
+CTLDP215               Revision 1                20 May 2009 
+6.2.1 Safe Failure Fraction (SFF) 
+A fraction of the overall random hardware failure rate of a device that results in either a safe failure or a 
+detected dangerous failure is how SFF is defined in IEC 61508. 
+du dd su sd
+dd su sdSFF λ λ λ λ
+λλλ
++ + +
+++=  
+Equation 6-1 Safe Failure Fraction 
+Where λ:  Failure rate (lambdas) subscripted with safe detected (sd), safe undetected (su), dangerous 
+detected (dd) and dangerous undetected (du).  
+The lambdas are produced by the FMEDA conducted in the hazard analysis phase of the safety 
+lifecycle see section 3.2.   
+6.2.2 Probability of Failure on Demand average (PFDavg) 
+The probability of failure on demand is perhaps the single most important parameter in a safety related 
+system.  The average probability of a system failing to respond to a demand in a specified time interval 
+is PFDavg.. 
+As its name implies PFDavg is the probability that the safety related system will not perform its intended 
+function in the interval between periodic testing of the system (proof test interval T
+p).  For a simplex 
+system, assuming a constant failure rate over the interval the PFDavg can be calculated:  
+()∫ − = dut
+p
+avg dt eTPFD
+0
+11 λ
+pT
+ 
+Equation 6-2  PFDavg Formal Equation 
+when λduTp << 1 the following approximation can be used: 
+( )dt e Tp duλ − ≅1 tduλ  
+Equation 6-3  Approximation for PFD(t) 
+Then for a (1oo1) topology: 
+2
+p
+duavgPFD λ= T
+ 
+Equation 6-4  Simplified PFDavg 
+6.2.3 Mean Time to Failure Spurious (MTTFS) 
+A complementary parameter to PDFavg is the mean time to failure spurious MTTFS.  Safe failures 
+while not endangering the equipment under control are nonetheless problematic for process control 
+===== PAGE 28 =====
+IEC 61508 Certification for E/E/PE Equipment Outputs 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-4 
+CTLDP215               Revision 1                20 May 2009 
+reliability and are of significant concern to the process owner. The safe failure rate ( λs  = λsd + λsu) is the 
+primary parameter of the MTTFS.   
+For a simplex (1oo1) system the simplified equation for MTTFS is: 
+sMTTFS λ≅ 1  
+Equation 6-5  MTTFS (1oo1) 
+6.2.4 Simplified Equations for Critical System Parameters 
+The following table provides some insight into PFDavg and MTTFS calculations for typical architectures: 
+Table 7 Simplified Equations for PFD & MTTFS 
+Voting PFDavg Mean Time To Failure Spurious 
+Simplex (1oo1) 
+2
+p
+duavg
+TPFD λ=  sMTTFS λ
+1≅  
+Dual (1oo2) 
+3
+22
+p du
+avg
+TPFD λ=  sMTTFS λ2
+1≅  
+Dual (2oo2) p duavg TPFD λ=  ( )
+s
+T sMTTFS
+p
+22
+2 3
+λ
+λ +≅  
+TMR (2oo3) 22
+p duavg TPFD λ=  ( )
+s
+T sMTTFS
+p
+26
+2 5
+λ
+λ +≅  
+ 
+ 
+===== PAGE 29 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+ 
+7. Design Verification, Validation and Risk Assessment 
+IEC 61508 definition of: 
+Validation: activity of demonstrating that the safety in strumented function(s) and safety instrumented 
+system(s) under consideration after installation meets in all respects the Safety Requirements 
+Specification 
+Verification: activity of demonstrating for each phase of the relevant safety life cycle by analysis and/or 
+tests, that, for specific inputs, the outputs meet in all respects the objectives and requirements set for 
+the specific phase. 
+• Example verification activities include 
+a. Reviews on outputs (documents from all phases of the safety life cycle) to ensure 
+compliance with the objectives and requirements of the phase taking into account the 
+specific inputs to that phase; 
+b. Design reviews; 
+c. Tests performed on the designed products to ensure that they perform according to 
+their specification; 
+integration tests performed where different parts of a system are put together in a step-by-step manner 
+and by the performance of environmental tests to ensure that all the parts work together in the specified 
+manner. 
+7.1 Overall Validation 
+An independent test team should conduct validation of the overall system. The test team should exist in 
+a management structure that is independent of the design management team.  An important function of 
+the independent test team is the verification that all the safety requirements specifications are met.  
+Verification can be met by design, analysis or testing.  In some instances the validation of the safety 
+requirement must be done in the hardware validation or software validation phase during integration 
+test or software module testing.  In these cases the specific requirement will be annotated with a 
+reference to the specific hardware or software test document. 
+The following validation documentation is required by the standard (IEC 61508 Part 1 clause 7.14.2.3): 
+• Date of validation. 
+• Version of requirement specification. 
+• Safety function being validated (by test or analysis). 
+• Tools and equipment used (including calibration data). 
+• Results of validation activities. 
+• Configuration identification of item under test, procedures applied and test environment. 
+• Criteria for excepting the test results 
+• Discrepancies between expected and actual results. 
+===== PAGE 30 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+All test plans and results must be kept under configuration control. 
+The Controls & Power Electronics COE used a spreadsheet tool to maintain a record of validation & 
+verification (see the figure below). 
+ 
+Figure 9 Validation Test Plan Spreadsheet (partial listing) 
+Each of the safety requirements specifications must be traceable to a validation test.  To assist that 
+traceability a cross matrix can be created as shown below.  (The figure is for illustration purposes; the 
+actual method employed is by spreadsheet). 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 31 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+  
+Figure 10 SRS to Derived Requirements Cross Reference 
+Each I/O pack requires a test plan to validate the safety requirements specified in the SRS and the flow 
+down to the architectural implementation “derived” requirements.  
+7.2 Hardware Integration and Validation 
+E/E/PE equipment integration testing requirements are specified in IEC 61508 Part 2 clause 7.5.  
+Validation testing is specified in clause 7.7.  In ke eping with the overall concept of establishing a design 
+practice that is a “best practice” for achieving reliable, safe functioning of control devices that are 
+integrated hardware and software systems, hardware integration and validation involves the testing of 
+both the hardware and software in programmable subcomponents.  
+7.2.1 Integration 
+The design of the E/E/PE shall be decomposed into subsystems with each having a specified design 
+with its own set of integration tests. These tests shall show that the subsystem modules perform as 
+specified and do not perform unintended functions. 
+Integration testing shall be appropriately documented.  If the module fails to test properly the reasons 
+for the failure shall be documented.  Any modifications to the original design shall undergo an impact 
+analysis, identify all components affected and reenter the safety lifecycle at the appropriate phase. 
+The techniques and measures (from table B.3 IEC 61508 Part 2) annotated in the table below shall be 
+used to avoid faults during E/E/PE integration tests:  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-3 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 32 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+Table 8 Techniques and Measures to Avoid Mistakes During Integration 
+TECHNIQUE / MEASURE 
+(Ref.) 
+SIL 3 
+Recommendation
+PLAN 
+ Functional testing 
+(61508-7, B.5.1) 
+ 
+HR 
+(Mandatory) 
+Shall Implement 
+ Project management  
+(61508-7, B.1.1) 
+ 
+HR 
+(Medium) 
+Shall Implement 
+ Documentation  
+(61508-7, B.1.2) 
+ 
+HR 
+(Medium) 
+Shall Implement 
+ Black-box testing 
+(61508-7, B.5.2) 
+ 
+R 
+(Medium) 
+Shall Implement 
+ 
+7.2.2 Validation   
+Validation of subsystem module safety functionality shall be carried out per the FSM Plan and SRS. In 
+some cases completion of software development may be required to conduct complete safety validation 
+of the hardware.  Appropriate documentation of validation activities shall be stored according to of the 
+FSM Plan and ISO procedures. 
+When discrepancies occur during validation tests, the results shall be documented and include: 
+• Any analysis made 
+• Decision taken whether to continue test or issue a change request. 
+ 
+7.3 Software Integration and Validation  
+Because software faults are less deterministic than hardware faults an extensive set of techniques and 
+measures are prescribed in IEC 61508 Part 3.  The greater focus on process in software integration 
+and validation is consistant with the overall philosophy of the standard as described in section  2.2. 
+7.3.1 Integration 
+The principle objectives in software integration is to sucessfully integrate the software onto the 
+designated electronic hardware and to achieve the required safety integrity level.  Note that while 
+testing that the software has been correctly integrated into the hardware is a verification activitiy due to 
+the nature of programmable electronics integration and verification may be conducted simultaniously. 
+Integration tests shall be specified during the design phase.  The test plans shall: 
+• Split the system into integration levels. 
+• Specify test cases and test data. 
+• Type of tests to be performed. 
+• Specify environment to include tools, support software and configuration description. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-4 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 33 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+• Test criteria for completion. 
+Details for software integration can be found in IEC 61508 Part 3 clause 7.5.2 and Table A.6    
+7.3.2 Validation  
+The objective of software validation is to ensure the integrated system works per the safety 
+requirements specified.  Testing is the principle method of validating software functionality. Software 
+validation shall be carried out according to the FSM Plan and the relevant ISO procedures.  
+Software shall be tested by: 
+• Input signals present during normal operation. 
+• Anticipated occurrences of abnormal input signals. 
+• Undesired conditions that require system action. 
+ 
+7.4 Periodic Maintenance  
+Due to the nature of safety systems, particularly in the case of demand systems where the system may 
+not be actuated for an extended period of time, it is a requirement that periodic inspection and testing 
+be performed to insure the full operability of the system.  As part of the certification and usually included 
+in the safety manual is a listing of parts that require refurbishment or replacement with the periodicity of 
+replacement.  Also included is a set of test procedures, “proof tests”, which can be used to effectively 
+test the system to insure any undetected dangerous failures are revealed.  Records of the proof test 
+and inspection are required and must include the following (as a minimum): 
+• Description of the test and inspection 
+• Dates test and inspections were performed 
+• Names of the persons conducting the tests and inspections 
+• Serial number or unique identifier of the system tested 
+• Results of the tests and inspections 
+ 
+7.4.1 Inspections 
+Periodic inspection of the safety system should be prescribed in the system safety manual.  Examples 
+of items needing inspection should include looking for loose or corroded wiring; plugged lines, broken 
+or corroded terminal boards or configuration jumper s.  Periodic replacement of fans, batteries and 
+some electronic parts with degradable components such as capacitors in power supplies will be 
+necessary. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-5 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 34 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+7.4.2 Proof Tests 
+Without periodic functional “proof” testing there is no way to be sure the system is able to provide the 
+proscribed level of safety integrity.  While individual component failure rates, λ, are generally assumed 
+to be constant over time, within the useful life span of the component, the reliability of the system is 
+exponential:  the complimentary function of reliability is failure and can be expressed as 
+.  IEC 61511 requires periodic proof testing using a written procedure.  The procedure 
+must evaluate the performance of the safety system against its safety requirements. 
+() te t Rλ=
+()t() R t F− =1
+ 
+0 100 200 300 400 500 600 700
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1
+Days
+Probability of Failure on Demand
+1/2 year test period
+1 year test period
+PFDav g (1 yr Test Period)
+PFDav g (1/2 yr Test Period)
+ 
+Figure 11 Probability of Failure on Demand for 2 Test Periods 
+Effective Testing Techniques: 
+• All configured inputs; test for proper response to loss of power; does the SIF go to the 
+defined fail safe state, do the prescribed diagnostics annunciate. 
+• All configured inputs; test for response to communications loss; does the SIF go to the 
+defined fail safe state, do the prescribed diagnostics annunciate. 
+• Analog inputs; force the sensor or sensor inputs over –5 to 105% of scale; do the prescribed 
+diagnostics show. 
+• Discrete inputs; force the inputs to toggle and validate the input toggle is detected correctly.  
+• Discrete output; force the outputs to toggle and validate the output toggle is correct.  
+• It is usually desired, when possible, to test the entire safety function from sensor through the 
+logic solver to the final element in place. 
+• It is only necessary to proof test the configured safety functionality.  It is not required to proof 
+test unused configuration options or unused I/O options.   
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-6 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 35 =====
+IEC 61508 Certification for E/E/PE Equipment Validation 
+• Always insure the SIF under test has been placed in a safe state or bypassed to avoid an 
+unintended consequence. 
+Proof Test Interval 
+The required proof test interval is a function of the PFD for the safety instrumented function and the 
+required SIL for the specific SIF. 
+ 
+7.5 Modifications 
+Any changes to safety related HW/SW will require an impact analysis 
+• An impact analysis report will be submitted to the safety assessor for review with a request 
+for approval for change. 
+• A guideline for an impact analysis can be found in the FSM Plan. 
+In general an impact analysis will include: 
+• Describe the Current Behavior 
+• Describe the Safety Impact of the Current Behavior 
+• Describe the Proposed Change 
+• Describe the Safety Impact of the Proposed Change 
+Safety planning for the modification will include: 
+• Identification of required staff required and their competency. 
+• A detailed specification for the modification. 
+• Verification planning 
+• Scope of revalidation and testing of the modification to the extent required by the SIL. 
+ 
+7.5.1 E/E/PE  
+E/E/PE Modification per ISO QH4000 Tab 3 QH4004.32 and IEC 61508 Part 2 clause 7.8 
+7.5.2 Software 
+In the standard, software is not capable of being maintained it can only be modified.  Modification of 
+software shall only be initiated after issuance of an authorized software change request (SCR). 
+Software modifications will be per ISO QH4000 Tab 9 QH4005.91, QH4000 Tab 9 QH4014.91 and IEC 
+61508 Part 3 clause 7.6 & 7.8. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+7-7 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 36 =====
+IEC 61508 Certification for E/E/PE Equipment Checklists 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+8. Design Practice Checklist  
+Item (Section) Toll
+gate Output Input 
+Functional Safety Management Plan (3.5) TG3 FSM Plan Document Concept Review 
+Contract Functional Safety Assessor (TUV) 
+(3.5, 5.1, 5.3, 5.4, 6.1.1, 7.5) TG3 Contract Purchase Order 
+Existing PWA’s 
+HAZOP – SCA (3.1, 4.3, 5.3) TG3 System FMEDA 
+Software Criticality Analysis Report 
+Existing Software 
+Design 
+System FMEDA Safety Requirements Specification (3.6, 4.4, 
+6.1.1, 7.1) TG4 SRS Document 
+SCA Report 
+FMEDA (3.2, 4.3, 5.2, 6.1.1) TG4 Hardware failure rates (λ’s) PWA’s 
+SRS Document 
+FMEDA’s System Derived Requirements (6.1.1, 7.1) TG4 System Design Doc 
+System Guide 
+SRS Document 
+Architecture Design Hardware (4.5, 6.1.1) TG4 Hardware Architecture document System Derived 
+Requirements 
+SRS Document 
+Architecture Design Software (4.3, 5.3, 6.1.1) TG4 Software Architecture document System Derived 
+Requirements 
+Process Audit (6.1.1) TG5 SafetyCaseDB Report Document SafetyCaseDB line 
+items 
+SRS Document 
+Architecture Design Detailed design HW/SW (4, 5, 5.2, 5.3, 5.4, 
+‘5.5) TG5 Design Documents HW/SW 
+Derived 
+Requirements 
+Test Plan(s) for hardware (6.1.1, 7.1, 7.2) TG5 Test Plan Documents Detailed design HW 
+Test Plan(s) for software (6.1.1, 7.1, 7.3) TG5 Test Plan Documents Detailed design SW 
+SRS Document  
+System Derived 
+Requirements 
+Architecture Doc 
+Architectural Review with Functional Safety 
+Assessor (TUV)  TG5 Power Point Presentation 
+Design Documents 
+SRS Document 
+System Derived 
+Requirements System Test Plan (6.1.1, 7.1) TG6 Verification of SRS 
+Validation of design 
+HW/SW Test Plans 
+Fault Injection Tests (6.1.1) TG6 Report Document FMEDA 
+Circuit Diagrams 
+Markov Model (or other Reliability analysis) 
+(6.1.1) TG6 PFD calculations 
+MTTFS calculations FMEDA 
+SRS Document 
+System Derived 
+Requirements 
+Markov Model 
+Safety Manual (6.1.1) TG6 Safety Manual Document 
+System Guide 
+Safety Case (5.4, 6.1.1) TG6 Present to Assessor SafetyCaseDB 
+Report  
+Functional Safety Assessment site visit. TG6 Assessment Report / Certification  Purchase Order 
+Prepare any required follow-up 
+documentation TG6   
+ 
+===== PAGE 37 =====
+IEC 61508 Certification for E/E/PE Equipment Experience 
+9. Experiences and Lessons Learned 
+As is always the case a clearly defined set of requirements and scope is essential.  In the Control & 
+Power Electronics first endeavor into designing to the IEC 61608 standard the assistance of a 
+consulting firm was invaluable. The standard can be frustratingly vague in some very important 
+concepts, the criteria for continuous mode for exam ple or what constitutes a subsystem.  The advice 
+from Certified Functional Safety Experts on how these concepts have been interpreted by Functional 
+Safety Assessors saved a lot of time in potential rework due to misunderstanding of the standard and 
+its requirements.   
+Expertise in the art of FMEDA is very important, just how to get the maximum credit for diagnostic 
+feedback can make a very large difference in the overall SFF of a subcomponent.  Again consulting 
+with experts in the field of safety related FMEDA provides invaluable project risk reduction. 
+The SFF can be significantly improved through firmware diagnostic features without making changes to 
+product hardware. Consideration of this during the design of equipment intended for IEC61508 
+certification can be a cost saver. 
+The use of safety enhancing components as suggested in section 5.5 and the following design 
+measures can significantly enhance the SFF 
+• Known reference signals (precision reference voltage or null) for comparison provide 
+significant diagnostic enhancement. 
+• When multiplexers are used for multiple input signals it is advantageous to tie a known 
+voltage reference to each of the multiplexers to detect stuck multiplexer conditions.   
+• Diverse signal conditioning and comparison. 
+• Power supply monitoring over/under voltage. 
+• Fail safe behavior (particularly in case of loss of power) 
+• Pulse test digital outputs 
+• Line monitor digital inputs/outputs 
+• Windowed watchdog timer 
+• Temperature monitoring 
+• ECC memory 
+When ever possible the use of “proven in use” (PIU) for certification can save enormous time and 
+money.  The requirements for proven in use are difficult to achieve, and to that end, having in place a 
+comprehensive system to document system and component reliability can be very beneficial to that 
+effort.  For SIL 3 certification approximately 30 million hours of safe operation is considered the 
+threshold.  Very few, if any, system wide certifications are granted based on PIU but individual 
+subcomponents (hardware and software) are very likely candidates for a PIU. 
+Very early in the project the drafting of a Functional Safety Management Plan is highly recommended.  
+It will clearly define the requirements of each individual contributor to the overall plan of the project 
+certification. 
+TUV’s certification schedule is difficult to predic t in the overall project schedule.  As an independent 
+assessment agency they have the final say in certification or not, they have their own internal priorities 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-1 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 38 =====
+IEC 61508 Certification for E/E/PE Equipment Experience 
+and it is difficult to bring pressure to bear on a final schedule. They are not particularly responsive to 
+email communications. Unscheduled telephone calls seem to be more effective however a record of the 
+conversation is not available. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+9-2 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 39 =====
+IEC 61508 Certification for E/E/PE Equipment References 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 10-1 
+CTLDP215               Revision 1                20 May 2009 
+Uncontrolled when printed or transmitted electronically 
+10. References 
+1. IEC61508  
+http://pgseweb.ps.ge.com/servlet/communities.engineering.etse.itop.cs_portal.CSServlet?cs
+Cmd=main 
+2. IEC61511 
+http://pgseweb.ps.ge.com/servlet/communities.engineering.etse.itop.cs_portal.CSServlet?cs
+Cmd=main 
+3. Design For Reliability PG180 
+4. Mark VIeS Functional Safety Management Plan 
+\\Vasald03\NoteBooks\Common Notebook\SIL Certification\Notebook\Tab_03 Project Plan, 
+Schedule\Mark VIe Safety Control Functional Safety Plan.doc 
+5. Controls & Power Electronics COE ISO Q uality Management System Product Development 
+http://library.ps.ge.com/quality/component/main?OBJECTID=0b00f5ea80056b8c&login=F&
+ReLoad=1161369318803 
+6. CTLDP016 Control System Requirements Process  
+7. Functional Safety David J Smith & Kenneth G L Simpson 2
+nd Edition Elsevier 
+8. Product Safety Process PG-170 
+http://library.ps.ge.com/quality/home/components/drl/drl.jsp?objectId=0900f5ea80031495&s
+howRendition=true
+===== PAGE 40 =====
+IEC 61508 Certification for E/E/PE Equipment Contributors 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Bob Grubbs C&PE NPI Reviewer & Coordinator 
+Fred Boettner C&PE NPI Reviewer 
+Andy McArthur C&PE NPI Reviewer 
+Pete Andrews C&PE NPI Reviewer 
+Ken Boggs C&PE NPI Reviewer 
+Rob Arnold Controls Technology NPI Reviewer 
+John Petzen C&PE NPI Reviewer 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 41 =====
+IEC 61508 Certification for E/E/PE Equipment Revisions 
+12. Revision History 
+ 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 11/22/2006 Michael Wise DP Roadmap               
+Description: Initial issue 
+1 05/20/2009 Michael Wise ISO Revision x      x  x      
+Description: Sec 1.4  Added reference to newly released Document EEDP-400-IEC61511 
+                     Sec  7.4 Inserted new section 7.4 to describe maintenance and proof  test requirements 
+                     Sec 9     Added ECC memory as component which can enhance SFF 
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+5                   
+Description:  
+6                   
+Description:  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 42 =====
+IEC 61508 Certification for E/E/PE Equipment Recommendations 
+13. Recommendations 
+The process for introducing new safety related pr oducts with IEC 61508 certification is lengthy and 
+expensive.  While the majority of the certificat ion requirements and the safety case, is focused on 
+design process there is a considerable amount of  effort and expense on understanding the specifics of 
+the requirements due to the generic nature of the wording of the requirements themselves.  Internal 
+exchange of experience with the process can be benificial to understand some of the more vague 
+requirements of IEC 61508.      
+Recommendations for future revisions and improvements:  
+• Capture any experience with dealing with TUV or  other certification agencies to assist in 
+expediting the certification process outside of General Electric purview.  
+• Ensure future Controls Design Practices that specify IEC 61508 certification requirements 
+reference this design practice as applicable.  
+• Lessons Learned that would impact the process described in this document shall be 
+captured and referenced in the DP revision request process of eDP. Section 9 of this 
+document shall be updated to document experience and/or Lessons learned should they 
+prove that the current version requires revision.  
+ 
+  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 43 =====
+IEC 61508 Certification for E/E/PE Equipment Appendices 
+14. Appendices 
+14.1 Nomenclature / Keywords 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+ALARP 2.1  As low as reasonably practicable 
+BPCS 2.1  Basic Process Control System 
+C&PE 3.2  Controls and Power Electronics 
+DC 3.2  Diagnostic Coverage 
+E/E/PE 1.1  Electrical/Electronic/Programmable Electronic 
+EUC 4.1  Equipment Under Control 
+FSM 3.5  Functional Safety Management  
+HMI 5.3  Human Machine Interface 
+HW/SW 7.5  Hardware/Software 
+IEC 1.1  International Electrotechnical Commission 
+ISO 3.2  International Organization for Standardization 
+#oo# 6.2.2  “#” out of “#” to trip   
+NPI 2.4  New Product Introduction 
+PFD 6.1.1  Probability of failure on demand 
+PFDavg 6.2.2  Average probability of failure on demand 
+Safety Case 5.4  Presentation of manufacture’s qualifications for certification to 
+IEC61508  
+SFF 3.2  Safe failure fraction 
+SIF 3.3  Safety Instrumented System 
+SIL 1.3  Safety Integrity Level 
+SIS 2.1  Safety Instrumented System 
+SRS 3.1  Safety Requirement Specification 
+TMR   3.4  Triple Modular Redundancy 
+Technical Monitoring Association (Technischer 
+Überwachungsverein) TUV 3.5  
+    
+ 
+14.2 Glossary of Other Abbreviations Commonly Used In The Literature 
+ANSI   American National Standards Institute 
+DCS  Distributed Control System 
+E/E/PES  Electrical/electronic/programmable electronic system 
+EMC   Electro-magnetic compatibility 
+FAT   Factory acceptance testing 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP215               Revision 1                20 May 2009 
+===== PAGE 44 =====
+IEC 61508 Certification for E/E/PE Equipment Appendices 
+FPL   Fixed program language 
+FTA   Fault tree analysis 
+FVL   Full variability language 
+HFT   Hardware fault tolerance 
+H&RA   Hazard and risk assessment 
+HRA   Human reliability analysis 
+H/W   Hardware 
+IEV   International Electrotechnical Vocabulary 
+ISA   Instrumentation, Systems and Automation Society 
+LVL   Limited variability language 
+NP   Non-programmable 
+PE  Programmable electronic 
+PFH  Probability of failure per hour 
+PLC   Programmable logic controller 
+SAT   Site acceptance test 
+S/W   Software
+ 
+UDH  Unit Data Highway 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-2 
+CTLDP215               Revision 1                20 May 2009 

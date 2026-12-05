@@ -1,0 +1,1129 @@
+
+===== PAGE 1 =====
+GE ENERGY MANAGEMENT
+  
+ 
+PowerConversion  
+DESIGN PRACTICE 
+CTLDP 222
+Inductor Design for 1-3 MW PWM Frequency Converters 
+©
+i
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 2 =====
+CTLDP222 InductorDesign for 1-3 MW PWM Frequency Converters                  Attributes
+Attributes
+DPT :Inductor Design for 1-3 MW PWM Frequency Converters
+DP N : CTL DP 222
+ITLE
+O I D :15-Oct-2010
+UMBER
+H L :3–Component DP
+T RIGINAL  R SSUED  :Controls/Operability ATE
+DP Owning Organization
+Power Conversion
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+Strategic Technology LevelSTL (I, II, III, IV) II
+Export Control Sections (Y / N)N
+DPA :Nitin Tapase15-Oct-2013
+Robert Greg Wagoner,
+DPT M : Johnny L. Ramirez, 15-Oct-2013
+Nitin Tapase
+A CCE:Harold Schnetzka15-Oct-2013
+R UTHOR D P :CTLDP211, WTDP102
+#
+#Compliance to Proprietary Information Data Classification 7.0.10-EM-P001 Required
+EAM EMBERS
+PPROVING 
+ELATED  ESIGN  RACTICES
+©
+ii
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 3 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Table of Contents
+Table of Contents
+Attributesii
+List of Figuresv
+List of Tablesv
+List of Equationsv
+1. DP Scope1-1
+ 
+1.1   Purpose1-1
+2. Design Concept2-1
+1.2   Experience Base for DP1-1  
+3. Design Requirements and Criteria3-1
+ 
+ 
+3.1   Electrical Design Parameters3-1
+3.1.1   Winding Electrical Diagram3-1
+3.1.2   Ratings of inductor3-1
+3.1.3   Insulation and Clearances3-2
+3.1.4   Temperature Rise Test3-2
+3.2   Mechanical Design Parameters3-2
+3.2.1   Mechanical Constraints3-3
+3.3   Environmental Conditions3-3
+3.4   Device Marking3-3
+3.5   Packaging3-3
+3.6   Minimum Life3-3  
+3.7   Acceptance Quality Level3-3  
+4. Design Input4-1
+3.8   Engineering Approval3-3  
+5. Design and Optimization Procedures5-1
+3.9   Change in Origin of Manufacture3-3  
+ 
+ 
+6. Design Output6-1
+5.1   Process Capability Data Collection5-1
+5.2   Process Map5-1
+ 
+6.1   Specifications6-1
+6.2   Supplier Documentation6-1
+6.2.1   Manufacturing Process Plan (MPP)6-1
+6.2.2   Product Quality Plan (PQP)6-1
+6.3   Dimension drawing and data sheet6-1  
+©
+iii
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 4 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Table of Contents
+6.3.1   Drawings6-1  
+6.3.2   Outline Drawings6-1  
+7. Design Verification, Validation and Risk Assessment7-1
+ 
+7.1   Validation Requirements7-1
+7.1.1   Reliability Validation7-1
+7.1.2   First Piece Qualification (FPQ)7-1
+7.1.3   Qualification tests at supplier7-2
+7.1.4   Qualification tests at GE7-2  
+7.1.5   Supplier Factory Tests on Every Inductor 100% in Production7-2  
+7.2   Reliability Growth Tests7-2  
+7.2.1   Accelerated Life Test (ALT)7-2  
+7.2.2   Design verification7-3  
+7.3   Inductor Qualification7-3
+7.3.1   Supplier Qualification7-3  
+8. Design Practice Checklist8-1
+7.3.2   Change Control7-4  
+9. Experiences and Lessons Learned9-1
+ 
+ 
+9.1   1.5MW Converter Inductor RCA (RCA ID: WND_20070330_13148 GE Converter 
+10.References10-1 Trenco Reactor)9-1  
+11.Contributors11-1 9.2   2.5xl Gen1 Converter RCA: inductor Insulation overstress9-7  
+12.Revision History12-1
+13.Recommendations13-1
+12.1   Revision History for Template and Content Guide12-1  
+14.Appendices14-1
+12.2   Previous Version History12-1  
+14.1   Nomenclature / Keywords14-1
+©
+iv
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 5 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Table of Contents
+List of Figures
+Figure1: Inductor design road
+Figure2a: Functional single line diagram of DFIG power converter showing line      
+inductor/reactor in 1.5 WT Non-ESS Converter System
+Figure2b: Functionalsingle line diagram of DFIG power converter showing line      
+inductor/reactor in 1.5 WT ESS Converter System
+Figure3: Line inductor failure modes
+Figure4: Line inductor failure modes
+List of Tables
+Figure5: Line inductor failure modes
+Figure6: Fish bone diagram
+Figure7: Line inductor failure modes
+Figure8: Line inductor failure modes
+Figure9: Arc Damage in CM Inductor
+List of Equations
+Table1: Design input table
+Table2: Verification method 
+Table3: Design practice checklist
+Table4: Inductor material design changes
+None
+©
+v
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 6 =====
+CTLDP222 InductorDesign for 1-3 MW PWM Frequency Converters                  Scope
+1.DP Scope
+1.1Purpose
+This Design Practice provides the general guidelines, requirement and qualification requirements for 
+AC Inductor Designand DC inductor designfor inductors used in 1-3 MW PWM Converters/inverters.
+Primary examples given for reference are failures of the AC Inductors used in the 1.5 MW & 2.5 MW 
+power converters used in GE Wind Turbines. This DP is initiated, as a direct result of lessons learned 
+during the RCA initiated for the failure analysis of line inductors in AE1500 power converter used in 
+1.5MW GE Wind Turbines.The purpose of this Design Practice is to guide anengineer through the 
+issues that must be considered in designing and qualifying an inductor for wind power conversion 
+power converter applications in the future.
+The scope of this document includes the design of the AC inductor used in a power conversion system. 
+The lessons learned from the RCA process are essential for qualification of new designs and are 
+included in this design practice.Performance specifications for an inductor not only clearly identify all of 
+the component requirements, but must also include sufficient quality assurance provisions so that 
+compliance can be verified.  
+1.2Experience Base for DP 
+The experience base for this design practice comes from:
+GE Specifications for Inductors used on all GE Wind Converters.
+GE Inductor Qualification Plans
+RCA for the failure analysis of the Trenco inductor used in the power converter, which is part of 
+the 1.5MW, GE Wind turbines. Primary root cause was material temperature rating being less 
+than applied temperature.
+RCA for the failure analysis of the HiTran inductor used in the power converter, which is part of 
+the 2.5MW, GE Wind turbines. Primary root cause was insulation voltage capability being less 
+than applied voltage.
+©
+1-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 7 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Concepts
+2.Design Concept
+A three phase AC Line Inductor in a power converter is used to filter the PWM Current and Voltage 
+waveform created by a PWM Power Converter.
+The individual components that make up the inductor and the inductor as a whole are not designed in-
+house. But rather, GE creates inductor specifications based on the frequency converter requirements 
+and provided these specifications to the inductor vendors. The inductor vendors design and develop the 
+detailed inductor with oversight by the GE engineer. In the end, the GE engineer is responsible for the 
+GE inductor specification, and the inductor vendor is responsible for the detailed inductor design.
+The root causes identified for the failures of line inductors highlights the need for suppliers to meet the 
+specified design requirements in a stringent manner to avoid similar failures in the future. As an 
+example figure 2 shows location of the line inductor in the GE Wind 1.5MW power converter.
+Develop the Design
+Requirements
+This Design Practice defines specific considerations related to the control and monitoring of a vendor-
+designed/supplied inductors used in the power conversion to ensure that part life, reliability, and 
+functional performance requirements are met. Implementation of these guidelines at the supplier’s end 
+is the chosen output.
+Freeze the Design
+Define System CTQs (Requirements) 
+Requirements
+Application  
+Performance targets 
+Operational boundaries and modes 
+Multiple-platform 
+Plan the design (Conceptual Design) 
+Input: frequency converter requirements 
+Supplier controllability
+Execute the plan (Detailed Design) 
+Realize the CTQs in inductor 
+Supplier Approval&Qualification
+Ensure the vendor is vetted by GE and capable of building 
+these inductors.
+ValidationTestsof the inductor (Lab Validation)
+Verify that CTQs have been realized. This includestesting 
+in the lab.
+Field Test of the inductor (Field Validation) 
+Reliability verification based on first lot operation in the 
+field.
+Figure 1: Inductor design roadmap
+©
+2-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 8 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Concepts
+Figure 2a :Functional single line diagram of DFIG power converter showing line      
+inductor/reactorin 1.5 WT Non-ESS Converter System
+Figure 2b:Functional single line diagram of DFIG power converter showing line      
+inductor/reactorin 1.5 WT ESS Converter System
+©
+2-2
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 9 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Requirements
+3.Design Requirements and Criteria
+Performance specifications for an inductor must not only clearly identify all of the functional 
+requirements, but must also include sufficient quality assurance provisions so that compliance can be 
+verified. Below given are typical specifications requirement for an inductor that is used in the 1.5MW 
+power converter.
+Recommended default specification limits
+These spec limits are included to guide requirement spec writers to describe typical product 
+capabilities. In order to achieve the desired 20 year life, it is important to specify temperature rises with 
+significant margin below the material temperatureratings. Inductors used in GE Wind Converters and 
+GE Solar Inverters typically specify a UL 220C insulation system.The 220C insulation system 
+according to UL allows materials that are lower than 200C, such as 130C glastic. This has caused 
+inductor life issues in the past.For this reason the GE inductor drawings include another requirement, 
+with wording such as “All materials used in this inductor must be rated at 200C minimum.” which is an 
+additional temperature requirement that further strengthens the inductor beyond the requirement for a 
+220Cinsulation system according to UL. With this insulation system, a typical specificationfor 
+temperature rise plus maximum ambient temperature should keep the peak temperature below 170C.
+3.1Electrical Design Parameters
+3.1.1WindingElectrical Diagram
+The drawing must include an electrical diagram showing the winding arrangement. If the inductor 
+includes thermal switches or other electrical features, these should also be included in the electrical 
+diagram. 
+3.1.2Ratings of inductor 
+Typically the following specifications for an inductor based on the system requirements may be 
+included in the GE specification and provided to vendor:
+Rated current at the specified ambient temperatures
+Line to line voltage (VAC rms)
+Overload currentat the specified ambient temperatures for the specified time duration
+Fundamental current at 50/60Hz and at the specified ambient temperature
+Partial Discharge (PD) voltage test levels (Corona Testing)
+HiPot voltage test levels
+Maximum Temp. Rise, Based on Resistance Measurement at specified rated Current
+Maximum Temp. Rise, Based on Thermocouples at specified rated Current
+Maximum Power loss (at no load and full load)
+DC Resistance of each Phase A, B and C (at 25C)(ohms)
+©
+3-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 10 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Requirements
+3.1.3Insulation and Clearances
+-Creepage and clearances must meet UL 508C and CSA C22.2 No.14 (and/or other compliance 
+requirements for the converter design) between phases and phase to ground. 
+-The insulation system must be designed for a specified continuous voltage between all terminals and 
+terminals to ground. 
+-UL Insulation Class (and/or other compliance requirements) must be specified in the design 
+specifications. 
+-Inductor must be Hi-Potted to specified voltage VAC rmsfor specified time between each winding and 
+winding to ground. 
+3.1.4Temperature Rise Test
+On thefirst engineering prototype or thefirst production order, whichever is first, the temperature rise 
+test is to be made by GE in the actual converter with the actual applied stresses. A temperature rise 
+test performed by the vendor has very little value, because it cannot include the actual airflow or 
+harmonics of the converter.
+3.2Mechanical Design Parameters
+The following specifications are typical examples taken from one particular GE Inductor Specification. 
+They may or may not be applicable to another GE Inductor Specification. The actual requirements for 
+any new GE Inductor Specification shall be determined by GE Engineering.
+Construction shall be Open Core and Coil. Back and bottom mounting feet shall be flat and clear of 
+obstruction for vertical or horizontal mounting or as specified in inductor spec.
+Windings shall be made of a single continuous sheet of material, with no splices inside of a coil.  All 
+hammer blows are to be distributed through a block to avoid dents in the windings. The pressure 
+from any clamp used during winding is to be distributed through a wide area to avoid dents in the 
+windings.  All materials used for electrical connections in the coils shall have a melting point greater 
+than 230 C.
+Immediately before impregnation, the reactor must be baked to reduce moisture. First coat of 
+impregnation must be VPI, including vacuum first, followed by pressure, while the reactor assembly 
+is in the epoxy/varnish to remove air pockets and improve the depth of penetration of the 
+impregnation.  Unit must be baked and cured between first and second coat. Reactor to be oriented 
+such that air ducts are vertical during cure so air ducts stay open, preferably with the bottom up to 
+keep drips away from bottom mounting surface. To ensure any exposed aluminum is covered with a 
+thick layer of epoxy/varnish, a second coat of varnish (VPI or atmospheric pressure) is required.  
+Termination –Bus bars shall be capable of carrying the rated current, in stated ambient with a 
+maximum of 90C at the connection. Each Bus Lead shall have diameter hole measurements 
+specified for cable lugging
+The required core air-gap distance to achieve the proper inductance should be distributed over 
+several smaller gaps to reduce the Fringing Heating effect and reduce the noise level emitted from 
+the unit. 
+If any bolts go through holes in the core laminations, these bolts must be stainless steel. Bolts 
+outside of the core may be either steel or stainless steel.  
+Four clamping rods (steel or stainless steel) shall be used from top to bottom. These clamping rods 
+may protrude beyond top surface by a maximum of 1 inch. 
+If the winding material is copper, all inductor copper joints at the coil ends areto be brazed.
+©
+3-2
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 11 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Requirements
+Materials –All materials used in the inductor must have a minimum temperature rating specified in 
+the design requirements. No wood or corrosive materials may be used in the construction of this 
+reactor.
+3.2.1Mechanical Constraints
+Specifications should include an outline drawing with the following at a minimum:
+Terminal locations and hole sizes
+Weight
+Size (Height, width and depth)
+3.3Environmental Conditions 
+Inductor should be capable of operating under the specified relative humidity (RH). Operation 
+temperature range should be clearly specified
+3.4Device Marking
+Inductor shall be marked with the Vendor Name, Vendor Address, Model #, Inductance, Current 
+Rating (RMS), rated voltage rating, rated frequency and Date Code(or serial number).
+Inductor terminals should be identified with the proper ID (e.g. A1, A2, B1, B2, C1, and C2). 
+Markings   should be displayed clearly for customer connection. 
+3.5Packaging
+Shipping carton to be of such construction that each inductor is packaged so as to prevent damage 
+to coil, terminal, and mounting feet. 
+Shipping carton must be marked with complete GE Cat. No. 
+3.6Minimum Life
+Inductors should be designed to operate for the number of years and conditions as stated in the part 
+specification.
+3.7Acceptance Quality Level 
+LotAcceptance: (each shipment is regarded as a lot). 
+3.8Engineering Approval 
+Once a vendor has been qualified, units supplied on a purchase order shall be essentially equivalent to 
+qualifiedsamples in any electrical or mechanical parameters not covered in this specification. Any 
+proposed change in the design, material, or processes which might be reasonably expected to have 
+any effecton the performance of this device must have the prior written approval of GE. Otherwise, 
+shipmentswill be subject to revocation.
+3.9Change in Origin of Manufacture 
+After a vendor has been qualified on a component, any change in origin of manufacturing will 
+necessitate a complete re-qualification. Any deviation must be approved by GE.
+©
+3-3
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 12 =====
+CTLDP222 InductorDesign for 1-3 MW PWM Frequency Converters                  Inputs
+4.Design Input
+Design Inputs  Where to obtain 
+Converter’s system level requirementsGE Wind Systems Group: System Level 
+specification
+Rated current at the specified ambient temperaturesGE Wind Systems Group: System Level 
+specification
+Line to line rated voltage VAC RMSGE Wind Systems Group: Syste m Level 
+specification
+Nominal inductance per phase at the specified  GE PC SalemInductor specification
+Maximum Temp. Rise, Based on Resistance  GE PC Salem Inductor specification
+Measurement at the specified ambient temperatures
+Maximum Temp. Rise, Based on Thermocouple  GE PC SalemInductor specification
+Measurement at the specified ambient temperatures
+Overload currentat specified ambient temperature GE Wind Systems Group: System Level 
+specification
+Ambient temperature requirementsGE Wind Systems Grou p: System Level 
+specification
+Insulations and clearancesGE PC Salem Inductor specification
+Vendor manufacturing capabilitiesGE EMEngg.\Sourcing 
+Environmental conditionsGE Wind Systems Group: System Level 
+specification
+Cost GE Wind Systems Group: System Level 
+specification
+Size/Weight LimitsGE Wind Systems Group: System Level 
+specification
+Reliability and Maintainability GE Wind Systems Group: System Level 
+specification
+Table 1: Design input table
+©
+4-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 13 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Procedures
+5.Design and Optimization Procedures
+The suppliers will design the inductor based on the information provided in the GE inductor 
+specification. The GE inductor specification is based primarily on the system requirements for the 
+power converter. The GE inductor specification identifies the details for the required performance and 
+guarantees and critical design input parameters, which consider the entire operating envelope and 
+specifies the tests needed to verify conformance of the product to performance guarantee 
+requirements. It is critical to assure that the performance requirements are verified through specified 
+analyses or tests. If verification is not possible, then specific detail design requirements (e.g. materials 
+to be used) shall be specified to assure compliance.
+Verification of Vendor Design and Manufacturing Process Control
+Although GE does not design these inductors, GE needs to verify the design capabilities and 
+manufacturing process control of the vendors that design/manufacture these inductors. GE has learned
+from failures of inductors that we must oversee the design process and check that the vendors design 
+is acceptable. This may include items such as magnetic loss FEA, per the process described in US 
+patent 8,180,618 owned by GE. Also, manufacturing process control should be verified by 
+understanding of vendor variances through normal DFSS.
+5.1Process Capability Data Collection 
+Qualification must include a thorough understanding of all processes used to manufacture the device to 
+ensure those processes are under complete control by the supplier. Proper manufacturing techniques 
+are essential to ensure a consistent, high quality product. A quality control program must be in place to 
+ensure proper manufacturing techniques are followed. As part of qualification, all CTQs identified on the 
+GE inductor drawing shall be measured on the first ten to thirty production units, and a statistical 
+analysis of the data shall be performed. Some of the test points are repeated to learn the contribution of 
+test variation as part of a Measurement System Analysis(MSA). This analysis results in an 
+understanding of the contribution of all significant factors and the total variation expected on a large 
+production run of these components. This process assures GE that the supplier has the processes 
+under control. In production, the supplier must measure and record data for all CTQs identified on the 
+GE inductor drawing. The supplier must regularly analyze the CTQ data for process capability and 
+supply periodic reports to the SQE. Supplier qualification document may mention specification for CTQ 
+details regarding supplier responsibilities, definitions, data analysis and reporting requirements.
+5.2Process Map
+See Fig. 1 in Section2.
+©
+5-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 14 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Outputs
+6.Design Output
+The design output for an inductor will be per the givenGE inductor specification.
+6.1Specifications
+Since the inductor components are not designed in-house, the GE inductor specificationmust clearly 
+convey the design requirements. The final specification must address the following: 
+Electrical design parameters
+Mechanical design parameters
+Material requirements
+Environmental conditions for operation and storage
+Part life
+Qualification testing  
+Device marking
+Device packaging
+Quality assurance
+Supplier documentation
+6.2Supplier Documentation
+The component supplier must supply GE with thefollowing minimum set of documents. A complete list 
+of documents and validation tests will be defined by the responsible Engineer and SQE in the 
+Qualification plan.
+6.2.1Manufacturing Process Plan (MPP)
+The Manufacturing Process Plan (MPP) is a detailed, step-by-step list of operations and requirements 
+by which components are manufactured. It includes a process FMEA and Process Flow Diagram.
+6.2.2Product Quality Plan (PQP)
+The Product Quality Plan (PQP) is a detailed, step-by-step list of operations and requirementsin which 
+a supplier identifies a process of how, what, why, when and who will perform tests or inspections and 
+the applicable acceptance criteria.
+6.3Dimension drawing and data sheet
+6.3.1Drawings
+GE Engineering Specification and the supplier documentation/drawings will be required to fully 
+document the component design. Changes to the drawings may be made as a revision as long as the 
+change does not impact Form, Fit or Function. Changes that impact the Form, Fit or Function of the 
+part or component will require anew drawing and drawing number.  
+6.3.2Outline Drawings
+Outline drawings are required to supplement a Specification with detailed dimensional and graphical 
+information of the component.  This may be included in the GE inductor specification, or it may be a 
+separate document.
+©
+6-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 15 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Verification
+7.Design Verification, Validation and Risk Assessment
+7.1Validation Requirements 
+7.1.1Reliability Validation 
+The reliability of the system shall be analyzed and then subsequently validated in accordance withGE 
+Energy Management Design for Reliability Instructions7.3-EM-WI001 and Reliability Design Practice 
+RELDP-104, following the specific instructions in 7.2.1 below. Technical Risks identified by the 
+Application, Environment, Stress and Failure Modes and Effects Analyses, as defined in the 
+Component Analysis section of the Reliability Engineering DFR Process should be applied in the 
+development of the validation-testing program.
+7.1.2First Piece Qualification (FPQ)
+First Piece Qualification (FPQ) requires the supplier to manufacture a  “production qualification inductor” 
+as outlined in the applicable GE specifications. This  “production qualification inductor”  must be 
+manufactured on a regular production line at the qualified manufacturing facility, using all ordinary 
+manufacturing processes as agreed upon in the MPP and PQP. 
+The supplier must provide the following design calculations and records, which must be approved by 
+GE engineering, before building the first sample. 
+Before building the first sample, the supplier must provide the following electrical calculations:
+Power Loss
+Temp Rise
+Inductance
+Saturation Current
+Resistance
+Either hand calculations or final values provided by standard design software are acceptable. GE 
+engineering must evaluate and approve these calculations. 
+Before building the first sample, the supplier must provide the following mechanical data:
+Bill Of Material (BOM)
+Material Specifications
+Dimensions
+Outline
+Weight
+Bolt Torque Values
+Markings
+Nameplates
+GE engineering must evaluate and approve the mechanical dimensions and all materials. If life and/or 
+reliability requirements are specified on the GE drawing, the supplier must provide information 
+(calculations and/or field reliability information) to show the new inductor design can meet these 
+requirements. 
+©
+7-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 16 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Verification
+7.1.3Qualification tests at supplier 
+Electrical parametric and performance measurements tests of production qualification inductor . This 
+shall include at a minimum the following list, plus any other important parameters defined by GE 
+Engineering.
+Inductance at Rated Load
+Saturation Current
+Resistance
+Power loss
+Temperature rise
+Insulation capability using both HiPot & PD (Corona)
+All mechanical dimensions specified on the GE Outline Drawing, including weight
+.
+7.1.4Qualification tests at GE
+GE engineering mayperform both non-destructive and destructive tests on production grade FPQ 
+samples.Final testing will consist of installing a working unit in a converter and monitoring operation at 
+design corner points.
+7.1.5Supplier Factory Tests on Every Inductor 100% in Production
+The kind of testsand the frequency needs to be determined dependent on the manufacturer quality 
+capability assessment and reliability or safety requirements
+7.2Reliability Growth Tests 
+7.2.1Accelerated Life Test (ALT) 
+Inductor life is a very important criterion, and hence inductor life testing is important. It may be 
+necessary to perform a specific Accelerated Life Test (ALT) based on the actual application conditions, 
+accelerated by increasing stress factors such as voltage, current, frequency, ambient temperature, 
+temperature cycling, etc. GE engineering should create a specific ALT test plan for each individual 
+inductor. It may be possible to omit this Accelerated Life Test if a similar life test has been performed on 
+a similar inductor from the same supplier, built using similar materials and processes. It may also be 
+possible to omit this life test if the supplier can provide life test data, as long as the supplier’s test data 
+covers a similar inductor tested under the specific conditions defined in the ALT test plan. Thistest may 
+be conducted on either the  “production qualification inductor”  or another inductor similar to the 
+production qualification, which was manufactured on a regular production line at the qualified 
+manufacturing facility, using all ordinary manufacturing processes. 
+This inductor ALT life testing ordinarily takes a very long time to complete. Accelerating the failure too 
+quickly by applying too much stress will lead to erroneous results, based on the wrong failure mode. 
+Hence, the inductor life test should be designed to take a minimum of 3 months, and preferably more. 
+This is a test to failure, or for a length of time that clearly shows margin to the life requirement. GE 
+engineering may decide to perform this testing after qualification, or alternatelyto begin the testing 
+during qualification, and allow an inductor to be qualified after some period of operation in the life test 
+without failure, but before the end of the life test as defined by inductor failure. Failures shall be 
+analyzed to determine the cause of the failure, and any corrective action required to improve the 
+inductor capability.
+©
+7-2
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 17 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Verification
+For example, if an inductor is rated for a 20-year (240-month) life at an operating temperature of 170C, 
+using the rule-of-thumb that the life halves for every 10Cincrease in temperature, a life test at 230C 
+would require the inductor to operate without failure for 3.75 months plus margin.  {240 months / (2^6)
+= 3.75 months}
+7.2.2Design verification
+Verification of a new design or design change is typically accomplished by comparisonto existing, 
+validated designs. New designs or significant design changes to critical components should be verified 
+by testing in a prototype or test stand as a complete system. The following Table 2 should be used to 
+determine what method of verification should be used. 
+Verification Method
+Comparison to field systems  Verification method 
+Same components as a previously designed  Comparison to existing design 
+and verified system 
+Addition / replacement of non-critical  Engineering calculations 
+component or characteristic 
+Addition / replacement of critical component  Component / system testing 
+or characteristic 
+Table 2 Verification method
+7.3Inductor Qualification
+Qualification must include a thorough understanding of all processes used to manufacture the device to 
+ensure those processes are under complete control by the supplier. The GE part qualification process 
+includes both a first piece, and pilot lot evaluations to get an assessment of the supplier’s process 
+capability. This qualification assures GE that the supplier has the processes under control, to ensure 
+the GE CTQs are met consistently when the part goes into production. The GE Sourcing Quality 
+Engineer (SQE) is responsible for defining the qualification and production quality requirements, and is 
+the key interface with the supplier relative to qualifications, process improvements, nonconforming 
+material dispositions, corrective actions, and surveillance audits.Final qualification data will be stored 
+appropriately by SQE.
+An engineer from GE who is an expert on both the application and the type of component must create a 
+GE drawing, which defines critical requirements (CTQs) for the component as used in this particular GE 
+product. These CTQs include electrical, mechanical, and reliability requirements. Qualification testing 
+for CTQs must include a thorough evaluation of all electrical and mechanical characteristics. This 
+testing mayinclude destructive tests to find device limits, non-destructive tests to understand 
+performance, and life tests to be able to compare the expected life between suppliers.
+7.3.1Supplier Qualification
+Once a potential supplier has been selected, they must go through a strict approval process. “Approval” 
+is the process by which GE determines if the supplier is a good fit for the commodity and is a business 
+with which GE would want to do business.
+Supplier Qualification is the process by which GE proves a supplier can consistently make product that 
+meets the requirements. Supplier Qualification is meant to supplement the qualification procedure for 
+large magnetic components.
+©
+7-3
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 18 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Verification
+7.3.2Change Control
+Change control is an important part of the qualification process. Change control applies to the design, 
+BOMand all other documentation supplied by the vendor.Once a part is qualified, absolutely no 
+changes can be allowed by the supplier that would affect what is documented in the qualification book 
+without GE approval.Changes that affect anything documented in the qualification book require the 
+qualification book be updated and re-issued and could require a new qualification as determined by the 
+responsible Engineer and SQE.
+©
+7-4
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 19 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Checklist
+8.Design Practice Checklist
+Below table contains the checklist for the inductor design. Note that this checklist covers significant 
+aspects of inductor design . It  is recommended that this design checklist also be used for verification of 
+inductor designs.
+Applicable  Comply?  
+Reviews           Put an X in the 
+C = CDR                appropriate box
+DP  P = PDR              
+Question – where Yes is the desired  Paragraph  D = DDR                  Explain (if no or 
+No. answer Reference V = VDR YesNoNA NA)
+Are Converter's system level 
+requirements from PLL approved and 
+1 Table 1CX
+reviewed by Systems, Converter and 
+Power (Gen./Motor/Solar)engineering?
+Has CTQ flow down to inductor 
+2 Table 1PX
+completed?
+Are Compliance requirements (UL, CSA, 
+3 10PX
+IEC, GL, etc.) defined?
+Are individual component ratings known 
+4 3 & 4PX
+and described?
+Are the Component specifications 
+5 3,4 & 6DX
+complete?
+Is Inductor Reliability analysis included 
+6 per EMDesign for Reliability Instruction 7.1.1DX
+?
+Does the Vendor FMEA reflect current 
+7 7DX
+status of design and validation?
+8Is FPQ plan included?7.1.2DX
+Has ALT or Reliability Growth Testing 
+9 7.2VX
+completed?
+Has Agency Certification been obtained 
+10 7.1.3VX
+if required?
+Has Electromagnetic Interference 
+11 7.1.3VX
+Testing been completed if required?
+12Is Insulation Coordination documented?7.1.3VX
+13Is Thermal Performance study included?7.1.3VX
+Have all calculations and design results 
+14 been documented and have summaries  6 & 7DX
+been presented in design reviews?
+Are all relevant RCA & Lessons learned 
+15 9D & VX
+included?
+Table 3: Design practice checklist
+©
+8-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 20 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+9.Experiences and Lessons Learned
+9.11.5MW Converter Inductor RCA (RCA ID: WND_20070330_13148 GEConverter Trenco 
+Reactor)
+Failure Mode & Effects
+Failures of Line Filter Inductor supplied by Trenco (Part No.#151X1220FL01PC01) have been 
+observed at a rate that indicates a wear out mechanism, such that 50% of the inductors will have failed 
+in approximately 3.3 years after commissioning. This inductor has a UL insulation rating of 220C.
+This failure mode was accompanied with loose laminations, overheating, and insulation failure with 
+short circuit from phase to ground, via loose laminations cutting through and damaging tube insulation. 
+The construction of the inductor is such that each leg is cut into 7 sections separated by 8 air gaps. The 
+air gaps are filled by the glass based glastic insulation.  Laminations come loose as the air gap glastic 
+insulation disintegrates with age, due to being operated above its temperature rating. Ground fault 
+failure occurs after loose laminations vibrate and cut through the tube insulation.
+Figure 3: Line inductor failure modes
+Figure 4: Line inductor failure modes
+©
+9-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 21 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+Figure 5: Line inductor failure modes
+Root Cause(s)
+The ground fault happens through the core leg and is caused by the degradation of the coil tube 
+insulation and gap spacer insulation, not from fire but rather due to the low temperature rating of these 
+insulating materials. The construction of the core reveals that there is no passage of air to flow next to
+the legs of core under coils. Without any airflow, the only path for the heat transfer from the core is due 
+to thermal conduction through the layers of insulation. 
+This inductor was rated by the vendor for the maximum temperature of 220 °C.  A thorough 
+investigation was performed to look for possible overheating. The possible causes for the overheating 
+of the core were checked for the Field Variables -Circulating currents, High peak to peak voltage to 
+ground, Thermal Cycle Times On and Off, Electrical Design-Frequency, Flux Density, Voltage, gaps 
+and core material, Manufacturing Methods, Mechanical Design and Materials. No overheating was 
+found. All hot spots measured were below the rated 220 °C.
+The fundamental root cause of these failures was determined to be incorrect temperature rating of 
+three different insulation materials used in the construction of this inductor, below the 220 °C
+temperature rating of the inductor itself.  These three materials are: 
+Kraft Paper core tubes are only rated at 90°C
+Glass based glastic insulation is rated for 130 °C
+Intertape 51596 is rated for 130 °C.
+©
+9-2
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 22 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+Fish Bone Diagram
+The fish bone diagram of the potential failure causes is shown below.
+Figure 6: Fish bone diagram
+Analysis of Potential Failure Modes on Fish Bone Diagram
+Every possible failure mode identified in the fishbone diagram above was evaluated at numerous field 
+sites with the following results. 
+Overvoltage in all converters
+No overvoltage found in towers with failures
+Overvoltages in converters where failures occurred
+No overvoltage found
+High Current & High Harmonics in converters
+Measured current harmonic were below GE Specifications
+High Ambient Air Temperatures inConverters
+Measured Air Temperatures were below inductor rating
+Fan Failures inInductor Causing Hot Inductor
+There have been no failures. Fans continue to operate with ambient temperature far in excess of max 
+tower ambient temperature.
+Dust/Dirt causing inductor temperature >220°C
+No dirt or dust accumulation found on the inductors that were failed (found on one inductor only)
+©
+9-3
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 23 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+Rain
+No correlation was found between failures and rain
+Overvoltage from lightning or Grid Events
+No grid events were found in any capture buffers at or before moment of inductor failure
+Something unique to a particular site
+No correlation found between failures and site
+Hot Spot Temperature greater than 220°C
+Heat runs were performed at the 50% of load (187.8A rms) & 100 % of load (356.1A rms). Test data 
+reveals that the hot spot temperatures do not exceed the inductor rated temperature under any 
+conditions. 
+Material Temperature Rating less Than 220°C
+Some insulating materials are rated for less than 220°C.  When these materials are operated above 
+their rated temperatures, it causes them to degrade and fail early.  This is the primary root cause.
+Materials rated less than 220C:
+The following materials were found to be deficient in temperature rating, and they were replaced with 
+suitable materials when this inductor is redesigned. 
+a.Glastic:  Original inductor design uses a 130C Glastic for the gaps.  
+b.Tape:  Assembly wraps the core shunt stacks with a tape to hold them together while 
+assembling.  The tape is an Intertape 51596. This tape is rated at 130C.
+c.Coil tube: Kraft Paper is used which is rated at 90C.
+Mechanical Design
+Movement of the shunts in the core was observed despite the fact that the solid core should prevent the 
+movement of the shunts vertically. This movement occurs after the glastic gap spacers degrade and fail 
+early. This allows the Leg Laminations come Loose, and these loose laminations move from the 
+magnetic forces and puncture the core tube, causing the ground fault.  This is the secondary level 
+root cause, the result of the glastic material failure.
+Both the primary root cause and the secondary level root cause are the vendor design deficiencies.  
+Forensic and all other analysis leads to a failure mode caused by the leg laminations coming loose after 
+the Glastic air-gap spacers degrade and fail. This problem is not caused by the overstresses of any 
+kind.  It is a fundamental design weakness in the inductor itself.
+Mechanical Design Change
+The Stainless steel internal straps originally used to clamp the shunt stacks were not effective in 
+clamping and keeping a positive pressure on the core legs. To prevent the loose laminations moving in 
+the vertical direction, the top and bottom yokes need to be secured to each other via an external strap 
+or vertical tie rod thereby preventing the shunts from moving in the direction of the magnetic field 
+(vertical in the core legs). 
+©
+9-4
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 24 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+Figure 7: Line inductor failure modes
+Figure 8: Line inductor failure modes
+©
+9-5
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 25 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+Corrective Actions & Preventive Measures
+As a part of the improvement in design the following measures are of vital importance-
+Trenco has changedall low temperature materials to High temperatures
+Trenco redesign inductor with construction that holds the leg laminations better.
+Core MaterialOriginal DesignProposed Design
+Leg Laminations (Shunts) held  Scotchcast10 130 Deg. C Nomex410 220Deg.C stainless Steel 
+by Gap Spacers and/ or coil  Support channel protects from the 
+wedges potential loose laminations.
+TSF Glastic  130 Deg.C SG200 Glastic  210 Deg.C
+Winding Tube Kraft Paper-90 C SG200 Glastic  210 Deg.C
+Impregnation Epic TC-0118-09-220C Epic TC-0118-09  220C
+Layer Insulation Cequin IF  220C Cequin IF 220C
+Window Insulation Nomex 410  220C Nomex410  220C
+Flash Pads FHT glastic -200C FHT -Glastic
+Tape Permacel P21 with Epic  Permacel P21 with Epic Resin Varnish  
+Resin Varnish220C 220C
+Table 4: Inductor material design changes
+Lessons Learned
+Degradation of the thermal transfer in the inductor by temperature cycling can cause the deterioration in 
+the design of the inductor core that could lead ultimately to a runaway of the laminations from their 
+original position.
+Core defects could be attributed to wrong steel; insufficient stack shunts in wrong orientation, low gap 
+thickness andwrong tie strap material . All these defects can lead to the “Heat Build Up” which brings 
+down the functional life of equipment.
+All the materials including the insulation should have enough temperature withstand capacity (lower 
+temp. margins of the insulating materials than the rated temp. limits can lead to failure of the inductor).
+Inductor design aspects such as Tube insulation (which is inside the winding could be damaged by coil 
+wedging), Low Coil Margin (Wound too close to edge, undersized or misplaces turn insulation, window 
+insulation,) are of importancefor the heat dissipation.
+Previously it was left to the responsibility of the inductor vendor to verify temperature ratings of all 
+materials to be above the temperature rating of the inductor itself. Future GE inductor qualification must 
+be more thorough,with GE Engineering verifying temperature ratings of all materials used by the 
+vendor. A complete bill-of-material must be provided to GE by the inductor vendor, including sources 
+for all materials and temperature ratings for all materials. The bill-of-material must be locked down by 
+the MPP/PQP qualification documentation so that it cannot change without the prior approval by GE.
+A UL insulation rating of 220C does not guarantee all materials are rated at 220C.For example,it 
+allows lower temperature materials such as 130C glastic. It is important that the GE drawing of inductor 
+©
+9-6
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 26 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Experience
+requirements include a requirement about material minimum temperature ratings and also a 
+requirement about UL insulation rating.
+9.22.5xl Gen1 Converter RCA: inductor Insulation overstress 
+Interleaving with common connection on both generator and transformer leads to common mode 
+currents. Control of these current requirestheuse of a common mode (CM) inductor. Minimization of 
+the normal mode reactance imbalance leads to a highly coupled common mode inductor design. Care 
+must be taken to insure the insulation is consistent with phase-to-phase voltage stress. The following is 
+.
+an excerpt of an example of insulation voltage overstress on a common mode inductor
+Failure Mode and Effects
+Arcing between phases A and B inside Common Mode Inductor as result of insulation failure
+Figure 9: Arc Damage in CM Inductor
+Root Cause(s)
+Partial discharge testing of undamaged CM inductors confirmed PD capability (1.1 kV) was below the 
+applied stress (1.7 kV pk).  Root cause was determined to be insufficient insulation thickness, a single 
+layer of Nomex, between phases: a vendor design deficiency. Secondary root cause was determined to 
+be quality issues on the CM inductor manufacturing, particularly high mechanical stress on insulation at 
+the corners where the aluminum winding bends, causing insulation damage atthe corners. 
+Corrective Actions
+RCA analysis confirmed problems intheinitial design. Unit was redesigned with a physical air space 
+between phases to increase PD capability far beyond spec with margin.  Also a PD test was required to 
+be performed by the vendor on every inductor.
+Lessons Learned
+Degradation of the inductor insulation by PD (Corona) is possible even in low voltage components.
+The GE specification must include PD test requirements based on maximum applied voltage stress.
+The vendor must perform a PD test on every inductor to verify insulation integrity.
+©
+9-7
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 27 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  References
+10.References
+GE drawing P28A-AL-0002Addendum A
+UL 508C 
+CSA C22.2 No.14
+EN 61000-6-4:2001
+7.3-EM-WI004 EM-Design Practice Instruction
+7.3-EM-WI001 EMDesign for Reliability Instruction
+8.5-EM-P001 Continuous Improvement
+7.4.2-EM-WI003EM Supplier Qualification Process
+WTDP 102 -Frequency Converter forWind
+IRD 10393: Trenco Reactor Failures (1.5)
+RCA ID:WND_20070330_13148  GE Converter Trenco Reactor 
+UL1446 -Systems of insulating materials-General
+©
+10-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 28 =====
+CTLDP 222 Inductor Design for 1-3 MW PWM Frequency Converters                 Contributors
+11.Contributors
+Rev.1, ReleaseDate-10/15/2013
+Contributor Organization Contribution
+Fleet Support
+Nitin Tapase Author
+Engineering 
+EM-Power Conv. 
+Robert G Wagoner Technical Contribution
+GT&E
+Johnny L RamirezEM-SRC SourcingTechnical Contribution
+Rev.0, Release Date-10/15/2010
+Contributor Organization Contribution
+Fleet Support 
+Nitin Tapase Author
+Engineering 
+EM-Power Conv. 
+Robert G Wagoner Technical Contribution
+GT&E
+Sheldon YbanezEM-PowerConv. GT&ETechnical Contribution
+©
+11-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 29 =====
+CTLDP222 Inductor Design for 1-3 MW PWM Frequency Converters                  Revisions
+12.Revision History
+12.1Revision History for Template and Content Guide
+Author / Owner /  Sections Chang ed or updated
+Revision Date Trigger
+Leader
+010/15/2010Nitin TapaseDP creation
+Description:   Initial issuance. 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+110/15/2013Nitin TapaseDP RevisionXXXXXXX
+Description:   Revision
+2
+3
+12.2Previous Version History
+CTLDP222 Rev.0. eDRBArticle number CSE-61409.A
+©
+12-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 30 =====
+CTLDP 222 Inductor Design for 1-3 MW PWM Frequency Converters          Recommendation          
+13.Recommendations
+Continuously monitor the field performance of the inductors, tracking field failures, and utilize the RCA 
+process to correct any problems as deemed necessary by a high failure rate.
+©
+13-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically
+===== PAGE 31 =====
+CTLDP 222 Inductor Design for 1-3 MW PWM Frequency Converters                 Appendices
+14.Appendices
+14.1Nomenclature / Keywords
+Parameter  Unit of 
+Paragraph Description
+or Keyword Measure
+ALTNoneAccelerated Life Testing 
+DFIGNoneDoubly Fed Induction Generator
+FPQNoneFirst piece qualification
+HALTNoneHighly Accelerated Life Testing 
+MPPNoneManufacturing process plan
+PQPNoneProduct quality plan
+PWMNonePulse width modulation
+©
+14-1
+2013GENERAL 
+ELECTRIC COMPANY
+CTLDP 222           Revision 1          15 October 2013
+GE Proprietary Information –Class II(Internal)
+This document contains GE proprietary information and may not be used or disclosed to others, 
+except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically

@@ -1,0 +1,415 @@
+
+
+GE Power & Water DESIGN PRACTICE
+
+
+
+
+
+                                  RELDP 101
+
+
+                         Reliability System Modeling
+
+
+                                 Attributes
+
+|DP Title:                            |Reliability System Modeling             |
+|DP Number:                           |RELDP101                                |
+|Original Issued Date:                |12/14/2010                              |
+|Latest Revision                      | Revision 1                             |
+|Hierarchy Level:                     |2-System/Subsystem level                |
+|Technology Roadmap:                  |Reliability/Safety                      |
+|                                                                              |
+|Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y /|
+|N):                                                                           |
+|Chapter Title           |STL   |Export|Chapter Title                |STL   |Exp|
+|                        |      |      |                             |      |ort|
+|A) Attributes           |II    |N     |B) Table of Contents         |II    |N  |
+|C) List of Figures,     |II    |N     |1.0 DP Scope                 |II    |N  |
+|Tables                  |      |      |                             |      |   |
+|2.0 Design Concept      |II    |N     |3.0 Requirements             |II    |N  |
+|4.0 Inputs              |II    |N     |5.0 Procedures               |II    |N  |
+|6.0 Outputs             |II    |N     |7.0 Verify, Validate, Assess |II    |N  |
+|                        |      |      |Risk                         |      |   |
+|8.0 Checklists          |II    |N     |9.0 Experience, Lessons      |II    |N  |
+|                        |      |      |Learned                      |      |   |
+|10.0 References         |II    |N     |11.0 Contributors            |II    |N  |
+|12.0 Revision History   |II    |N     |13.0 Recommendations         |II    |N  |
+|14.0 Appendices         |II    |N     |                             |      |   |
+|                                                                              |
+|DP Leadership Team:                                                           |
+|Approving CE:                        |Meng-Ling Hsiao                         |
+|Approving FM:                        |Ben Lagrange                            |
+|Organizational GM:                   |Steve Hartman                           |
+|DP Author:                           |Chaz Misiewicz                          |
+|DP coordinator:                      |Brad Foulkes                            |
+|DP Team Members:                     |Tim Collins, John Korsedal              |
+|                                                                              |
+|Related Design       |SYSDP106 Methods for the Use of Reliability Data to     |
+|Practices:           |Estimate and Manage Component Lives                     |
+|                     |SYSDP108 Failure Modes and Effects Analysis Guidelines  |
+|                     |RELDP004 Product Reliability Growth Models              |
+|                     |RELPD010 Empirical Life Methods for Reliability and Risk|
+|                     |Analysis                                                |
+|                     |RELDP102 Failure Rate Distribution Prediction Methods   |
+
+|Tollgate Association                                                          |
+|           |Pre TG 3  |TG 3    |TG 4    |TG 5   |TG 6     |Post TG 6 |Other   |
+|           |          |X       |X       |X      |X        |X         |        |
+|           |X         |        |        |       |         |          |X       |
+|Cor|Product Risk and      |Conceptual |Prelimina|Detailed    |Design    |
+|res|Requirements Reviews  |Design     |ry Design|Design      |Validation|
+|pon|                      |Review     |Review   |Review      |Review    |
+|din|                      |           |         |            |          |
+|g  |                      |           |         |            |          |
+|For|                      |           |         |            |          |
+|mal|                      |           |         |            |          |
+|Rev|                      |           |         |            |          |
+|iew|                      |           |         |            |          |
+|   |                      |           |         |Yes|No |NA |          |
+|1  |Have the assumptions  |           |C, P, D  |   |   |   |          |
+|   |behind the input to   |           |         |   |   |   |          |
+|   |the reliability model |           |         |   |   |   |          |
+|   |been agreed upon by   |           |         |   |   |   |          |
+|   |the customer of the   |           |         |   |   |   |          |
+|   |output of the model?  |           |         |   |   |   |          |
+|2  |Has an acceptable     |5          |C, P, D  |   |   |   |          |
+|   |simulation tool been  |           |         |   |   |   |          |
+|   |chosen that is capable|           |         |   |   |   |          |
+|   |of providing the      |           |         |   |   |   |          |
+|   |needed outputs and    |           |         |   |   |   |          |
+|   |controls?             |           |         |   |   |   |          |
+|3  |Does the output of the|7          |C, P, D  |   |   |   |          |
+|   |model verify with a   |           |         |   |   |   |          |
+|   |second calculation    |           |         |   |   |   |          |
+|   |process?              |           |         |   |   |   |          |
+
+
+                     Figure 2  Design Practice Checklist
+
+
+
+
+
+
+Experiences and Lessons Learned
+
+
+1 Commonality of Tools
+
+
+Selection of a particular tool and refinement of the process with that  tool
+promotes building process  maturity.   If  different  simulation  tools  are
+used, the process will diverge and may become prone to repeated errors.   It
+is also very important that the latest revisions of  the  reliability  tools
+are utilized.
+
+
+
+References
+
+
+IEEE-762: Standard Definitions for  Use  in  Reporting  Electric  Generating
+Unit Reliability, Availability, and Productivity
+
+
+CEI IEC 61078 -  International  Electrotechnical  Commission.  International
+standards   and   conformity   assessment   body   for   all    fields    of
+electrotechnology.  Analysis  techniques  for  dependability  -  Reliability
+block diagram and boolean methods
+
+
+CEI IEC 61025 -  International  Electrotechnical  Commission.  International
+standards   and   conformity   assessment   body   for   all    fields    of
+electrotechnology. Fault Tree Analysis
+
+
+NUREG/CR-6268, Rev. 1 INL/EXT-07-12969 -Common-Cause  Failure  Database  and
+Analysis System: Event Data Collection, Classification, and Coding.
+
+
+RELDP004 Maintaining Entitlement (MTBF) Models for Product Reliability
+
+
+RELDP010 - Empirical Life Methods for Reliability and Risk Analysis
+
+
+RELDP011 - Sampling  Errors  and  Confidence  Interval  for  Empirical  Data
+Analysis
+
+
+RELDP013 - Data Collections Systems for Reliability and Life Management
+
+
+RELDP102 - Failure Rate Distribution Prediction Methods
+
+
+CTDP103 - Reliability Block Diagram Modeling of MarkVIe Control Systems
+
+
+SYSDP106 - Methods for the Use of Reliability Data to  Estimate  and  Manage
+Component Lives
+
+
+SYSDP108 - Failure Modes and Effects Analysis Guidelines
+
+
+PW-180 - Design For Reliability Instructions
+
+
+
+
+
+
+Contributors
+
+|Contributor        |Organization       |Contribution                          |
+|Chaz Misiewicz     |P&W PGS            |Author                                |
+|                   |Engineering:       |                                      |
+|                   |Thermal Life Cycle |                                      |
+|                   |Reliability        |                                      |
+|John Korsedal      |P&W PGS            |Reviewer                              |
+|                   |Engineering:       |                                      |
+|                   |Thermal Life Cycle |                                      |
+|                   |Reliability        |                                      |
+|Tim Collins        |P&W CEO PS&LCRE    |Reviewer                              |
+|Brad Foulkes       |P&W PGS            |Design Practice Coordinator           |
+|                   |Engineering:       |                                      |
+|                   |Thermal Life Cycle |                                      |
+|                   |Reliability        |                                      |
+
+
+
+
+
+
+
+Revision History
+
+
+
+      |Revisio|Date    |Author / Owner /   |Trigger       |Sections Changed          |
+|n      |        |Leader             |              |                          |
+|                                                                              |
+|1                                                                             |
+|2                                                                             |
+|3                                                                             |
+|4                                                                             |
+|5                                                                             |
+|6                                                                             |
+
+
+
+
+
+
+
+Recommendations
+
+
+   Future revisions may address different levels of modeling based on risk,
+   data availability, and/or stage of development.  This may include
+   discussion of more complex models that include maintenance evaluations
+   and repair effectiveness.
+
+
+   A common practice on how to model postponed CM situations needs to be
+   developed for complex models and maintenance.
+
+
+   Recommendations for modeling secondary failures and different inspection
+   results should be developed.
+
+   Examples should be provided for:
+
+ . A duty cycle adjustment
+
+ . A complex model, including standby and normal redundancy, and mixed  mode
+   Weibull distributions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Appendices
+
+
+1 Reliability Equations
+
+
+For complex systems, assessing the likelihood of a mode, the probability  of
+its causal trigger and determination of  its  relative  impact  on  primary,
+secondary  and  tertiary  functions  of  a  system,   involve   probability,
+statistical inference and reliability analysis. Following  are  a  selection
+of equations to serve as a reference.
+
+
+                                    [pic]
+
+
+                Equation 14-1 Model of a 3 part series system
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+               Equation 14-2 General form of the series model
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+              Equation 14-3 Reliability of the Exponential Case
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+
+
+
+                                    [pic]
+
+
+      Equation 14-4 Reliability of a simple parallel (redundant) system
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+            Equation 14-5 Reliability of Active Redundant Systems
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+
+
+
+                                    [pic]
+
+
+   Equation 14-6 Reliability When Perfect Switching is Assumed for Active
+                                Standby Unit
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+ Equation 14-7 General Equation for n Redundant Systems, Perfect Switching,
+                                   Equal ?
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+
+
+
+                                    [pic]
+
+
+ where ?i = failure rate of the primary unit, ?j =failure rates of redundant
+                                    units
+
+
+   Equation 14-8 General Equation, n Redundant Systems, Perfect Switching,
+                                  Unequal ?
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+ Equation 14-9 Standby Redundancy, Equal Failure Rates, Imperfect Switching
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+                                    [pic]
+
+
+     Equation 14-10 Standby redundancy, Unequal Failure rates, Imperfect
+                                  Switching
+
+
+----------------------------------------------------------------------------
+-------------------------------------------------------------
+
+
+
+
+
+                                    [pic]
+
+
+                 Equation 14-11 Shared Load Parallel Systems
+
+
+
+
+
+
+
+
+                                    [pic]
+
+
+ Equation 14-12 General Form for Series/Parallel system w/Keynote Component,
+                                Bayes' Thrm.
+
+                           -----------------------
+(t)
+
+(t)
+
+(t)
+
+(t)
+
+(t)
+
+(t)
+
+

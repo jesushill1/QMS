@@ -1,0 +1,1322 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY     DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP209 
+EMC Grounding Practices 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 2 =====
+CTLDP 0209 – EMC Grounding Practices Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+Attributes 
+DP TITLE: EMC Grounding Practices 
+DP NUMBER: CTLDP209 
+ORIGINAL ISSUED DATE: 12/14/2007 
+LATEST REVISION 12/14/2009                    Revision 2 
+HIERARCHY LEVEL: 2 - System/Sub-system DP 
+TECHNOLOGY CATEGORY: Controls/Operability 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT C HAPTER TITLE STL EXPORT 
+A) A TTRIBUTES   B) TABLE OF CONTENTS   
+C) L IST OF FIGURES, TABLES   1.0 S COPE   
+2.0 C ONCEPT   3.0 REQUIREMENTS   
+4.0 I NPUTS   5.0 PROCEDURES   
+6.0 O UTPUTS   7.0 VERIFY, VALIDATE, ASSESS RISK   
+8.0 C HECKLISTS   9.0 EXPERIENCE, LESSONS LEARNED   
+10.0 R EFERENCES   11.0 CONTRIBUTORS   
+12.0 R EVISION HISTORY   13.0 R ECOMMENDATIONS   
+14.0 A PPENDICES      
+Compliance to PG220 Required
+Approvals 
+APPROVING CE: Mark Shepard 12/14/2009 
+APPROVING FM:  Scott Sigurdson 12/14/2009 
+CURRENT ORGANIZATIONAL GM:  Rob Garry 
+APPROVING DP AUTHOR:  D.J. Feltner 12/14/2009 
+APPROVING DP COORDINATOR:  Al Ritter 12/14/2009 
+DP TEAM MEMBERS:   
+ 
+RELATED DESIGN PRACTICES:   
+ 
+===== PAGE 3 =====
+CTLDP 0209 – EMC Grounding Practices Attributes 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES - ES 
+HARDWARE  
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES  
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE  ENERGY SERVICES-ES 
+SOFTWARE  
+PLANT AND ACCESSORIES SYSTEM 
+DESIGN  O IL & GAS INDUSTRIAL PLANT  PST COMPOSITES  
+CONTROLS COE X OIL & GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY / SAFETY  OIL & GAS CASE  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS  O IL & GAS THERMODYN  JENBACHER  
+AERODYNAMICS ENGINEERING  OIL & GAS PII  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY  O IL & GAS CONMEC  WIND ENERGY  
+MATERIALS ENGINEERING  EPE ENGINEERING  HYBRID POWER GEN. 
+SYSTEMS  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  O THER  
+ 
+ 
+Tollgate Association 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER  
+ 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iii 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 4 =====
+CTLDP 0209 – EMC Grounding Practices Contents 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+Table of Contents 
+Attributes ii 
+List of Figures iv 
+List of Tables iv 
+1. Scope 1-1 
+2. Design Concept 2-1 
+3. Design Requirements and Criteria 3-1 
+4. Design Input 4-1 
+5. Design and Optimization Procedures 5-1 
+6. Design Output 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1  
+12. Revision History 12-1 
+13. Recommendations 13-1  
+13.1 Design Improvement 13-1 
+14. Appendices 14-1  
+14.1 Nomenclature 14-1 
+14.2 EMC Test Summary 14-3 
+14.2.1 Performance Criteria Definition 14-4 
+ 
+List of Figures 
+ 
+List of Tables 
+ 
+ 
+===== PAGE 5 =====
+CTLDP209 EMC Grounding Practices Scope 
+1. Scope 
+This DP covers design of electronic systems for immunity from interference and resistance to damage 
+from events such as lighting or switching surges. This is a system- and in most cases a plant-level 
+problem of substantial complexity starting with all phases of design of the equipment but also including 
+installation practices which must simultaneously comply with all codes in effect at the time and place of 
+installation, and practices which improve the immunity of the installation.  
+This DP is subordinate to  CTLDP204:  "Power Electronics Grounding Practices" which defines 
+practices which are reasonable interpretations of such requirements which are applicable to GE Energy 
+products and should be applied in conjunction with this DP. In case of conflict CTLDP204 shall take 
+precedence. 
+Code requirements for safety of personnel and equipment must take precedence in the case of 
+any conflict with noise control practices. 
+In this document the term "standard" will be used only to apply to documents and requirements with 
+legal standing such as EN (European Norm) or other codes with governmental backing. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 6 =====
+CTLDP209 EMC Grounding Practices Concepts 
+2. Design Concept 
+Design for Electromagnetic Compatibility (EMC) requires (a) limiting normal-mode interference to an 
+acceptable signal-to-noise ratio (SNR) and (b) limiting common-mode interference to levels that do not 
+exceed the common-mode rejection ratio (CMMR) of the control. Depending on the intensity of the 
+interference, the result of exceeding either can result in misoperation or permanent damage to the 
+sensitive control system. The primary methods for dealing with normal-mode interference are circuit 
+design, shielding and/or separation. An effectively grounded low-impedance Signal Reference Structure 
+(SRS) is the primary method for dealing with common-mode interference. The SRS provides individual 
+suppression components such as capacitors, MOVs, MOSORBs, spark gaps, etc. with the necessary 
+low-impedance "ground" to which they can conduct, and provides a common low-impedance reference 
+which reduces the differential voltage between circuits during transient events. 
+While protective grounding primarily deals with DC or 50/60Hz (power frequency) phenomena, and is 
+thus largely a question of resistance, EMC deals with phenomena from nearly DC to low GHz and is 
+almost entirely a question of inductance and capacitance. Current regulatory standards place limits on 
+emissions and requirements for immunity between 30KHz and 1000KHz, and are predicted to include 
+higher frequencies in the future as devices operating in the 1 - 6GHz range (such as portable 
+telephones, etc) proliferate. Nuclear applications extend the spectrum of concern down to 30Hz. 
+Operational requirements for immunity to such items as static electricity, lightning, radios, switching 
+events, radar, cellular telephones and other wireless devices can extend even higher in frequency. 
+Since EMC effects are largely functions of impedance, and impedance is a linear function of 
+inductance, minimizing inductance is the fundamental control measure. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 7 =====
+CTLDP209 EMC Grounding Practices Requirements 
+3. Design Requirements and Criteria 
+Specific, Quantitative Requirements of Limits 
+Industrial electrical and electronic equipment is subject to statuatory requirements primarily in the 
+European Union (EU). Other countries are tending toward a process of normalization between local 
+requirements and the EU's "Conformité Européene" (CE) (literally "European Conformity") CE marking 
+requirements. The fundamental CE regulatory requirement is 89/336/EEC EMC Directive as amended 
+by 92/31/EEC and 93/68/EEC. This directive (EU term to be interpreted as "law").is the top level of a 
+pyramid of European Norms (ENs) with specific requirements for different types of equipment. Nearly 
+every type of electrical or electronic equipment sold in the EU is required to meet specific EN 
+requirements, with different ENs for different types of equipment. For EMC, GE Energy equipment falls 
+into one of two different classes: 
+Controls and Power Equipment: EN61000-6-2 - GENERIC STANDARDS - IMMUNITY FOR 
+INDUSTRIAL ENVIRONMENTS and EN 61000-6-4 - GENERIC STANDARDS - EMISSION 
+STANDARD FOR INDUSTRIAL ENVIRONMENTS, which has replaced EN55011-Electromagnetic 
+emission. EN 61000-6-4 is virtually identical to EN55011. 
+Computer equipment: EN55022:1995  - INFORMATION TECHNOLOGY EQUIPMENT - RADIO 
+DISTURBANCE CHARACTERISTICS  - Class A-Electromagnetic emission and EN55024:1998- 
+IMMUNITY REQUIREMENTS FOR INFORMATION TECHNOLOGY EQUIPMENT.  
+Note that in the United States, computers are considered "unintentional transmitters", and FCC Part 15 
+specifies a limit to RF radiated emissions from anything sold to the public. There are no US 
+susceptibility requirement at present. Most GE Energy equipment is not "sold to the public" but rather to 
+power and industrial customers and is specifically exempt (Section 15.103(b)). However, devices such 
+as HMI computers which are virtually identical to devices sold to the general public, and devices such 
+as desktop trainers designed for the office environment, are not exempt, and must meet the testing and 
+labeling requirements of FCC Part 15. 
+ 
+Code requirements for safety of personnel and equipment must take precedence in the case of 
+any conflict with noise control practices. PE grounding and bonding conductors must meet 
+minimum size requirements from applicable codes, standards, and design practices. 
+In addition to codes, IEEE Std 1100-1992 “IEEE Recommended Practice for Powering and Grounding 
+Sensitive Electronic Equipment” and IEEE Std 142-1991 “IEEE Recommended Practice for Grounding 
+of Industrial and Commercial Power Systems” provide guidance in the design and implementation of 
+the system. Chapter 9, and in particular 9.10, of Std 1100-1992 is particularly relevant and informative.  
+ 
+Nuclear applications add EPRI TR102323 and US Nuclear Regulatory Commission (NRC) Reg. Guide 
+1.180 EMI/RFI standards/guidelines. These standards basically extend the frequency range, and in 
+come cases the intensity, of the applied threat. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 8 =====
+CTLDP209 EMC Grounding Practices Inputs 
+4. Design Input 
+The threats, limits, and tests described in section 3 have been found to correlate well with actual 
+industrial and power plant needs, and that equipment which meets particularly the immunity standards 
+will perform well and survive in the application environment. The tests will produce effects that match 
+field results and provide quantitative predictive evaluation of the ability of the equipment to operate and 
+survive in industrial and power-plant environments. This DP describes methods and practices which 
+have been found to produce equipment that will meet these requirements. 
+ 
+When designing for EMC it is critical that the design engineer understands all the applications the 
+product will be used in.  This information can be attained from the product spec or by interviewing 
+various application engineers. The basic types of threats are listed in section 5 below, but different 
+applications may require different degrees of emphasis on specific threats. New applications should 
+carefully identify and roughly quantify specific areas of concern, new designs should include review of 
+historical threats to the application. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 9 =====
+CTLDP209 EMC Grounding Practices Procedures 
+5. Design and Optimization Procedures 
+EMC is primarily a radio frequency design problem, with substantial contributions from geometry and 
+parasitic elements that are beyond practical mathematical analysis and modeling in all but the simplest 
+cases. Measurement repeatability within 3dB (a factor of 2:1) requires carefull attention to details such 
+as location of the test equipment and layout of equipment and cables. 
+EN 61000 provides characterization of and quantization for the basic EMC threats: 
+• Radio 
+This threat is chacteristic of the effects of intentional transmitters including hand-held radios, 
+wireless office devices, broadcast stations, cell phones, and radar. It has bandwidth of roughly 
+500KHz to currently 5GHz and higher. 
+• Surge 
+This threat is characteristic of the effects of nearby lightning on electrical equipment, and has 
+bandwidth of roughly 5KHz to 300KHz. 
+• Electrically Fast Transients (EFT) 
+This threat is characteristic of the arcing that occurs when contacts open or bounce, and electric 
+arc welding. It has bandwidth of roughly 5MHz to 100MHz 
+• Electrostatic Discharge (ESD) 
+This threat is characteristic of the effects of human-body model static discharge, and has 
+bandwidth of roughly 50MHZ to 500MHz. 
+The most common application environment - a power generation facility - adds an additional threat not 
+addressed by EN 61000, that of high-intensity power-frequency (50Hz or 60Hz) fields (PFF), from both 
+the generator and the grid itelf, and from the many motors that are found in installations of this type. 
+Even when the primary output is not electric power, the various auxillary systems associated with 
+turbomachinery mean that PFF must be considered in the system design. 
+These threats are divided into two transmission types. Conductive transmission, carried by wires, is 
+most effective from DC to approximately 100MHz, while radiated transmission tends to occur from 
+roughly 30MHz and higer. Although there is not a hard boundary, the length of conductor required to 
+create an effective antenna necesary for either transmission or reception is roughly λ/20, where λ is the 
+wavelength in free space. Some examples: at 50 or 60Hz (power frequencies), the wavelength is 
+roughly 5km (3 miles), at 1MHz (middle of the AM radio band) it is around 300m (984 ft), at 100MHz 
+(middle of FM radio band) it is 3m (10 ft). Hand-held transmitters usually operate on channels around 
+150MHz (2m) or 450MHz (0.7m), cell phones around 900MHz (30cm or 11 in).  Except for the effects of 
+PFF, and to a lesser degree surge, the EMC problem is for all practical purposes a far-field (distance 
+from source greater than about λ/6) problem  where the effect of electric and magnetic fields are 
+indistinquishable.  
+Operating frequencies for portable electronic devices continue to increase, with wireless devices such 
+as Bluetooth and WLAN at 2.4GHz and portable telephones in the 5.8GHz range. Because of (a) the 
+low power (0.1W) level of these devices and (b) the effectiveness of first-surface reflections in shielding 
+far-field radiation, there have been no reports of interference from such devices. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 10 =====
+CTLDP209 EMC Grounding Practices Procedures 
+Basic Assumption Guidelines 
+Because closed-form solutions and transfer functions become computationally impractical in all but the 
+most trivial of geometries, and that the rigorous application of a limited number of design rules have 
+been shown to be effective, this DP is based on four fundamental principles 
+1. Provide a low-impedance equipotential Signal Reference Structure (SRS) or "functional earth" 
+(FE) to which electronics can be referenced 
+2. Provide a low-impedance protective bond between the SRS and the protective earth (PE) at a 
+single point to eliminate power-frequency ground loop(s) that introduce a commmon-impedance 
+coupling between signal electronics and PFF 
+3. Shield external signal conductors with shields effectively referenced to the SRS 
+4. Separate signal conductors from other sources of EMC 
+SRS (Functional Earth) 
+Refer to IEEE Std. 1100 for a detailed discussion of the theory and practice of the SRS. The 
+Speedtronic Mark VI provides an example of a low-impedance equipotential ground plane within the 
+equipment to which all signal electronics are bonded. This SRS forms the functional earth through 
+which parasitic currents flow, and the low impedance of the structure limits the resulting parasitic 
+voltages between components and sub-systems to acceptably low values. The SRS is intentionally 
+isolated from the cabinet, in the Mark VI example by using "red-ball" insulators (molded plastic with 
+imbedded threaded metal inserts) or strips of insulating material (Glastic) and insulating washers under 
+mounting bolt heads, which is designed to form the "protective earth" for the system. The SRS is 
+bonded in one location to the PE, which is in turn bonded to the customer protective earth (often 
+referred to as "grounding") structure. Historically, copper "quiet ground bus" bars have been called for 
+within equipment. This type of bus bar is neither necessary nor recommended in current equipment 
+design, since the grounding system design of the SRS uses the large area of galvanized metal sheets 
+on which the terminal boards and controllers are mounted as a highly effective low-impedance 
+grounding structure. The geometry of bonding plates that join different sections of the structures, using 
+a length-to-width(L:W) ratio of no more than 3:1, and not the conductivity of the material, maintains the 
+impedance at a sufficiently low level so that transmission-line and resonant effects do not appear in the 
+SRS. Limiting the L:W ratio to 3 assures that the structures operate as conductors and not transmission 
+lines as frequencies increase. 
+Another example is the EX2100 in which the signal ground of the main control rack uses the rack 
+mounting bracket, and this is mounted directly to the galvanized cabinet backpanel to form a simple, 
+solid bond to the PE.  This has been applied since introduction of the EX2100 with no field issues. A 
+galvanized enclosure also simplifies PE bonding of other modules, since bonding jumpers, paint 
+masking, and star washers are not necessary.  It should be noted that when the enclosure serves as 
+the system PE, testing is required to ensure that during fault events the voltage drop across the 
+enclosure meets agency limits. 
+ 
+ 
+Protective Earth 
+The function of Protective Earth (PE) is to control and limit potentials on conductive surfaces or objects 
+to which humans might make either intentional or unintentional contact - such as cabinet surfaces and 
+operator devices - to non-lethal levels during both normal operation and specified fault conditions. The 
+connection of the PE terminal to the installation ground system must first comply with code 
+requirements and second provide a low-impedance path for high-frequency currents, including lightning 
+surge currents. This grounding conductor must not provide, either intentionally or inadvertently, a path 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 11 =====
+CTLDP209 EMC Grounding Practices Procedures 
+for load current i.e. neutral in a grounded power system. The PE system should be designed such that 
+in so far as is possible the control system is NOT an attractive path for induced currents from any 
+source. This is best accomplished by providing a PE ground plane that is large and low impedance, so 
+that the entire system remains at the same potential. A metallic system (grid) will accomplish this much 
+better than a system that relies upon earth for connection. At the same time all metallic structures 
+(cabinets, structural metal, etc) in the system should be effectively bonded both to the PE grid and to 
+each other, so that bonding conductors rather than control equipment become the “path of choice” for 
+noise currents of all types. The PE grounding system for the Mark VI panel is designed to tie all the 
+operator-accessible metal together with bolted connections and star washers where necessary. The 
+powder paint is masked where necessary to get the connection, since even aggressive star washers 
+cannot be relied on to puncture the non-conductive film of powder-paint systems. Only where a bolted 
+connection cannot be assured, such as across the hinges of doors, are flexible grounding straps used. 
+This system has been type-tested, supervised by CSA, to EN 61010-1, at a test level of 60A AC (twice 
+the rating of the input breaker specified in GEH-6421 Chapter 5 (5-11, p. 107), and easily meets the 
+requirements for maximum voltage drop. 
+IEEE Std. 1100 6.1.1.4 gives 0.25 ohms as a maximum impedance of the grounding conductor, and 
+6.4.1.1.6 discusses the methods for measuring the earth resistance of the grounding electrode itself but 
+does not give a specific number. For protection of personnel the key requirement is that under fault 
+conditions or in lightning events that a human standing on earth and touching something conductive is 
+not injured, and the grounding electrode is an important feature of that protection. The customer will 
+have to consider their overall system, and analyze the possible energy sources in fault conditions to 
+determine the requirement for the grounding electrode or grid. For protection of the Mark VI, the 
+resistance of the PE earth electrode itself is less important that the bonding of different parts of the 
+system to create a single low-impedance SRS. 
+Connecting the PE and FE terminals to different points in the plant grounding system defeats the 
+purpose of the MkVI grounding system, since lightning events may introduce sufficient current into the 
+earth to force the two grounding points to different potentials. This subject is discussed in detail in 
+IEEE-1100. 
+ 
+Connecting PE (building ground) to FE (equipment ground) 
+In theory and practice, the closer, the better, using the definition of "close" as "within 2m". There is also 
+a larger question about how to connect different pieces of the building together, or how to connect 
+different buildings together. In the US, NFPA 70 (NEC) Article 250 specifies how to ground a building, 
+and that conductive material in a building must be "effectively bonded". Unfortunately it does not clearly 
+define "effectively bonded". Section 9.10 of IEEE Std. 1100 provides specific examples of "best 
+practices" for a variety of different situations, and is the best guidance.  
+The PE - FE (referred to as a "bonding") conductor should first be of adequate size to meet applicable 
+safety standards (e.g. Article 250 or other controlling local codes), and second to be of sufficiently low 
+impedance to provide an effective high-frequency bond. Bonding conductors should be sized based on 
+available fault current, and short enough to operate as conductors and not transmission lines. For wire 
+bonding conductors, length (the primary deterring factor for impedance) should be limited to about 
+25cm (10 in) for high-frequency performance. Braid or strap bonding conductors should first have 
+adequate cross-section area to meet protective requirements. Braid or strap conductors are more 
+effective at higher frequencies (MHz as opposed to 50/60Hz power frequencies) than wire of equivalent 
+cross-section area because of the increased surface area to deal with skin effects that occur at high 
+frequencies. Bonding straps that meet the L:W ratio < 3 criteria provide best performance as EMC 
+bonding conductors. 
+ 
+Grounding Conductor Construction 
+When large-size PE conductors are not available, an alternative can be constructed from multiple 
+parallel smaller conductors. The concern with using multiple smaller cables instead of one is that it can 
+be difficult to enforce "single-path" routing during installation. "Single-path routing" means that all the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 12 =====
+CTLDP209 EMC Grounding Practices Procedures 
+individual cables must take the same route, without becoming "loops" around other conductors 
+(including building steel, etc.). Another way to think about this would be to picture taking a hoop around 
+the cables, and then walking with it from one end to the other without breaking it. 
+Even without encircling a current-carrying conductor, the multiple cables, because of the insulation, 
+unavoidably form "mini-loops" that in the presence of a magnetic field (such as exists in power plants) 
+will induce currents in those loops.  In a perfect world, the voltages induced in those cables should 
+cancel, and both ends end up at the same potential.  Unfortunately, we live in an imperfect world, and 
+single cables to preclude these loops from introducing effects is the preferred solution. 
+In lieu of single cable, a "field-built" cable using multiple individual stranded cables, whose total cross-
+section area meets or slightly exceeds the required single-conductor area, twisted five turns per meter, 
+and tied (non-conductive ties or twine) roughly every 100mm can substitute.  It would be desirable to 
+have the insulation removed from the individual cables before they are twisted together, and the 
+finished assembly re-insulated by taping before it is tied. For example, a 120mm (4/0 AWG) ground 
+cable could be constructed from five 25mm (4 AWG) conductors. 
+ 
+Shield Grounding 
+Since cable shields must be effectively bonded to the SRS (FE) to shunt noise away from the signal 
+wires, cable shield drain wires should be connected to the shield termination bar at the terminal board, 
+with as short a “pigtail” as practical, as described in GEH-6421 Vol. 1 Chapter 5. The length should not 
+exceed 5cm (2") to reduce the high-frequency impedance of the shield ground. 
+Reducing the length of the pigtail should take precedence over reducing the length of exposed wire 
+within the panel. Pigtails should not be connected except at the grounding bars provided, to avoid loops 
+and maintain a radial grounding system. Shields should be insulated up to the pigtail. In most cases 
+shields should not be connected at the far end of the cable, to avoid circulating power-frequency 
+currents induced by pickup. A small capacitor may be used to ground the far end of the shield, 
+producing a “hybrid ground system”, and may improve noise immunity. Shields must continue across 
+junction boxes between the control and the turbine, and should “match up” with the signal they are 
+shielding. Avoid hard grounding the shield at the junction boxes, but small capacitors to ground at 
+junction boxes may improve immunity. 
+ 
+Signal Separation 
+The Mark VI manual, GEH-6421 Vol. 1, Chapter 5, "Cable Separation and Routing", includes a number 
+of rules and guidelines for dealing with noise issues. These specifications are also contained in 
+302A4024: "Cable Installation Data detailing level classification and separation criteria". These 
+guidelines may be applied with other types of equipment as well.  
+Contact-sensing signals are sensed by high-impedance circuits that, although they are operating at 
+125VDC, must NOT be mixed with power cables. For these specific classes of wiring - power e.g. 
+induction and/or DC motors, and 125VDC contact sensing - the threat is EFT (Electrically Fast 
+Transients) that occur when contacts open or bounce. When a power contact opens, the arc (multiple 
+arcs, usually) generates high-frequency noise because of the rapid rise time of the voltage during the 
+arcing event - the "EFT" or electrically-fast transient noise. This threat is described in EN61000-4-4, 
+which is used to quantify immunity to the threat. The test waveshape is a burst of pulses with a rise 
+time of 5ns and a fall time of 50ns, or a frequency content of roughly between 3MHz and 30MHz. The 
+intensity of the threat is primarily a function of voltage, not current. This frequency easily couples 
+capacitive to other wires, and can affect contact input circuits. The effect of this threat typically appears 
+in processor reset events or spurious reports of contact operation. In the MkVI system, the effect has 
+been verified at a site where level separation requirements were ignored and contact sensing was 
+mixed in a conduit with power wiring for a pair of 10HP 480VAC induction motors. Motor stop events 
+were correlated to false operation of other inputs on the same terminal board as the contact sensing 
+wires in the conduit, including a signal from the DCS that resulted in load rejection events. 
+The available evidence from these events indicates that configuration of the contact inputs with filtering 
+(delay) may mitigate these events, but insufficient data is available to reliably characterize the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 13 =====
+CTLDP209 EMC Grounding Practices Procedures 
+necessary delay. The minimum delay is probably in excess of 50msec, which may have operational 
+effects on the system. 
+To reduce the effect of the natural capacitive coupling between wires, signal separation and shielding is 
+employed. Properly installed and terminated cable shields will handle the problem in most cases, and 
+ferrous metallic conduit will cure almost anything. An RC snubber, which reduces the rise time and 
+therefore the frequency of the noise signal, will also help, but if it is connected at the contact input 
+screws there will be an effect on the timing of the contact input that must be considered before this 
+solution is applied.  Contacts that are configured for sequence-of-event (SOE) will not meet their 1msec 
+timing resolution with a snubber. Typical snubber is GE-Salem part number 68A9585P1, a 
+0.5uf/150ohm series part. The best solution is to (a) use shielded-twisted-pair cable, with the shield 
+terminated at the Mark V/Mark VI and unterminated at the far end, and (b) adhere to the spacing rules 
+of GEH-6421. When conditions call for additional measures, a snubber be considered, which should  be 
+installed at the contact that is causing the noise, NOT at the input that is being affected. It is usually 
+difficult to find which contact is causing the noise. MOVs, which are sometimes suggested, will make 
+the problem worse, not better, because the rapid turn-on time initiates a very high-frequency noise 
+pulse. Because it's dielectric constant is essentially identical to that of air, plastic conduit is useless as 
+an electrical shielding element, and when magnetic fields are involved as in the case of power-
+frequency fields aluminum is equally useless. 
+ 
+Ott's book quantifies the efficacy of twisting with experimental data using six turns per foot (two-inch 
+lay) in Chapter 2 pp. 55 - 59, using 50Khz test signals.  These tests demonstrated that properly 
+installed (ground shield at MkVI only) shielded twisted pair cable can provide 70dB of attenuation vs. a 
+shielded wire.  It also demonstrates that grounding shields at both ends provides substantially less 
+shielding - 40dB less in their tests. The technical explanation is that the loop area of the antenna is 
+reduced by twisting - in a constant field, the alternating loops induce signals in the opposite direction 
+resulting in cancellation. Ott concludes on p. 62 "The shielded twisted pair provides the best shielding 
+for low-frequency signals, in which magnetic pickup is the major problem." The positive impact of 
+twisting is more dramatic at 60Hz due to the near-field effects of the H-field, to which the shield is 
+essentially transparent. 
+ 
+Shielding for 50Hz or 60Hz noise can be difficult, and solving the problem usually requires application 
+of several techniques: 
+ a) Twisted wire - this caused the direction of the field coupling to change at each twist and 
+cancel some of the previous twist. 
+ b) Shielded wire - at 50/60Hz braided copper is more effective than foil.  Assuming that the 
+"noise" being measured is 50/60Hz the braided copper will work better. 
+ c) Separation - maintain recommended distance between "low level" PT/CT wires and any 
+"power" wires - pump motors, etc. PT/CT wires must be kept 50cm (20") from power wires and 
+minimize length of parallel runs.  See GEH-6421 chapter 5 pages 26 - 28 for more details about 
+separation for other wiring methods. 
+ d) Conduit - ferrous metallic tubing or cable trays are more effective at shielding 50/60Hz than 
+copper braid (again, see the GEH, and test results documented in 336A7119AU "Mark VI 60Hz H-Field 
+Immunity"). 
+ 
+Solid Conductors 
+The use of solid wire (single solid conductor as opposed to stranded) is a mechanical issue, not 
+electrical or noise. Solid wire is prone to breaking due to flexing or vibration (stress fracture), and in 
+particular when used for CT wires carries a high risk of equipment damage due to high voltages when a 
+CT secondary is open-circuited if the wire breaks. It is strongly recommend that solid wire NOT be 
+used, in particular for CT circuits. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 14 =====
+CTLDP209 EMC Grounding Practices Procedures 
+Specific GEAE Practices discussing shield grounding practices in different environments 
+We had a meeting yesterday afternoon and discussed this further with our EMI specialists in 
+Controls (Joe DeBoy) as well as with Robert Ponziani who went to Belgium a few years back due to 
+a circulating ground current issue on XNSD speed sensors.  The takeaway is that we will design 
+per the following:  We will leave open the end of the inner shields on the component side of the 
+engine harness, and we will jumper together the inner and outer shield of the off engine "cable" 
+side.  This will allow a ground path for both shields while at the same time get away from low 
+frequency differential ground potentials that are inherent in M&I applications.  This preferred 
+solution makes the most sense technically, and it will have no impact on current cable / harness 
+delivery schedules. 
+ 
+"Shielding and grounding methodology impacts EMI and lightening protection and noise immunity.  
+Therefore, it is a systems look at the methodology for these items that determine the best 
+approach.  For example, flying engines tend to ground both the inner and outer shields at both ends 
+to reduce lightening currents along a length.  In addition, the double shielding completes the 
+faraday cage with the component to reduce the threat of EMI.  Therefore, the input circuitry tends to 
+be differential with matched impedances to reduce noise.  My intent with giving you this detail is to 
+say that it is a system design issue and the system integrators need to make a call on the impact.  If 
+we don't make a change and I was a AEP chief engr., I would like to see an analysis and 
+experience that this is OK with the Mark 6e circuit design." Jim Berg 
+ - Aircraft Engines 
+Controls Chief Consulting Engineer  
+ 
+The standard on-engine cable for a single signal pair is two wires surrounded by an inner shield 
+and then surrounded by armor. The inner shield , the armor and the metal connector screw-on back 
+shell are all connected together at the sensor end. 15 to 20 feet away, the other end has the same 
+configuration mated to the patch panel. All of this is inside the turbine base on what is considered 
+an equipotential grounded zone i.e. low impedance flat-panel-like signal reference structure.  
+Next, the off-base cable is of similar construction but it leaves the inner shield unconnected at the 
+patch panel end. The armor is connected to the metal connector screw-on back shell which is 
+connected to the same grounded patch panel as the on-base wiring. The turbine control end is 
+about 80 feet away (Mark VIe distributed I/O) and has the outer armor unterminated. The inner 
+shield is connected to the Mark VIe shield bar. 
+ 
+"I believe this is a suitable system since the short on base wiring is in a nominally equipotential area 
+with the same ground reference so no ground loop can be formed. Connecting to ground at both 
+ends will lower the total impedance to ground to keep EMI out. I would prefer if the armor were 
+connected at both the patch panel and as it entered the control in the manner which rigid conduit 
+normally does. The inner shield is terminated in the standard manner used for many generations of 
+COE turbine controls and is significantly shorter than our normal lengths and so is likely to have 
+less noise injected into it on average.  
+"I understand that there has been a design change to the on-base cable at the sensor end that will 
+disconnect the inner shield from the armor and from the back shell. Because some of the cables 
+can have identical connectors on both ends, it is possible to have the cable installed in the reverse 
+fashion. While I don't believe that disconnection of the inner shield from the armor is necessary, I 
+also do not feel that the effect of inserting the cable in the reverse direction produces a less noise 
+immune cable. Behavior during lightning hits will be similar if the patch panel ground integrity is 
+good (continuous welds and not spot, etc.) though the imposed signal pulse may be different in 
+each case and it is worth checking."(author not identified) 
+ 
+During the design review, there was a mention of a problem with speed pickup shielding having 
+caused a loss of speed signal with previous controls. This incident should be investigated to 
+understand true root cause but it is believed it was probably caused by grounding both ends of the 
+off-base shield in a manner which allowed a ground loop. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-6 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 15 =====
+CTLDP209 EMC Grounding Practices Outputs 
+6. Design Output 
+ 
+The Design output for EMC Grounding Practices is a set of specific designs for given applications that 
+follow the guidelines in this DP. This can be a specific cabinet design as in the example of a Turbine 
+Control or application guidelines and assembly instructions as in the case of a wind Pitch System. For 
+each application these design outputs should produce a "build-to-print" specification for the application, 
+and include specific requirements for critical portions of the field installation. As far as practical the EMI 
+grounding should be contained in the supplied product, with minimal dependence on field installation 
+practices. Where this cannot be obtained, such as cable shield terminations, the field installation 
+instructions should be specific and sufficiently detailed to achieve proper installation. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SRS Backplane
+•Isolated from enclosure
+•All electronics mount to SRS
+FE Connection
+•Bonded to SRS
+PE Connection
+•Bonded to enclosure
+Single-point PE – FE 
+Bonding
+•Redundant safety paths
+SRS Backplane
+•Isolated from enclosure
+•All electronics mount to SRS
+FE Connection
+•Bonded to SRS
+PE Connection
+•Bonded to enclosure
+Single-point PE – FE 
+Bonding
+•Redundant safety paths
+ 
+Mark* VI Panel Grounding Example 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 16 =====
+CTLDP209 EMC Grounding Practices Validation 
+7. Design Verification, Validation and Risk Assessment 
+Even after a system design has been reviewed, an EMC design validation generally requires full-scale 
+testing of a prototype or first-article example of the design. for acceptable immunity to risk from radio 
+transmitters, surge, EFT, and ESD.  Subsequent production that is "built to print" EXACTLY like the 
+tested example has a high probability of duplicating the EMC performance of the test sample. It is 
+nearly impossible to conduct tests of scale models due to the difficulty of scaling the threat, since the 
+geometry strongly influences the frequency response of the equipment. As field wiring and cabling are 
+the major factors for both emissions and susceptibility, particularly when the equipment is designed to 
+be installed in a metallic enclosure, it is important that the design validation be conducted with wiring 
+that is representative of field conditions. The test setup must be carefully controlled for repeatable 
+results due to the interaction between the layout and spacing of wires and cables, and between the 
+wiring and ground The test setup becomes part of the antenna for the unit under test, and it's layout 
+can have a major effect on the input and output impedance and thus the frequency response of the 
+system. 
+The test setup must be representative of the actual installation of the equipment, and if certification of 
+the design is required it must also meet the test requirements of the certifying body. Although it is not 
+yet accepted worldwide, the EU standards provide at least a baseline that can then be extended as 
+required. These standards also provide a quantifiable and measureable set of threats, and define test 
+procedures that produce repeatable results. 
+ 
+• EFT testing to EN61000-4-4 should be conducted to at least Level 3 and if possible to the limits of 
+the test equipment. This test verifies that the system design for shield terminations is adequate to 
+protect particularly digital systems from the effects of switching events involving motors. Because 
+this type of threat is present in nearly all environments from industrial and power plants to office 
+faculties (copy machines are prime offenders, and computers are prime victims), it should be 
+applied vigorously to both I/O and power wiring to probe and correct weak parts of the grounding 
+system. Tests conducted to the limits of the test equipment can verify and quantify the margin that 
+the design provides to accommodate field installation variations. 
+• Conducted RF immunity is evaluated using EN61000-4-6 at Level 3 (140dBuV or 10V). Particularly 
+where low-level analog I/O signals are involved, this test verifies that the system design for shield 
+terminations is adequate to limit interference to levels that the system CMMR can tolerate. The 
+failure mode is usually an error in the measured signal, and specification and quantification of the 
+acceptable error is an important application question. 
+• Radiated RF immunity is evaluated using EN61000-4-3 at 10V/m (Level 3), and conducted in an 
+open area using an FCC permit or in an anechoic shield enclosure. This standard is representative 
+of intentional transmitters such as hand-held radios and cell phones. Because emissions in an open 
+area are legally constrained, certain frequencies may be required to be excluded unless an 
+anechoic chamber of sufficient size is available. This type of testing requires extensive investment 
+in very specialized equipment before meaningful results can be obtained, and is usually performed 
+by contractors who specialize in this type of test. Equipment which is protected by a metallic 
+enclosure (which functions as a Faraday cage) are normally well-protected because of the very high 
+attenuation from first-surface reflection of the conductor, and the usually low level of the threat 
+signal. Open-door operation or locations close to broadcast or radar antennas are the exceptions to 
+this generalization, and may require site-specific validation. 
+• Surge testing to EN61000-4-5 validates primarily the suppression components in the system (MOV, 
+MOSER, gas tube, etc), and the effectiveness of the SRS in providing a low-impedance structure to 
+channel the energy of lightning events to an effective ground. Because it is potentially destructive to 
+the equipment under test, it should usually be conducted last in a test sequence. "Test-to-failure" 
+with this test can reveal and locate deficiencies in the SRS and connection of system components 
+to it, and should be considered for applications where the lightning threat is high. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 17 =====
+CTLDP209 EMC Grounding Practices Validation 
+• ESD (Electrostatic Discharge Susceptibility) is evaluated using EN61000-4-2. This test measures 
+the ability of the equipment to withstand the effects of static electricity discharged from a human 
+being, and particularly for digital equipment validates the effectiveness of the bonding of equipment 
+to the SRS. The discharge should be applied to any metallic point or surface likely to be touched 
+during operation or maintenance, to the capability of the test equipment. Because human contact is 
+usually involved, application to energized conductors can be reasonably excluded from the test. 
+Effective high-frequency bonding of all conductive points and surfaces is verified with this test. 
+ 
+A sample test plan may be found in Appendix 1. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-2 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 18 =====
+CTLDP209 EMC Grounding Practices Checklists 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-1 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+8. Design Practice Checklist 
+ 
+ 
+CTLDP209: 
+EMI 
+Grounding 
+Practices, 
+Revised 4 
+Dec 
+2009DP 
+Section 
+Task Tollgate/Review  Complete Notes 
+3 Identify all applicable codes and standards 3-CDR     
+4 Identify all special customer requirements 3-CDR     
+4 Identify all special application requirements 3-CDR     
+          
+5 Identify all "normal" EMI threats (high-
+voltage/high-current power-frequency 
+conductors, motor starters, variable-
+frequency drives, customer radios) 
+3-CDR 
+    
+5 Identify any unique or unusual EMI threats 
+(nearby "intentional radiators" such as high-
+power radio stations or radar transmitters) 
+3-CDR 
+    
+5 Identify any unique or unusual installation 
+changes (space or installation constraints, 
+grounding challenges such as rocky or other 
+low-conductivity soil conditions) 
+3-CDR 
+    
+5 Review Full Application Space, particularly I/O 
+devices (is the chosen input appropriate for 
+the application?) 
+3-CDR 
+    
+5 Functional Earth and Protective Earth 
+component mounting planes identified 
+4-PDR 
+    
+5 Classify mounting plane for all components 4-PDR     
+5 Connections to PE and FE identified       
+5 FE structure bonding reviewed (L:W ratio, 
+continuity, clear of inadvertent connections to 
+power, signal, or PE) 
+4-PDR 
+    
+5 PE structure bonding reviewed 4-PDR     
+9 All Lesson Learned Reviewed and 
+incorporated into design 
+4-PDR 
+    
+5 Shielding and Level Separation reviewed 5-DDR     
+5 FE - PE electrical separation reviewed, 
+including inadvertent bolt penetrations 
+5-DDR 
+    
+4 Design Reviewed for compliance with all 
+applicable codes and standards 
+5-DDR 
+    
+  Verify assembly prints 5-DDR     
+===== PAGE 19 =====
+CTLDP209 EMC Grounding Practices Checklists 
+  Verify BOM including labels 5-DDR     
+5 Repeat FE structure bonding reviewed (L:W 
+ratio, continuity, clear of inadvertent 
+connections to power, signal, or PE) 
+5-DDR 
+    
+  Review impact of deviations or exceptions 
+from CDR 
+5-DDR 
+    
+4 Document special installation instructions 
+and requirements 
+5-DDR 
+    
+5 Test and verify PE - FE electrical separation 6-DVR     
+5 Test and verify adequacy of PE 6-DVR     
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8-2 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 20 =====
+CTLDP209 EMC Grounding Practices Experience 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-1 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+9. Experiences and Lessons Learned 
+Sample Mark V Lightning Events: 
+"The last lightning storm caused over $50,000 of damage, with only half of the units 
+wired up.  The next time it happens, the cost could exceed $100,000, and if it is a 
+design issue on our equipment, it could really hurt us.  It is imperative that we 
+determine the root cause of these failures immediately.  Please give me an update 
+on where we stand." 
+ 
+"Last Wednesday night (June 21st) there was a severe thunderstorm in Priok which 
+caused units #4 and #5 to simultaneously trip and the Mark V to reboot. 
+Both units were running at partial load at the time of the incident.  As of today, 
+we are unable to establish the chain of events or find any physical damage to any 
+components. Unit #5 was restarted the following morning, synchronized and has been 
+running ever since.  However, on unit #4, all 
+12 wheelspace thermocouples, 11 bearing drain thermocouples, 2 compressor inlet, 
+and 2 compressor discharge thermocouples were not indicating the correct 
+temperatures.  Since then I have done the following to troubleshoot this problem: 
+1) Replaced <C> TCCA card from unit #6:  this corrected the wheelspace and 
+compressor discharge readings but did not correct the bearing drain temps or the 
+compressor inlet temperature. 
+2) Inserted a new thermocouple wire directly into the TBQA board to verify 
+reading:  no change, does not show open circuit (-150 F) when the bearing drain 
+wires are lifted from TBQA; reading is either 2010 F or 67 F (??) 
+3) Replaced <C> TBQA card from unit #6: no changes in bearing drain indication; 
+wheelspace and inlet temps still good. 
+4) Replaced ribbon cables (JAS, JAR, JAT - connections between TBQA and 
+TCCA):  no change in readings 
+5) Replaced <C> DCC : no change in indication 
+6) Replaced <C> LCC : no change in indication 
+7) Replaced <C> TCPS : no change in indication 
+8) Replaced <C> TCCA AGAIN from unit #7: corrected wheelspace temps, compressor 
+inlet and discharge and all but 2 bearing drain thermocouples (LTRG5D load gear and 
+LTG1D generator)." 
+Several events similar to these led to the design of the Mark VI "Lightning Backplane" SRS, which has 
+reduced the number of events of this type. 
+ 
+Sample Mark V EFT Events 
+"
+Las Vegas is still having false alarms annunciating on inputs to <Q11>.  Primarily the low HP and IP drum levels.  
+These are coming in and they have to stay true for 15 seconds to shutdown, but they are only occurring 
+sporadically. 
+The strange enough thing is that they are completely disconnected from the DTBA and the alarms still come in. 
+They are also occasionally getting items such as low low generator lube oil pressure shutdowns that occur during 
+cooldown crank after shutting down. 
+The bottom line is that there seems to be a definite concentration of problems still within <Q11>.  They have 
+gotten the noise down using the increased impedance diode method(the method E-mailed from Bob Mansfield to 
+help solve contact input failures) to less than 5 VAC.  However the problems are still occurring." 
+ 
+===== PAGE 21 =====
+CTLDP209 EMC Grounding Practices Experience 
+Problem was ultimately traced to a contact sensing wire in the same conduit with 10HP 480Vac blower motor 
+leads. When one of the motors stopped, the EFT coupled into the 125Vdc sensing voltage and induced false 
+indications on other circuits. 
+ 
+Sample EX2100 EFT Events - Logic design to increase EFT immunity 
+In Issue Resolution Dashboard item #10673, a customer reports that a 100mm EX2100 has tripped 
+twice while opening the on-line maintenance (OLM) switch. Different bridges were involved in each of 
+the trip events.  The trips happened just at the point the OLM switch contacts opened. 
+The OLM procedure requires the EHPA for the bridge to be powered off so that no gating of the bridge 
+SCRs occurs and so that the OLM switch is not required to interrupt rated bridge current.  However, at 
+the instant that the OLM switch opens, brief minor arcing occurs at the switch contacts since they must 
+interrupt the leakage current that flows in the associated SCRs. High dv/dt voltage spikes can be 
+generated and the resulting electromagnetic fields can be a significant source of noise interference to 
+the control electronics. GE recognized this potential, and concurrent with the introduction of this OLM 
+switch, significant noise hardening of the EHPA boar d was incorporated in 2006, following extensive 
+validation in the lab and also on production units.  
+To facilitate lab investigation of this issue, a relay “clacker” was built to simulate the arc of the OLM 
+switch and produce repetitive EFT events. The clacker is a small contactor with a 125Vdc coil. The coil 
+is wired in series with an NC contact of the contactor and connected to the same EPDM power 
+distribution module that supplies 125V dc control power to the EHPA of the system under test. No coil 
+suppression is provided on the clacker, so that as it chatters at a 20-30Hz rate, voltage spikes of 3-4kV 
+with very high dv/dt rates are produced. Included in the coil current path is a loop of wire that can be 
+moved over the EHPA board and its associated wiring, to couple noise more directly into the EHPA. 
+Because the arc is repetitive and closely coupled into the EHPA, it is a more severe noise source than 
+the OLM switch. Lab measurements of the OLM switch arc voltage showed voltage spikes of up to 2kV 
+with rates of up to 1500V/usec. The clacker produced voltage deltas of 7kV and rates of up to 
+350,000V/usec.
+ 
+Lab testing revealed that when the clacker loop was held near to U71 on the EHPA, the reported 
+symptoms could be readily duplicated. U71 is a programmable logic device (EPLD) that performs two 
+major functions. First, it forms the six gate pulse waveforms used to fire the bridge SCRs. Second, it 
+collates the bridge alarms that are sent to the control and indicated on the EHPA LEDs. The clacker 
+noise sensitivity was traced to a single logic flip-fl op that samples the overtemperature trip input from 
+the RTD sensor into the EPLD. If noise causes this flip-flop to set, the reported symptoms occur. SCR 
+gating stops and the bridge is down until control power is cycled to reset the flip-flop. 
+Hardware filtering of this input was ineffective in reducing the noise sensitivity.  However, when the 
+RTD input to the EPLD was disconnected from U71, the noise sensitivity ended. The clacker could not 
+be made to affect SCR gating or any other alarm logic within the EPLD.  To correct the sensitivity of the 
+overtemperature flip-flop, the logic was modified to provide a digital filter on the input signal. This filter 
+eliminates the possibility that a single noise spike could set the flip-flop. It also reduces, by 
+approximately three orders of magnitude, the probability that repetitive spikes could set the flip-flop. 
+With the modified logic, three out of four EHPA boards tested in the lab could not be made to trip by the 
+clacker, and a fourth board tripped only once, when the clacker loop was held directly against the EPLD 
+for an extended period of time. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-2 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 22 =====
+CTLDP209 EMC Grounding Practices Contributors 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 11-1 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+10. References 
+1. IEEE Std 1100 "IEEE Recommended Practice for Powering and Grounding Sensitive 
+Electronic Equipment (Emerald Book)", ISBN 1-55937-231-1 
+2. "Noise Reduction Techniques in Electronic Sy stems" 2nd Edition, Henry W. Ott, ISBN 0-471-
+85068-3 
+3. IEEE Std 142 "IEEE Recommended Practice for Grounding of Industrial and Commercial 
+Power Systems (Green Book)", ISBN 1-55937-141-2 
+4. NFPA 70 National Electric Code (NEC)  
+5. CTLDP204:  Power Electronics Grounding Practices 
+6. ACCDP005 EMC Compliance 
+7. 336A7119AU Mark VI 60Hz H-Field Immunity 
+8. 302A4024: Cable Installation Data detailing level classification and separation criteria 
+9. Author Name, Document Title, eDRB GEN-####, GE, Issue Date 
+11. Contributors 
+Contributor Organization Contribution 
+D.J. Feltner Controls COE Primary author 
+J.B. Casteel Controls COE EX2100 and test plan examples 
+   
+   
+Joe Law Chief Engineers Office  
+ 
+ 
+===== PAGE 23 =====
+CTLDP209 EMC Grounding Practices Revisions 
+12. Revision History 
+ 
+Sections Changed Revision Date Author/Owner/Leader Trigger 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/14/2007 D.James Feltner                
+Description: Original submission 
+1 12/14/2009 D. James Feltner      * *  * *      
+Description:  
+2                   
+Description:  
+3                   
+Description:  
+4                   
+Description:  
+5                   
+Description:  
+6                   
+Description:  
+7                   
+Description:  
+8                   
+Description:  
+9                   
+Description:  
+1 0                   
+Description:  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 24 =====
+CTLDP02 EMC Grounding Practices Appendices 
+13. Recommendations 
+13.1 Design Improvement 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 25 =====
+CTLDP02 EMC Grounding Practices Appendices 
+14. Appendices 
+ 
+14.1 Nomenclature 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+Benelex Brand name for the first manufacturer of flexible 
+metallic conduit, i.e. "armored" as it is known in 
+Europe, manufactured by twisting a formed strip of  
+galvanized steel into an  intelocking  spiral wrap, 
+making a flexible steel tube.   It is not liquid-tight. 
+The CTQ  is "ferrous" as opposed to aluminum. 
+Bonded  Any conducting path with a resistance of 0.1 Ohm 
+or less. (Ref: NEC 250-51). Bonding generally 
+describes the process of effectively connecting all 
+non-current carrying metallic parts of the 
+equipment together. 
+Electromagnetic Compatibility (EMC) A term that is used in the European Union 
+standards that refers to a machine's ability to 
+operate harmoniously with other machines in its 
+environment.  "EMC" replaces the older terms 
+"EMI" (Electromagnetic Interference) and "RFI" 
+(Radio Frequency Interference 
+External Protective Conductor A conductor supplied at installation required for 
+protection against electric shock for exposed 
+conductive parts or the main earthing (grounding) 
+terminal. (Ref: EN60204-1) 
+Functional Earth (FE) Functional Earth is the term used to identify a 
+grounding point whose primary purpose is to carry 
+?? currents present in normal operation of the 
+equipment. 
+Grounded Not having any significant potential above ground 
+due to failure of insulation or spacing between live 
+parts and the enclosure. (Ref: NEC 250-43). 
+Protective Earth (PE) Protective Earth is the term used to identify a 
+grounding point whose primary purpose is to limit 
+the voltage to ground of metallic components that 
+(a) may be touched by operators and (b) may be 
+exposed to fault currents in the equipment. It is 
+generally synonymous with the term "safety 
+ground". 
+Signal Reference Structure (SRS) From IEEE Std 1100: A system of conductive 
+paths among interconnected equipment that 
+reduces noise-induced voltages to levels that 
+minimize improper operation. Generally 
+synonymous with Functional Earth 
+Significant Potential In the context of protective grounding, a maximum 
+4 volts for two times overload current setting of a 
+device (Ref: CSA). In the context of EMI 
+grounding, any potential which results is operation 
+of the equipment outside of it's specified envelope. 
+Power-Frequency Field (PFF) Any electromagnetic field associated with the 
+normal electric power distribution system. It is 
+either 50Hz or 60Hz (nominal) depending on the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-1 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 26 =====
+CTLDP02 EMC Grounding Practices Appendices 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-2 
+CTLDP209          Revision 2          14 December 2009 
+Parameter 
+or Keyword Paragraph Unit of 
+Measure Description 
+location of the installation.  Because of it's low 
+frequency, control of it's magnetic field may require 
+special attention. 
+UL The abbreviation "UL"  refers to "Underwriter's 
+Laboratory", one of the first test labs in the US to 
+test materials.  They started around the turn of the 
+last century testing early electrical equipment,  
+which  was starting lots  of  house and building 
+fires, and developed standards for  things like wire 
+sizes.   Over the  years they expanded  into  
+almost everything,  from roofing materials to 
+children's clothing, strongly  focused on preventing 
+fire.  They are a not-for-profit private (non-
+governmental) corporation. 
+ASTM ASTM refers to  "American Society for Testing 
+Materials", a non-governmental, not-for-profit, has 
+developed  a layered system of standards and 
+methods for testing materials of almost any type. 
+IEC "Commission Electrotechnique Internationale" is 
+the EU body that developes standards that 
+eventually become EN's. 
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 27 =====
+CTLDP02 EMC Grounding Practices Appendices 
+14.2 EMC Test Summary 
+The following tables present a summary of the test requirements described in this EMC Test Plan. For 
+detailed discussion of the test methods, the relevant basic standard should be consulted. 
+ Test Matrix for Emissions 
+Phenomenon Standard Classification / Freq. Range Notes 
+Radiated RF EN 55011 Group 2, Class A 
+150 kHz to 1 GHz limits referenced 
+to 30 m. 
+The measurement distance may be reduced as 
+required where 30m is impractical. Field 
+strength is inversely prop. to distance and thus 
+a factor of +20 dB is obtained at 3m. 
+Conducted RF EN 55011 Group 2, Class A 
+150 kHz to 30 MHz. 
+Tested at the AC mains  
+For information only 
+Test Matrix for Immunity 
+Phenomenon Standard Test Parameters Perf. 
+Crit. 
+Notes 
+Radiated RF  EN61000-4-3 80 MHz to 1000 MHz @ 
+10 V/m, AM with sinusoidal 
+modulation of 1 kHz at 80% 
+mod depth. 
+Pulse mod. @ 900 MHz ±MHz 
+w/ 10 V/m carrier field strength 
+and 50% duty cycle at 200 Hz 
+rep. 
+A 
+ 
+Applied at 3m distance.  Equipment 
+not within a shielded room. 
+Alternative test method uses RF 
+transmitters. 
+Conducted RF EN61000-4-6 150 kHz to 80 MHz @  10 V 
+rms (when unmodulated). 80% 
+sinusoidal mod. at 1 KHz. 
+Source impedance of 150Ω. 
+A Test applied to 1.) Signal line ports 
+2.) Process and measurement ports 
+3.) AC input and output ports, and 
+5.) Earth port. 
+ESD EN 61000-4-
+2 
+4 kV contact  
+8 kV air 
+B Record all points of discharge. Use 
+both polarities and increasing 
+disturbance levels. 
+EFT/Burst EN 61000-4-
+4 
+1 kV peak for signal and data 
+lines 
+2 kV peak for AC power 
+B Test applied to 1.) Communication 
+ports, 2.) Process, control, and 
+measurement ports, and 3.) AC input 
+and output ports 
+Surge EN 61000-4-
+5 
+ 
+1 kV CM on shielded 
+process/control 
+2kV CM, 1 kV DM AC power 
+and others. 
+B Test applied to 1.) Process, control, 
+and measurement ports;  2.) AC input 
+and output ports. 
+Voltage Dips.. EN61000-4-
+11 
+30% dip for 10msec 
+60% dip for 100msec 
+>95% dip for 5 sec 
+B 
+B 
+C 
+Test applied to AC power port. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-3 
+CTLDP209          Revision 2          14 December 2009 
+===== PAGE 28 =====
+CTLDP02 EMC Grounding Practices Appendices 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 14-4 
+CTLDP209          Revision 2          14 December 2009 
+Uncontrolled when printed or transmitted electronically. 
+14.2.1 Performance Criteria Definition 
+The manufacturer is responsible for describing what constitutes a failure for his equipment under the 
+general classifications outlined below. These performance criteria are given to account for permissible 
+operational modes during specified immunity tests. 
+(i) Performance Criteria A — The equipment shall operate without malfunction during the 
+whole time of application of the interference and after its removal at the conclusion of the 
+test. This criterion is applicable to such tests as radiated immunity where the 
+electromagnetic interference is continuously applied. 
+(ii) Performance Criteria B — The equipment may suffer a temporary malfunction during the 
+application of the transient event. It should recover following the transient without 
+operator intervention. This criterion is applicable to such tests as Electrostatic Discharge 
+where the electromagnetic interference is applied in the form of repetitive, short-lived 
+phenomena. 
+(iii) Performance Criteria C — the equipment may suffer a malfunction during the test but 
+should fully recover following a reset or other immediate operator intervention. This 
+criterion is applicable to such tests as voltage dropout. 
+ 

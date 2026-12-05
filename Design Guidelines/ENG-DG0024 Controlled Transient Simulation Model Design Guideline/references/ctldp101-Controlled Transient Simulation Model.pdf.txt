@@ -1,0 +1,1658 @@
+
+===== PAGE 1 =====
+GE ENERGY       DESIGN PRACTICE 
+ 
+g 
+ 
+ 
+ 
+CTLDP101 
+Controlled Transient Simulation Model
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ i 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 2 =====
+CTLDP101 – Controlled Transient Simulation Model Attributes 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ ii 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+Attributes  
+DP TITLE: C ONTROLLED TRANSIENT SIMULATION MODEL 
+DP NUMBER: CTLDP101 
+PLANNED/ISSUED DATE: 04/03/2009               REVISION 1 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: P ETER ANDREWS                                                04/03/2009 
+APPROVING FM:  PREMAL DESAI                                                     04/03/2009 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  YUHUI CHEN                                                         04/03/2009 
+DP TEAM MEMBERS: K ARL MINTO,DAVID STATS 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING U JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+===== PAGE 3 =====
+CTLDP101 – Controlled Transient Simulation Model Attributes 
+  ENERGY SERVICES - ES 
+HARDWARE 
+ O THER  
+ 
+ 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 
+0 ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; 
+ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE 
+INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS 
+MAP 
+DEVELOPED 
+ 
+DP 
+C
+HECKLIST 
+INCLUDED 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+     X X 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iii 
+CTLDP 101               Revision 1               03 April 2009 
+- TOLLGATE 
+ASSOCIATION: 
+   X X X X X  
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, 10-High Level, based on 
+total requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+PROBABILISTIC 
+STATUS: 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+CTLDP101 – Controlled Transient Simulation Model TABLE OF CONTENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iv 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+TABLE OF CONTENTS 
+1. Scope  1-1 
+1.1 Controlled Transient Simulation 1-1 
+1.2 Historical Background 1-2 
+2. Design Concept 2-1 
+2.1 Function of Simulation Modeling DP 2-1 
+2.2 DP Philosophy 2-1 
+2.3 Application of DP 2-2 
+3. Transient Simulation M odel Design Requirements 3-1 
+3.1 Quantitative Requirements 3-1 
+3.2 Design Constraints 3-1 
+3.3 Some Generic Design Considerations 3-1 
+4. Gathering Design Input 4-1 
+4.1 Accessing P&ID Drawing 4-1 
+4.2 Accessing Device Data 4-4 
+4.3 Accessing Physical Sizing Data 4-5 
+4.4 Inputs From Other Design Groups 4-6 
+4.5 Summary of Model Design Input 4-7 
+5. Design and Optimization Procedures 5-1 
+5.1 Detailed Model Development Process 5-1 
+5.2 Simulation Cover Sheet 5-5 
+5.3 Modeling Assumptions 5-6 
+5.4 Nominal Analytical Method 5-6 
+5.5 Transfer Function Development Process 5-6 
+6. Design Output 6-1 
+6.1 Easy5 Subsystem Model Output 6-1 
+6.2 Documentation Requirements 6-3 
+6.3 Review Requirements 6-6 
+6.4 Model Archive 6-7 
+7. Design Verification, Validat ion, and Risk Assessment 7-1 
+7.1 Validation Process 7-1 
+8. Design Practice Checklist 8-4 
+9. Field Experiences 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Recommendations for future work 13-1 
+13.2 Modeling Improvement Strategy 13-1 
+ 
+ 
+===== PAGE 5 =====
+CTLDP101 – Controlled Transient Simulation Model TABLE OF CONTENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ v 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+List of Figures 
+Figure 1 - Typical Tabletop Simulator Hardware Configuration ................................................ 1-1 
+Figure 2 - Controlled Transient Simulation Model Development Process................................. 2-3 
+Figure 3 - Simulation Model Update Process ........................................................................... 2-4  
+Figure 4 - Dart Drawing Retrieval ............................................................................................. 4-2  
+Figure 5 - Air Extraction Drawing.............................................................................................. 4-2  
+Figure 6 - Device Summary details........................................................................................... 4-4  
+Figure 7 - Gas fuel Information Showing at Pegasus ............................................................... 4-6 
+Figure 8 - Detailed Model Development Process Map ............................................................. 5-1 
+Figure 9 - The Spreadsheet with I/O Comparison Macro ......................................................... 5-3 
+Figure 10 - PerfectMatch User Interface................................................................................... 5-4  
+Figure 11 - Easy5 Process Flow Diagram – High Fidelity......................................................... 6-1 
+Figure 12 - Easy5 Process Flow Diagram – Low Fidelity ......................................................... 6-2 
+Figure 13 - Log Model Changes using Easy5 Model Info button .............................................. 6-3 
+Figure 14 - Template of Model Assessment Spreadsheet (Summary Page)............................ 6-4 
+Figure 15 - Template of Model Assessment Spreadsheet (GT GenDrive Page) ...................... 6-5 
+Figure 16 - SimZip User Interface............................................................................................. 6-8  
+Figure 17 - Easy5 Validation .................................................................................................... 7-2  
+ 
+===== PAGE 6 =====
+CTLDP101 – Controlled Transient Simulation Model TABLE OF CONTENTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ vi 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+List of Tables 
+Table 1- Typical Gas Turbine Subsystem Models .................................................................... 2-2  
+Table 2 - Air Extraction I/O Report............................................................................................ 4-5  
+Table 3 - Model Development Process Steps........................................................................... 5-2  
+Table 4 - Simulation Cover Sheet Components........................................................................ 5-5  
+ 
+ 
+List of Equations 
+ 
+===== PAGE 7 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+1. Scope 
+1.1 Controlled Transient Simulation 
+This DP will document the procedures to be followed in order to develop new controlled 
+transient simulations, or to modify or update existing simulations. 
+Controlled transient simulations are used mainly within the Controls COE for NPI application 
+software development, requisition software verification, and for investigation and resolution of 
+field operability issues. As the name implies, a controlled transient simulation is comprised of 
+two primary components: a physics-based model of the equipment, coupled to an embodiment 
+of the control system. This is most often accomplished using a multiple PC hardware platform 
+known as a Tabletop simulator. 
+Another option is to use virtual controller and Simulation Executive to run the Easy5 Simulation 
+and provide communication between the models and virtual controller.  In this case the usually 
+one Dual Core PC is used but multiple PCs may be used where the workstation PC can be 
+separate from the Easy5 simulator. 
+The hardware necessary to setup a typical tabletop simulation for a Mark VI(e)/Mark Ve 
+controller is illustrated below in Figure 1. 
+ 
+Eng’rg Workstation / HMI Simulation 
+Compute Engine
+Ethernet Switch
+Mark*VI/Mark*VIe Controllers
+G1/ S1/ H1/ B1
+Virtual Controller
+Simulation Engine
+Workstation
+Sim Executive
+Trainer SetupVirtual Controller Setup
+ 
+Figure 1 - Typical Tabletop Simulator Hardware Configuration 
+ 
+The equipment model is realized using the Easy5 simulation software package which resides on 
+the simulation compute engine PC, whereas the control system application software resides on 
+a Mark VI trainer computer, and the HMI operator interface on the engineering workstation or 
+HMI PC. Although Figure 1 indicates separate computers for the simulation and the HMI 
+software, these two functions may be hosted on a single PC.  When using the virtual controller, 
+one PC is required. 
+The equipment models are constructed using libraries of modular modeling components such as 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 8 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+valves, pipes, actuators, heat exchangers, and instrumentation components to model the 
+transient physics of the equipment under consideration. 
+Although the majority of the terminology and examples illustrate the application to gas turbines, 
+the approach is applicable to steam turbine and combined-cycle simulations as well. 
+This DP does not cover multiplatform simulation where RFM is required. 
+1.2 Historical Background 
+Controlled transient simulations have typically been used to support control system 
+development, but evolving requirements are forcing these simulations to be more accurate in 
+order to more closely predict expected conditions over the entire machine operating range. 
+Some recent examples of these evolving requirements include the following: 
+o 7FB stator 17 CM/U 
+o 7FA+e, 6FA+e DLN2.6 part load shed, islanding operation 
+o 6FA+e liquid fuel part load shed, islanding operation 
+o 6B, 7EA, 9E, 7FA, 7FB IGCC operation. 
+Traditionally the focus for these simulations has been on verifying proper operation of the 
+control sequence logic for major system components such as the DLN gas fuel, gas fuel purge, 
+liquid fuel recirculation and bleed heat systems. While that task remains a top priority, it is now 
+increasingly required that the simulation provide insight into the detailed behavior and 
+interactions of these components when undergoing large-scale system transients such as listed 
+above. 
+ 
+Earlier simulations were developed to match base load conditions and were generally 
+inaccurate at other operating conditions.  These simulations were comprised mostly of 
+FORTRAN code snippets embedded in Easy5, which varied from not only in content but also in 
+structure from model to model.  In addition, certain systems deemed to be of low importance, 
+such as lube oil or fire protection, might have a very crude simulation of basic operation included 
+directly in a special test section of the Mark VI application software in order to satisfy startup 
+permissives and permit the overall simulation to proceed. 
+Such simulations have in the past been referred to as sequencing simulations, and were useful 
+only for the sole purpose of control system sequencing logic checkout. 
+===== PAGE 9 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 1-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+To address the need for increased fidelity of controlled transient simulations, the following steps 
+have been taken: 
+o Utilize transient flange-to-flange gas turbine models developed by the GT performance 
+engineering team 
+o Utilize consistent fluid property calculations, NASA routines for air / gas streams, and 
+ASME for steam and liquid water streams 
+o Utilize libraries of pre-defined and validated modular modeling components for non-gas 
+turbine flange-to-flange components, including instrumentation and control, heat 
+exchanger, and fluid piping elements. 
+o  Implement all required equipment components in the Easy5 simulation model, removing 
+the dependence on special software test code embedded in the Mark VI application 
+software. 
+An advantage of including even the non-essential systems in the Easy5 model is that the control 
+system software from field units can be more readily simulated, and the integrity of the 
+equipment model more easily controlled. 
+ 
+ 
+===== PAGE 10 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+2. Design Concept 
+2.1 Function of Simulation Modeling DP 
+The function of this DP is to provide guidance on the procedures used to develop a systems 
+level simulation model in the Easy5 software package. This guidance will include descriptions of 
+the model development practice, and procedures to follow in gathering the relevant input to the 
+design process. 
+ 
+There is no attempt to give transient simulation training in this DP and it is assumed that 
+persons using this DP are sufficiently trained in the practice of simulation and use of the Easy5 
+modeling tool in particular.  To get help on Easy5 modeling tool, the user manuals can be 
+referred to which are available along with the Easy5 installation.  To open the user manuals, in 
+Easy5, select Help then Easy5 Guide, or press the F1 key. 
+2.2 DP Philosophy 
+As mentioned previously, the simulation model design process is predicated on the use of 
+libraries of proven Easy5 macros components for the major subsystems of the equipment 
+model. Developing a new sub-system model therefore normally requires: 
+o Knowledge of the process flow and equipment arrangement (PFD, process flow diagram, 
+if available, or P&ID, piping & instrumentation diagrams) 
+o Physical equipment sizing data, and 
+o Instrumentation type and placement (also from the P&ID) 
+The analyst constructs the model to match the PFD by connecting appropriate elements from 
+the available libraries of macro components. In the event that no appropriate macro exists for a 
+particular subsystem component, the simulation team can develop the required macro. 
+Equipment sizing data such as valve Cv or Cg tables will normally be obtained from the 
+responsible system design engineer, as well as the details for all required instrumentation 
+devices. Relevant instrumentation characteristics such as specific pressure levels at which 
+switch contacts open or close would also be known. 
+The basic philosophy or methodology for developing a simulation is outlined below: 
+• System models are developed as a hierarchical interconnection of sub-system models. 
+• Sub-system models are developed using components from the Easy5 macro component 
+libraries. 
+• Sub-system model macros are selected to match the primary components in the 
+corresponding P&ID to a suitable level of detail or fidelity 
+• Sub-system models are normally structured so as to match the P&ID in scope and extent, 
+defining natural boundaries between sub-systems. 
+• Device names are included where possible in the title section of the Easy5 macro 
+components, and signal names are chosen to match those defined in the control system 
+===== PAGE 11 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+I/O. 
+• All instrumentation and control system input/output connection blocks will be grouped 
+together with the blocks comprising the equipment model, so as to provide a self-
+contained sub-system model. 
+ 
+Some examples of typical sub-system models for a gas turbine are listed in Table 1 below, 
+grouped according to fidelity: 
+ 
+High-Fidelity Systems Low-Fidelity Systems 
+Flange-to-Flange Instrument Air 
+Rotor Inertia, Acceleration Cooling Water 
+Gas Fuel System Lube Oil 
+Gas Fuel Purge Turbine Compartment Ventilation 
+Liquid Fuel Vibration Monitors 
+Atomizing Air Hazardous Gas Detection 
+Water & Steam Injection Fire Protection 
+Steam Augmentation Motor Control Centers 
+Nitrogen Injection for IGCC  
+Liquid Fuel, Water Injection Purge  
+Inlet System with/without Bleed Heat  
+Exhaust System, including Thermocouples  
+Starting Means  
+Generator / Exciter / Grid  
+IGCC Air Extraction  
+Fuel Gas Saturation  
+Table 1- Typical Gas Turbine Subsystem Models 
+ 
+While this table is representative, it is not necessarily complete, nor static. Systems modeled 
+with low fidelity are frequently upgraded to higher fidelity as modeling capabilities expand or the 
+requirements demand. 
+2.3 Application of DP 
+This design practice is intended to cover situations wherein either a new simulation model is 
+being developed, or extensive upgrades are required for an existing simulation model. 
+===== PAGE 12 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+The process used to create a new controlled transient simulation model is outlined below in 
+Figure 2 
+Customer Simulation 
+Requirements
+Model 
+Sub-system Test 
+OK?
+Equipment Design
+Documents
+(P&ID, sizing data)
+Similar or Prototype
+Easy5 Simulation
+Model
+Similar or Prototype
+Control Software
+(m6b, tcw Cimproj)
+Develop 
+Sub-system 
+Models
+Integrated
+Easy5 Simulation
+System Model
+Integrate with
+Control Software
+Controlled 
+Simulation Test 
+OK?
+N
+Y
+Modify
+Control Software
+N
+Update Controller Database
+N
+Archive
+Simulation Model
+As Simulated
+Release to
+Customer
+Y
+Identify
+Design
+Optimize
+Validate
+Figure 2 - Controlled Transient Simulation Model Development Process 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 13 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+For the case where an accessory system changes, a new subsystem is added, or a subsystem 
+needs higher fidelity, the process followed to update a controlled transient simulation is 
+illustrated below in Figure 3. 
+ 
+Customer Simulation 
+Requirements
+Model 
+Test OK?
+Equipment Design
+Documents
+(P&ID, sizing data)
+Current
+Easy5 Simulation
+Model
+Job Specific
+Control Software
+(m6b, tcw,Cimproj)
+Develop / Update
+Sub-system Model
+Components Updated
+Easy5 Simulation
+Model
+Integrate with
+Control Software
+Controlled 
+Simulation Test OK?
+N
+Y
+Modify
+Control Software
+N
+N
+Archive
+Simulation Model
+As Simulated
+Release to
+Customer
+Y
+Identify
+Design
+Optimize
+Validate
+Figure 3 - Simulation Model Update Process 
+ 
+We should point out that while Figure 2 and Figure 3 present the typical IDOV process for 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-4 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 14 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-5 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+developing a new simulation and updating an existing simulation respectively, the validation 
+portion of the cycle has not been completely defined here. In reality the validation process is 
+completed by gathering data from the field, and then performing a model update process, as in 
+Figure 3. 
+ 
+ 
+ 
+===== PAGE 15 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+3. Transient Simulation Model Design Requirements 
+There are two distinct types of design requirements for transient simulation models, which might 
+be categorized as either qualitative or quantitative. 
+The qualitative requirements normally pertain to the selection of a specific sub-system model, 
+such as a diesel starting means, or the liquid fuel system with recirculation, or a specific version 
+of the DLN gas fuel system. These requirements follow directly from the customer simulation 
+requirements and the configuration of the equipment being simulated. 
+The quantitative requirements are typically derived from performance specifications for the 
+overall system model. These specifications include both steady state and transient accuracy as 
+compared to a reference model or operational data from units in the field. 
+3.1 Quantitative Requirements 
+The controlled transient simulation models primary output variables shall be within +/-1% of the 
+steady state GTP (Gas Turbine Performance program) outputs when the model is driven by 
+identical input signals such as speed, fuel flow, guide vane position, etc. 
+During transients, the model response must be stable and the outputs should be within 5 to 10 
+% as compared to similar transients as available from field test data. 
+3.2 Design Constraints 
+Models need not operate over undesirable or unintended conditions such as water injected into 
+machine when on turning gear. 
+3.3 Some Generic Design Considerations 
+For higher-fidelity models as illustrated in Table 1, the following design requirements must be 
+met: 
+• The devices must be simulated as shown on the MLI sheet 
+• Layout of model components must match MLI sheet but may be simplified 
+• At steady state the model must be in heat and material balance, also during reverse flow  
+• Models must be able to operate at zero flow 
+• During transient operation the models must remain stable and obey conservation of mass 
+and energy.  This is different than a steady state heat and material balance since during 
+a transient there is a time dependent term.  This time dependent is an accumulation term 
+for the energy and mass balance; which may also be negative. 
+• Please refer to the test specification in the following location to validate model. 
+\\vasalf10misge\turbine-public\EZ5\Doc\Test Specification
+ 
+===== PAGE 16 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+4. Gathering Design Input 
+4.1 Accessing P&ID Drawing 
+The accessory systems are divided into sections, and each section is represented by a unique 
+Model List Items (MLI) number.  For example, MLI 0421 is starting means; MLI 0422 is fuel gas, 
+etc.  The first step is to find the MLI numbers for the sections that of interest. The following web 
+link has the complete MLI number definitions: 
+http://inside-engineering.ps.ge.com/communities/engineering/gas/config/HTML-MLI-LIST.shtml 
+Here is how to navigate to this link: 
+GE home page→Engineering→EED Home→Organizations→EED Websites→GT&TS&PPE 
+Applications & Customer Engineering→MLI/BOM List (under Configuration Management) 
+ 
+The second step is to find the P&ID drawing numbers for the sections of interest.  The job’s 
+requisition number like GR1137 is required at this point.  The following web link can display all 
+the drawing numbers, after the requisition number is filled up in the field of Design Memo Or 
+Drawing Number, and View All Drawings is selected. 
+http://inside-
+engineering.ps.ge.com/communities/engineering/CASE/jsp/casedrawnum/reqDrawing0.jsp 
+Here is how to navigate to this link: 
+GE home page→Engineering→EED Home→Organizations→EED Websites→GT&TS&PPE 
+→Requisition Data→Drawing Numbers 
+ 
+Finally, once the drawing number has been obtained, specific drawings can be retrieved (print or 
+download) from the Document Archive and Retrieval Tool (DART) accessed from the following 
+web link: 
+http://schdart1.sch.ge.com:8081/DART/2.1s_dart2.html
+ 
+Here is how to navigate to this link: 
+GE home page→Engineering→EED Home→Organizations→EED Websites→GT&TS&PPE 
+Applications & Customer Engineering→DART (under Program Tools) 
+===== PAGE 17 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+Figure 4 - Dart Drawing Retrieval 
+ 
+ 
+ 
+ 
+Figure 5 - Air Extraction Drawing 
+ 
+To summarize, for each required system: 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 18 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+• Identify the MLI number, 
+• Identify the drawing number, and 
+• Obtain the appropriate P&ID drawings for the simulation job. 
+ 
+===== PAGE 19 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+4.2 Accessing Device Data 
+Once the P&ID drawings have been obtained and analyzed to determine the structure of the subsystem 
+model, information will be required in order to appropriately name the devices and assign names to the 
+Input/Output signals for communication to the control system.  For this purpose we use the device 
+summary document, which lists the device numbers applicable to the job. 
+The device summary can be obtained from the website address listed below. 
+http://inside-
+engineering.ps.ge.com/communities/engineering/CASE/jsp/deviceSum/deviceSum.shtml 
+Here is how to navigate to this link: 
+GE home page→Engineering→EED Home→Organizations→EED Websites→GT&TS&PPE 
+→Requisition Data→Device Summaries 
+ 
+In the device summary document, each device used in the system is listed, including pertinent information 
+such with the range, normal position, and control settings where applicable. These device settings are 
+applied where possible to the corresponding components in the simulation model. 
+ 
+ 
+Figure 6 - Device Summary details 
+ 
+ 
+Together, the P&ID and device summary allow the modeler to place appropriate blocks in the 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-4 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 20 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+simulation model and match their characteristics to the actual devices.  However, to connect the 
+model with control software, the signal name(s) associated with the device must be found.  
+To find these signal names, the controls engineers should be contacted and the controls I/O 
+report should be used.  The signal names defined in the model should match the corresponding 
+signal names in the control software, so that they can communicate in different type of 
+simulation platforms.  The process used to create communications between models and 
+controls is described in design practice CTLDP102. 
+An example I/O report from a Mark VI controller file is illustrated below in Table 2. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-5 
+CTLDP 101               Revision 1               03 April 2009 
+Signal Config Description 
+65EP- aebxou 0- Air Extraction Blow-off Valve 
+65EP- aexou 0- Position Command Air Extraction 
+63AE- l63ae1 Use
+Device
+Air Extraction Control Valve Diff 
+63AE- l63ae2 Use Air Ext Compartment 
+20AE- l20ae2 Use Air Extraction Control Valve Trip 
+20AE- l20ae3 Use Air Extraction Blow-off Valve Trip 
+20AE- l20ae4 Use Air Extraction Stop Valve Trip 
+49AE- l49ae Use Air Extraction Compt Vent Fan No.1 
+49AE- l49ae Use Air Extraction Compt Vent Fan No.2 
+63AE- l63ae1 Use Air Extraction Control Valve Diff 
+4AEZ l4aez Use Master Control - Air Extraction 
+4AEZ l4aez Use Master Control - Air Extraction 
+52AE- l52ae Use AIR EXTRACTION MODULE VENT FAN NO.1 
+52AE- l52ae Use AIR EXTRACTION MODULE VENT FAN NO.2 
+96AD- aed1 4- Air Extracton Metering 
+96AD-TL-aep 4- Air Extraction 
+96AD-TL-aet 4- Air Extraction 
+96AE- aec 4- AIR EXT CONTROL VALVE POSITION 
+96AD-TL-aet 0- AIR EXTRACTION 
+33AE- l33ae1 Use AIR EXT STOP VALVE CLOSED LIMIT 
+33AE- l33ae2 Use AIR EXTRACTION BLOWOFF VALVE CLOSED 
+33AE- l33ae3 Use AIR EXT STOP VALVE OPEN LIMIT 
+33AE- l33ae4 Use AIR EXTRACTION BLOWOFF VALVE OPEN 
+96AD-TL-aed 4- AIR EXTRACTION METERING TUBE DIFF 
+ 
+Table 2 - Air Extraction I/O Report 
+ 
+ 
+4.3 Accessing Physical Sizing Data 
+Finally, the physical sizes of the equipment simulated must be known to complete any 
+simulation.  The input for the equipment sizes will come from the system design engineers.  
+Also, the heat and material balance for the system must also be obtained which also provided 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 21 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+by the system engineers.  For the air extraction system, the valve sizes were required for the 
+stop valve, control valve, blow off valve, and orifice located in the blow off line.  The heat and 
+material balance was also provided. 
+For requisition jobs, lots of the detailed design information can be found at Pegasus as well, like 
+the gas fuel composition, valve and nozzle sizing, etc.  An instruction manual on how to extract 
+useful information for modeling purposes is being written.   
+Figure 7 shows the gas fuel composition, temperature range and pressure range in Pegasus for 
+a specific job. 
+Figure 7 - Gas fuel Information Showing at Pegasus 
+ 
+4.4 Inputs From Other Design Groups 
+For gas turbine models, recent practice has been to include a flange-to-flange component 
+provided by the Performance team. This transient real time gas turbine cycle model is a 
+derivative of the Performance group’s Gas Turbine Performance (GTP) products. The 
+Simulation and Modeling team has worked with the Performance team to structure these models 
+to allow simple integration within the Easy5 environment, and compatibility with the accessory 
+components modeled in Easy5. The process used by the Performance Engineering group to 
+develop these models is described in design practice SYSDP013. 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-6 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 22 =====
+CTLDP101 – Controlled Transient Simulation Model INPUTS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-7 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+To setup a controlled transient simulation, the control software is required including the control 
+sequencing code that will be downloaded into the controller(s), and the HMI Cimplicity screens. 
+The control software should be obtained from control engineers.  
+The controls design standard is a good reference that helps understand the control software and 
+the turbine operation philosophy.  It gives descriptions of the system and insight into the system 
+operation. It can be found at the following site:  
+http://inside-engineering.ps.ge.com/communities/engineering/case/desstds/desstds.shtml 
+Here is how to navigate to this link: 
+GE home page→Engineering→EED Home→Organizations→EED Websites→GT&TS&PPE 
+→Requisition Data→Design Documents 
+ 
+4.5 Summary of Model Design Input 
+ 
+Input Documentation Method 
+MLI Number Definitions http://inside-
+engineering.ps.ge.com/communities/engin
+eering/gas/config/HTML-MLI-LIST.shtml 
+P&ID Drawing Numbers http://inside-
+engineering.ps.ge.com/communities/engin
+eering/CASE/jsp/casedrawnum/reqDrawin
+g0.jsp 
+Drawings from DART http://schdart1.sch.ge.com:8081/DART/2.1
+s_dart2.html 
+Device Data http://inside-
+engineering.ps.ge.com/communities/engineerin
+g/CASE/jsp/deviceSum/deviceSum.shtml 
+Equipment Sizing System Engineer / Pegasus 
+Gas Turbine Flange-to-Flange Interface documents from Performance 
+Engineering, design practice SYSDP013. 
+Controls Software Control Engineer 
+Controls Design Standards http://inside-
+engineering.ps.ge.com/communities/engin
+eering/case/desstds/desstds.shtml 
+ 
+===== PAGE 23 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+ 
+5. Design and Optimization Procedures 
+5.1 Detailed Model Development Process 
+The flow chart illustrated in Figure 8  provides further details of the steps involved in 
+developing subsystem models for gas turbine and combined cycle simulations. 
+ 
+1  to  N  Subsystems
+Frame Size
+Determines
+Accessories
+Determine MLI List
+(1)
+Accessory
+System Model
+Exists?
+(2)
+Obtain
+Drawing
+Numbers
+(3)
+Obtain
+Device
+Summary
+(4)
+Obtain
+P&ID’s
+(5)
+High
+Fidelity?
+(6)
+Hi-Fidelity
+Model
+Development
+(7)
+Lo-Fidelity
+Model
+Development
+(8)
+Validate
+Subsystem
+Model
+(11)
+N
+Y
+N
+Model Up-
+to-Date?
+Update
+Model
+(9)
+Select
+Model
+(10)
+Y
+N
+Y
+ 
+Figure 8 - Detailed Model Development Process Map 
+ 
+ 
+ 
+Descriptions for the items in Figure 8 are given below in Table 3. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 24 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+Item 1 Get MLI list from for job from DM number 
+Item 2 Determine if there are any existing models for the accessory system(s) under 
+consideration 
+Items 3, 4 & 5 If no existing model, then gather data from drawings, device summary and 
+P&ID’s necessary to construct new subsystem model 
+Item 6 Decide on model fidelity. 
+High fidelity models typically are physics-based, and are critical to operation 
+of the controls or of the overall system. Example: thermal model of pipe wall 
+temperature during opening and closing of the false start drain valve. 
+Low fidelity model components are typically used to satisfy control system 
+sequencing or operational requirements when knowledge of the process 
+physics response is not required. Example: Simulated operation of lube oil 
+header pressure switches based on pump motor speed.  
+Items 7 & 8 Select appropriate components from the Easy5 macro libraries to implement 
+the physics required for a high-fidelity component, or simplified operation of a 
+low-fidelity component. If necessary, custom Fortran or C blocks may be 
+included for direct coding of component physics. 
+Items 9 & 10 If an applicable subsystem model already exists, update as necessary or 
+directly incorporate into the overall system model. 
+Item 11 Validate Subsystem Model 
+As mentioned previously, unit operations based on existing Easy5 macro 
+library components as junctions and valves have already been validated; 
+therefore, this validation step checks for correct process flow, unit operation 
+connectivity, device calibration, and overall operability. 
+Table 3 - Model Development Process Steps 
+ 
+ 
+For the controlled simulation models, it is also essential to have the model I/O variables 
+matched to the controls I/O variables in the I/O report, so that the communications between the 
+model and the controls software or hardware can be established.  There are two automation 
+programs that can help in the I/O matching process: 
+1. A macro in Excel spreadsheet  that can compare the I/O variables exported by the Easy5 
+model with the I/O variables in the controls I/O report.  The spreadsheet with this macro 
+is located at:  
+\\vasalf10misge\turbine-public\EZ5\AutomationTools\IEOE_IO_Match 
+Figure 9 shows the comparison results in the spreadsheet. 
+===== PAGE 25 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+Figure 9 - The Spreadsheet with I/O Comparison Macro 
+ 
+2. PerfectMatch, an automation pr ogram that can turn on/off the I/O variables in an Easy5 
+model based on the controls I/O report.  The program can be downloaded at Simulation 
+Tools Support Central site: 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=3306 
+Figure 10 shows the user interface of this program. 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 26 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+ 
+Figure 10 - PerfectMatch User Interface 
+ 
+For tabletop simulations, the models are required to communicate with the controller directly and 
+bypass other control devices like servo cards, so there is a set of control variables that are not in 
+the controls I/O report but required to be matched on the model side as well, like speed ratio 
+valve control reference FRCROUT.  A list of such variables is located at: 
+\\vasalf10misge\turbine-public\EZ5\Easy5_SW\CardPoints_for_TableTopSim
+ 
+ 
+For all the turbine and combined cycle models, before they are released and connected with 
+controls for closed-loop testing, they should be checked against a list of items that documents 
+the latest changes and bug fixes.  The latest model checklist is located at: 
+\\vasalf10misge\turbine-public\EZ5\Doc\Model Check List
+ 
+ 
+ 
+  
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-4 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 27 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-5 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+5.2 Simulation Cover Sheet 
+ 
+As a best practice for documentation of the final simulation, a simulation cover sheet including 
+the elements below in Table 4 shall be included for each new subsystem model. This 
+information shall be placed in a file named SCS_MLIxxxx.txt, where MLIxxxx is the subsystem 
+MLI number, and kept with the simulation model. Similar text shall also be placed as annotation 
+directly in the Easy5 block diagram for the subsystem model.1 
+ 
+Author 
+Date 
+Revision Number 
+MLI System Number 
+System Description 
+Easy5 Macro Master Library Date 
+User written Code Description, if applicable 
+Systems, Design and Accessories Engineer 
+Control System Engineer 
+Table 4 - Simulation Cover Sheet Components 
+ 
+                                                 
+1 Version 7 and subsequent versions of Easy5 only. 
+===== PAGE 28 =====
+CTLDP101 – Controlled Transient Simulation Model OPTIMIZATION PROCEDURES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-6 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+5.3 Modeling Assumptions 
+As mentioned in the previous section, the primary assumption deals with the level of fidelity 
+required: high fidelity when the process physics are necessary, or low fidelity when they are not. 
+This decision is closely tied to the role intended for the simulation model, whether it is primarily 
+used to study overall system operability, or validation of control system sequencing logic. 
+A secondary consideration when deciding on the level of fidelity and also the details to include 
+or ignore is the overall complexity of the simulation and the available computer resources. At the 
+present time, the controlled transient simulations are constrained to run in real-time operation in 
+order to maintain synchronism with the control system. This requirement will be relaxed with the 
+upcoming ARTEMIS non-real-time simulation platform. 
+ 
+ 
+5.4 Nominal Analytical Method 
+Analytical method is direct implementation of applicable physics calculations. No averaging or 
+probabilistic methods employed, with the exception of optional noise calculations applied to 
+certain sensor components. 
+ 
+5.5 Transfer Function Development Process 
+Direct implementation of algebraic and differential equations, with nonlinear effects included as 
+appropriate. 
+Occasional use of simplified, linear Laplace-transform based transfer functions for low fidelity 
+components. 
+ 
+ 
+===== PAGE 29 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+6. Design Output 
+6.1 Easy5 Subsystem Model Output 
+Following the P&ID and utilizing the device summary, generate an Easy5 flowsheet as in the 
+model for an air extraction system shown below in Figure 11. Model components are selected 
+from the appropriate Easy5 macro libraries and a pressure-flow process physics modeling 
+philosophy is used to generate a high fidelity subsystem model. 
+ 
+Stop valve
+Actuator
+Pressure
+Junction
+Control 
+valve
+Pressure
+Junction
+Pressure
+Junction
+Orifice
+Blo w Off
+Valve
+Actuator I/O
+Splitter Actuator
+Pressure
+Junction
+ 
+Figure 11 - Easy5 Process Flow Diagram – High Fidelity 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 30 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+In contrast with the physics-based high fidelity model of Figure 11, an example of a low fidelity 
+subsystem model for the air extraction module skid vent fans is shown below in Figure 12. Note 
+the simplification here, wherein the control system input/output interface to the vent fan motor 
+control centers is the only element included in the subsystem model. The physics of modeling 
+the actual vent fan air flow or thermal response has been ignored. 
+ 
+ 
+Figure 12 - Easy5 Process Flow Diagram – Low Fidelity 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 31 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+6.2 Documentation Requirements 
+ 
+The primary documentation of the simulation consists of the Easy5 flowsheet(s) as illustrated in 
+Section 6.1, along with any supporting information acquired to develop the sub-model: device 
+summary list, the MLI process flow diagrams, and the final P&ID developed in Section 4. Taken 
+together these documents show the design intent of the system being simulated and the Easy5 
+representation of the subsystem.   
+In the development of turbine and combined cycle models, the origin of the model and the major 
+changes to the model should be logged in the ModelName.info.txt file, which can be opened by 
+selecting the “Model Info” button in Easy5 or by Notepad editor.  Figure 13 shows an example of 
+the model changes that were logged at the ModelName.info.txt file. 
+Figure 13 - Log Model Changes using Easy5 Model Info button 
+ 
+After a turbine or combined cycle model is finished, a simulation assessment spreadsheet 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 32 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+needs to be filled out and saved along with the model and the ModelName.info.txt file.  The 
+templates of the spreadsheets for gas turbine, steam turbine, and combined cycle models are 
+located at: 
+\\vasalf10misge\turbine-public\EZ5\Model Fidelity Assessment 
+Figure 14 and 15 show the template of the simulation assessment spreadsheet for gas turbine 
+generator drive simulations. 
+ 
+Figure 14 - Template of Model Assessment Spreadsheet (Summary Page) 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-4 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 33 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+Figure 15 - Template of Model Assessment Spreadsheet (GT GenDrive Page) 
+ 
+In the spreadsheet shown in Figure 15, the sub-system models were identified within the turbine 
+model and were rated based on the System Fidelity, Steady-State Calibration, and Transient 
+Response Verification.  Each sub-system model was rated on three fidelity levels, low, medium 
+and high, with the corresponding score of 1,2, and 3.  Score 0 means the sub-system is not 
+present.  The System Rating was calculated based on the average of the scores in the three 
+categories.  The Controls Application Software and Simulation Platform were also rated per 
+three fidelity levels.  The rating criteria was defined in Table 5: 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-5 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 34 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-6 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+Rating 
+Score 
+Fidelity 
+Level 
+System 
+Fidelity 
+Steady-State 
+Calibration 
+Transient 
+Response 
+Verification 
+Controls 
+Application 
+Software 
+Simulation 
+Platform 
+1 Low Logic/transfer 
+function 
+Guess 
+data/Model 
+historical data 
+No calibration/ 
+default 
+component 
+response 
+Incomplete, 
+simplified, or 
+preliminary 
+controls logic. 
+PC based 
+integrated 
+system 
+2 Medium Physics based 
+lacking details 
+Design data 
+(like GTP) or 
+rated condition 
+Historical data 
+or model 
+Complete   
+controls logic, 
+past detailed 
+design phase. 
+ARTEMIS, 
+Tabletop 
+simulator 
+3 High Physics based 
+with details 
+(P&ID) 
+Field data Field data Complete 
+controls logic, 
+past validation 
+stage or 
+actual site 
+software. 
+Dry Rig 
+HITL, 
+IONet 
+Packet 
+Simulator 
+Table 5 - Simulation Rating Criteria 
+  
+  
+6.3 Review Requirements 
+The peer review is required for major simulation projects with annual funding of $108K (0.5 US 
+Domestic Head) or more.  Representative(s) from Chief Engineer Office and control engineer(s) 
+should be invited in the review.  The review contents may include controls requirement, model 
+structure, input data and resources, simulation run results, validation effort, documentation, etc. 
+The peer review is required for major sub-model development, like LCI starting means, gas fuel 
+system, etc.  Technical leader(s) and principle engineer of the S&M team should be invited.  The 
+review contents may include controls requirement, model structure, input data and resources, 
+simulation run results, validation effort, documentation, etc. 
+The peer review is required for major macro update and new macro development.  Technical 
+leader(s) and principle engineer of the S&M team should be invited.  The review contents may 
+include design requirement, equations and data, ports and interfaces, test results, 
+documentation, etc. 
+The review documents and results should be kept at a central server location like eDRB. 
+ 
+===== PAGE 35 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-7 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+6.4 Model Archive 
+In the process of controlled transient simulation model development as shown in Figure 2, the 
+last step is simulation model archive.  The detailed procedures are still under review and need 
+to be improved as to when to do the archive in a project cycle, where to save the archived 
+projects, and how to manage the archived items, etc.  However, there is an automation 
+program, SimZip, which has been used in the current archive process.  It helps collect and zip 
+the model files, the control software and other supporting documents.  The program can be 
+downloaded at Simulation Tools Support Central site: 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=3306 
+Figure 16 shows the user interface of this program. 
+    
+===== PAGE 36 =====
+CTLDP101 – Controlled Transient Simulation Model VERIFY, VALIDATE, ASSESS RISK 
+ 
+Figure 16 - SimZip User Interface 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-8 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 37 =====
+CTLDP101 – Controlled Transient Simulation Model FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+7. Design Verification, Validation, and Risk Assessment 
+7.1 Validation Process 
+ 
+Validation includes both steady state and transient response. The first step in validation is to 
+demonstrate connectivity and proper operation of the process flow diagram. The method used to 
+validate the flowsheet is to create and run the Easy5 simulation flowsheet as a stand-alone 
+program. This process normally uncovers a number of errors such as problems with connectivity 
+of the flowsheet, improper or missing component calibration constants, or errors in modeling of 
+the process physics. 
+ 
+Figure 17 illustrates the validation process for the air extraction system discussed earlier. This is 
+a trend produced using the EASY5 simulation flowsheet to display key system parameters for a 
+graphical analysis of the model. The system consists of a stop valve followed by a control valve 
+with a bypass valve that is used to pressurize the pipe downstream of the control valve and a 
+blow off valve between the stop valve and the control valve. The pressure downstream of the air 
+extraction system is controlled by an additional valve, which serves to simulate the customer-
+controlled interface.  
+This subsystem model validation then consists of verifying proper system operation throughout 
+the following sequence of steps: 
+• Step 1: Opening the stop valve and bypass valve at first to establish flow and 
+pressurize downstream piping 
+• Step 2: Open control valve to 100% and then close bypass valve  
+• Step 3: Open blow-off valve and close control valve 
+ 
+===== PAGE 38 =====
+CTLDP101 – Controlled Transient Simulation Model FIELD EXPERIENCE & LESSONS LEARNED 
+Stop V alve  
+& System 
+Flow,
+#/s
+Control 
+Valve,
+MassFlow #/s
+Blo wOff 
+Valve Flo w,
+MassFlow, 
+#/s
+Stop Valve 
+and Bypass 
+Valve Open
+B yPass 
+Valve Closed
+Blo wOff 
+valve Open
+Control 
+Valve Open
+Control 
+Valve Close
+ 
+Figure 17 - Easy5 Validation 
+ 
+For this validation example the supply pressure and downstream pressures are fixed, pressure 
+control for downstream is accomplished by a pressure control valve and is opened to 100%. 
+Step 1 
+Flow through stop valve equals flow through bypass valve 
+Step 2 
+Flow through stop valve increases slightly due to increased flow area when control valve and 
+bypass valves are open, the flow control valve is open to 100%; flow through stop valve equals 
+flow through control valve and bypass valve. When the bypass valve closes, the flow through 
+the stop valve equals the flow through the control valve. 
+Step 3 
+The blow off valve opens to 100% and the total flow increases as the blow off valve opens until 
+the control valve closes where the total equals the blow off valve flow. 
+ 
+ 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-2 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 39 =====
+CTLDP101 – Controlled Transient Simulation Model FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-3 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+This example shows by material balance that the flow connectivity is correct as the flows match 
+through the valves. The following are additional validation tests performed by execution of this 
+subsystem simulation test: 
+o Simulation runs without stopping on math errors or connectivity errors 
+o Flows and pressures match design point heat and material balances 
+o Pressure switches pick up at the appropriate pressure setpoints 
+o Valve opening and closing times match specifications 
+ 
+The above example shows appropriate points at which the CTQ’s are applied.  These may of 
+course be different for each subsystem models. 
+ 
+For the turbine and combined cycle models, when they are required to be validated against field 
+data, here are the basic steps: 
+1. Make sure the model has the most accurate design data.  For gas turbines, make sure 
+the transient GTP (flange-to-flange) version, the entire fuel control valve and the fuel 
+nozzle parameters match to the field.  For steam turbines, makes sure the turbine model 
+is sized based on the Thermal Dynamic Report (TDR) data.  For Heat Recovery Steam 
+Generators (HRSG), make sure the model is sized based on the GateCycle data. 
+2. Make sure the control software is the one that was used in the field while the filed data 
+was collected. 
+3. Select input variables as the boundary condition, and output variables to compare to the 
+field data.  For example, the gas turbine exhaust temperature and flow can be used as 
+input variables for HRSG validation. 
+4. Try to match at the st eady state conditions first, then work on the transients.  
+===== PAGE 40 =====
+CTLDP101 – Controlled Transient Simulation Model FIELD EXPERIENCE & LESSONS LEARNED 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 8-4 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+ 
+8. Design Practice Checklist 
+ 
+The Design Practice Checklist is included below: 
+ 
+Section Design Requirement Yes N/A Exception 
+4 Gathering Design Input       
+5, 6 Integrate Easy5 Model       
+7 Validate Easy5 model       
+5.2,6.2 Document Easy5 model       
+5.1 Integrate with Control Software       
+3.3 Controlled Simulation Test       
+6.4 Archive Simulation Model       
+ 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 41 =====
+CTLDP101 – Controlled Transient Simulation Model CONTRIBUTORS 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 11-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+ 
+9. Field Experiences  
+ 
+  (not applicable) 
+ 
+10. References 
+\\nyschs01psge\acd\_simulation\documents\Tabletop\Tabletop Simulator Maintenance Guide.doc 
+ 
+ 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Dave Stats C&PE COE, Simulation & Modeling 
+Development 
+Author 
+Dean Minto C&PE COE, Simulation & Modeling 
+Development 
+Editor, Reviewer 
+Yuhui Chen C&PE COE, Simulation & Modeling 
+Development 
+Editor, Reviewer 
+   
+===== PAGE 42 =====
+CTLDP101 – Controlled Transient Simulation Model REVISION HISTORY 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 12-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date DP Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 02/28/2006 Yuhui Chen DP Roadmap               
+Description Initial Issue 
+1 04/03/2009 Yuhui Chen DP Update XXXX  X  X  X  X        
+Description Scheduled Update 
+2                   
+Description 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 43 =====
+CTLDP101 – Controlled Transient Simulation Model APPENDICES 
+ 
+©  2009 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 13-1 
+CTLDP 101               Revision 1               03 April 2009 
+Uncontrolled when printed or transmitted electronically. 
+ 
+13. Recommendations 
+13.1 Recommendations for future work 
+Update information pages for the macro library, as these pages describe the use of the 
+individual macros and will provide more complete documentation for the subsystem models. 
+Develop operating descriptions for DEBUG mode as required for debugging simulations. 
+Develop guidelines for writing and validating inline FORTRAN code. Documentation of 
+FORTRAN code needs to be handled in a manner similar to the macro library components. 
+Update model archive procedure and add configuration management in this document. 
+Add Dynsim modeling in this document. 
+13.2 Modeling Improvement Strategy 
+Audit existing Easy5 GT models to determine if applicable to this DP and update where 
+necessary. To accomplish this, the list of simulations needs to be identified as those mentioned 
+in Section 2.2 and the accessory systems examined to meet this design practice. Updates to 
+this design practice will be required to reflect the updated systems. 
+ 

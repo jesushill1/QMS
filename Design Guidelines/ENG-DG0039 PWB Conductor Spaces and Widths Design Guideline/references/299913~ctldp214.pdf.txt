@@ -1,0 +1,1900 @@
+
+===== PAGE 1 =====
+ 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY
+ 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not 
+be used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214          Revision 3          24 November 2010 
+i 
+ 
+ 
+  
+G E  E N E R G Y        D E S I G N  P R A C T I C E  
+ 
+ 
+ 
+ 
+CTLDP 214 
+PWB Conductor Spaces and Widths 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+PWB Conductor Spaces and Widths ATTRIBUTES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+ii 
+ 
+Attributes  
+DP TITLE: PWB  CONDUCTOR SPACES AND WIDTHS 
+DP NUMBER: CTLDP214 
+PLANNED/ISSUED DATE: 11/24/2010                     REVISION 3 
+HIERARCHY LEVEL: 3  - COMPONENT DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Export Control Strategic Technology 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required. 
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                          11/24/2010 
+APPROVING FM:  S TEPHEN SULLIVAN                                              11/24/2010 
+CURRENT ORGANIZATIONAL GM:  J AMES MAUGHAN 
+DP AUTHOR:  A NDREW MCARTHUR                                            11/24/2010 
+DP TEAM MEMBERS:  
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  E NERGY SERVICES-OPTIMIZATION 
+SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  E NERGY SERVICES-ES SOFTWARE  
+STEAM TURBINE TECHNOLOGY  O IL & GAS STEAM TURBINE  PST  COMPOSITES  
+SYSTEM DESIGN & ACCESSORIES  O IL & GAS INDUSTRIAL PLANT  E NERGY SERVICES-NETWORK 
+RELIABILITY PRODUCTS AND 
+SERVICES 
+ 
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+GTI  OIL & GAS THERMODYN    
+AERODYNAMICS ENGINEERING  O IL & GAS PII  HYDRO BOP AND SYSTEMS  
+TECHNOLOGY PROGRAMS  OIL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC TECHNOLOGY  EPE  ENGINEERING  JENBACHER  
+MATERIALS ENGINEERING  ES  W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - ENVIRONMENTAL 
+SERVICES 
+ H YBRID POWER GEN. SYSTEMS  
+OIL & GAS  ENERGY SERVICES - ES HARDWARE  O THER  
+ 
+===== PAGE 3 =====
+PWB Conductor Spaces and Widths ATTRIBUTES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+iii 
+ 
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+BEING 
+ASSESSED 
+ 
+ 
+ASSESSED; 0 
+ELEMENTS 
+INCLUDED 
+ 
+ASSESSED; ALL 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+QFD/CTQ 
+INCLUDED 
+ 
+ 
+TECHNOLOGY 
+TABLE INCLUDED 
+ 
+ 
+DESIGN 
+PROCESS MAP 
+DEVELOPED 
+ 
+DP CHECKLIST 
+INCLUDED 
+ 
+ 
+     X X 
+TOLLGATE 
+ASSOCIATION: 
+ 
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - 
+   X     
+CORRESPONDING 
+FORMAL REVIEW  
+COMMERCI-
+ALIZATION 
+RISK 
+REVIEWS 
+PRODUCT 
+REQUIRMNTS 
+REVIEW 
+CONCEPTUAL 
+DESIGN REVIEW 
+PRELIMINARY 
+DESIGN REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTROD. 
+REVIEW 
+REQUISITION/ 
+SERVICES 
+PROBABILISTIC 
+STATUS: 
+BEING ASSESSED A SSESSED - 
+NOT 
+REQUIRED 
+REQUIRED 
+Current Level of Probabilistic Content (1 – 
+Low Level, 10-High Level, based on total 
+requirement) 
+RECOMMENDATIONS 
+INCLUDED 
+ X 
+1 
+ 
+ 
+2 
+ 
+ 
+3 
+ 
+ 
+4 
+ 
+ 
+5 
+ 
+ 
+6 
+ 
+ 
+7 
+ 
+ 
+8 
+ 
+ 
+9 
+ 
+ 
+10 
+ 
+ 
+ 
+===== PAGE 4 =====
+PWB Conductor Spaces and Widths TABLE OF CONTENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+iv 
+ 
+TABLE OF CONTENTS
+1. Scope         1-1 
+1.1 Describes What DP Covers  1-1 
+1.2 Give History or Background of DP  1-1 
+1.3 Give General Guidance for Use of DP  1-2 
+2. Design Concept  2-1 
+2.1 Describe General Function of Application  2-1 
+2.2 Describe Philosophy of  DP t o Meet Function 2-1 
+2.3 Define Why DP is Needed  2-1 
+2.4 Process Map 2-2 
+3. Identify Design Requirements and Criteria  3-1 
+3.1 Default Clearance Between Surface or I nner Layer Conductors on t he Same Layer 3-1 
+3.2 Minimum Clearance Between Surface Conductors on the Same Layer  3-1 
+3.2.1 Group A  3-1 
+3.2.2 Group D  3-1 
+3.2.3 Group E  3-2 
+3.2.4 Group F  3-2 
+3.2.5 Group G  3-2 
+3.3 Minimum Clearance Between Inner La yer Conductors on the Same Layer 3-4 
+3.4 Maximum Voltage Stress Between Conductors on Different Layers  3-5 
+3.5 Minimum Trace Width  3-6 
+3.6 Minimum Number of Vias  3-8 
+4. Design Input 4-1 
+4.1 Define Operational Input Requirements  4-1 
+4.2 Clearance Classes Mapped to S pacing Design Rule Sets 4-1 
+4.3 Current Classes Mapped to Net Width Attribute Values  4-4 
+5. Design Method  5-1 
+5.1 Select voltage clearance and current cl ass na mes for each net in the schematic 5-1 
+5.2 Assign class names to nets and import  desi gn rule constraints to layout tool 5-1 
+5.3 Determine layer-to-layer di el ectric thickness requirement 5-2 
+5.4 Determine conductor layer thickness requirements 5-2 
+5.5 Design the layout, resolve design rule violations  5-2 
+6. Design Output  6-1 
+6.1 Define Specific Design Outputs (Big Y's)  6-1 
+6.1.1 Constraint Spreadsheet  6-1 
+6.1.2 DRC Report  6-1 
+7. Design Verification, Validation, and Risk Assessment  7-1 
+7.1 Clearance Verification  7-1 
+7.2 Temperature Rise Validation  7-1 
+8. Design Practice Checklist  8-1 
+9. Field Experiences/Lessons Learned  9-1 
+9.1 Robust Design  9-1 
+9.2 Poor Design  9-1 
+===== PAGE 5 =====
+PWB Conductor Spaces and Widths TABLE OF CONTENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+v 
+ 
+9.3 Short Circuit Protection Coordination  9-1 
+10. References  10-1 
+11. Contributors  11-1 
+12. Revision History  12-1 
+13. Recommendations  13-1 
+13.1 Describe recommendations  for future study or work 13-1 
+13.2 Identify Improvement Strategy  13-1 
+14. Appendices  14-1 
+14.1 Derivation of Minimum Trace Widths  14-1 
+14.2 14-3 
+ 
+===== PAGE 6 =====
+PWB Conductor Spaces and Widths TABLE OF CONTENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+vi 
+ 
+List of Figures 
+Figure 1 - Controller or Power Converter NPI Drives PWB Design .................................................. 1-1 
+Figure 2- Creepage and Strike between conductor pads se parated by an air-gap slot ................... 1-2 
+Figure 3 - Process Map ............................................................................................................... 2-2 
+Figure 4 - Minimum Clearance Between Inner Layer Conductors on the Same Layer vs. Peak 
+Repetitive V
+oltage ............................................................................................................... 3-4 
+Figure 5 - Minimum Dielectric Thickness vs. Peak Repetitive Voltage ............................................. 3-6 
+Figure 6 - Minimum Surface Trace Width vs. Current for 1 0 oC Temperature Rise ........................... 3-7 
+Figure 7 - Minimum Inner Layer Trace Width vs. Current for 10 oC Temperature Rise ..................... 3-8 
+ 
+List of Tables 
+Table 1 - Covered Standards ....................................................................................................... 1-1 
+Table 2 – Clearance Classes ........................................................................................................ 3-3 
+Table 3 - Minimum Clearance Between Inner Layer Conductor s on the Same Layer ...................... 3-4 
+Table 4 - Maximum Voltage Stress Between Conductors on  Different Layers ................................. 3-5 
+Table 5 - Minimum Number of Vias for less than 10 oC Temperature Rise ...................................... 3-9 
+Table 6 - Inputs and Sources of Information ................................................................................ 4-1 
+Table 7 - Clearance Classes Mapped to Clearance Class Names ................................................... 4-2 
+Table 8 – Clearance Class Names and Minimum Clearances ........................................................ 4-3 
+Table 9 - Current Classes and Minimum Trace Widths .................................................................. 4-4 
+Table 10 - Design Practice Checklist ............................................................................................ 8-1 
+Table 11 - Maximum Current for a 10 oC  Rise as a Function of Cross Section Area in Square-Mils .14-1 
+Table 12 - Currents as a Function of Trace Width and Cross Section Area ....................................14-2 
+ 
+ 
+List of Equations 
+Equation 1 – Maximum Current for a 10 oC  Rise as a Function of Surface Trace Cross Section Area in 
+Square-Mils ....................................................................................................................... 14-1 
+ 
+===== PAGE 7 =====
+PWB Conductor Spaces and Widths SCOPE 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+1-1 
+ 
+ 
+1. Scope 
+1.1 Describes What DP Covers 
+This design practice (DP
+) defines the process to control the minimum spacing between copper 
+conductors (traces) and the minimum width of traces on a printed wire board (PWB) to provide robust 
+margins against failure due to dielectric breakdown and conductor over-temperature, and to comply 
+with safety agency standards. 
+The PWB design task is part of the upper level controller or power converter NPI.  Figure 1 illustrates 
+how PWB design lines up with a controller or power converter NPI. 
+         
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 1 - Controller or Power Converter NPI Drives PWB Design 
+The DP assumes a properly configured PWB computer aided design (CAD) system.  It does not cover 
+implementation details for configuring a specific system, but includes sufficient detail to enable an 
+expert to configure a CAD system to conform to the standards defined herein, and for a user to apply 
+the standards properly using CAD tools.  Understanding of PWB materials and construction is also 
+assumed. 
+1.2 Give History or Background of DP 
+Various age
+ncies publish standard tables specifying minimum spacing between conductors 
+operating at different voltages, and widths of current-carrying traces, intended to prevent product 
+failure due to voltage and current over-stress.  The The GE Industry Control Department, and later the 
+Drives and Controls Department, developed a set of standard spacings and widths that meet or 
+exceed the agency standards listed in Table 1 below. 
+NEMA/ICS 1 Table 7.1 & 7.2 SPACINGS 
+EN 61010-1 D.4 & D.10 SPACINGS 
+CSA  C22.2 #14 SPACINGS 
+UL 508C SPACINGS 
+ANSI/IPC-2221 WIDTHS 
+Table 1 - Covered Standards 
+ 
+Controller or 
+Power Converter 
+NPI 
+Power Bridge 
+Development 
+Control 
+Firmware 
+Development 
+Control 
+Hardware 
+Development 
+PWB Design 
+===== PAGE 8 =====
+PWB Conductor Spaces and Widths SCOPE 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+1-2 
+ 
+Since 1973, these standards have been proven in many hundreds of PWB designs in a wide variety of 
+industrial applications and environments, including motor drives for paper and steel mills, industrial 
+pumps, fans and compressors, dockside cranes, and industrial vehicles, diesel engine generator 
+controls for oil-well drilling equipment, power converters for generator excitation and static starters, 
+and control equipment for gas and steam turbines. 
+ 
+1.3 Give General Guidance for Use of DP 
+The Electronics Design Engineer should use this DP to set PWB design rules for mi
+nimum dielectric 
+layer thickness, minimum spaces between conductors on the same layer, and minimum conductor 
+widths, based on voltage and current requirements.  
+The term clearance is used in this DP to mean the minimum distance between conductors operating 
+at different voltages and separated by continuous, unbroken PWB base material.  For conductors on 
+the same surface layer, this distance is measured along the surface. Any extra insulating property of 
+solder-mask or solder-resist coating is ignored.  This distance is called Creepage in NEMA/ICS 1.  For 
+inner-layer conductors, this distance is measured through the PWB base material. 
+A hole, cutout, slot, or other air gap inserted between conductors increases clearance (creepage) by 
+increasing the distance between conductors through or along the surface of the base material.  
+When using an air gap to increase clearance, the Design Engineer should also consider the required 
+minimum distance between conductors separated by air.  This distance is commonly called strike, 
+and is called Clearance Through Air in NEMA/ICS 1.  Minimum strike distances do not exceed the 
+clearance requirements listed in this DP.  Refer to NEMA/ICS 1 for specific requirements.  Figure 2 
+illustrates the difference between creepage and strike. 
+The designer should also be aware that PWB CAD software typically measures clearance without 
+regard to any opening in the base material.  This can result in a false clearance design rule violation 
+across an air gap.  The designer should review each clearance design rule violation and resolve it 
+with either a design change to eliminate it, or with a note in the design record giving the reason for 
+the violation. 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2- Creepage and Strike between conductor pads separated by an air-gap slot
+ 
+CREEPAGE STRIKE 
+S
+L
+O
+T 
+S
+L
+O
+T 
+===== PAGE 9 =====
+PWB Conductor Spaces and Widths CONCEPT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+2-1 
+ 
+ 
+2. Design Concept 
+2.1 Describe General Function of Application 
+Clearances between conductors m
+ust be adequate to prevent breakdown of the intervening 
+dielectric during transient over-voltage conditions, and conductor widths must be adequate to limit 
+temperature rise during over-current conditions, while operating in harsh industrial environments.  
+Clearances and conductor widths with practical, robust margins that meet UL, CSA and CE 
+requirements may be selected from the design tables in this DP, based on maximum operating 
+voltages and currents, and applied as design rules for a specific PWB. 
+ 
+2.2 Describe Philosophy of DP to Meet Function 
+The design rule checking (DRC
+) function that is part of computer-aided design (CAD) software for PWB 
+layout can be programmed with design limits (constraints) that can automatically prevent 
+conductors from being located too close together or made too narrow.  The design engineer can 
+program these constraints to ensure that minimum clearances and widths are maintained during the 
+course of the PWB layout process.  These constraints can be conveniently determined and applied by 
+the design engineer during the front-end of the PWB design process by attaching appropriate 
+attributes to the nets in the schematic.  The attributes can then be extracted from the schematic and 
+imported into the back-end layout design tool using automated methods.  This DP defines the 
+mapping of specific design constraint attributes for minimum clearances to voltage classes, and 
+attributes for minimum conductor widths to current classes. 
+ 
+2.3 Define Why DP is Needed 
+This procedure enables the design rules to be properly archived in the schematic, which is the 
+controlling reference document for the design.  This also enables agency representatives to re
+view 
+and confirm compliance of the design by reviewing the attributes on the schematic, DRC constraints, 
+and DRC reports, without needing to measure features on the PWB artwork, a significant savings in 
+time and in engineering support required for compliance reviews.  This procedure also enables 
+documented design requirements to drive the PWB design in a forward direction, eliminating the 
+need for costly design iterations. 
+===== PAGE 10 =====
+PWB Conductor Spaces and Widths CONCEPT 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+2-2 
+ 
+ 
+2.4 Process Map 
+The process map in Figure 2 describes the sequence of de
+sign steps defined in this DP. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 3 - Process Map
+Select voltage clearance and 
+current class names for each 
+net in the schematic 
+Determine conductor layer 
+thickness requirements 
+Attach class names to each 
+net and import design rule 
+constraints to layout tool 
+Design the layoutand  resolve 
+design rule  violations 
+Produce documents needed 
+for the agency compliance 
+review 
+Determine layer-to-layer 
+dielectric thickness 
+requirement 
+===== PAGE 11 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-1 
+ 
+ 
+3. Identify Design Requirements and Criteria 
+This secti
+on contains the complete set of CTQs for this process. 
+ 
+3.1 Default Clearance Between Surface or Inner Layer Cond uctors on the Same Layer 
+Default clearance may be applied to circuit nodes where transient voltages are known and 
+controlled, and the working voltage does not exceed 30 Vrms or 42 V peak. 
+Default clearance should not be applied where "risk of fire" exists, as defined by UL 508C 30.1 (i.e. 
+available fault current exceeds 8A after 1 minute). 
+Default clearance class is 7 thousandths of an inch (7 mils) between surface or inner layer conductors 
+on the same layer.  Where constrained by small IC package pin spacing, clearance may be reduced 
+to 4 mils. 
+ 
+3.2 Minimum Clearance Between Surface Conductors on the S ame Layer 
+Table 2 shows minimum clearances in inches between surface conductors on the same layer as a 
+function of voltage, available short-circuit power, and transient conditions.  The clearances are 
+grouped by column according to transient voltage conditions and the available short-circuit power of 
+the source, in the manner of NEMA/ICS 1.  Available short-circuit power is defined as open-circuit 
+voltage multiplied by short-circuit current with protective devices (fuses, circuit breakers, etc.) 
+bypassed or shorted out.  Within each group, ranges of voltages are associated with clearance 
+classes.  The clearances are a composite of the most restrictive specifications from NEMA/ICS 1 Table 
+7.1 and 7.2, and EN 61010-1 Table D.4 and D.10. 
+ 
+3.2.1 Group A 
+Apply group
+ A clearances to circuit nodes that are not described by another group.  The voltages 
+listed are understood to mean normal working voltage, either RMS or DC.  For non-sinusoidal 
+voltages, use instantaneous peak voltage divided by 1.4 (square root of 2). 
+ 
+3.2.2 Group D 
+Apply group
+ D clearances to circuit nodes that are “hazardous live” and would otherwise be 
+described by group F or G, and are on a PWB that carries an ungrounded accessible conductive part, 
+such as a cable connector or switch.  These clearances meet the EN 61010-1 D.10 requirements for 
+“double insulation” or “reinforced insulation”.  The voltages listed are understood to mean RMS 
+voltage under normal operating conditions. 
+ 
+===== PAGE 12 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-2 
+ 
+ 
+3.2.3 Group E 
+Apply group
+ E clearances to circuit nodes where transient voltages are known and controlled, and 
+short-circuit power may exceed 10 KVA.  The voltages listed are understood to mean peak voltage 
+under normal operating conditions. 
+ 
+3.2.4 Group F 
+Apply group
+ F clearances to circuit nodes where transient voltages are known and controlled, and 
+short-circuit power cannot exceed 10 KVA.  The voltages listed are understood to mean peak voltage 
+under normal operating conditions. 
+ 
+3.2.5 Group G 
+Apply group
+ G clearances to circuit nodes where transient voltages are known and controlled, and 
+short-circuit power cannot exceed 500 VA.  The voltages listed are understood to mean peak voltage 
+under normal operating conditions. 
+===== PAGE 13 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-3 
+ 
+ 
+Voltage 
+(up to) A D E F G 
+30 
+0.125 
+default default default default 
+36 
+0.016 
+0.030 0.030 
+0.012 
+50 
+0.016 63 
+0.250 
+0.100 0.060 
+72 
+80 
+0.030 
+100 
+125 
+0.063 
+0.045 
+150 
+160 
+0.375 
+ 0.130 
+200 
+225 
+0.060 
+250 
+0.200 
+0.100 
+300 
+320 
+0.500 0.256 
+0.118 400 
+450 
+0.118 
+500 
+0.400 
+0.200 
+600 
+630 
+0.850 0.453 
+0.217 800 
+900 0.217 
+1000 
+0.625 0.300 
+N/A 
+1250 
+1.200 
+N/A 
+1400 
+1500 
+1.000 0.400 
+1600 
+2.000 
+2000 
+2100 
+2500 
+1.600 
+N/A 
+3200 
+3.500 
+3500 
+4000 
+3.500 
+5000 
+6300 
+7000 
+7200 N/A 
+Table 2 – Clearance Classes 
+Minimum Clearance Between Surface Conductors on the Same Layer in Inches 
+===== PAGE 14 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-4 
+ 
+3.3 Minimum Clearance Between Inner Layer Conductors on the Same Layer 
+Minimum internal (inner layer) clear
+ances between conductors on the same layer in Table 3 are 
+derived from earlier GE design practices and ANSI/IPC-2221, and are graphed in Figure 3. 
+Where required by IC package pin spacing limits, clearance may be reduced to 5 mils. 
+ 
+Voltage (up 
+to) 
+Minimum 
+Clearance 
+100 0.007 in 
+300 0.008 in 
+500 0.010 in 
+> 500 
+0.010 in + 
+0.0001 in/V 
+for each Volt 
+above 500V 
+Table 3 - Minimum Clearance Between Inner Layer Conductors on the Same Layer 
+Minimum Clearance on Same Inner Layer
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90
+100
+110
+0 100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500
+Peak Volts
+mil (0.001 inch)
+ 
+Figure 4 - Minimum Clearance Between Inner Layer Conductors on the Same Layer vs. Peak Repetitive Voltage 
+===== PAGE 15 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-5 
+ 
+ 
+3.4 Maximum Voltage Stress Between Conductors on Different Layers 
+The insulating properti
+es of epoxy/glass laminate materials are significantly different in the plane of a 
+lamination than between laminations.  The maximum stress limits defined in Table 4 provide robust 
+margin against failure of the dielectric separating conductors on different layers of a double-sided or 
+multilayer PWB.  Minimum layer-to-layer dielectric thickness should be selected so peak repetitive 
+voltage stress does not exceed the Maximum Stress limits.  Figure 4 is a graph of minimum dielectric 
+thickness as a function of peak repetitive voltage, based on the limits of Table 4. 
+ 
+Dielectric 
+Thickness 
+Maximum 
+Layer-to-layer 
+Voltage 
+Maximum 
+Stress Notes 
+2 to 4 mils - 10 V/mil 
+To account for dendrite growth and 
+process variations such as copper 
+surface roughness 
+4 to 8 mils - 25 V/mil To account for reduced effectiveness of 
+thin layers of resin 
+> 8 mils <1000 V 50 V/mil 
+Electric strength of FR4* derated to 7% 
+of rating, when tested using IPC-TM-650 
+Method 2.5.6.2 
+- >1000 V 25 V/mil 
+To account for corona effects on 
+entrained air within the resin at high 
+voltages 
+*Also applies to non-FR4 materials with electric strength of 737 V/mil or greater 
+Table 4 - Maximum Voltage Stress Between Conductors  on Different Layers 
+ 
+Example 
+Maximum voltage with respect to ground on a 6-layer board is 240 VAC.  What minimum dielectric 
+layer thickness should be specified to avoid exceeding maximum voltage stress between conductors 
+on different layers, if the 240 VAC traces may be run on any layer? 
+The peak repetitive voltage is 240*1.414 = 339 V.  From Figure 4, the required minimum dielectric 
+layer thickness is 8 mils.  To avoid constraining the 240 VAC traces to any particular layers, specify all 
+5 dielectric layers to have a minimum thickness of 8 mils. 
+===== PAGE 16 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-6 
+ 
+Minimum Dielectric Thickness
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+55
+60
+0 100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500
+Peak Volts
+mils (0.001 inches)
+ 
+Figure 5 - Minimum Dielectric Thickness vs. Peak Repetitive Voltage 
+ 
+3.5 Minimum Trace Width 
+Power dissi
+pated in circuit conductors (traces) causes their temperature to rise above ambient, and is 
+inversely proportional the cross sectional area of the trace. For a given current load and trace 
+thickness, increasing width decreases power dissipation.  Trace width should be chosen to limit 
+maximum temperature rise to 10 oC under maximum current loading conditions.  Use Figure 5 to 
+determine minimum width of surface traces, and Figure 6 for inner layer traces.  Copper foil thickness 
+is specified in the conventional units of weight per unit area, or “oz.” (ounces per square foot).  The 
+nominal thickness of 1 oz. copper foil is 1.4 mils, 2 oz. is 2.8 mils, and 3 oz. is 4.2 mils.    
+Figures 5 and 6 were derived from ANSI/IPC-2221 Figure 6-4.  Details are provided in Appendix 14.1.  
+Linear extrapolations extend trace widths to 1 inch, shown as dotted lines.  Temperature rises of 
+surface traces carrying more than 14 A and inner layer traces carrying more than 7 A should be 
+validated by direct measurement. 
+Where constrained by small IC package pin spacing, trace width may be reduced to 4 mils for 1 oz. 
+foil.  Minimum trace widths for 2 oz. and 3 oz. foil are limited by fabrication process capability to 10 
+mils and 20 mils. 
+===== PAGE 17 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-7 
+ 
+Surface Trace Width vs. Current
+10 oC Temperature Rise
+0
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+0 5 10 15 20 25 30 35 40 45 50
+Maximum Current (Amps)
+Minimum Trace Width (mils)
+1 oz.
+2 oz.
+3 oz.
+ 
+0
+100
+200
+300
+400
+500
+05 1 0
+Maximum Current (Amps)
+Minimum Trace Width (mils)
+1 oz.
+2 oz.
+3 oz.
+ 
+Figure 6 - Minimum Surface Trace Width vs. Current for 10 oC Temperature Rise 
+===== PAGE 18 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-8 
+ 
+Inner Layer Trace Width vs. Current
+10 oC Temperature R ise
+0
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+0 5 10 15 20 25
+Current (Amps)
+Minimum Trace Width (mils)
+1 oz.
+2 oz.
+3 oz.
+ 
+0
+100
+200
+300
+400
+500
+05
+Current (Amps)
+Minimum Trace Width (mils)
+1 oz.
+2 oz.
+3 oz.
+ 
+Figure 7 - Minimum Inner Layer Trace Width vs. Current for 10 oC Temperature Rise 
+ 
+3.6 Minimum Number of Vias 
+Vias are plated holes that provide e
+lectrical connection between conductors on different layers of a 
+===== PAGE 19 =====
+PWB Conductor Spaces and Widths REQUIREMENTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+3-9 
+ 
+double-sided or multilayer circuit board.  An adequate number of vias is needed to avoid hot spots 
+where the current path passes between different layers.  The total area of via conductor cross 
+section should be at least as great as the connecting trace with the maximum cross section.  
+Formulas for the minimum number of vias are listed in Table 5 for different connecting trace 
+thicknesses.  Average via plating thickness is 1 mil for IPC Class 2 boards. 
+ 
+Connecting Trace 
+Thickness N 
+1 oz. 1.4w / πd 
+2 oz. 2.8w / πd 
+3 oz. 4.2w / πd 
+N = number of vias (round up) 
+w = width of connecting trace with maximum cross section (mils) 
+d = diameter of via (mils) 
+Table 5 - Minimum Number of Vias for less than 10 oC Temperature Rise 
+ 
+ 
+Example 
+A 5 Amp run consists of a 1 oz. 110 mil surface trace tied to 2 oz. 145 mil inner layer trace.  How 
+many 28 mil vias should be used to tie the traces together to avoid hot spots? 
+The 2 oz. 145 mil trace has the maximum cross section, with an area of 2.8*145 = 406 sq. mils.  The 
+cross section of the  via conductor is 1*3.14*28* = 87.9 sq. mils.  The minimum number of vias that 
+should be used is 406/87.9 = 5 (rounded up).  Using the formula for the 2 oz. trace, N = 2.8*145 / 
+(3.14*28) = 5 (rounded up).
+===== PAGE 20 =====
+PWB Conductor Spaces and Widths INPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+4-1 
+ 
+ 
+4. Design Input 
+4.1 Define Operational Input Requirements 
+Proper selection of minimum clearances and trace widths depends on the clear determination of the 
+inputs summarized in Table 6. 
+ 
+Input Information Sources of Information 
+Maximum voltages for each net  Signal source specifications 
+Power source specifications 
+Load specifications 
+Circuit analysis 
+Simulations 
+Transient voltages for each net 
+“Known and controlled”? 
+Short-circuit power of source 
+Maximum currents 
+Table 6 - Inputs and Sources of Information 
+ 
+4.2 Clearance Classes Mapped to Spacing Design Rule Sets 
+The PWB CAD system must be configured to recognize e
+ach clearance class name from Table 8 as a 
+spacing rule set used by the Design Rule Check (DRC) function of the board layout tool.  Each  spacing 
+rule set defines the minimum clearances that will be allowed with respect to the net to which it is 
+attached in the schematic, for both surface and inner layer conductors.  The surface clearances are 
+taken from Table 2, and should be applied between conductors on the same surface layer.  The inner 
+layer clearances are taken from Table 3, and should be applied between conductors on the same 
+inner layer.  The layer to layer clearances are taken from Table 4, and should be applied between 
+conductors on different layers.  The default class clearances must be used by the DRC function for all 
+nets where no class name is attached. 
+===== PAGE 21 =====
+PWB Conductor Spaces and Widths INPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+4-2 
+ 
+ 
+Voltage 
+(up to) A D E F G 
+30 
+A50 
+default default default default 
+36 
+D100 
+E50 F50 
+G36 
+50 
+G72 63 
+A150 
+E225 F225 
+72 
+80 
+G100 
+100 
+125 
+D150 
+G200 
+150 
+160 
+A300 
+ D300 
+200 
+225 
+G400 
+250 
+E450 
+F300 
+300 
+320 
+A600 D600 
+F450 400 
+450 
+G800 
+500 
+E900 
+F600 
+600 
+630 
+A1000 D1000 
+F900 800 
+900 G900 
+1000 
+E1400 F1400 
+N/A 
+1250 
+A1500 
+N/A 
+1400 
+1500 
+E2100 F2100 
+1600 
+A2500 
+2000 
+2100 
+2500 
+E3500 
+N/A 
+3200 
+A7200 
+3500 
+4000 
+E7000 
+5000 
+6300 
+7000 
+7200 N/A 
+Table 7 - Clearance Classes Mapped to Clearance Class Names 
+===== PAGE 22 =====
+PWB Conductor Spaces and Widths INPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+4-3 
+ 
+ 
+Clearance 
+Class Name 
+Surface 
+(inches) Inner (inches) 
+default 0.007 0.007 
+A50 0.125 0.007 
+A150 0.250 0.008 
+A300 0.375 0.008 
+A600 0.500 0.020 
+A1000 0.850 0.060 
+A1500 1.200 0.110 
+A2500 2.000 0.210 
+A7200 3.500 0.710 
+D100 0.016 0.007 
+D150 0.063 0.008 
+D300 0.130 0.008 
+D600 0.256 0.020 
+D1000 0.453 0.060 
+E50 0.030 0.007 
+E225 0.100 0.008 
+E450 0.200 0.010 
+E900 0.400 0.050 
+E1400 0.625 0.100 
+E2100 1.000 0.170 
+E3500 1.600 0.310 
+E7000 3.500 0.660 
+F50 0.030 0.007 
+F225 0.060 0.008 
+F300 0.100 0.008 
+F450 0.118 0.010 
+F600 0.200 0.020 
+F900 0.217 0.050 
+F1400 0.300 0.100 
+F2100 0.400 0.170 
+G36 0.012 0.007 
+G72 0.016 0.007 
+G100 0.030 0.007 
+G200 0.045 0.008 
+G400 0.060 0.008 
+G800 0.118 0.020 
+G900 0.217 0.050 
+Table 8 – Clearance Class Names and Minimum Clearances 
+===== PAGE 23 =====
+PWB Conductor Spaces and Widths INPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+4-4 
+ 
+4.3 Current Classes Mapped to Net Width Attribute Values 
+The PWB CAD system must be configured to recognize e
+ach current class name from Table 9 as a 
+physical rule set used by the Design Rule Check (DRC) function of the board layout tool.  Each physical 
+rule set defines the minimum trace widths that will be allowed with respect to the net to which it is 
+attached in the schematic, for both surface and inner layer conductors, of 1 oz., 2 oz., or 3 oz. 
+thickness.  The surface layer trace widths are taken from Figure 5 and inner layer trace widths from 
+Figure 6.  The default class widths must be used by the DRC function for all nets where no class name 
+is attached. 
+ 
+Current 
+Class 
+Maximum 
+Current 
+(Amps) 
+Minimum Trace Width (mils) 
+1 oz. 2 oz. 3 oz. 
+Surface 
+Layer 
+Inner 
+Layer 
+Surface 
+Layer 
+Inner 
+Layer 
+Surface 
+Layer 
+Inner 
+Layer 
+default 0.3 7 7 10* 10* 20* 20* 
+I0_6 0.6 7 12 10* 10* 20* 20* 
+I1 1 12 30 10* 15 20* 20* 
+I1_5 1.5 20 50 10 25 20* 20* 
+I1_7 1.7 25 60 12 30 20* 20 
+I2 2 30 80 15 40 20* 26 
+I2_5 2.5 40 110 20 55 20* 37 
+I2_9 2.9 50 140 25 70 20* 45 
+I3 3 52 145 26 73 20* 48 
+I5 5 110 290 55 145 37 96 
+I7 7 180 530 90 265 60 175 
+I10 10 290 980 145 490 97 320 
+I15 15 600 1730 300 860 197 563 
+I20 20 975 2475 487 1235 320 805 
+I25 25 1350 3225 675 1610 440 1050 
+* Minimum trace width limited by PWB fabrication process capability 
+Values in bold font are extrapolated beyond IPC-2221A Figure 6-4 
+Table 9 - Current Classes and Minimum Trace Widths 
+ 
+===== PAGE 24 =====
+PWB Conductor Spaces and Widths METHOD 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+5-1 
+ 
+ 
+5. Design Method 
+5.1 Select voltage clearance and current class na mes for each net in the schematic 
+To enable selection of the appropriate voltage clearance and current classes, the maximum voltage 
+with respect to ground and the maximum current must first be determined for each net in the 
+schematic.  This should be done after the circuit design is complete and no further changes to the 
+schematic are planned, to avoid repeating this portion of the design task. 
+Best practice recommendation: print out a copy of the schematic and annotate it by hand as each net 
+is evaluated. 
+Start by identifying all nets where voltage does not exceed 30 Vrms or 42 V peak.  These do not need 
+to be assigned a clearance class - the default clearance applies.  For each remaining net, the 
+appropriate clearance class must be determined. 
+Determine maximum voltage with respect to ground.  Note voltages that are sinusoidal.  Note 
+sinusoidal voltages that share the same phase reference. 
+Determine whether transient voltages are known and controlled by a device such as a transient 
+voltage suppression diode (TranZorb), metal oxide varistor (MOV), or gas-filled discharge tube (GDT). 
+Determine whether the available short-circuit power is limited to 500 VA, 10 kVA, or greater than 10 
+kVA. 
+Select the appropriate clearance group designation (A, D, E, F, G) based on the transient conditions 
+and available short circuit power, as defined in section 3.  Then, from that group, select the lowest 
+clearance class from Table 7 that includes the maximum voltage of the net.  Annotate the clearance 
+class name next to the net on the schematic.  Voltage may be defined differently for different groups.  
+See section 3 for definitions. 
+Next, identify all nets where current does not exceed 0.3 A.  These do not need to be assigned a 
+current class - the default trace width applies.  For each remaining net, the appropriate current class 
+must be determined. 
+Determine the maximum current, and select the lowest current class from Table 9 that includes the 
+maximum current.  Annotate the current class name next to the net on the schematic. 
+ 
+5.2 Assign class names to nets and import design
+  rule constraints to layout tool 
+The clearance and current class names determined in section 5.1 must be assigned to the nets in the 
+schematic to set design rules for circuit board layout.  Use the constraint manager tool to assign 
+each net a class name for the associated spacing (clearance) or physical (trace width) . 
+The constraints associated with each spacing and physical design rule must be imported into the 
+layout tool.  Consult your system expert for instructions to accomplish this step. 
+ 
+ 
+===== PAGE 25 =====
+PWB Conductor Spaces and Widths METHOD 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+5-2 
+ 
+5.3 Determine layer-to-layer dielectric thickness requirement 
+Use Figure 4 to specify required minimum dielectric layer thickness based on the
+ peak voltage across 
+the dielectric.  The conservative method for determining the required layer-to-layer dielectric 
+thickness is based on the assumption that the peak voltage may be applied between any adjacent 
+pair of conductor layers.  In this case, all dielectric layers are required to have the same thickness, 
+and routing constraints are avoided. 
+Document the dielectric thickness requirements on the stack-up diagram in the PWB part drawing. 
+ 
+5.4 Determine conductor layer thickness requirements 
+Use Table 9 to specify the required conductor layer thicknesses.  Ch
+oose the set of minimum foil 
+weights that supports the current classes determined in section 5.1.  The primary trade off is lighter 
+weight foil (less costly) against narrower trace widths (easier routing).  Different conductor layer 
+thicknesses may be combined within the stack-up, but must be positioned so that the conductor 
+layer thicknesses are symmetrically distributed about the center.  This is necessary to avoid excessive 
+warping of the finished board. 
+Document the conductor layer thickness requirements on the stack-up diagram in the PWB part 
+drawing. 
+ 
+5.5 Design the layout, resolve design rule violations 
+Clearances or trace widths that violate the constraints defined by the design rules assigned t
+o each 
+net will automatically be flagged graphically during layout.  All such violations must be resolved by 
+either eliminating the violation or by determining that the violation is unimportant. 
+For simplicity, net voltages are defined with respect to ground when determining clearance classes.  
+This can lead to unnecessarily large clearance constraints between nets that have large voltages 
+with respect to ground, but small voltages with respect to each other.  Where nets that are over-
+constrained in this way present layout problems, reduced clearances may be applied that are 
+compatible with the net-to-net voltage.  This is called “relaxing” the design rules.  
+===== PAGE 26 =====
+PWB Conductor Spaces and Widths OUTPUTS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+6-1 
+ 
+ 
+6. Design Output 
+6.1 Define Specific Design Outputs (Big Y's) 
+Design outp
+uts from this process are defined below.  These outputs are required for the safety 
+agency compliance review. 
+6.1.1 Constraint Spreadsheet 
+The constra
+int spreadsheet for the circuit board design should show clearance (spacing) and current 
+(physical) classes for each net and the associated design rules.  Nets with no attached clearance or 
+current class name should show the default design rules. 
+6.1.2 DRC Report 
+A repor
+t showing the results of the automatic design rule checking (DRC) should be generated from 
+the CAD system.  This report should be generated after all DRC problems have been resolved. 
+===== PAGE 27 =====
+PWB Conductor Spaces and Widths VERIFICATION / VALIDATION / RISK 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+7-1 
+ 
+ 
+7. Design Verification, Validation, and Risk Assessment 
+ 
+7.1 Clearance Verification 
+The Compli
+ance Engineer must review the constraint spreadsheet and the DRC report to verify 
+clearances meet the minimum requirements of the  specified technical regulatory requirements for 
+the circuit board.  
+This should be completed prior to Layout Design Review sign-off, a TG4 activity. 
+ 
+7.2 Temperature Rise Validation  
+The design goal for trace width is to limit temp
+erature rise to 10 oC at maximum current.  
+Temperature rises of surface traces carrying more than 14 A and inner layer traces carrying more 
+than 7 A should be validated by direct measurement of a prototype circuit board. 
+This should be completed during unit test , a TG4 activity.
+===== PAGE 28 =====
+PWB Conductor Spaces and Widths CHECKLIST 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+8-1 
+ 
+ 
+8. Design Practice Checklist 
+Use this checklist to record completing the PWB Conductor Spaces and Widths design practice.
+ 
+ 
+DP Number:  CTLDP214 
+Design Review Title: 
+Design Review Number: 
+Completed by: 
+Date:
+ 
+No. Question 
+DP 
+Paragraph 
+Reference 
+Applicability 
+C = CDR 
+P = PDR 
+D = DVR 
+V = DVR 
+If other, list 
+review type 
+Comply? 
+Put an X in the 
+appropriate box 
+Explain (if no or NA) 
+Yes No NA 
+1 Have voltage clearance and current 
+class names been selected for each 
+net in the schematic? 
+5.1 D     
+2 Have class names been assigned to 
+nets and imported as design rule 
+constraints to the layout tool? 
+5.2 D     
+3 Have the dielectric layer thickness 
+requirements been specified? 
+5.3 D     
+4 Have the conductor layer thickness 
+requirements been specified? 
+5.4 D     
+5 Have all spacing and physical design 
+rules been checked and all DRC 
+violations cleared? 
+5.5 D     
+6 Has the Compliance Engineer 
+reviewed the constraint spreadsheet 
+and the DRC report? 
+7.1 D     
+7 Have temperature rises of high-
+current traces been verified by test? 
+7.2 D     
+Table 10 - Design Practice Checklist
+===== PAGE 29 =====
+PWB Conductor Spaces and Widths FI ELD EXPERIENCE / LESSONS LEARNED 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+9-1 
+ 
+ 
+9. Field Experiences/Lessons Learned 
+9.1 Robust Design 
+Minimum conductor spacings were
+ defined by using Clearance Class names of Table 8 as net 
+spacing attributes in the schematic.  These drove DRC check parameters and layout constraints 
+defined by Table 8.  CSA & UL certification was simple and straight-forward, consisting of a review of 
+the DRC report.  Proper circuit clearances were maintained through subsequent design changes 
+because the net spacing attributes in the schematic remained intact and continued to drive the 
+same DRC parameters and layout constraints during layout. 
+ 
+9.2 Poor Design 
+An inner layer trace overheated and burned a circuit board during product validation testin
+g.  Root 
+cause was improper under-sizing of trace width.  Trace width was selected to facilitate routing of 
+dense circuitry, instead of to limit temperature rise under maximum current operation.  Corrective 
+action was circuit board re-design using recommended minimum trace width from Figure 6. 
+ 
+9.3 Short Circuit Protection Coordination 
+The 2.5MW Pitch produ
+ct suffered a series of failures of AEPA boards during manufacturing and 
+start-up.  Board traces became overheated when system power was applied.  This was caused by 
+fault current fed through the board to a fan plugged into a board connector.  The fan wiring 
+sometimes got pinched in sheet metal, causing a short circuit fault.  The resistance of the board 
+traces limited the fault current and prevented the upstream circuit breaker from opening. 
+Circuit board conductors should be large enough to carry short circuit fault current until the up-
+stream protective device opens the circuit.  Understand the worst-case I2t rating of the protective 
+device and size traces accordingly to ensure that the protective device will be able to open quickly to 
+protect from short circuit faults. 
+ 
+===== PAGE 30 =====
+PWB Conductor Spaces and Widths REFERENCES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+10-1 
+ 
+ 
+10. References 
+IPC-2221A, Generic Standard on Printed Board Design, Association Connecting Electronics Industries, 
+2003. 
+ 
+IPC-2152, Standard for Determining Current Carrying Capacity in Printed Board Design
+, Association 
+Connecting Industries, 2009. 
+ 
+CSA  C22.2 No. 14, Industrial Control Equipment
+, Canadian Standards Association, 2005. 
+ 
+EN 61010-1, Safety requirements for electrical equipment for measurement, control, and laboratory 
+use - Part 1: General requirements, International Electrotechnical Commission, 2001. 
+ 
+NEMA ICS 1, General Standards for Industrial Control and Systems, National Electrical Manufacturers 
+Association, 2000. 
+ 
+PWB Clearances and Capacity Process Specification
+, D. J. Feltner, GE Motors and Industrial Systems, 
+2000. 
+ 
+UL 508C, Power Conversion Equipment, Underwriters Laboratories, 2002, 3rd edition.
+===== PAGE 31 =====
+PWB Conductor Spaces and Widths CONTRIBUTORS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+11-1 
+ 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+Andrew McArthur PGT C&PE PN Controls NPI Author 
+Jim Feltner PGT C&PE PN Controls NPI Reviewer 
+Scott Wilmer PGT C&PE PN Controls NPI Reviewer 
+Doug Byrd ES OS Technology Chief Eng Reviewer 
+Joseph Law GE Energy Technology, ET Chief Engineers Office Reviewer 
+===== PAGE 32 =====
+PWB Conductor Spaces and Widths REVISION HISTORY 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+12-1 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision # Revision & 
+Date DP Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+===== PAGE 33 =====
+PWB Conductor Spaces and Widths REVISION HISTORY 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+12-2 
+ 
+    DP Sections Changed 
+Revision # Revision & 
+Date DP Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 03/30/2006 Andrew McArthur DP Roadmap               
+Description:  Initial Issue 
+1 07/31/2006 Andrew McAr thur Corrections X   X  X         X    
+Description: 
+1.1 – Clarification 
+1.2 – Clarification 
+1.3 – Added definitions for clearance, creepage, strike.  Added guidelines for air gaps. 
+3.6 – Clarified Table 5 legend and example calculation 
+Table 2 – Corrected clearances for class A 2100V, 2500V, class F 500V, 600V, 1500V, 1600V, 2000V, 2100V 
+Table 3 – Corrected inner layer spacing rule above 500V 
+Figure 3 – Corrected graph of inner layer spacing above 500V and changed voltage scale to 1500V 
+Table 4 – Rearranged table to improve clarity.  Corrected notes for 50V/mil stress level. 
+Figure 4 – Changed voltage scale to 1500V 
+Table 7 – Deleted A2000.  Added F450. 
+Table 8 – Corrected inner spacings above 500V.  Deleted A2000.  Added F450.  Corrected F600, F2100. 
+2 11/19/2008 Andrew McArthur Update  X  X X       X   X    
+Description:  
+Added reference to UL, CSA, CE. 
+Reduce minimum clearance to 4 mils when constrained by IC land pattern. 
+Reduce minimum trace width to 4 mils when constrained by IC land pattern for 1 oz copper. 
+Reduce minimum trace widths for 2 oz copper in Table 9 from 15 to 10 mils for 2 oz copper, based on fabrication 
+capability. 
+Added values to Table 9 and added note regarding extrapolated values. 
+Updated references in section 10 to latest revisions, including reference to ANSI/IPC-2221 under Table 9. 
+Some EN61010-1 D.4 minimum spacings exceed NEMA ICS 1 G spacings, and are therefore used instead for Group G 
+to ensure worst-case spacings are met.  EN61010-1 D.4 clearances are based on RMS voltage, but NEMA ICS 1 G 
+clearances are based on peak voltage.  This difference in basis voltage was not taken into account in Tables 2, 7, or 8.  
+To correct this oversight, the EN61010-1 D.4 voltage ranges were converted from RMS to peak values to correspond 
+to the NEMA ICS 1 G voltage ranges, and Tables 2, 7, and 8 were revised accordingly.  The following Group G changes 
+resulted: 
+1) 0.045 clearance class voltage range was changed from [101, 225] to [101, 200] and was renamed from G225 
+to G200. 
+2) 0.060 clearance class voltage range was changed from [226, 300] to [201, 400] and was renamed from G300 
+to G400. 
+3) 0.118 clearance class voltage range was changed from [301, 600] to [401, 800] and was renamed from G600 
+to G800. 
+4) 0.217 clearance class voltage range was changed from [601, 900] to [801, 900]. 
+Designs where clearance class G225 was used for peak voltages from 201 to 225 should be reviewed if EN61010-1 
+D.4 requirements must be met, as the minimum spacing should be 0.060 inches instead of 0.045 inches previously 
+listed. 
+3 11/24/2010 Andrew McArthur Bi-annual update X  X X X X X X X X  X  X  X X 
+===== PAGE 34 =====
+PWB Conductor Spaces and Widths REVISION HISTORY 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+12-3 
+ 
+    DP Sections Changed 
+Revision # Revision & 
+Date DP Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+Description: 
+Updated page footer. 
+Changed font to GE Inspira. 
+1 – Figure 2 clarification. 
+2 – Updated process map to reflect change from net attributes to constraint-based design. 
+3 – Clarified description of Group D.  Clarified minimum via calculation. 
+4 – Table 4 update.  4.2 Use spacing design rule sets for clearance classes, 4.3 Use physical design rule sets for 
+current classes.  
+5 – 5.2 Replaced net attributes with constraint manager tool to assign design rule sets to nets. 5.5 Added design rule 
+relaxation. 
+6 – 6.1 Replaced schematic check with constraint spreadsheet and deleted surface layer artwork check plot. 
+7- Replaced schematic check with constraint spreadsheet and deleted surface layer artwork check plot. 
+8 – Updated to new checklist form. 
+9 – Added lesson learned for short circuit protection coordination. 
+10 – Added reference for IPC-2152. 
+14 – Added article 14.2 on “hazardous live” requirement. 
+===== PAGE 35 =====
+PWB Conductor Spaces and Widths RECOMMENDATIONS 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+13-1 
+ 
+ 
+13. Recommendations 
+13.1 Describe recommendations for future study or work 
+The minimum trace
+ widths in this design practice are very conservative.  The widths in Figures 5 and 
+6 are derived from ANSI/IPC-2221 Figure 6-4, Figures A and C.  Figure A was based on data originally 
+published in the National Bureau of Standards Report  4283 of 1956. This report was commissioned 
+by the U.S. Navy to develop design standards for circuit board traces, and the data was taken from 
+double-sided test boards, with no inner conductor layers.  The Figure C internal conductor graph was 
+added many years later by dividing the current data from Figure A by two.  Trace cross sections are 
+limited to 700 square mils.  Linear extrapolations were used in this document to extend minimum 
+trace width guidelines beyond that limit.  Minimum trace widths calculated from a temperature rise 
+model based on measured data from multilayer boards with inner conductive plane layers may be 
+smaller and easier to route. 
+13.2 Identify Improvement Strategy 
+Develop new guidelines for minimum trace widths based on experimental temperature rise data.  
+Factor
+s that should be considered for developing a data-driven temperature rise model are current, 
+board thickness, conductor layer position, conductor plane areas, ambient temperature, convection 
+environment, surface area, and board orientation.
+===== PAGE 36 =====
+PWB Conductor Spaces and Widths APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+14-1 
+ 
+ 
+14. Appendices 
+14.1 Derivation of Minimum Trace Widths 
+The function fitted to the data from ANSI/IPC-2221 Figure 6-4, Figure A is defined by Equation 1.  This 
+relates max
+imum current in Amps for a 10 oC temperature rise in a surface trace to its cross section 
+area in square mils.  Inner layer current is 0.5 of surface layer current for a 10 oC temperature rise.  
+Values are tabulated in Table 11. 
+ 
+y = Hx7 + Gx6 + Fx5 + Ex4 + Dx3 + Cx2 + Bx + A  
+ 
+A 7.96E-2 
+B 5.80E-2 
+C -3.54E-4 
+D 1.84E-6 
+E -5.51E-9 
+F 9.31E-12 
+G -8.33E-15 
+H 3.06E-18 
+Equation 1 – Maximum Current for a 10 oC  Rise as a Function of Surface Trace Cross Section Area in Square-Mils 
+ 
+Cross Section 
+Area 
+(sq. mils) 
+Maximum Current for 10 oC Rise 
+(Amps) 
+Error Surface Trace Inner Layer Trace 
+IPC-2221 Calculated IPC-2221 Calculated 
+10 0.75 0.625 0.375 0.313 -16.6% 
+20 1.10 1.11 0.550 0.556 1.0% 
+30 1.50 1.55 0.750 0.773 3.1% 
+50 2.20 2.29 1.10 1.15 4.2% 
+70 2.85 2.92 1.43 1.46 2.4% 
+100 3.60 3.72 1.80 1.86 3.3% 
+150 4.85 4.87 2.43 2.44 0.4% 
+200 6.00 5.95 3.00 2.98 -0.8% 
+250 7.00 7.00 3.50 3.50 0.1% 
+300 8.00 8.02 4.00 4.01 0.3% 
+350 9.00 8.98 4.50 4.49 -0.2% 
+400 10.00 9.88 5.00 4.94 -1.2% 
+450 10.70 10.72 5.35 5.36 0.2% 
+500 11.50 11.48 5.75 5.74 -0.1% 
+600 12.75 12.74 6.37 6.37 -0.1% 
+700 13.60 13.63 6.81 6.81 0.2% 
+RSS Error 17.9% 
+Table 11 - Maximum Current for a 10 oC  Rise as a Function of Cross Section Area in Square-Mils 
+===== PAGE 37 =====
+PWB Conductor Spaces and Widths APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+14-2 
+ 
+ 
+ Cross section area, sq. mils Surface Current (Amps) Inner Current (Amps) 
+ 1oz 2oz 3oz 1oz 2oz 3oz 1oz 2oz 3oz 
+Width (mils) 1.4 2.8  4.2           
+81 1  2 2  34 0.7 1.2 1.7 0.3 0.6 0.8 
+10 14 28  42 0.8 1.5 2.0 0.4 0.7 1.0 
+12 17 34  50 1.0 1.7 2.3 0.5 0.8 1.2 
+15 21 42  63 1.2 2.0 2.7 0.6 1.0 1.4 
+20 28 56  84 1.5 2.5 3.3 0.7 1.2 1.7 
+25 35 70  105 1.7 2.9 3.8 0.9 1.5 1.9 
+30 42 84  126 2.0 3.3 4.3 1.0 1.7 2.2 
+32 45 90  134 2.1 3.5 4.5 1.1 1.7 2.3 
+40 56 112  168 2.5 4.0 5.3 1.2 2.0 2.6 
+50 70 140  210 2.9 4.6 6.2 1.5 2.3 3.1 
+60 84 168  252 3.3 5.3 7.0 1.7 2.6 3.5 
+65 91 182  273 3.5 5.6 7.5 1.7 2.8 3.7 
+70 98 196  294 3.7 5.9 7.9 1.8 2.9 4.0 
+80 112 224  336 4.0 6.5 8.7 2.0 3.2 4.4 
+90 126 252  378 4.3 7.0 9.5 2.2 3.5 4.7 
+100 140 280  420 4.6 7.6 10.2 2.3 3.8 5.1 
+140 196 392  588 5.9 9.7 12.6 2.9 4.9 6.3 
+150 210 420  630 6.2 10.2 13.0 3.1 5.1 6.5 
+200 280 560  840 7.6 12.3 15.1 3.8 6.1 7.5 
+250 350 700  1050 9.0 13.6 17.1 4.5 6.8 8.6 
+300 420 840 1260 10.2 15.0 19.2 5.1 7.5 9.6 
+350 490 980 1470 11.3 16.3 21.3 5.7 8.2 10.6  
+400 560 1120 1680 12.3 17.6 23.3 6.1 8.8 11.7  
+500 700 1400 2100 13.6 20.3 27.4 6.8 10.2 13.7  
+600 840 1680  2520 15.0 23.0 31.6 7.5 11.5 15.8  
+750 1050 2100  3150 17.0 27.0 37.7 8.5 13.5 18.9  
+800 1120 2240  3360 17.6 28.3 39.8 8.8 14.2 19.9  
+900 1260 2520  3780 19.0 31.0 43.9 9.5 15.5 22.0  
+1000 1400 2800  4200 20.3 33.7 48.0 10.2 16.8 24.0  
+Red data exceed ANSI/IPC-2221 Figure 6-4 and currents are linear extrapolations. 
+Table 12 - Currents as a Function of Trace Width and Cross Section Area 
+===== PAGE 38 =====
+PWB Conductor Spaces and Widths APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+14-3 
+ 
+ 
+14.2  
+The following article was included to help engineers understand and appreciate the system design 
+implications of complying with voltage clearance requirements. 
+ 
+Technical Justification to Exclude 
+Mark V and Mark VI 125VDC Distribution System 
+from the category "Hazardous Live" under EN 61010-1 clause 6.3 
+By D. J. Feltner,  GE Energy 
+ 
+The 125VDC power system for the Mark V and Mark VI Turbine Control Systems is a DC distribution 
+system in which both the positive and negative sides are designed to float at approximately the 
+same potential to ground during normal operation. Since operating conditions in a typical installation 
+include large numbers of devices, with correspondingly large amounts of interconnecting wiring 
+operating in an industrial environment, it is inevitable that inadvertent grounds will occur. In floating 
+systems, the first ground that appears could theoretically be tolerated with negligible effect on the 
+operation of the control system, but the first subsequent ground which occurred on the other leg of 
+the system would create a direct short across the 125VDC buss, with more serious consequences. 
+ 
+Since these consequences have a high probability of affecting normal operation of the control 
+system, the system contains an intentional high-impedance reference to ground, and monitoring 
+circuits which continuously monitor the voltage from both busses (P125 and N125) with respect to 
+ground. If either voltage to ground moves outside a defined range, indicating a ground fault 
+somewhere on the system, an alarm is generated. This condition would be considered a fault to be 
+evaluated and corrected by appropriately trained maintenance personnel. 
+ 
+Referring to the circuit diagram below, the analysis of this circuit follows: 
+===== PAGE 39 =====
+PWB Conductor Spaces and Widths APPENDICES 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+GE Proprietary Information – Class II (Internal) 
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. 
+Uncontrolled when printed or transmitted electronically 
+ 
+CTLDP 214               Revision 3               16 November 2010 
+14-4 
+ 
+ 
+ Under normal conditions, the open-circuit Theven in equivalent voltage from either P125 or N125 
+to ground will be 62.5VDC. The Thevenin equivalent impedance of the voltage source is comprised of 
+the parallel combination of four resistors: the two 82K ground reference resistors located on the 
+DS200TCPD card in the power distribution module, and the two 342K voltage sensing resistors 
+located on the IS200VPRO card in the protection module, to produce the nominal Thevenin source 
+impedance of 33K. When this circuit is applied to the 2K circuit of A.2 the current is 1.8mADC. If the 
+5% tolerance of the 82K power resistors is considered in the least advantageous direction, the test 
+current becomes 1.9mA and remains below the 2.0mA limit. A sample unit was measured, with the 
+following results: 
+ Voltage from P125 to ground: 59.3VDC 
+ Voltage from N125 to ground: -59.5VDC 
+ Current in the circuit of A.2 app lied from P125 to ground: 1.61mADC 
+ Current in the circuit of A.2 app lied from N125 to ground: -1.62mADC 
+Data was taken 4 March 1999 using Fluke 79 Series II Instrument #11782, calibrated 2/18/1999 due 
+2/18/2000. 
+ 
+Because the voltage of either P125 or N125 is above the limit of 6.3.1.1 but the current is below the 
+limit specified by 6.3.1.2, the 125VDC distribution system requires only functional insulation between 
+it and accessible parts. 

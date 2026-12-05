@@ -1,0 +1,1471 @@
+
+===== PAGE 1 =====
+GE ENERGY         DESIGN PRACTICE 
+ 
+g 
+ 
+ 
+CTLDP 023 
+Control Sensor Process Capability 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+i 
+CTLDP 023               Revision 0               15 December 2008 
+===== PAGE 2 =====
+CTLDP 023 – Control Sensor Process Capability Attributes 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+ii 
+CTLDP 023               Revision 0               15 December 2008 
+Attributes  
+DP TITLE: C ONTROL SENSOR PROCESS CAPABILITY 
+DP NUMBER: CTLDP 023 
+PLANNED/ISSUED DATE: 12/15/2008                    REVISION 0 
+HIERARCHY LEVEL: 2 - SYSTEM/SUB-SYSTEM DP 
+TECHNOLOGY CATEGORY: C ONTROLS/OPERABILITY 
+ 
+Strategic Technology Export Control 
+I II III IV 
+FALSE N/A X N/A N/A 
+TRUE N/A N/A N/A N/A 
+Compliance to PG220 Required.
+DP APPROVALS: 
+APPROVING CE: J OSEPH LAW                                                         12/15/2008 
+APPROVING FM:  JONATHAN THATCHER                                        12/15/2008 
+CURRENT ORGANIZATIONAL GM:  ROBERT GARRY 
+DP AUTHOR:  JOHN MATERS                                                      12/15/2008 
+DP TEAM MEMBERS: M ATTHEW MOSLEY 
+ 
+DP Applicability: (Owning Organization  = X, Potential User = U)  
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GE Business  X 
+or 
+U 
+GAS TURBINE TECHNOLOGY  OIL & GAS RC COMPRESSORS  ENERGY SERVICES-
+OPTIMIZATION SERVICES 
+ 
+GENERATOR TECHNOLOGY  OIL & GAS CC COMPRESSORS  ENERGY SERVICES - 
+SOFTWARE SOLUTION 
+GROUP 
+ 
+STEAM TURBINE TECHNOLOGY  OIL & GAS STEAM TURBINE    
+PLANT AND ACCESSORIES SYSTEM 
+ENGINEERING 
+ O IL & GAS INDUSTRIAL PLANT    
+CONTROLS COE X OIL & GAS GAS TURBINE  HYDRO TURBINE COE  
+RELIABILITY/SAFETY  OIL & GAS CASE    
+      
+AERODYNAMICS ENGINEERING  OIL & GAS PII  HYDRO BOP AND SYSTEMS  
+ADVANCED TECHNOLOGY 
+OPERATIONS 
+ O IL & GAS CONMEC  AERO ENERGY PACKAGING  
+GASIFICATION & IGCC 
+TECHNOLOGY 
+ EPE E NGINEERING  JENBACHER  
+MATERIALS ENGINEERING    W IND ENERGY  
+PPSD(PPE)  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES 
+ HYBRID POWER GEN. 
+SYSTEMS 
+ 
+===== PAGE 3 =====
+CTLDP 023 – Control Sensor Process Capability Attributes 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iii 
+CTLDP 023               Revision 0               15 December 2008 
+S   ENERGY SERVICES - E
+HARDWARE 
+ O THER  
+ 
+ 
+BEING 
+ASSESSED 
+ASSESSED; 
+0 ELEMENTS 
+ASSESSED; 
+ALL 
+QFD/CTQ 
+I
+NCLUDED 
+ 
+TECHNOLOGY 
+TABLE 
+DESIGN 
+PROCESS 
+D 
+ 
+DP 
+C
+HECKLIST 
+UDED 
+ 
+ 
+ 
+INCLUDED 
+ 
+ELEMENTS 
+INCLUDED 
+ 
+ 
+ 
+INCLUDED 
+ 
+ 
+MAP 
+DEVELOPE
+INCL
+ 
+FOUNDATIONAL 
+ELEMENTS: 
+X       
+TG 1 TG2 TG3 TG4 TG5 TG6 TG7 - TOLLGATE 
+ASSOCIATION: 
+         
+CORRESPONDING 
+ORMAL REVIEW  
+COMMERCI
+-ALIZATION 
+RISK 
+PRODUCT 
+REQUI NTS 
+EVIEW 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELI NARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+EVIEW 
+DESIGN 
+VALIDATION 
+W 
+PRODUCT 
+INT . 
+EVIEW 
+REQUISITION/ 
+SERVICES F
+REVIEWS 
+RM
+R
+MI
+R REVIE
+ROD
+R
+BEING ASSESSED ASSESSED 
+- NOT 
+REQUIRED 
+Current Level of Probabilistic Content (1 
+– Low Level, l, based on 
+RECOMMENDATIONS 
+INCLUDED 
+REQUIRED 
+ 10-High Leve
+total requirement) 
+PROBABILISTIC 
+STATUS: 
+X  
+1 
+      
+ 
+2 3 4 
+ 
+5 
+ 
+6 
+ 
+7 
+ 
+8 
+ 
+9 10 
+         
+===== PAGE 4 =====
+CTLDP023 - Control Sensor Process Capability TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+iv 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+TABLE OF CONTENTS
+1. Scope and Background 1-1 
+1.1 DP Scope 1-1 
+1.2 Indicate Probabilistic Methods included 1-1 
+1.3 Background 1-1 
+1.4 General Guidance for Use of DP 1-1 
+2. Design Concept 2-1 
+2.1 Philosophy of DP to Meet Function 2-1 
+2.2 Why this DP is Necessary 2-1 
+2.3 Functional Block Diagram of Interfacing Components and Systems 2-2 
+3. Design Requirements and Criteria 3-1 
+3.1 Design Mission 3-1 
+3.2 Design Constraints 3-1 
+3.3 Analysis CTQ's 3-1 
+3.4 Maintainability Requirements 3-1 
+4. Design Input 4-1 
+4.1 Input Requirements 4-1 
+4.2 Inputs From Other Design Groups 4-4 
+5. Design and Optimization Procedures 5-1 
+5.1 Analysis Methods 5-1 
+5.2 Define Transfer Function Development Process 5-3 
+5.3 Design Process and NPI tollgate alignment 5-4 
+5.4 Lessons Learned 5-4 
+6. Design Output 6-1 
+6.1 Design Outputs 6-1 
+6.2 Outputs to Other Design Groups 6-2 
+6.3 Documentation Requirements 6-2 
+7. Design Verification, Validat ion, and Risk Assessment 7-1 
+7.1 Possible Failure Modes 7-1 
+7.2 Verification and Validation 7-1 
+8. Design Practice Checklist 8-1 
+8.1 Design Phase DP Checklist 8-1 
+9. Field Experiences/Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+13.1 Future Work 13-1 
+13.2 Improvement Strategy 13-1 
+14. Appendices 14-1 
+14.1 Nomenclature 14-1 
+14.2 Example: 7FA – CPD Measurement Capability Analysis 14-2 
+===== PAGE 5 =====
+CTLDP023 - Control Sensor Process Capability TABLE OF CONTENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+v 
+CTLDP 023                 Revision 0               15 December 2008 
+14.3 Study: 9H Steam Cooling Flow Measurement System 14-4 
+ 
+List of Figures 
+ 
+Figure 2.2.1 – Error and Boundary Margins 2-1  
+Figure 2.3.1 – Interfacing Components and Systems 2-2  
+ 
+List of Tables 
+Table 8.1.1 – CTLDP023 Checklist 8-1  
+ 
+List of Equations 
+ 
+Equation 5.1.1 – Worst Case Error 5-1  
+Equation 5.1.2 – RSS Error 5-2  
+Equation 5.1.3 – Sigma Scorecard Method 5-2  
+Equation 5.1.4 – Monte Carlo Method 5-3  
+Equation 5.2.1 – Error Transfer Function 5-4  
+Equation 5.2.2 – Measurement Value Based Error Transfer Function 5-4  
+===== PAGE 6 =====
+CTLDP023 - Control Sensor Process Capability CONCEPT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-1 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+1. Scope and Background 
+1.1 DP Scope 
+This design practice defines the methods to be used when an assessment is to be made of the 
+control system’s capability to measure a process parameter.  It is generally applicable to any 
+application and any relevant control system platform, but is specifically suited for the Mark*VI 
+and Mark*VIe control system platforms, simply due to availability of documentation.  There are 
+differences among these and other control platforms, differences in the transducers and 
+measurement devices, and differences in the application of the devices, but the intent of this 
+document is not to be explicit for each variation, but rather to lay out a general process and 
+method to be used to best account for errors in the measurement as seen by the control system. 
+It is important to note that the current scope of this design practice does not include a method 
+for utilizing field data, or data from a lab or field study, to either qualify or otherwise enhance the 
+analysis of the capability of a particular control system measurement, which is of course good 
+design practice.  Such methods are expected to be included in a future release of this design 
+practice. 
+The scope of this DP does not cover the changes in the accuracy of a measurement due to 
+failures and faults in the system, be they due to installation error, component failure, or mis-
+application. 
+ 
+1.2 Indicate Probabilistic Methods included 
+Worst Case 
+Root-Sum-Square (RSS) 
+Berryman Scorecards 
+Monte Carlo 
+**more details in Section 5.1. 
+ 
+1.3 Background 
+Whenever the question of the capability of a reading in the control system arises in a discussion, 
+there is a mixture of analysis, field data, anecdotal evidence, capability studies of various history 
+and pedigree, tribal knowledge, and magic, that surfaces to answer it.  This design practice is 
+meant to provide a method to calculate and document the capability of a measurement. 
+ 
+1.4 General Guidance for Use of DP 
+This design practice should be used as a reference whenever a need to verify or validate that a 
+design will or does meet a CTQ or requirement.   This could be within the construct of an NPI 
+program, DMP program, or other design or analysis process.  The analysis generated can be of 
+===== PAGE 7 =====
+CTLDP023 - Control Sensor Process Capability CONCEPT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+1-2 
+CTLDP 023                 Revision 0               15 December 2008 
+great value to other design programs now or in the future and should be captured and stored for 
+review by any interested parties. 
+===== PAGE 8 =====
+CTLDP023 - Control Sensor Process Capability CONCEPT 
+2. Design Concept 
+2.1 Philosophy of DP to Meet Function 
+CTLDP023 is meant to narrate the means and methods used to analyze the variability of a 
+particular controller input as well as the documentation requirements such that the analysis can 
+be preserved and referenced to support system design. 
+ 
+2.2 Why this DP is Necessary 
+The variability in the measurement has a direct impact on the control system’s ability to keep 
+acceptable margin to the boundary limits of the machine.  If the assumed variability in a 
+measurement is incorrect (either from past anecdotal evidence, weak assumptions, obsolete 
+analysis), the ability of the controller to protect the machine’s operational boundaries is 
+compromised and the machine’s performance and reliability can be adversely affected.  
+Alternatively, the analysis may also indicate potential for cost reductions if it indicates the level 
+of accuracy is significantly higher than required. 
+The following figure illustrates how an incorrect assumption of the measurement error of an 
+input during the design of a control function can lead to reduced operational margin.  In a more 
+extreme case, the boundary itself can be infringed. 
+  
+Figure 2.2.1 – Error and Boundary Margins 
+Normal Operation Zone
+Boundary
+Control
+Target
+Margin
+Allocated Transient
+Margin
+Allocated Fault Margin
+Allocated Measurement
+Error Margin
+Normal Operation Zone
+Actual Measurement
+Error
+Machine Boundary
+Exceeded
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 9 =====
+CTLDP023 - Control Sensor Process Capability CONCEPT 
+ 
+2.3 Functional Block Diagram of Interfacing Components and Systems 
+The block diagram below illustrates the components that will be considered as part of the 
+measurement capability analysis. 
+ 
+Figure 2.3.1 – Interfacing Components and Systems 
+Sensor Device
+Sensor
+Configuration
+Ambient
+Conditions
+Transmitter and
+Media
+Process
+Undergoing
+Measurement
+Control System
+IO
+Controller
+Redundant Data
+Vote
+Application Level
+IO Processing
+Secondary
+Transmitter
+Loading
+Measurement
+Data Available
+For Use
+Calibration
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+2-2 
+CTLDP 023                 Revision 0               15 December 2008 
+===== PAGE 10 =====
+CTLDP023 - Control Sensor Process Capability REQUIREMENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 3-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+3. Design Requirements and Criteria 
+3.1 Design Mission 
+This design practice is designed to provide the practitioner with a list of tools and methods such 
+that a report as described in Section 6 may be completed; a report that describes the analysis 
+parameters and the relevant calculations and methods in such a way that another person may 
+repeat the analysis and recover the same result. 
+ 
+3.2 Design Constraints 
+The outputs of any capability calculation must assume the related measurement devices and 
+systems are in good working order and within specification.  Analysis of a system that is 
+operating out of specified range or has experienced a failure is not covered. 
+ 
+3.3 Analysis CTQ's 
+The process capability of a measurement must, by definition, include a number or set of 
+numbers that quantify the statistical variability of that measurement as well as a set of 
+parameters that define when that statistical variability is valid, which lies somewhere between 
+always and never.  The result of the capability analysis must at a minimum provide the following. 
+a. Definition of the process undergoing m easurement.  This may include a set of 
+states and or conditions of the process / measurement for which the capability 
+analysis applies or does not apply. 
+b. Sigma accuracy of the measurement to  a defined set of specification limits. 
+c. The time period over which (b.) applie s. (short / long term, calibration interval, 
+etc). 
+d. The range of the measurement over which (b.) applies. 
+e. The assumed type and configuration of t he sensors / transmitters as well as the 
+control system for which (b.) applies.  This may include physical characteristics 
+of the device or its mounting/location if they have potential to influence the 
+measurement.  This may also be met by referencing drawing numbers and 
+revision numbers that describe the system. 
+f. The author and the date the analysis was performed and documented. 
+The following sections of this design standard include more detail about what is required to meet 
+the above CTQs. 
+ 
+3.4 Maintainability Requirements 
+One of the goals of CTLDP023 is to facilitate the development and documentation for a body of 
+===== PAGE 11 =====
+CTLDP023 - Control Sensor Process Capability REQUIREMENTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+3-2 
+CTLDP 023                 Revision 0               15 December 2008 
+knowledge on the capability of measurements utilized for control functions. 
+To that end, all analysis must be documented and recorded within the eDRB database system.  
+In addition, it is desired that each sensor system (as applied during an NPI development, or as 
+opportunities present themselves) have a published DFSS scorecard completed and recorded 
+within eDRB. 
+ 
+===== PAGE 12 =====
+CTLDP023 - Control Sensor Process Capability INPUTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+4. Design Input 
+4.1 Input Requirements 
+Analysis Scope 
+What is the scope of this analysis?  Is it a single application, site, or machine?  Is it the entire 
+fleet, a subset, a recent or old requisition? 
+ 
+In most cases, it is advantageous to shrink the scope to a particular requisition or unit that 
+fits the profile for any larger desired scope.  Once the analysis is complete for that particular 
+unit, it can then be expanded or broadened to cover the larger desired scope, given that any 
+potential differences from unit to unit or year to year are also understood and taken into 
+account. 
+ 
+Capability Targets, Spec Limits, CTQs 
+In cases where this analysis is being done as part of a larger design, there is a target 
+capability or an absolute accuracy that the end design must meet.  Therefore, any analysis 
+must include a target capability for the measurement (a sigma score), which includes 
+definition of the specification limits.  Also, there must be a set of CTQs that define what the 
+measurement system is, how it’s defined, and why the measurement is important.  These 
+must be documented along with the analysis. 
+In other cases, it is possible an analysis is being done simply to determine the state of an 
+existing system, and the original capability requirements are not clearly known and no new 
+ones have been defined.  Here, an exception can be taken to this DP.  
+ 
+Design Alternatives 
+Part of any design plan are options or possibilities that address the fact that the design might 
+require iteration before arriving at a final design that best meets the CTQs put before it.  This 
+is also the case for designs that require a measurement capability assessment / study.  
+While not strictly required for a capability study, if the study is part of a larger design, it is 
+important to understand and plan for what the alternatives are if the current design does not 
+meet the targets and CTQs set for it above when the analysis is concluded.  In some cases 
+there may not be an alternative, which would be a flag to the design team that there may 
+additional risk that has not been folded into the existing risk assessment documents and 
+reviews. 
+ 
+Process Parameter Definition 
+Of course it is necessary to define what measurement is to be analyzed.  It could simply be 
+a direct measured operational parameter such as CPD (compressor discharge pressure), or 
+CTIM (compressor inlet temp). 
+===== PAGE 13 =====
+CTLDP023 - Control Sensor Process Capability INPUTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-2 
+CTLDP 023                 Revision 0               15 December 2008 
+On the other hand it could be a product of several mathematical functions of the particular 
+input or be the output of several different direct measurements, such as relative humidity. 
+ 
+Process Parameter Conditions / Assumptions 
+Definition of the process parameter must include an assumption or statement about the 
+conditions of the system for which the analysis will be applicable. 
+These assumptions/conditions can include the entire universe of possibilities that, in the 
+engineer’s judgment, are pertinent to an understanding of the quality and applicability of the 
+capability analysis.  For example: 
+¾ The expected temperature range of the process parameter 
+¾ The ambient range and/or other environmental conditions the measurement 
+device is expected to endure and still meet the calculated capability 
+¾ The calibration rate of the measurement device 
+¾ Particular fielded or site configurations 
+In many cases, the conditions / assumptions defined prior to beginning the analysis exercise 
+will change or need to be updated along the way until the analysis is complete. 
+ 
+ 
+Measurement Device Conditions / Assumptions 
+Of course central to any parameter measurement capability is the measurement device 
+itself, which can be of virtually any type. 
+¾ Thermocouples 
+¾ RTDs 
+¾ Pressure transducers 
+¾ IR sensors 
+¾ Linear distance measurement devices (LVDTs) 
+¾ Seismic or proximity devices 
+¾ Digital inputs 
+¾ Pulse rate sensors 
+These types of devices are all within the family of devices that are typically found on a 
+turbine controller or within a power plant system. 
+Every device applied to a system is applied with a particular MLI engineering process.  If a 
+capability analysis is to be developed, the appropriate MLI for the device / measurement at 
+hand must be known so that the relevant device drawings, device requirement documents, 
+vendor documents, device summaries, wiring drawings, calibration requirements, and any 
+other pertinent drawings can be conjured from the database to support the capability 
+===== PAGE 14 =====
+CTLDP023 - Control Sensor Process Capability INPUTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-3 
+CTLDP 023                 Revision 0               15 December 2008 
+calculation. 
+It can be an arduous process to cull all the appropriate drawings (GE and vendor) and then 
+find the sections of each document that apply to the analysis at hand.  In some cases, there 
+are GE drawings that specify a particular accuracy requirement which may contradict or be 
+looser than the documentation from the vendor itself.  It is left up to the engineer to decide 
+how best to proceed when such is the case.  Conversations with the Systems and 
+Accessories team members on the measurement device, its development and deployment 
+history, and tribal knowledge on the device and the genesis of the requirements and ordering 
+drawings can be instrumental in cutting through any confusion. 
+In the end, what must emerge from the document search is a list of accuracy assumptions or 
+requirements about the device, and any other data that would take a role in the accuracy of 
+the device such as range limits, temp limits, stability limits, environmental limits, etc. 
+ 
+Parameter Input Processing Conditions / Assumptions – IO level 
+Each parameter is processed as an input to the control system via hardware and firmware 
+before the application software layer can make use of the input signal within “signal space”.  
+In many cases this will also include the scaling of the input from an electrical measurement 
+to an engineering unit scale as well as other related configuration states of that input. 
+The following is a typical list for a generic analog input: 
+¾ The control system type, or range of control systems for which the analysis 
+will apply.  Mark*V, Mark*VI, Mark*VIe 
+¾ The type or style of input the parameter is terminated onto.  An analog 
+termination, digital, TMR, Dual, Simplex. 
+¾ The particular type of termination board and processing electronics.  For 
+example an analog input on a Mark*VI TBAI and VAIC card. 
+¾ The IO configuration and scaling conversions, which may vary requisition to 
+requisition. 
+¾ Special considerations on the input, such as paralleled inputs, extra long 
+termination cables, media/medium conversions, DC offsets and series 
+resistance, impedance mis-match, etc. 
+ 
+Again here, what must emerge from the assumptions, are any applicable accuracy 
+information gathered from any supporting documentation.   In the case of Gas Turbine 
+controls, the most applicable documents are GEH documents that include specifications for 
+the different input types and configurations.  For example, GEH-6421 manual includes 
+accuracy specifications for each of the types of inputs the Mark*VI Control System can 
+accept. 
+ 
+===== PAGE 15 =====
+CTLDP023 - Control Sensor Process Capability INPUTS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+4-4 
+CTLDP 023                 Revision 0               15 December 2008 
+Parameter Input Processing Conditions / Assumptions – Signal Space 
+Within signal space itself, the input value may get processed with a scale value, offset, gain, 
+median (for example with a TMR transmitter set, or average before being utilized as a 
+particular parameter value). 
+The style of TMR must also be taken into account.  For example, CPD typically has three 
+transmitters, all tied to a TMR voted input on a TMR analog input board, giving multiple 
+layers of TMR protection / adjustment. 
+These adjustments to the input parameter can have an impact on its measurement capability 
+and the impact of this processing must be accommodated in the analysis. 
+ 
+4.2 Inputs From Other Design Groups 
+The Systems and Accessories team is typically the team responsible for completing and fulfilling 
+the MLIs that cover measurement devices on or around the GT plant that accompany any 
+requisition.  This team is a good resource for getting information on sensors, or any original 
+requirements for accuracy of a existing device, drawings indicating specifics about the location 
+and orientation of the device, any assumptions the original owner of a device made, vendor 
+documents, etc.   With domain knowledge, in many cases, being split among the Controls team 
+and the S&A team, working closely with the S&A team on device specification is a must. 
+Ultimately, it is the controls engineer who is responsible for ensuring the correct instrumentation 
+is specified for any given system that falls under his or her design scope.  This is simply 
+because any controller system must understand the capability of its inputs before it can be 
+expected to reliably meet its intended control goals.
+===== PAGE 16 =====
+CTLDP023 - Control Sensor Process Capability OPTIMIZATION PROCEDURES 
+ 
+5. Design and Optimization Procedures 
+5.1 Analysis Methods 
+There are a number of different analysis methods and related tools that can be used to calculate 
+the measurement capability of a device or system, each having a particular rationale for their 
+use. 
+The most common are: 
+¾ Worst Case Analysis (WCA) 
+This method is a simple stack up (sum) of the 2-sigma or 3-sigma 
+accuracies.  It provides the maximum possible deviation from the actual 
+process measurement and can serve to provide bounds for the 
+measurement accuracy. 
+For many applications, this type of analysis is overly conservative and 
+yields a result that implies a small capability when in practice the opposite 
+is true, so its use as the only metric of accuracy can be misleading. 
+In some cases, worst case analysis may also employ a complex function 
+to bound and calculate error rather than a simple stack-up, but in those 
+cases, it is typically much more advantageous to use another method as 
+the results from WCA may be mis-leading.  
+ 
+ 
+Equation 5.1.1 – Worst Case Error 
+∑
+=
+=∴
+N
+x
+xE rrorWorstCaseE
+1
+ 
+ 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+===== PAGE 17 =====
+CTLDP023 - Control Sensor Process Capability OPTIMIZATION PROCEDURES 
+¾ Root-Sum-Square (RSS) 
+This approach takes the different contributing errors (at a 2-sigma or 3-
+sigma threshold) and performs the Root of the Sum of the Squares 
+operation to calculate accuracy for the measurement as a percent of the 
+range.   
+This is an industry standard practice and can be found to be in use in 
+many different applications. 
+The advantage of this approach is that it has been shown statistically as a 
+good measure of accuracy for rolling up error contributions from 
+independent sources, and yet remains a fairly simple calculation to make.  
+The best results are obtained when each error contributor is scored on the 
+same sigma scale, say 3-sigma capability values for example. 
+ 
+Equation 5.1.2 – RSS Error 
+()∑
+=
+=∴
+N
+x
+xERSSError
+1
+2
+ 
+ 
+¾ Sigma Scorecard  (Berryman scorecard, scorecard) 
+The Berryman scorecard method uses the 6-sigma scorecard to score 
+each contributor to error with an accuracy, DPMO, or other measure then 
+accumulates the capability.  Depending on the sophistication of the 
+scorecard, it may only allow for a simple capability accumulation or error 
+stack up, or it may allow for a sophisticated function to be built that 
+describes the error transfer function (see section 5.2). 
+The scorecard also allows for calculation of a measurement’s capability 
+relative to target limits and gives a Z-score. 
+The sigma scorecard typically will culminate with an accuracy and 
+capability value close or similar to that obtained with the RSS method. 
+ 
+  
+Equation 5.1.3 – Sigma Scorecard Method 
+( )
+{}
+N
+xxputDataModeledOutA
+where
+A onlCalculatistatisticaSCError
+1==
+=∴
+ 
+ 
+¾ Monte Carlo Analysis (MCA) 
+The Monte Carlo method is a multiple simulation method whereby each 
+accuracy / error component is given a particular distribution (3-sigma 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-2 
+CTLDP 023                 Revision 0               15 December 2008 
+===== PAGE 18 =====
+CTLDP023 - Control Sensor Process Capability OPTIMIZATION PROCEDURES 
+Normal / Gaussian / etc).  A function (can be a complex function within 
+Microsoft Excel similar to the Sigma Scorecard) must also be struck into 
+the Excel worksheet that calculates the expected measurement. 
+The tool is told to run a number of simulations, each time re-calculating a 
+value for the different distributions on the inputs, while each time a new 
+result for the final value is attained. 
+The results are tallied for the simulations, and the accuracy and capability 
+of the measurement is given based on the statistical properties of the 
+simulation results for the output variable. 
+This tool is suited to allow for multiple types of distributions for the error 
+components and includes a number of statistical features. It also allows 
+for a highly sophisticated calculation for the error transfer function (see 
+section 5.2). 
+ 
+ 
+Equation 5.1.4 – Monte Carlo Method 
+( )
+{}
+N
+xxutputDataSimulatedOA
+where
+A onlCalculatistatisticaMCError
+1==
+=∴
+ 
+ 
+Each type has its place and it is left up to the engineer to decide how best to approach the 
+problem, in some cases, multiple methods may be used to fully define the capability of a 
+measurement or to sanity check any other calculation. 
+That being said, the most commonly used analysis type within GE Energy Thermal is 
+MonteCarlo.  The CrystalBall tool championed by the GE Quality team is a powerful Excel 
+based tool that can handle a wide range of error functions and statistical distribution types.  The 
+output data is provided in text and figure formats which can quickly be converted into materials 
+for publication during design or other reviews.  It also forces the user to formally document the 
+distribution types, and error functions within the configuration of the tool and the accompanying 
+Excel worksheet.  The tool also automatically calculates an accuracy and capability to a 
+programmed input set of specification limits. 
+5.2 Define Transfer Function Development Process 
+A function must be constructed which defines how the accuracy and capability are to be 
+calculated.   This can be called the error transfer function.  
+In many cases, the error is simply represented best by a simple sum of the contributing errors.  
+For WCA and RSS, the error equations described in the previous section also serve as the error 
+transfer function.  This is one reason RSS analysis is as common as it is.  Indeed, most device 
+manufacturers publish an “overall” or “total” accuracy for their device, which is itself an RSS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-3 
+CTLDP 023                 Revision 0               15 December 2008 
+===== PAGE 19 =====
+CTLDP023 - Control Sensor Process Capability OPTIMIZATION PROCEDURES 
+calculation of the several contributing error factors.  Of course, any reader or user must be 
+careful to read any fine print that may limit the applicability of that particular calculation due to 
+any self-serving or generous assumptions the vendor has made that might cast their device in 
+too good a light. 
+In other cases, a more complex calculation must be made, which may be due to contributors 
+with highly varying or non-normal statistical distribution types, non-linear constraints, non-
+symmetric bounds, format conversions, scale factors, redundancy of devices, etc.  In these 
+cases, MonteCarlo analysis is the best tool to construct the calculation. 
+Equation 5.2.1 – Error Transfer Function 
+()
+N
+x
+xE f n ferFunctioErrorTrans
+1=
+=∴  
+For MonteCarlo style analysis, it is usually necessary to construct not just a transfer function for 
+the total error, but to embody the transfer function for the actual measurement down to the 
+lumped or constituent elements ending with a mean or full scale “good” value.  Once that is 
+established, the error distributions for each element are super-imposed onto that element for 
+each run of the simulation, and the error is the difference between the “good” value and the 
+output for that simulation run. 
+Equation 5.2.2 – Measurement Value Based Error Transfer Function 
+[]()
+N
+xxxal no EValue f tValueMeasuremen 1min =+=∴  
+ 
+5.3 Design Process and NPI tollgate alignment 
+Identification of the need for an analysis should be vetted during the CDR phase.  The scope 
+should also be defined, along with any application targets, spec limits, and CTQs.  Planning to 
+define actions and alternative design approaches that can be taken if the existing design does 
+not live up to expectations must also be complete for CDR review. 
+Any measurement capability analysis that is deemed required for a design, should be complete 
+by the PDR phase of the project.  This would include a full definition of the requirements and 
+CTQs for the measurement, the results and conclusions of the study, as well as any design 
+updates that are made due to the results. 
+The analysis may have to be repeated and reviewed at further design stages of the program, 
+such as DDR and DVR, depending on any modifications that have been made during the design 
+process. 
+It is left up to the design team to decide when any such studies are required as part of a design 
+project. 
+5.4 Lessons Learned 
+¾ When considering an analysis, it is better to start under the assumption that the 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-4 
+CTLDP 023                 Revision 0               15 December 2008 
+===== PAGE 20 =====
+CTLDP023 - Control Sensor Process Capability OPTIMIZATION PROCEDURES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+5-5 
+CTLDP 023                 Revision 0               15 December 2008 
+MonteCarlo method will be used, and then work toward discovering a reason not to 
+use it before falling to another method. 
+¾ Start work with an assumed small scope, then work to expand the scope.  Taking too 
+large of a chunk early in the analysis can expand the problem to an unworkable size.
+===== PAGE 21 =====
+CTLDP023 - Control Sensor Process Capability DESIGN OUTPUT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 6-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+6. Design Output 
+6.1 Design Outputs 
+The output of the capability analysis should not simply be a number or a set of numbers or 
+values.  It is also required that any underlying assumptions about the entire measurement 
+system undergoing analysis are also recorded, including the scope.  Without these, the analysis 
+only serves to provide a value that makes sense for a fleeting moment in time solely to the 
+engineer who has performed it; which is not the point of this document. 
+The following is a list of items that should be part of the output for any analysis. 
+• A description of the scope of the analysis. 
+• A list of the requirements and CTQs for the measurement, including the target capability 
+and spec limits.  This may not apply for instances where the analysis is not part of a 
+larger design process. 
+• A list of assumptions about the process to be measured, such as temperature and 
+pressure ranges, time period, etc. for with the analysis applies. 
+• List of assumptions about the measurement device, mounting location and ambient 
+conditions, internal settings, calibrations, etc.  This could simply reference a set of 
+drawings that describe the device and its application. 
+• List of assumptions about the control system platform, IO points used and their settings, 
+ambient conditions, etc. 
+• List of any relevant constraints that apply to any part of the capability analysis.  An 
+example might be the wiring distance of a thermocouple element from the measurement 
+device or control system termination. 
+• The accuracy and its capability, of course. 
+• The methods and calculations used to arrive at the result.  In some cases, such as 
+MonteCarlo, the work is encapsulated in an Excel worksheet.  In such cases, the 
+worksheet and/or other relevant electronic files should be attached or embedded into the 
+document that carries the results. 
+ 
+There is not necessarily any formal template that must be used to document an analysis and 
+capture all the required inputs, outputs, and calculations.  As there are different styles of 
+analysis, different size and structures of measurement systems, and a variety of analysis goals 
+the engineer may be attempting to meet, it is left up to the design engineer, the eDRB 
+reviewer(s), or any formal review team, to assure the analysis and documentation has met its 
+goals and those of CTLDP023.  There are, however, examples in the appendix of CTLDP023 
+that can serve as the default template or staring point until a more developed templace is 
+constructed. 
+===== PAGE 22 =====
+CTLDP023 - Control Sensor Process Capability DESIGN OUTPUT 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+6-2 
+CTLDP 023                 Revision 0               15 December 2008 
+6.2 Outputs to Other Design Groups 
+The design outputs defined in Section 6.1 can be used by any other design group, particularly 
+the Accessories team, or the Performance team, to better calibrate the real performance of the 
+entire machine / controller system. 
+To that end, the results study should be documented and made available to anyone wishing to 
+access it for review. 
+Once the study has been published in accordance with Section 6.3, if there are updates or 
+corrections to be made, the updates must be made to the document and revision information 
+that describes precisely what has changed and for what reason. 
+ 
+6.3 Documentation Requirements 
+¾ eDRB. 
+If the analysis study is done as part of an NPI design, the report must be stored in an 
+eDRB entry pertaining to the project as with any other important design work associated 
+with the project.  The author of the study should make every effort to have the study be 
+able to stand on its own, such that any reader may understand the purpose and results of 
+the study without being required to review any other material. 
+ 
+¾ CTLDP023 Appendix. 
+If the study is found to have relevance to other teams or projects now or in the future 
+(which is most often the case), the report must be added to the appendix within this DP 
+document, CTLDP-023. 
+If the report is also posted in eDRB, the entry in CTLDP023 appendix should be the 
+eDRB article number under which the study is stored. 
+ 
+===== PAGE 23 =====
+CTLDP023 - Control Sensor Process Capability Verification, Validation, Risk 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 7-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+7. Design Verification, Validation, and Risk Assessment 
+7.1 Possible Failure Modes 
+¾ The report does not stand on its own and requires the reader to have prior knowledge 
+about what the study was about and why it was completed. 
+¾ The report fails to include all the relevant assumptions about the process undergoing 
+measurement, the measurement device, the control system to which it is attached, the 
+IO configuration, or the software algorithms that manipulate the input value. 
+¾ The report fails to include details of the calculations and/or the appropriate Excel 
+worksheets or files embedded. 
+¾ The tools used for calculation are not used correctly and results in an incorrect 
+calculation. 
+¾ The error transfer function is not constructed correctly and results in an incorrect 
+calculation. 
+¾ The assumptions made for the system are incorrect and result in a calculation that is 
+only valid for a portion of the allowed operating range of the system. 
+¾ The study is not properly documented in an eDRB article or the CTLDP023 appendix.  
+ 
+7.2 Verification and Validation 
+ 
+Verification of the analysis is left up to the engineer performing the analysis.  Where exceptions 
+to the methods defined in this design practice are found to be necessary, they must be detailed 
+and brought to the attention of the engineering review team.  That review team can then make a 
+determination if the exception(s) are acceptable and within the bounds of sound engineering 
+practice. 
+All exceptions shall be detailed and available for final review during the DDR phase of the 
+design.
+===== PAGE 24 =====
+CTLDP023 - Control Sensor Process Capability CHECKLIST 
+ 
+8. Design Practice Checklist 
+8.1 Design Phase DP Checklist 
+Table 8.1.1 – CTLDP023 Checklist 
+Microsoft Excel 
+Worksheet  
+(keep as “icon” – so it can be downloaded) 
+ DP Number: CTLDP023         
+ Design Review Title:        
+ Design Review Number:        
+ Completed by:        
+   
+Tollgate 
+Applicability   
+No. Question 
+DP Section 
+Ref. 
+CDR 
+TG3
+PDR 
+TG4
+DDR 
+TG5
+DVR  
+TG6 Yes/No Explain(if no) 
+1 Has the need for a capability analysis 
+been clearly defined? 3.3 X         
+  
+2 Has the scope for the analysis been 
+clearly defined? 4.1 
+X         
+  
+3 
+Have target capability, spec limits, and 
+CTQs for the measurement been 
+defined? 
+4.1 
+X         
+  
+4 
+Have the design alternatives been 
+defined along with risk & planning 
+information on how the design decisions 
+might change depending on the output of 
+the capability study? 
+4.1 
+X         
+  
+5 
+Have all assumptions about the process 
+undergoing measurement been 
+accumulated and recorded? 
+4.1   
+X X X   
+  
+6 
+Have all assumptions about the 
+measurement device been accumulated 
+and recorded? 
+4.1   
+X X X   
+  
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-1 
+CTLDP 023                 Revision 0               15 December 2008 
+===== PAGE 25 =====
+CTLDP023 - Control Sensor Process Capability CHECKLIST 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+8-2 
+CTLDP 023                 Revision 0               15 December 2008 
+7 
+Have all assumptions about the IO input 
+to the system been accumulated and 
+recorded? 
+4.1   
+X X X   
+  
+8 
+Have all assumptions about the signal 
+space processing been accumulated and 
+recorded? 
+4.1   
+X X X   
+  
+9 Has a transfer function for the error or 
+measurement been constructed? 5.2   
+X X X   
+  
+10 Has the accuracy been defined with a 
+sigma score for a set of spec limits? 6.1   
+X X X   
+  
+11 
+Does the design study document include 
+all the required data and information per 
+Section 6.1? 
+6.1   
+X X X   
+  
+12 Has the design study been published in 
+eDRB? 6.3   
+X X X   
+  
+ 
+ 
+ 
+===== PAGE 26 =====
+CTLDP023 - Control Sensor Process Capability LESSONS LEARNED 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-1 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 
+ 
+9. Field Experiences/Lessons Learned 
+This section is to be updated as CTLDP023 is applied during design.  An example is included in 
+the appendix.  It is expected that as this design practice is utilized, that the appendix will grow to 
+contain a number of examples of different or complex analysies and any Lessons Learned 
+during the performance of those analyses can be included here. 
+¾ When working with CrystalBall and MCA, there is a Report feature that will output all data 
+and assumptions into another worksheet within the file. 
+When publishing the results in a document, be sure to use the Report feature to add an 
+extra worksheet to the Excel Workbook that includes the Analysis. 
+This will make allow all the input and output data and assumptions without having to have 
+CrystalBall installed or open and then re-running the analysis. 
+===== PAGE 27 =====
+CTLDP023 - Control Sensor Process Capability REFERENCES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+10-1 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+10. References 
+ 
+SYSDP038 – Probabilistic Gas Turbine Cycle Evaluation 
+CTLDP002 – Controls Software Development Process 
+CTLDP016 – Control System Requirements Process 
+GEH-6421 – Mark*VI Control System Guide 
+GEH-6721 – Mark*VIe Control System Guide 
+GE Energy Quality Support Central Site – Link Here
+ 
+GE Energy Quality Community – Link Here
+===== PAGE 28 =====
+CTLDP023 - Control Sensor Process Capability CONTRIBUTORS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+11-1 
+CTLDP 023                 Revision 0               15 December 2008 
+11. Contributors 
+ 
+Contributor Organization Contribution 
+John Maters Controls and Power Electronics COE Author 
+Matt Mosley Controls and Power Electronics COE Reviewer and Contributor 
+Valerie Vernet Controls and Power Electronics COE Reviewer 
+Scott Szepek Controls and Power Electronics COE` Reviewer 
+Joe Law Controls and Power Electronics COE Reviewer 
+Dave Ewans Controls and Power Electronics COE Reviewer 
+Jon Thatcher Controls and Power Electronics COE Reviewer 
+===== PAGE 29 =====
+CTLDP023 - Control Sensor Process Capability REVISION HISTORY 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+12-1 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+12. Revision History 
+    DP Sections Changed 
+Revision 
+# 
+Revision 
+& Date 
+DP 
+Author/Owner/Leader Trigger 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 12/15/2008 John Maters DP Roadmap               
+Description: Initial Release 
+1                   
+Description 
+2                   
+Description 
+3                   
+Description 
+4                   
+Description 
+5                   
+Description 
+6                   
+Description 
+7                   
+Description 
+8                   
+Description 
+9                   
+Description 
+1 0                   
+Description 
+1 1                   
+Description 
+1 2                   
+Description 
+1 3                   
+Description 
+===== PAGE 30 =====
+CTLDP023 - Control Sensor Process Capability RECOMMENDATIONS 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+13-1 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+13. Recommendations 
+13.1 Future Work 
+¾ Breadth of Study 
+The majority of updates to this design standard will come from its continued use with 
+lessons learned and a greater range and breadth of analysis types and methods 
+It is hoped that the types of sensor and input measurement systems that are studied and 
+documented will grow to include systems throughout the engineered plant and that 
+knowledge is captured for future reference. 
+¾ Increase scope to include field data 
+This DP does not cover how to incorporate field data or studies of field data into a 
+measurement capability study.  It is hoped that future versions of this DP will cover such 
+and begin to widen the knowledge base of how are design systems actually perform and 
+how that data compares to the analytical analyses. 
+¾ Add a section to Section 4 to detail the different sources of error for differing sensor types 
+and measurement systems as well as how best to account for that error in an analysis. 
+¾ Update the appendices to act as a reference location to include a set of references or 
+links to the eDRB locations of capability studies, allowing an engineer to refer to CTLDP-
+023 and quickly locate any studies that might be relevant to a design or system. 
+ 
+13.2 Improvement Strategy 
+The continued use of this design practice will inherently continue to add to the body of 
+knowledge concerning the capability of our measurements and measurement systems on or 
+around the gas turbine, plant equipment, or other systems that may contact equipment that falls 
+into the scope of design. 
+It is expected that as capability studies are generated and recorded in eDRB, other portions of 
+this design practice shall be updated as well, considering that engineers will find corrections, 
+better methods, best practices, etc, that can be applied. 
+The appendix can also be a good reference location to include a set of reference or links to the 
+eDRB locations of capability studies, allowing an engineer to refer to CTLDP-023 and quickly 
+locate any studies that might be relevant to a design or system. 
+ 
+ 
+===== PAGE 31 =====
+CTLDP023 - Control Sensor Process Capability APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-1 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+14. Appendices 
+14.1 Nomenclature 
+ 
+Variable or 
+Term 
+Units Description 
+WC, WCA  Worst Case analysis.  An analysis method which is meant to describe the 
+error of a measurement when all error contributors are taken to be at their 
+largest error state / level. 
+RSS  Root Sum Square. An analysis method which utilizes the “Root of the 
+Sum of the Squares” method to accumulate the error contributors and 
+arrive at a reasonable value for the error for a measurement. 
+MC, MCA  Monte Carlo analysis.  An analysis method which uses a multiple 
+simulation approach where each error contributor is modeled and 
+included in an error transfer function.  Multiple simulations are run given 
+the random distributions types of the error contributors and the error 
+transfer function.  The results from the simulations are tallied and the 
+statistical qualities of the transfer function output can be computed.  The 
+GE quality tool for performing MCA is called “Crystal Ball” and is an 
+Microsoft Excel based tool. 
+MLI  Model List Item.   A set of alphanumeric characters, typically 4, that refers 
+to a portion of work, a part, or set of parts and components within a 
+requisition. 
+===== PAGE 32 =====
+CTLDP023 - Control Sensor Process Capability APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-2 
+CTLDP 023                 Revision 0               15 December 2008 
+ 
+14.2  Example: 7FA – CPD Measurement Capability Analysis 
+ 
+¾ Analysis 
+ Scope: 7FA CPD Measurement – narrow scope 
+ Date:  05 December 2008 
+ Author:  Maters, John 
+ 
+¾ Parameter: CPD as indicated within the Controlle r at signal “CPD”.  This is a 
+measurement of the pressure of the Compressor Discharge Air at the compressor 
+discharge casing.  This is a “gauge” pressure measurement, or a differential 
+pressure measurement from the process to the ambient pressure. 
+ 
+¾ Scope: Scope is limited in this case to the 7F A Palomar Site in southern California.  
+The job # for this installation is GR-0823.  This analysis is likely to be applicable to 
+units beyond this defined scope, and could be expanded in the future. 
+ 
+¾ Relevant Process Parameter Assumptions: 
+o Calibration Rate: yearly 
+o Compressor Discharge Air can range in temperature from –20F to 800F, but 
+the transmitters are removed from the direct CPD air by a length of tubing to a 
+location above the turbine compartment.  Process air there is much cooler as 
+there is no flow (excepting leaks) through the tubing to the transmitter. 
+o The process range for accurate measurement is the full range of the 
+calibrated transmitter, from 0psi to 300psi. 
+o There are no special considerations for this measurement, except that the 
+transmitter is removed from the process air by a length of tubing.  This is not 
+expected to have any significant impact on the measurement except to reduce 
+the temperature of the process air to a level acceptable to the transmitter. 
+ 
+¾ Measurement Device 
+o MLI & Drawing: 0414  377A5943 
+   96CD-1      MLI: 0417  4mA +/-0.2mA = 0.0psi 
+        20mA +/-0.2mA = 300psi 
+o MLI & Drawing 0417  243C1990 
+   TMR devices 96CD-1, 96CD-1B, 96CD-1C 
+o MLI & Drawing 557T  362A3047P013 
+===== PAGE 33 =====
+CTLDP023 - Control Sensor Process Capability APPENDICES 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically 
+14-3 
+CTLDP 023                 Revision 0               15 December 2008 
+   362A3389P001 
+   362A3389 Sec 2 
+o Vendor Drawing  Druck PTX661-300 PSIG-3433 0-300psi 
+o Conclusion: 
+ 332A3389 appears to be the best governing document: 
+ section 3.3.1 = 0.1% of full scale 
+ section 3.3.2 = 6month stability of 0.1%full scale 
+ section 3.3.3 = normal operating temp 25-125F = +/-0.3% 
+ section 3.3.4 = output regulation = 0.01% of full scale 
+ section 3.3.6 = mounting error = 0.03% of full scale 
+ section 3.3.7 = vibration error = 0.2% of full scale 
+ above limits are assumed to be 3 sigma values 
+ Calibration limit per 0414: 1% of full scale 
+assume calibration at only 1.5sigma 
+ 
+ 
+¾ Parameter Input Processing IO Level 
+o MLI & Drawing A010  Mark VI Control System 
+   CPD inputs terminated to TMR TBAIs and VAIC 
+GEH-6421 Vol III – VAIC for 4-20mA with 250ohm burden: 
+   Analog input accuracy: 0.1% of full scale 
+   Applicable temp range = 0 to 60C 
+   60dB AC CMRR 
+   80dB DC CMRR  
+o Conclusion: 
+ Accuracy = 3-Sigma +/-0.1% of 20mA 
+ Ignore CMRR impacts 
+ Assume temperature in operating range 
+ TMR inputs, fanned 
+ 
+¾ Parameter Input Processing Signal Space 
+o MLI & Drawing A010  CPD is M edian selection of the 3 input 
+transmitters 
+o Conclusion: 
+ TMR Inputs, fanned 
+===== PAGE 34 =====
+CTLDP023 - Control Sensor Process Capability APPENDICES 
+ 
+¾ Analysis Constraints 
+o None noted apart from above assumptions 
+ 
+¾ Analysis Output 
+o Monte Carlo Analysis, see attached file below 
+ Tool: Crystal Ball 7.3 
+ 10,000 trials 
+ Standard Deviation:   1.381 psi 
+ 3-sigma capability:  +/- 4.14psi 
+ Kurtosis:    3 (more centered than Normal data) 
+ 
+o 
+CPD_Analysis_20081
+205.xls  
+ 
+ 
+14.3 Study: 9H Steam Cooling Flow Measurement System  
+Scope:  9H Steam Cooling Flow Measurement 
+Date: 07 December 1999 
+Author: Kirchhof, Darrin  
+Location:  QPTS 
+Reference:  A11062.1 
+ 
+ 
+©  2008 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 14-4 
+CTLDP 023                 Revision 0               15 December 2008 
+Uncontrolled when printed or transmitted electronically 

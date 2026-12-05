@@ -1,0 +1,3803 @@
+
+===== PAGE 1 =====
+GE ENERGY MANAGEMENT
+  
+ 
+Power Conversion  
+DESIGN PRACTICE 
+ 
+CTLDP 047 
+EMC Problems with Drives and 
+Power Electronics 
+©
+i
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 2 =====
+Your Design PracticeAttributes
+Attributes
+EMC Problems with Drives and Power Electronics 
+DP T : 
+ 
+  ITLE
+DP N : CTL DP 047 
+O I D : 28-October-2013 
+H L :  
+  UMBER
+T R :    
+RIGINAL  SSUED  ATE
+DP Owning Organization Power Conversion 
+IERARCHY  EVEL
+ECHNOLOGY  OADMAP
+Strategic Technology LevelSTL (I, II, III, IV)  II 
+Export Control Sections (Y / N) N 
+DP A :  Bernd Wilde 28.October.2013 
+Gerard Conway 
+Ralf Schammer 
+DP T M :  28.October.2013 
+Phil Thomas 
+Roger Mills 
+A CCE: Bernhard Eggert 17-Dec-2014 
+  UTHOR  
+A FM: Name dd-mmm-yyyy 
+CTLDP209 EMC Grounding Practices 
+R D P : 
+ 
+ACCDP005 EMC Compliance  
+#
+  EAM  EMBERS
+   
+ 
+# Compliance to Proprietary Information Data Classification 7.0.10-EM-P001 Required 
+PPROVING 
+PPROVING 
+ELATED  ESIGN  RACTICES
+©
+ii
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 3 =====
+Your Design Practicecontents
+Table of Contents
+1.DP Scope 1-1
+1.1   Introduction 1-1
+1.2   Overview and cross references 1-2
+2.Different ways from the EMC source to EMC victim 2-1
+2.1   Typical sources and victims in power electronics 2-1
+2.2   Overview of the different coupling possibilities 2-2
+2.3   Galvanic coupling 2-3
+2.4   Capacitive coupling 2-5
+2.5   Inductive coupling 2-6
+2.6   Wave coupling 2-6  
+2.7   Radiation coupling 2-7  
+2.8   Abstract of the possible corrective and preventive actions 2-8  
+3.Avoiding EMC problems; prevention! 3-1
+2.9   Cable screens 2-8  
+3.1   EMC compliant PCB Design 3-1
+3.1.1   Zone concept 3-1
+3.1.2   Active components 3-1
+3.1.3   Passive Components 3-4
+3.1.4   Traces 3-4
+3.1.5   External grounding 3-5
+3.1.6   Power-entry Filtration 3-6
+3.1.7   Power planes 3-6
+3.1.8   Common mode chokes 3-8
+3.1.9   Layer stack 3-9
+3.1.10   Accidental Antennas 3-10  
+3.1.11   Peripheral connections 3-10  
+3.1.12   Power supply connections 3-11  
+3.1.13   Binary inputs 3-11  
+3.1.14   Analog inputs 3-12  
+4. EMC conform cabinet design4-16
+3.1.15   Binary outputs 3-13  
+3.1.16   Analog outputs 3-13  
+3.1.17   Blocking / decoupling capacitors 3-14  
+ 
+4.1   Noise entering and Leaving a Cabinet4-16  
+©
+1-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 4 =====
+Your Design Practicecontents
+4.2   EMC Zones in a Cabinet4-17  
+4.2.1   Properties of a cabinet 4-19  
+4.2.2   Cable shielding 4-20  
+4.2.3   Cabling inside the cabinet 4-20  
+4.2.4   Ferrites 4-21  
+4.2.5   Crosstalk 4-23  
+4.2.6   Common-impedance coupling 4-25  
+4.2.7   Cable radiation 4-26  
+5. 4.2.8 ESD ElectroStaticDischarge5-27   DC cables: 4-26  
+6.   Measuring EMC6-1
+ 
+6.1   Tests 6-1  
+6.2   The test report 6-2  
+6.3   EMCTEST for Adjustable speed electrical power drive systems 6-3  
+6.3.1   Performance criteria 6-4  
+6.3.2   Setup 6-4  
+6.3.3   Environment 6-5  
+6.3.4   Tests required by standard IEC 61800-3 6-6  
+6.4   EMC Immunity 6-8  
+6.4.1   Harmonics and Commutation Notches/Voltage Distortion at Low Voltage PDSs 6-8  
+6.4.2   Harmonics and commutation notches on power supply terminals (PDS of rated voltage 
+above 1000V) 6-9  
+6.4.3   Voltage deviations, voltage dips and short interruptions 6-10  
+6.4.4   Voltage unbalance and frequency variations 6-12  
+6.5   EMC Immunity against RADIO FREQUENCY 6-13  
+6.5.1   Exceptions: 6-15  
+6.6   Emission 6-16  
+6.6.1   Commutation notches 6-17  
+6.6.2   Harmonics 6-17  
+6.6.3   Emissions of the mains terminals category 1 and 2 6-18  
+6.6.4   Field-based emission housing category 1 and 2 6-18  
+6.6.5   Emission of power supply interface Category 1 and 2 6-19  
+6.7   Radiated interference OF CATEGORY C3 6-19  
+6.7.1   Power port disturbance voltage 6-19  
+6.7.2   Radiation – Enclosure point in category C3 6-20  
+6.7.3   Power interface 6-20  
+6.8   PDS OF Category C4 6-20  
+6.8.1   Inference due to radiation in category C4 6-22  
+©
+1-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 5 =====
+Your Design Practicecontents
+7.EMC TEST FOR PRINTED CIRCUIT BOARDS 7-23
+7.1.1   GEF Conducted Emissions Limits (FEN Limits) Error! Bookmark not defined.  
+7.2   EMC TEST TO DRIVE IN ACTION FOR WIND GENERATORS 7-26  
+7.3   EMC TEST FOR SOLAR INVERTERS 7-26  
+7.4   Special features for safety-related functions 7-26  
+7.5   Specific features at power plants 7-29  
+7.6   Automation 7-30  
+8.ESD Guidelines, Design Rules: 8-30
+9.Practical Experience 9-1
+9.1   Emissions in practice 9-1
+9.2   Immunity in practice 9-3  
+9.2.1   Example problem 1 9-3  
+9.2.2   Example problem 2 9-3  
+9.2.3   Example problem 3 9-5  
+9.2.4   Example from a Medium-Voltage Gate-Drive-Unit 9-7  
+10. EMC Design Practice Checklist for new designs 10-10
+9.2.5   Processor board with 486 9-8  
+ 
+11. 10.1 Experiences and Lessons Learned   PCB ToDo List 11-1 10-11  
+12. 10.2 References   Cabinet ToDo List 12-1 10-12  
+ 
+ 
+12.1   Further applicable documents: 12-1
+12.1.1   Basic standards for EMC 12-1
+12.1.2   Product and other standards 12-2
+13. Contributors 13-1
+12.1.3   Examples of Statutory regulations: 12-2  
+14. Revision History 14-1
+12.1.4   In house Design practices and other EMC related documents 12-3  
+ 
+ 
+15. Recommendations 15-1
+14.1   Revision History for Template and Content Guide 14-1
+16. Appendices 16-1
+14.2   Previous Version History 14-1
+ 
+ 
+16.1   Short overview possibilities EMC Tests at GE Berlin 16-1
+16.2   Short overview possibilities EMC Tests at GE Kidsgrove 16-1
+16.3   GE-Power Conversion EMC engineers 16-2
+©
+1-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 6 =====
+Your Design Practicecontents
+  List of Figures 
+Figure 1 EMC prevention costs over time 1-1  
+Figure 2 EMC coupling possibilities 2-2  
+Figure 3 galvanic coupling 2-3  
+Figure 4 capacitive coupling 2-5  
+Figure 5 Far field for long antennas 2-7  
+Figure 6 Far field for short antennas 2-7  
+Figure 7 Daisy chaining 3-2  
+Figure 8 signal curve with daisy chaining 3-2  
+Figure 9 better clock distribution 3-2  
+Figure 10 clock signal at the ends of matched tracks 3-3  
+Figure 11 interruption of power planes 3-6  
+Figure 12 noise on a non-divided ground plane 3-7  
+Figure 13 emissions from divided and non-divided planes 3-7  
+Figure 14 typical impedance of ferrite 3-8  
+Figure 15 protection of power supply inputs 3-11  
+Figure 16 binary input 3-12  
+Figure 17 analog input 3-13  
+Figure 18 BGA-grounding   Source: Xilinx application notes (xapp554-xadc-layout-guidelines.pdf) 3-14  
+Figure 19 placing of decoupling capacitors 3-15  
+Figure 20 EMC from the field into a cabinet 4-16  
+Figure 21 zones of an inverter 4-17  
+Figure 22 rules for zones and of cabling    source Rexroth 4-19  
+Figure 23 coupling in a cabinet 4-21  
+Figure 24 crosstalk on ribbon cable 4-23  
+Figure 25 model of cross talking 4-23  
+Figure 26 reduced crosstalk on ribbon cable 4-24  
+Figure 27 model of reduced cross talking 4-24  
+Figure 28 typical arrangement of a PDS 6-3  
+Figure 29 EMC overview at an inverter 6-6  
+Figure 30 Burst Pulses 6-14  
+Figure 31 Surge Pulse 6-14  
+©
+1-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 7 =====
+Your Design Practicecontents
+Figure 32 Noise emission of a LV8000 converter 0,15MHz – 30MHz on main power lines 9-1  
+Figure 33 radiated noise from a control Rack 9-2  
+Figure 34 PIBe electronic in shielded case 9-4  
+Figure 35 control section with DC-Link coupling 9-5  
+Figure 36 control section with ribbon cable 9-6  
+Figure 37 slotted PCB 9-7  
+List of Tables 
+Figure 38 example of over- and undershoots 9-8  
+Figure 39 less over and undershoots 9-9  
+ 
+Table 1 error criteria in EMC tests 6-4  
+Table 2 different environments for Inverters (IEC 61800-3) 6-5  
+Table 3 EMC tests overview 6-7  
+Table 4 IEC 61800-3 Point 5.2.2.1 for PDS to 1000V 6-8  
+Table 5 IEC 61800-3 Point 5.2.2.1 for PDS to 1000V 6-8  
+Table 6 IEC 61800-3 Point 5.2.2.1for PDS to 1000V 6-9  
+Table 7 IEC 61800-3 Point 5.2.2.2.1 for PDS above 1000V 6-9  
+Table 8 IEC 61800-3 Point 5.2.3.1 Low-voltage deviations PDS (LV) 6-10  
+Table 9 IEC 61800-3 Point 5.2.3.2.1 PDS of rated voltage above 1000V (MV) 6-11  
+Table 10 IEC 61800-3 Point 5.2.3.2.2 PDS of rated voltage above 1000V (MV) 6-11  
+Table 11 IEC 61800-3 Point 5.2.4.1 2.5.4 Voltage unbalance-PDS (LV) 6-12  
+Table 12 IEC 61800-3 Point 5.2.4.2 Voltage unbalance, PDS of rated voltage above 1000V (MV) 6-12  
+Table 13 IEC 61800-3 Point 5.2.4.2.2 Voltage unbalance, PDS of rated voltage above 1000V (MV) 6-12  
+Table 14 IEC 61800-3 Point 5.3.3 Immunity against RF in the second environment 6-13  
+Table 15 Summary of emission requirements 6-16  
+Table 16 Harmonics 6-17  
+Table 17 Limits for mains terminal disturbance voltage from 150 kHz to 30 MHz 6-18  
+Table 18 Limits for electromagnetic radiation disturbance from 30MHz to 1000MHz 6-18  
+Table 19 Emission of power supply interface Category 1 and 2 6-19  
+Table 20 Power port disturbance voltage 6-19
+Table 21 Radiation – Enclosure point in category C3 6-20  
+Table 22 Limits for propagated disturbance voltage ("outside" in the first environment) 6-20  
+Table 23 Limits for propagated disturbance voltage ("outside" in the second environment) 6-21  
+©
+1-5
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 8 =====
+Your Design Practicecontents
+Table 24 Limits for propagated electromagnetic disturbance above 30 MHz 6-22  
+Table 25 Radiation between 0,150 MHz and 30 MHz 6-22  
+Table 26 EMC TEST FOR PRINTED CIRCUIT BOARDS 7-23  
+Table 27 Overview of available mobile networks 7-25  
+Table 28 cell phone field strength 7-25  
+Table 29  Immunity RF interference in the second environment for PDS Safety Related 7-27  
+Table 30 Specific frequencies for testing radiofrequency 7-28  
+List of Equations 
+Table 31 Specific frequencies for testing cable-guided radiofrequency common mode noise 7-28  
+Table 32 Specific features at power plants 7-29  
+ 
+Es konnten keine Einträge für ein Abbildungsverzeichnis gefunden werden.  
+©
+1-6
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 9 =====
+Your Design Practicecontents
+1.DP Scope 
+1.1Introduction 
+E lectro m agnetic  C ompatibility is the ability of different electronic systems and equipment to work without 
+failures and without disturbing or influencing each other. Therefore it is necessary to minimize the emissions 
+from any electronic equipment and immunize them against these unwanted emissions. It sounds simple, but 
+the theory isn’t. Even fully tested equipment can cause problems under special circumstances. 
+An example is when a laptop disturbs the cellphone which is placed direct nearby; the cellphone doesn’t 
+receive any signal because of the emissions of the Laptop. Even if both devices fulfill the common EMC 
+standards, there are always emissions what can disturb each other. This first example is uncritical under 
+respect of security. But what about a cellphone which unwanted starts an inverter due to EMC reasons 
+prevention 
+where employees are working on at the same time. So EMC becomes an important role also for  safety . 
+EMC is a problem which has to be take into consideration  at all steps  of our development process, PCB 
+The  of EMC problems is always cheaper better and more professional than 
+design and cabinet design! 
+attempting tosolve a problem when the system is finished and problems appear at the 
+customer’s site.
+ 
+         
+Production 
+Figure 1 EMC prevention costs over time 
+©
+1-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 10 =====
+Your Design Practicecontents
+The green line will start lower. Dealing with EMC correctly does not just transfer cost to earlier in the 
+project. It also reduces the overall cost of the project.
+ 
+©
+1-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 11 =====
+Your Design Practicecontents
+1.2Overview and cross references 
+ 
+This DP is based on the ACCDP005 (recommend to be read before) which takes care about the basic EMC 
+themes. We will focus in this DP the special needs for the inverter and PCB problems. 
+In the beginning some basics will repeated, after this some guidelines for design PCBs and cabinets are 
+presented. A brighter scope follows about the EMC Tests in the IEC61800-3 standard. And at least there is a 
+help for emergencies when an inverter has problems on customer site or in the test field where prevention 
+comes too late. 
+As a summary in front we can say there are many small items which have to be taken care of, but there are 
+a few major points such as: 
+X   every line becomes high impedance when the frequency goes up. 
+Every loop (in cabinet as well as on PCB) is a good antenna, so watch where the current flows back. 
+Impedance matching, where we have matched systems we have low emissions and high immunity. 
+The details on this are shown later in the DP. 
+ 
+ 
+More good papers are available on: 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=37223
+L
+In GE-“Wiki”,  design for SI and EMC  are available and is a must-read for PCB developers. 
+As well under  training/EMC  we can find some good hints for EMC related design rules. 
+ 
+©
+1-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 12 =====
+Your Design Practicecontents
+ 
+2.Different ways from the EMC source to EMC victim
+We have different ways from the EMC source to the sink or victim. Disturbances can be travel via the EM-
+field (radiation) or coupled via any line. 
+2.1Typical sources and victims in power electronics 
+The biggest direct EMC sources are: 
+ Thyristor / IGBT 
+ Free wheel diodes 
+ Arcs produced by switching contactors or motors 
+ Transistors / FETs in switching applications 
+ Processor and controller 
+ All kinds of clock signals typically produced by oscillators 
+ TV/Radio Transmitters nearby and Cell phones 
+EMC distributors (antennas) are: 
+ All cables which are involved with the above signals (also shielded cable can radiate) 
+ Power supply lines 
+ Power Interface lines e.g. to the Motor 
+ Auxiliary power lines 
+ 
+The victims are usually: 
+Sensors /Sensor lines 
+Any unshielded signal lines 
+All (low) power supply lines 
+PCBs without a cabinet 
+The reason for EMC problems is that wanted signals or pulses are coupling through different ways to other 
+lines and migrate to unwanted Signals or pulses. The unwanted emissions have different ways to disturb 
+another device.  The laws of energy transfer are also valid here.  
+  
+©
+2-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 13 =====
+Your Design Practicecontents
+2.2Overview of the different coupling possibilities  
+ 
+ 
+Figure 2  EMC coupling possibilities  
+ 
+  
+©
+2-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 14 =====
+Your Design Practicecontents
+2.3Galvanic coupling 
+This coupling mechanism is also known as “common impedance coupling”. 
+A galvanic coupling can occur anywhere where several consumers share a power supply or a supply line. 
+This does not only mean a power supply. It can also apply to an output gate of an IC, which controls such as 
+multiple transistors on a track. 
+ 
+ 
+Figure 3  galvanic coupling  
+The resistance and the longitudinal inductance of the cable causes a voltage drop depending on the current 
+I and the current changes di. This influences all of the consumers on this line. 
+ 
+Example: A thin cable 0, 65 mm diameter has 0.384 /m and approx. 1µH/m. At normal internal appliance 
+wiring 4 m would be the approximately 1.5   and 4µH. When a load steps 1A in 100ns, E.g. turn on the first 
+load, we had a theoretical interference voltage of approx. 40V at the second load. 
+U = R*I = 1,5*1=1,5V  U =L*di/dt = 4µH*1A/100ns = 40V 
+You can see that the resistive portion of such voltage steps is negligible. As a rule of thumb applies to the 
+inductance of straight wires is 1µH/m . The exact value depends on the wire diameter and distance to the 
+ground and other lines. 
+ 
+This problem can also occur if the shield of a shielded cable is used as the signal return, such as in a coaxial 
+cable. Interference currents induced into the screen appear in series with the wanted signal. This can be 
+avoided by using a shielded twisted pair in which the twisted pair carries the signal and its return. 
+ 
+There are several ways to prevent these problems on PCBs: 
+ 
+Supply both loads with separate power supplies or separate lines. 
+On PCBs use big ground and supply layers. 
+The tracks should be as short and as wide as possible 
+©
+r l
+2-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 15 =====
+Your Design Practicecontents
+Galvanic decoupling via differential signaling, i.e. the signal return in a cable should be via a separate 
+core, not the cable shield. 
+Galvanic separation e.g. by Opt isolator, isolating transformer 
+  
+©
+2-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 16 =====
+Your Design Practicecontents
+2.4Capacitive coupling 
+Two parallel cables make the plates of a capacitor in the broadest sense. At different potentials, an electric 
+voltage is formed between the two lines. The worst case scenario is the capacitive coupling between a high 
+power and a signal line. The electric field causes charge to move through the parasitic coupling capacitance 
+from one side of the circuit to the other. The coupling capacitance is directly proportional to the length of the 
+parallel lines and decreases with increasing distance between the conductors. 
+ 
+ 
+Figure 4  capacitive coupling  
+  I=C*du/dt
+For example: A power line, cable 1, and a signal cable, cable 2, are parallel in the cable channel. The coupling 
+capacitance C is 100pF. There is a fault current of 400 mA at a voltage of 400 V with a rise time of 0.1 µs.  
+ 
+The remedy is given through the reduction of capacitive coupling: 
+Increase the distance between two conductors 
+Laying of the cables very close to the ground structure 
+Shielded cable, insert static screens (ground plane) 
+Separation of signal and high power circuits  
+©
+2-5
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 17 =====
+Your Design Practicecontents
+2.5Inductive coupling 
+Inductive coupling occurs by an alternating magnetic field. An alternating current through a wire creates a 
+magnetic field, which induces a voltage in an adjacent conductor (law of induction). 
+This voltage depends on the rate of change of the current di/dt and the mutual inductance M between the 
+two conductors. U  = M * di/dt 
+Example: 
+A motor cable is parallel to a 3 m long measurement line. It is induced an error. The mutual inductance is 
+500nH per meter. A current of 40A with a slew rate of 5µsec occurs when switching on the motor. The 
+voltage is then 12V on the measuring lead! 
+error
+ 
+Possible corrective action: 
+ 
+• Insert twisted pair cables 
+• Tight installation of outward and return conductors, i.e. no area between the wires emerges. 
+• Lay the cables as close as possible to the housing (ground plane). 
+• Reduce as far as possible the di/dt 
+• Keep the cables as short as possible 
+• Lay as far away the Power and signal cables 
+• Place no loops with the cables. 
+• Use shielded cables 
+ 
+ 
+2.6Wave coupling 
+Wave coupling refers to the crosstalk of conducted waves on adjacent lines. When the wavelength of the 
+errors in the order of magnitude of the length of the cable comes, a neighboring cable crosstalk occurs. 
+ 
+Possible corrective action: 
+ 
+cables, place them in separate cable channels. 
+use shielded cables. 
+ 
+ 
+Use impedance matching to avoid standing waves on the cables 
+ 
+  
+©
+2-6
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 18 =====
+Your Design Practicecontents
+2.7Radiation coupling 
+The radiation coupling is via the electromagnetic field, independent of cables. In the near field electrical (high 
+voltage) or the magnetic field (high current) dominates. In the far field the conditions are completely different; 
+here the waves spread out in the room with the characteristic impedance of 377 ohms. 
+ 
+For long antennas D>  /2 
+ 
+Figure 5  Far field for long antennas  
+ 
+For short antennas D<  /2 
+ 
+Figure 6  Far field for short antennas  
+ 
+Near field:  R<2  (depending of antenna size) 
+Far field: R>2  (depending of antenna size) 
+R = distance from the source of interference (in m) 
+ = wavelength (in meters) 
+D=Length of antenna in m  
+See  Wikipedia  for more. 
+ 
+High-frequency interference allows shielding, but it is in practice difficult because other design features of 
+equipment often contradict. 
+ 
+©
+2-7
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 19 =====
+Your Design Practicecontents
+ 
+Possible corrective action: 
+ 
+• Use of HF-tight housings for PCBs 
+• High shielding level of the used cable 
+• Low impedance transitions from cable to housing 
+• Use low-impedance cables and terminate them at both ends. 
+ 
+ 
+ 
+ 
+ 
+ 
+2.8Abstract of the possible corrective and preventive actions 
+or at least twisted pair cables for signal lines. 
+ 
+Laying of cables very close to the ground structure. 
+ 
+ 
+-tight housings and cabinets. 
+ 
+Opto-isolator, fiber optic cables. 
+ 
+Star-point earthing (or earthing cable screens at one end only) does not provide protection against 
+2.9Cable screens 
+high-frequency effects such as electromagnetic fields. 
+To avoid high common modevoltageson signal cablesthat run between separate cabinets,the 
+shields must be low ohmic and connected properlyto both  cabinets. If high power circuits induce 
+excessive currents on the shielded signal cable between cabinets, an equipotential bonding 
+conductor of adequatecross-sectional area mustbe added directly between these cabinets.
+ 
+Care has to be taken if high-power single phase power cables are used in an installation. If the 
+shields of these cables are earthed at both ends, the inner core and the shield can act as a shorted 
+turn, resulting in circulating currents and therefore increased power dissipation. Where possible, 3-
+phase cables should be used. 
+ 
+If single-core power cables are used and the shield is connected at one end only, the following 
+should be noted: 
+The separation distance between the single phase cables and sensitive cables must be 
+increased. The screens of the sensitive cables must still be bonded at both ends, to prevent 
+the interference being introduced into the inner cores. 
+The single-core power cables must be laid in trefoil so as to reduce the nuisance magnetic 
+field that is produced. 
+ 
+ 
+©
+2-8
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 20 =====
+Your Design Practicecontents
+3.Avoiding EMC problems; prevention! 
+3.1EMC compliant PCB Design 
+See here also the excellent DP  ACCDP005  and hints at  GE Signal Electronics page  (at ->Training->EMC) 
+The following points and rules should be considered if possible in a PCB design. Other constraints could 
+run in an opposite direction, so mostly you have to weigh in each case what is the best compromise. 
+3.1.1Zone concept 
+The zone concept is described here for PCBs. However, the principle also applies at the larger level such 
+as in a cabinet or even in an installation. 
+Circuits with similar noise characteristics should be grouped together in zones on the PCB. Such zones 
+could be: 
+Sensitive analogue circuits 
+Internal high-speed digital circuits 
+Power supplies 
+Interfaces to shielded cables 
+Interfaces to unshielded cables 
+These zones should be identified before committing to a detailed layout of a PCB. 
+The selection and location of zones in a PCB is also influenced by the following issues. 
+From a safety point of view, circuits with different Decisive Voltage Classes should be physically 
+separated. “Decisive Voltage Class” is defined in IEC 61800-5-1, IEC 62477-1 etc. This requirement 
+is similar, but not identical to, the requirement to separate circuits with different noise levels. 
+Group circuits with similar power supplies together, to ease layout of power planes. This is 
+explained in more detail in section 3.1.7 below. 
+All connectors should be on the edges of the PCB, so that external cables do not pass over the 
+circuits on the PCB. This is to prevent noise on the cables coupling into the circuits within the PCB. 
+PCB tracks from one circuit should not pass through the middle of a circuit in a different zone. 
+ 
+3.1.2Active components 
+Reduction the slope of digital signals and reduction of varying frequencies is difficult to implement, 
+however 10pF to fast signals sometimes work miracle on emissions. A master oscillator of the other 
+required frequencies, which is derived in the FPGA, is a preferable solution than several discrete 
+oscillators. 
+Selection of clock frequency: If the equipment might be used on a ship, ensure that the clock 
+frequencies or their harmonics are not in the frequency range 156 MHz to 165 MHz This is because 
+marine EMC standards apply narrow-band radiated emission limits that are 30 dB lower in this 
+frequency range than at other frequencies. 
+©
+3-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 21 =====
+Your Design Practicecontents
+Clock distribution:  Don’t use daisy chaining, this technique causes reflections on the trace, this 
+causes ringing and this leads to radiation. Use individual termination resistors located adjacent to the 
+source and route separate traces to each receiving input. A termination is recommended on each 
+clock input. Figures 7 and 8 shows a daisy chaining with a bad signal level.  
+ 
+Figure 7  Daisy chaining  
+Figure 8  signal curve with daisy chaining  
+In figure 9 and 10 we see how it can work much better. It is implemented that U2 and 3 have an 
+input impedance of nearly 50 Ohms. 
+Figure 9  better clock distribution  
+©
+3-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 22 =====
+Your Design Practicecontents
+Figure 10  clock signal at the ends of matched tracks  
+Matched tracks don’t emit radiation and are more immune against disturbance as unmatched 
+tracks. As well low impedance bright tracks are much better in case of radiation and coupling as 
+small high impedance tracks. So as a number when no other specifications are valid all tracks should 
+be at or below 100 Ohm impedance. 
+Remember an ideal square wave includes harmonics up to infinite frequency. So in real world an 
+oscillator of 100MHz includes harmonics up to 3GHz if the rising time is short. A through hole can 
+have up to 2nH inductivity. 3GHz & 2nH means 6 Ohms, in case of a bus driver with 8x20mA it means 
+960mV voltage drop! 
+Integration of computer peripherals (single chip) help avoiding long interconnects (antenna) with fast 
+signals. 
+Where possible, use surface mount (SMD) components instead of conventional (through-hole) 
+components. The longer leads of conventional components are more inductive. 
+IC can radiate themselves, maybe shielding is needed. 
+The devices with the highest internal operating speed should be placed closest to the power-entry point 
+of the PCB 
+Ground Bounce: High speed IC deliver signals with sub nanoseconds rising time. This transient causes a 
+very high current. If we have some inductances in the ground plane or traces this current causes a 
+voltage drop (v=L di/dt) on the ground pin. In practice 0V isn´t 0V anymore. All connected ICs see now 
+noise on the ground plane and in worst case they do malfunction. This is one of the most common 
+causes for noncompliance with radiated emissions standards. It can be mitigated by proper  location of 
+the ICs , effective  decoupling , and by effective  port filtration . This latter technique is powerful, but it can 
+be rendered useless if the ground bounce is allowed to occur in the vicinity of the I/O ports ( details ). 
+©
+3-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 23 =====
+Your Design Practicecontents
+3.1.3Passive Components 
+Pull up Resistors: All unused pins on active ICs should be terminated by pull up Resistors. To avoid 
+coupling noise from one Pin to the next the common pin should be connected with a decoupling 
+capacitor. 
+Optional insurance parts for first prototype: On sensitive signals (external and internal) it is possible for 
+the first samples of PCBs to add R-C low pass filter which can be set to 0 pF 0 Ohm when not used. This 
+will help to find possible noise on the PCB. And for the series production filters that are not required can 
+be omitted. 
+ 
+3.1.4Traces 
+As a general rule, no traces should be routed on the power planes.  
+The ground plane(s) must never be interrupted or divided into separate islands.  
+The auto router has no place in EMC sensitive areas. The professional engineer should do the layout or at 
+least all should be checked again individually. 
+Traces should be separated by noisy high speed and other slow signals. A border is not easy to find, but 
+at 2MHz or for aperiodic signals 8µs seems to be a good compromise.  
+NEVER put high speed trace on the bottom or top layer, if it´s not ensured that they are matched correct.  
+Wide traces to minimize inductance  
+wider traces have smaller impedances and radiate less. This applies particularly to clock and high speed 
+tracks. The impedance of the tracks will also depend on the distance to the next-layer ground. Closer the 
+tracks are lower is the resistance. A good value for a conductor is 50-100 . Most PCB manufacturers 
+offer help in controlling impedance of PCBs. They can add some test coupons that can be measured 
+after production ( TDR ). Also, you can calculate the impedance by a simulation performed before. (e.g. 
+Würth used Field Solver software developed by Polar instrument). This could provide help to the field 
+application engineers of the manufacturer. 
+Clock signals:  Estimating the impedance of a PCB trace for a high-speed digital clock can be valuable for 
+both functional reasons and for reasons related to radiate emissions. It is impractical (without the use of 
+signal-integrity software) to accurately compute trace impedance due to the complexities introduced by 
+trace discontinuities (e.g., VIA´s to other layers), effects of nearby traces, and other complications. 
+Nonetheless, a hand-calculated estimate of trace impedance may be useful as a preliminary design tool. 
+Additional details . If High-speed Clock Traces have to be routed on the "outer" layers of a PCB (i.e., not 
+buried between two ground and / or power planes), then its length should be kept as short as possible. IF 
+a clock trace is routed between ground layers and is terminated properly, the length is not a major issue. 
+See  details .  
+Large distance between the conductor traces keeps crosstalk low. 
+The crosstalk / coupling of conductors is a function of the distance and the width of the conductor tracks, 
+the wider and greater thee distance is, the lower is the coupling. 
+Separate signal control and power cables.  
+It is helpful to disentangle the various signals and, if necessary, use more than one layer to avoid 
+unwanted couplings. This can be significantly more expensive than one layer in the circuit board. 
+(Troubleshooting, redesign, loss of time, etc.)  
+©
+3-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 24 =====
+Your Design Practicecontents
+Prevention of through contacting and other impedance jumps. 
+Ideally, between two points of a circuit, the high-frequency lead (with slopes of 1 ns, frequencies of 1GHz 
+are archived fast) is adjusted to be connected to a track. This can be mostly due to lack of information 
+(spice model etc.) and imperfect performance. This leads to that the power transmitted from the non-
+matched track (via corners and bends) and the miss-matched receiver is reflected. These reflections are 
+possible if a cable length is > /10 and over-and under shoots on the signals might happen. 
+Reset tracks : Reset tracks are mostly routed over the board connected to many ICs and maybe on top or 
+bottom layer. This is a good receiving antenna for magnetic fields, like caused by ESD. The reset is an 
+important signal so it has to be routed: inside the shielded layers or place bypass capacitors at the Reset-
+Pins of the ICs. 
+Flooding : Separate the two classes of signals by regions of  flooded and grounded copper . Flooding keeps 
+ground impedance low and prevents crosstalk! It’s a MUST  
+f>=1GHz:  Here we have to use impedance controlled VIAs,  more . Also edge compensation of tracks has 
+to be considered.   
+ 
+3.1.5External grounding 
+Grounding to case or cabinet: In this case a bright (>10cm) copper stripe has to be used to connect the 
+PCB with case or cabinet. A bright trace with no solder mask at the edge of the PCB is needed to contact 
+PCB ground low ohmic to the copper stripe. If the contacted layer is not the ground layer many VIA´s to 
+ground are mandatory (>=4 each/cm²). 
+  
+©
+3-5
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 25 =====
+Your Design Practicecontents
+ 
+3.1.6Power-entry Filtration 
+On circuits with analog and high speed signals it can help to place the high speed circuits (noise source) 
+and analog circuits (victim) in two separate areas, as described in 3.1.1 above. The power planes can 
+then be cut into two or more pieces.  
+ The connection of the different power planes are 
+made with a filter consists of two capacitors and a ferrite in a pi configuration to a main power plane. The 
+external power supply will be connected to this main power plane with a power entry filter. From this main 
+plane all other were distributed. High frequency noise now will stay in its area and cannot disturb the 
+sensitive part of the circuit. One disadvantage of this method is that these separated power planes are act as 
+antenna. A possible solution would be to place this power plane in between two ground planes and/or place 
+on the gaps between the different power planes capacitors to make a short for the RF. In practical 
+applications such different ground planes showed problems so do not use this option unless there are very 
+good reasons.   more  
+3.1.7Power planes 
+- must  not  interrupted by an area (through hole connector or whatever), only the holes should be free.  Figure 
+11  shows left how to do not and on the right side how to do correct. 
+ 
+   
+Figure  11   interruption of power planes
+©
+3-6
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 26 =====
+Your Design Practicecontents
+Figure 12
+ shows the noise up to 205mV caused by many fast ICs on the board. We see frequencies up to 
+500MHz which are harmonics of fast edges of switched gates. Seeing this one can imagine how it should 
+look at a divided ground planes or with bad decoupling capacitors.  
+Figure 12  noise on a non-divided ground plane  
+DO NOT SPLIT THE GROUND 
+PLANE.
+Figure 13  emissions from divided and non-divided planes 
+Figure 13 shows the impressive difference in radiation with divided and non-divided ground plane. Several 
+capacitors over the splitting slot can reduce this effect. Modern practice is 
+ 
+  
+©
+3-7
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 27 =====
+Your Design Practicecontents
+3.1.8Common mode chokes 
+Figure 11 shows a typical impedance of a common mode choke with a ferrite core. 
+Figure 14  typical impedance of ferrite  
+A ferrite adds both inductance (generally undesired) and resistance to the circuit; both are frequency 
+dependent. These common mode chokes are mandatory in supply voltage inputs when the power supply is 
+far away and no shielded cable is used or when disturbance is expected. Even when the minus of the voltage 
+supply is grounded, with the following capacitor the choke builds a low pass filter what should reject   
+disturbance as well. 
+ 
+©
+3-8
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 28 =====
+Your Design Practicecontents
+3.1.9Layer stack 
+A multi-layer PCB is recommended for most applications. 2 Layer PCBs are only uncritical for special very 
+simple designs. Today, a four-layered structure is required for almost all digital circuits. A four-layer 
+structure is also required for sensitive analogue circuits, because radio-frequency immunity tests now 
+extend above 1 GHz. The blocking capacitor formed by two layers,  solid contiguous  ground and a power 
+plane is a must when high frequency components are used. This does not replace, but supports the 
+decoupling capacitors on the circuit board. Decoupling capacitors are usually connected through VIAs 
+which are very short inductors. These VIAs can have impedance up to 2nH what causes a few Ohm at 
+GHz. The other two layers are the signal layers.  
+4 layers can be look as follows: 
+Signal layer for low speed (42 m Cu) traces 150 m for 50   
+    Prepreg 100µm 
+Power layer (Cu 17 .68 µm not critical) 
+    FR4 1200µm (core) 
+ground layer (Cu 17..68 µm not critical 
+    Prepreg 100µm 
+shielded Signal layer for high speed, (42 m Cu) traces 150 m for 50   
+This should be precisely calculated with the information provided by 
+the manufacturer!    and Prepreg 
+thickness. 
+ 
+If the PCB contains fast clock signals and a good matching cannot be achieved, it’s a MUST to have one 
+signal layer in between power and ground plane for reasons of shielding. Non- critical signals can be 
+placed on the outer signal layer.  It is recommended to make the structure symmetrical; this prevents 
+tensions and bending during the soldering process. A good method is flooding the PCB with ground areas 
+where no traces are. These areas MUST be connected to ground, more times depending on size (>4 
+VIAs/cm²).  
+ 
+A setup for six layers could look like this. 
+Layer 1 low speed signals <2MHz or analog 
+Layer 2 ground  
+Layer 3 high speed and clockssignals >2MHz and clocks   
+r
+Layer 4 high speed and clocks signals >2MHz and clocks 
+Layer 5 power  
+Layer 6 low speed signals <2MHz or analog 
+With 6 layers we have all four signal layers with respect to a ground/VCC layer what gives the possibility to 
+use impedance controlled tracks and we have the layers with high speed signals shielded. The disadvantage 
+is that the capacitor between ground and VCC is interrupted by two signal layers and the distance is wider. 
+©
+3-9
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 29 =====
+Your Design Practicecontents
+The number of layers can be varied according to the complexity of the circuit. At more than 6 layers an extra 
+ground layer should be added. This also is recommended when many high speed ICs are used to keep the 
+ground impedance low. The most essential requirement from an EMI perspective is that the clocks and high-
+speed buses are routed between ground and/or power planes. Signals and clocks in excess of 200 MHz 
+MUST be routed between two ground planes when matching is not guaranteed. 
+ 
+ 
+3.1.10Accidental Antennas 
+  
+ 
+The above figure shows a loop antenna on a PCB. These can be done by a clock trace from oscillator to 
+an Asic and the return path is the ground plane. Depending on frequency this loop is a small or large 
+loop. The radiation from an antenna is always linearly proportional to current. In the case of an 
+accidental antenna on a PCB, this current is determined by the voltage of the applied signal, the source 
+impedance of the driving semiconductor, the impedance of the traces, and the radiation resistance of 
+the accidental antenna itself. This can be avoided by a ground planes without discontinuation and a 
+matched trace with terminations. 
+3.1.11Peripheral connections 
+Filtering: To avoid noise from the outside every critical port can be terminated with a capacitor to ground 
+and if possible a series resistor for a low-path filter. The values must be calculated that the wanted signal will 
+not be significantly attenuated. For RS232 a 1nF would be fine, at higher transfer rates 100…470pF may do. 
+Find  more . 
+ 
+Transient voltage suppression (TVS): A TVS will protect sensitive devices to avoid damage when Pulses or 
+surges occur on a signal port. On a PCB it’s strongly recommended that a series resistor will limit the current 
+when the TVS go active. The TVS can handle >>10A within a µs and all traces on a PCB will burn away. These 
+TVS should be rigorously tested in the lab to confirm awaited function. 
+ 
+Filter: Power-entry filters should be located near the point where power and ground connections enter the 
+PCB. The capacitive portions of the filter should be as close as practical to a frame ground connection, or if 
+none exist, to the point where ground enters the PCB.  
+©
+3-10
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 30 =====
+Your Design Practicecontents
+Filtration components for an AC power line should be positioned as close as practical to the point where the 
+AC line enters the PCB. This reduces the probability that radiation will intercept the AC line traces  after the 
+filter 
+ 
+Series termination resistors must be located as close as practical to the  source  end of the trace in order to be 
+effective. In the case of bidirectional traces (e.g., high-speed data bus), the total required value of termination 
+resistance should be split into two physical resistors. The resistors should be located on opposite ends of the 
+terminated trace.  
+Port-filtration components should be located as close as possible to the pin being filtered. Shunt filtration 
+components should be located within 0.5" of the pin being decoupled if at all possible. Further distances 
+introduce the possibility for high-frequency corruption between the filtration component and the external 
+wire or cable. 
+ 
+3.1.12Power supply connections 
+A polarity protection diode and varistor is a good and proven protection for voltage connections in the 
+field. Common mode chokes are very helpful for common mode noise in the field. The example shows a 
+configuration consisting of 3 varistors, a current-compensated choke and a reverse polarity protection 
+diode. The capacitors are used for wide-band blocking of other disorders. In order to produce a broad-
+band low short-circuit, the capacitors should be scaled in their capacity values. In this example, values 
+are the following:  C3 10uF Ta, C2 100nf X7R and C1 1..10nF X7R. SMD versions are preferable because 
+of the short connection wires (Inductivity!). This circuit fits for several years now in the field. 
+ 
+Figure 15  protection of power supply inputs  
+ 
+3.1.13Binary inputs 
+Highest currency should not be to let to come to the board as noise. Despite galvanic isolation, it should 
+be avoided altogether. The inputs should be so low and as slow as possible and without compromising 
+the function. However, a compromise should be needed. Protection circuits with Z-diode (very slow) or 
+Transient-voltage-suppression diodes have a major disadvantage that they react in case of failure (e.g. 
+overload) with short. This can lead to burn off conductors if the voltage of the input source has no current 
+limit or fuse.  
+Useful as an input circuit is a current sink. Figure 13 is a circuit as an example: 
+©
+3-11
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 31 =====
+Your Design Practicecontents
+ 
+Figure 16  binary input  
+ 
+D1 is the reverse polarity protection diode, D2 sets the threshold higher, R controls the flow of a current 
+sink through the opto-coupler U. The capacitor C shorts unwanted RF. The self-conducting, FET T 
+regulates the current and has to be sufficient voltage type. Due to the current sink only the maximum 
+voltage of T is the limit for destroying. If the maximum value of U  is above 250V there is no need for 
+more protection. This circuit is proofed on several hundred boards in dozens of factories. The advantage 
+is the ensured current over a very wide input voltage range. The disadvantage is the higher price and 
+necessary room compared to a single resistor. 
+3.1.14Analog inputs 
+The analog inputs should be electrically isolated from the rest of the circuit including a separate supply 
+voltage. By the use of serial converters with few opt couplers this is easily possible. The input of the 
+analog inputs should be performed with differential amplifiers (AD629/INA117) since they have a very 
+high common mode rejection  and thereby modulate the interference on the cable to be very low on the 
+useful signal. In addition, these usually have a very high voltage rate and therefore rarely lead to failure 
+despite high load. An example is shown in Figure 14. 
+ 
+d-s
+©
+3-12
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 32 =====
+Your Design Practicecontents
+ 
+Figure 17  analog input  
+The AD 629 amplifies the signal to 1, at the output the signal is pushed with the three resistors to the 
+appropriate voltage applied to the A/D converter. By 3 opt couplers (for chip select, clock and data); the 
+galvanic isolation is then made. 
+ 
+3.1.15Binary outputs 
+For the outputs, low-pass filters make the signal slow but keep interference out. Because of the higher 
+density integrated circuits are used today mostly. Here we have to prevent igniting the "overhead" in 
+circuit design, which is the reverse coupled interference which should not come into the input of the 
+driver IC. This must be done by a low input impedance and good placement of decoupling capacitors. 
+3.1.16Analog outputs 
+Similar as for the analog inputs, the converter should be electrically isolated from the electronics. Only a 
+few opt couplers would be enough to use serial converter. 
+  
+©
+3-13
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 33 =====
+Your Design Practicecontents
+3.1.17Blocking / decoupling capacitors 
+For fast integrated components such as Modern FPGAs, processors, and similar building blocks, it is essential 
+to comply with the design rules of the manufacturer. The supply conductors must be kept as short as 
+possible in order to avoid EMC radiation but also prevent malfunctions which can be caused by ground 
+bounce. Ideally, the supply can be connected directly next to the pad with a plated-through hole. The 
+blocking capacitors are ideally connected if the traces are as short as possible.  Figure 15  below shows an 
+example of a connection VCC and GND PINS of a Xilinx FPGA. It cannot be shorter. When this is not possible, 
+the conductor tracks should be as short as possible. Every mm length adds approximately 1 nH of 
+inductance. As an example, a 2-times (VCC and GND) 2 mm (depending on width) long conductive paths have 
+a resistance of about 5 ohms at a rising time of 5 ns (20 MHz)!  
+ 
+Figure 18  BGA-grounding   
+ 
+There should be distributed more blocking capacitors on the printed circuit board. These should have 
+different values in order to cover a wider frequency range. They are used when we have capacitors with 
+the same capacity connected parallel (100nF usually) and also connected with a series inductance in 
+connection with a VIA cause a resonant circuit. Different values of capacitors on a blocking capacitor 
+make a short circuit for wide frequency range and no resonant anymore.  Source: Xilinx application notes (xapp554-xadc-layout-guidelines.pdf)
+ 
+©
+3-14
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 34 =====
+Your Design Practicecontents
+ 
+Figure 19   placing of decoupling capacitors  
+All IC must have at minimum one decoupling capacitor, positioned as close to the pins being decoupled 
+(power & ground) as possible. As a rule of thumb this capacitor should be ten times bigger as the total driven 
+capacitance of the loads of the IC. In real this values is mostly 100nF in chip 1206 or smaller. 
+1.The decoupling capacitor acts as a local charge reservoir to supply the transient current demands of 
+the IC during output transitions.  
+2.A decoupling capacitor acts as a low-pass filter (ideally) or band stop filter (in practice) to bypass 
+high-frequency noise that would otherwise migrate onto the power bus. 
+3.To be effective, the decoupler must be very close to the IC (i.e., negligible trace length) and be 
+Figure 17
+properly sized. If it is too small, it will be unable to satisfy the transient current demand. If it is too 
+large, its self-resonant frequency will be lower than necessary which lessens its effectiveness with 
+regard to EMI suppression. Properly selected and positioned, a decoupling capacitor essentially 
+bypasses the power-plane inductance for the purposes of transient currents. See   for 
+proper placing. 
+More details  here . 
+Type of capacitor:  The desired value of capacitance, physical size, and so forth are important. Additionally, a 
+capacitor must be selected that has very low values of ESR and ESL. Capacitors with values of ESR well below 
+one ohm, and ESL of a few nH are readily available. 100nF 1206 or 0805 in X7R is always a good choise. 
+Bulk decoupling : Most designs require (for functional reasons) one or more large (4.7 µF - 10 µF) bulk 
+filtration capacitors. These capacitors have such low self-resonant frequencies that they do little to mitigate 
+EMI problems. For functionality, they act as reservoirs to recharge the local decouplers. In this regard, they 
+are generally sized to be about 10 times the total capacitance of all the local decouplers supplied by the bulk 
+capacitors. Tantalum capacitors are generally used for this purpose. 
+ 
+©
+3-15
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 35 =====
+Your Design Practicecontents
+4.EMC conform cabinetdesign
+4.1Noise entering and Leaving a Cabinet
+Figure 13 shows a typical arrangement for a shielded cable that comes out of a cabinet or other sensor 
+and receives the interference field. 
+ 
+Figure 20  EMC from the field into a cabinet  
+ 
+The disturbances (like humans) seek the path of the least resistance. Part of the problem is the route via 
+the cable shield to the point E to ground. Another part is, however, migration to the cabinet and ideally 
+flow through point A, and the housing to ground. However, the point A is not low or not at all connected 
+with the Cabinet, so the interference migrate further on the connected electronics and point C to the 
+cabinet and then to the ground. In this case, the shielded cable in the cabinet acts as an antenna, not 
+only the directly connected electronic effect is disturbed; the neighboring circuits are being also 
+disturbed. A low-impedance ground surface of shielded cables BEFORE it is passed into the cabinet is 
+absolutely necessary. This need not necessarily to be carried out electrically, many capacitors with short 
+leads with different values can be a good grounding. This should be demonstrated by measurement with 
+a pattern. 
+  
+©
+4-16
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 36 =====
+Your Design Practicecontents
+4.2EMC Zones in a Cabinet
+The example in Figure 19 shows a typical cabinet. In many cases, all areas in a cabinet are responsible 
+for control electronics and power electronics. Because of this, the cabinet is divided into different fault 
+zones to be separated from each other as much as possible by spatially grounded plates.  
+Zone A, power supply, line filter quasi "external" 
+Zone B, choke, noise source, such as frequency, braking resistor, contactors 
+Zone C, control transformer, switching power supply, noise receivers such as control sensor 
+Zone D, interface signal and control cables for peripheral immunity levels needed 
+Zone E, AC motor & supply 
+ 
+ 
+Figure 21  zones of an inverter  
+ 
+©
+4-17
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 37 =====
+Your Design Practicecontents
+The zones with each other should be shielded as much as possible; the zones C and D are most 
+susceptible to disturbance and require special attention. 
+As stated earlier in this DP, these zones are selected to comply with several requirements simultaneously: 
+EMC 
+Decisive voltage class (from safety standards) 
+Separation of circuit upstream of circuit breaker from circuit downstream of circuit breaker 
+etc 
+ 
+When laying out components within a cabinet, consider how the cables will run. Careful layout will avoid 
+the need to run cables of different noise levels close to each other. This will reduce cross-talk between 
+the cables. It will also result in a cabinet that has less complex cable routing, thus reducing cost and 
+easing assembly. 
+The Figure 15is an example how the distances between cables that send out noise and sensitive cables 
+have to be provided. 
+ 
+©
+4-18
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 38 =====
+Your Design Practicecontents
+ 
+Figure 22  rules for zones and of cabling    
+ 
+ 
+ 
+ 
+source  Rexroth
+4.2.1Properties of a cabinet 
+Steel cabinet doors and covers should be well connected to the cabinet frame by grounding 
+straps 
+The connection points should be unpainted metal compound using pulleys. 
+The cabinet should be directly connected to the earthing bar 
+Network filter and possibly overvoltage clamping protection are well grounded at the 
+cabinet entry 
+©
+4-19
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 39 =====
+Your Design Practicecontents
+Unshielded cables must be inserted through filter which is well connected to the cabinet 
+ground 
+Shielded cables Inserted by conductive achievers, joined surface 
+If necessary, put additional electronics in a metal box 
+Close openings where possible 
+ 
+4.2.2Cable shielding 
+All other lines outside the housing must be shielded, since they would otherwise radiate almost like antenna 
+in the case of "contamination” with electromagnetic radiation. It is imperative to keep the output impedance 
+low enough at the area of contact of the shielding braid at housing entry. 
+Through capacitors are not practical because of the used connection technology (glands), unshielded sensor 
+cables can be routed through ferrite rings, but this measure yields only limited to frequency-selective 
+attenuation values. 
+Compliance with the limits of radio interference on shielded cables is facilitated when the system is 
+connected to a screen point with earth, because the disorder is largely unbalanced against this 
+phenomenon. This measure also improves the immunity. Shields may not cause signal or transient currents. 
+For EMC reasons, the screen of a connecting line between two enclosures must be connected on both sides. 
+Low- equalizing currents (ground loops) cannot be avoided, if so an earth bar has to be added to avoid high 
+currents on the screen. 
+4.2.3Cabling inside the cabinet  
+ 
+The laying of the cables in the control cabinet must be accurately described and detailed for mass 
+production, so that the results of type tests are also valid for series production. 
+The cables will be divided into 3 categories (management classes). 
+Signal line (interference sink) 
+Control line (interference source or victim) 
+Power line (interference source) 
+ 
+These line classes must be laid and kept strictly separate from each other as far as possible. If crossings are 
+necessary, this must be done at a 90 ° angle in order to minimize the coupling. All cables should be installed 
+as close to the metal, ideally located in the corners of the cabinet and in leading cable channels. All cables 
+must be as short as possible with respect to the distance to each other. Details for the production are best 
+photographed in the sample cabinet after passing the type test. Thick cables including shielded single 
+conductors can be routed instead of shielded cables. As a guideline, 20cm can be used as the distance 
+between signal cables and power or control lines. If this value is smaller, a shield is necessary. Signal cables 
+must always be routed separately from the rest in the closet. Forward line must be routed neighboring to the 
+return line and may never lead to housing. 
+ 
+Potential equalization currents can cause significant interference from ground loops especially in data and 
+communication lines with both sides grounded shield connections protection. For larger installations, it is 
+advisable to plan lines between the individual control cabinets’ earth potentials to prevent ground 
+equalization. The shields must be connected at both ends! If ribbon cable (or flex strips) are used between 
+©
+4-20
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 40 =====
+Your Design Practicecontents
+modules, then all high-speed (>2.0 MHz), periodic, digital signals should have a ground wire on either side. 
+This insures that the loop area associated with the accidental antenna will be minimized. It also reduces 
+crosstalk within the cable. Clearly, the cable should be as short as possible. 
+ 
+ 
+Figure 23  coupling in a cabinet  
+Figure 23 shows how coupling in a cabinet works. The upper line at the fuse is a DC-link line from the hot part 
+of the converter. The cables below are DC power supply and sensitive signal lines. With a distance of a few 
+cm there are problems awaited. And at the customer site problems of course occurred and they were only 
+sporadic. 
+After redesign this lines were banned behind a metal wall and the DC-Link fuse was placed far away from 
+the sensitive electronic and so far no problems occurred any more. 
+ 
+ 
+4.2.4Ferrites  
+Ferrites do not fix the cause of a problem, but they can lower the impact and may solve the problem 
+in an easy way. The ferrites must be used far away from saturation point, while then the inductivity 
+goes low. Common value for a ferrite is at least 50Ohms resistance impedance at 50MHz. Typical 
+applications are suppression of common mode noise on lines, e.g. power lines and signal lines. This 
+should be only the last possibility, due to a proper Layout, shielded and/or twisted pair cables ferrites 
+should not needed. Common mode chokes should be used at all supply voltage inputs on the PCBs. IF 
+they are missing a ferrite on the cable can help, as well as twisted pair cables. 
+Find more  here .  
+  
+Ferrite products are available in a wide variety of shapes and sizes. Some of the more common for 
+use with mitigating EMI problems include the following  
+©
+4-21
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 41 =====
+Your Design Practicecontents
+Toroid’s 
+Multi-turn cylindrical beads 
+Surface-mount beads  
+Split plates for flat cables 
+The larger ferrite devices are more valuable as diagnostic tools to help localize the source of radiated 
+emissions, or to help identify the entry point for a noise immunity problem. There are several factors 
+to consider when selecting a ferrite for a particular application. Find more on the topic at  ferrite 
+selection . 
+ 
+  
+©
+4-22
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 42 =====
+Your Design Practicecontents
+4.2.5Crosstalk 
+Figure 17 shows a typical application with ribbon cables. 
+ 
+Figure 24  crosstalk on ribbon cable  
+In the Figure 18 we show the same but modeled in lumped elements. 
+ 
+Figure 25 model of cross talking 
+We set V2 to zero. V1 is the source and V2 the victim. Clearly voltage changes on the wire associated 
+with Circuit #1 can couple to Circuit #2 via the capacitance in the ribbon cable (label C in the model). 
+Coupling in this circuit will be most effective (i.e., crosstalk will be the highest) when the individual circuit 
+impedances are high relative to the capacitive reactance of the "coupling" capacitance. 
+Inspection of the model will quickly reveal that capacitive crosstalk is affected by several factors including 
+the following: 
+1.Length of the wires in the cable 
+2.Distance between the wires in the cable 
+3.Type of material used in the cable insulation 
+4.Impedances of the individual circuits 
+5.Frequency of the interfering signal 
+  
+©
+X
+4-23
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 43 =====
+Your Design Practicecontents
+A more effective and common method for suppressing capacitive crosstalk is illustrated in the Figure 19. 
+ 
+Figure 26  reduced crosstalk on ribbon cable 
+Here, a grounded wire in interposed between the source and victim circuits. The revised model of this 
+configuration is illustrated in the schematic in Figure 27: 
+ 
+Figure 27  model of reduced cross talking  
+Here any noise from the source circuit that couples through the cable capacitance (C ) is routed directly to 
+ground. So, to the extent the interposing ground conductor remains at a zero-volt potential, no interference 
+will be allowed to pass through C to the victim circuit. The degree to which this is successful is greatly 
+affected by the impedance of the interposing ground wire (or in the case of circuit boards, PCB trace). In the 
+case of discrete wires, a coaxial cable can be used to provide the grounded conductor between the source 
+and victim circuits. To be effective, the shield must have a low-impedance path to ground. The use of 2" 
+pigtails inside of a connector, for example, adds substantial inductance and destroys the effectiveness of the 
+coaxial shield.  
+This means that flux in one loop will inherently cut through the other. Therefore, there will be some degree of 
+inductive coupling in this circuit. 
+Inductive coupling is most effective (i.e., troublesome) when the current flow is substantial. This is 
+characteristic of a low-impedance circuit. 
+©
+X1
+4-24
+2014 GENERAL 
+X2
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 44 =====
+Your Design Practicecontents
+Grounded guard traces are not as effective for reducing crosstalk due to inuctive coupling, but they can 
+provide some mitigation. In short, if the interposing ground trace forms a conductive loop (e.g., grounded to 
+the chassis on both ends of a ribbon cable) then current induced into this loop will set up a magnetic field 
+which opposes the original magnetic field. Since flux from both loops intersect the victim loop, the net flux, 
+and therefore the net crosstalk, is reduced. In the case of discrete wires, a coaxial cable can provide a 
+reduction in interference due to inductive coupling provided the shield is grounded at both ends of the cable. 
+If the shield is only grounded at one end, then no current can flow, no field can be produced, and no 
+cancellation will occur. 
+ 
+4.2.6Common-impedance coupling 
+When portions of the currents from two different circuits flow through a common impedance, then 
+coupling between the two circuits will occur. On PCBs with a ground plane this can work, but not on a 
+ribbon cable as in 4.1.5 with only a single ground wire. Thus, the return currents for all the wires in the 
+cable have to share a common return-current path. Unless the ground wire has a  very  low impedance 
+(impossible in a ribbon cable), common-impedance coupling is likely to occur at those frequencies where 
+the impedance of the ground return becomes significant. In the case of ribbon cable, this type of 
+coupling can be lessened by using multiple and distributed ground wires. In particular, each wire carrying 
+a high-frequency signal should be provided with an adjacent grounded conductor for the return current 
+ 
+Capacitive and inductive crosstalk is both worsened with increases in load impedance. Therefore, 
+crosstalk can be reduced in either case by terminating the track at the load with a value equal to the 
+characteristic impedance of the track. 
+ 
+Avoid creating conditions which require return currents from different circuits to flow through a 
+common path. 
+Flat ribbon cables should have every second wire grounded to get a low impedance 
+Minimize the area of all current loops 
+Flat ribbon cables MUST be shielded or routed on a ground bar or on the wall of the cabinet 
+MANY EMC problems are caused by badly routed flat ribbon cables 
+Keep threat traces and victim traces physically separated to reduce capacitive crosstalk. 
+Use guard traces that are grounded at both ends and at frequent intervals. 
+Use twisted pair cables which covered with a shield to prevent capacitive or inductive crosstalk 
+problems. However, the shield must be grounded at both ends to provide protection against 
+inductive crosstalk. 
+  
+©
+4-25
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 45 =====
+Your Design Practicecontents
+4.2.7Cable radiation 
+Ribbon cables do a good job as an antenna when we have a high speed clock with a separated ground 
+return path. That would cause problems as well as vice versa. What will work as transmitting antenna is also 
+good as receiving antenna for noise. 
+Coaxial cables have a good shielding because the return path of the current is very close to the forward 
+path. There is only some dielectric in between and the shielding is made of Cu folio or braid. >100dB shielding 
+is possible! 
+Ribbon cables are mostly not shielded and the return path must be the next cable core. Better is to put a 
+sensitive signal track in between to grounded cores. Also possible is to use differential signals on ribbon 
+cables. If the differential signals are used in combination of twisted pair ribbon cables it can do even in noisy 
+environments. But the first choice  MUST  be shielded cables in such environment. 
+In general, it is unwise to route high-speed (>2.0 MHz) clocks through ribbon cable of any significant length 
+(>2"). 
+ 
+4.2.8DC cables: 
+It is quite common for DC wires in external cables to be radiators of high-frequency noise. This high-
+frequency noise is generally produced by a high-speed semiconductor device. The noise then travels to 
+the cable via the power bus to other victims. Therefore use for 24V DC sourcing twisted pair cables.  
+ 
+©
+4-26
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 46 =====
+Your Design Practicecontents
+5.ESDElectroStaticDischarge
+The problem of EMC is in our world everywhere. A part of it is the  E lectro S tatic D ischarge ESD. When you 
+leave your car in winter you might produce a spark from your finger to the chassis of the car; ESD. Same is 
+when you stroke your cat at low humidity. 
+ 
+ESD can cause problems in electronic equipment. These problems range from short functional errors over 
+partial damage to destroying of electronic components. Often it is very difficult to detect such faults 
+especially partial damages, because they may lead to a degeneration of the devices with a slightly change of 
+parameters and this may occur delayed too. So the connection with ESD is difficult to detect. 
+ 
+There are two main reasons demanding to pay attention to the problems of EMC and ESD: 
+1.The correct function of our products must be ensured, 
+2.Laws and standards obligate the manufacturers of electronic devices to meet certain limits. 
+ 
+Physical Basics 
+ 
+There are two reasons for the occurrence of electrostatic charging/discharging. 
+ 
+1.It occurs when two materials are separated from or rubbed to each other. At least one of the two 
+materials must be an insulator. This effect is called triboelectricity. 
+ “The  triboelectric effect  (also known as  triboelectric charging ) is a type of  contact electrification  in 
+which certain materials become  electrically charged  after they come into contact with another 
+different material through  friction . Rubbing glass with fur, or a comb through the hair, can build up 
+triboelectricity. Most everyday  static electricity is triboelectric. The  polarity  and strength of the 
+charges produced differ according to the materials, surface roughness, temperature, strain, and 
+other properties.” 
+(see  http://en.wikipedia.org/wiki/Triboelectric_effect ) 
+Important is to understand that walking with normal, i.e. isolating, shoes on the floor will charge the 
+body of the people to several thousand s volts. One step after having discharged is sufficient!  
+ 
+2.Electrostatic charging occurs when a conducting body insulated against earth is inside of an electric 
+field. According to the field direction positive charges will flow to one side of the body and the 
+negative charges to the opposite side. This effect is called induced charge separation. 
+If the body (with separated charges) comes in contact at one side with a conductor, e.g. an electronic 
+device, which is connected to earth, the charges will flow to the earth potential.   
+ 
+©
+5-27
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 47 =====
+Your Design PracticeInputs
+6.Measuring EMC
+6.1Tests
+There are four types of EMC tests: 
+ 
+ tests accompanying development  (mostly single PCB tests)  
+s      (mandatory for all inverters) 
+     (in practice mostly identical with Type test) 
+     (to validate results in high volume production) 
+ 
+For all of our products, we must perform type tests after development is complete and before delivery to the 
+customer. These are part of the comprehensive documentation of products and also a might-to-be (CE) 
+declaration of conformity (or FCC). A part of the type tests are EMC tests that need to be made depending on 
+the product in accordance with the standards of the series 61000 and/or 61800-3. The standards set much 
+responsibility for nature and extent of the tests in the hands of the manufacturer. Tests can adjust by the 
+manufacturer to the later usage conditions and in consultation with the customer. 
+ 
+There are two types of EMC tests: 
+ 
+mostly single PCBs) test according to IEC 61000-x 
+-3 
+ 
+Both occur in the context of the type tests even though a sub-assembly is part of the inverter. The IEC 61800-
+3 clearly stipulates under 5.1.1 the 61800-3 while allows for the testing of components, but they do not 
+separate conformity assessment can be used. Proof of immunity of all partial components is useful as a 
+basis of for the immunity of the entire system. 
+The testing of the individual components is used to ensure the potential problems are recognized at an early 
+stage and not hardly researched in the complete inverter laboriously on the component. This prevents but 
+still problems can occur. The IEC 61800-3 in 5.1.1 writes here: Also an EMC plan ahead for large systems, E.g. 
+in which the inverter built by GE for the end customer is connected with a control or a motor of a third-party. 
+ 
+For our inverters, we should not pass exams, such as E.g. the emission of RF, but still perform, and document! 
+In the case of non-existence, this must however explicitly communicated to the customer and also be 
+improved in case of trouble. 
+ 
+According to EMC law (2004/108/EC) exceptions are valid with regard to CE identification and compliance 
+with limit values (chapter III stationary installations) for our inverters. This requires that all documents be 
+provided to the intended construction and operation is available for the customer. The interference must be 
+improved at the request of the local authorities in the case of interference to other equipment. Experience 
+has shown that this hasn't happened yet because the inverter in factories, outdoor in wind turbines or similar 
+locations where a fault can be excluded from private telecommunication equipment and television and radio 
+broadcasting equipment. But, attention should be placed on the areas of the usual mobile phone networks. 
+ 
+In the future, all new developed products undergo a type test, at old products that have no test of type of 
+must be decided from case to case whether this is made up. 
+ 
+ 
+©
+6-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 48 =====
+Your Design PracticeInputs
+6.2The test report 
+ 
+The test report must contain all the necessary information in addition to the result so that the test can be 
+repeated if necessary identical. These include at least: 
+ 
+1.Name and serial number of the sample with all used accessories 
+2.Representative operating conditions of the test specimen 
+3.all connecting cables including type, length and the connection of the DUT will be connected to 
+4.Maybe a special reason why the test set-up was chosen, in addition must all boundary conditions, as 
+for example grounding, shielding, cable type, etc., are also documented 
+5.The used test set-up including all devices with serial numbers and auxiliary equipment 
+6.Photos to test build 
+7.Special laying or rules that are also part of the documentation for the customer 
+8.Setting the test level, taking into account the future environment or customer requirements 
+9.The observed effects of the tests on the test specimen 
+10.The set quality (A or B) 
+11.Evaluation criterion for the quality 
+©
+6-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 49 =====
+Your Design PracticeInputs
+6.3EMCTEST for Adjustable speed electrical power drive systems 
+ 
+EMC applies to most of our inverter - standard IEC 61800-3 because they are part of "Adjustable speed 
+electrical power drive systems". 
+The IEC 61800-3 is a product standard, and is therefore in the order of the product family standard and front 
+standard (such as for example the IEC 61000-x-x). The 61800-3 often refers to the 61000-4 and 61000-6. The 
+Product standard IEC 61800-3 also can be used to the assessment of PDS (power drive system), complete 
+drive modules CDM may (complete drive module) or drive basic modules BDM (basic drive modules). 
+Figure 28 typical arrangement of a PDS 
+PDS Power Drive System
+CDM Complete Drive Module
+BDM Basic Drive Module
+Be aware that other standards can sometimes affect the product in addition to IEC 61800-3. For example, if 
+the product may be used on ships, compliance with requirements from IEC 60533 may be required as well. 
+©
+6-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 50 =====
+Your Design PracticeInputs
+6.3.1Performance criteria 
+The criteria for the detection of errors in the PDS must be set before starting the test. The standard IEC 
+61800-3 (as also the IEC 61000) differs in three classes. Simplified shown: 
+ 
+Table 1  error criteria in EMC tests  
+criteria Short-description 
+A No noticeable malfunction/ads/communications device  continues to work as 
+intended, during and after the test. No loss of data. 
+B  The unit must be working properly after the examination, during the 
+examination of noticeable changes may occur not shutdown or malfunction 
+(LED flicker low speed fluctuations) however. No loss of data. 
+CA loss of function is allowed during the examination, a self- recovery using 
+manual control is possible. No loss of data. – Failed 
+(Detailed description see also IEC 61800-3 section 5.1.2.2 table 1) 
+ 
+6.3.2Setup 
+ 
+A realistic structure should be selected which includes external wiring close to the final construction at the 
+customer. Also the software should match the final version at the customer or be feature-compatible. 
+©
+6-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 51 =====
+Your Design PracticeInputs
+ 
+6.3.3Environment 
+The category and the environment in which the inverter classified plays a role in the limits and test level and 
+must be set before the exam begin. We are with our products in the second area and match the category C3 
+or C4. 
+The first environment does not apply our products, listed are in the following only the values for the second 
+environment (C3 and C4). 
+ 
+ 
+Table 2  different environments for Inverters (IEC 61800-3 ) 
+1rst  residential area, small shopNot applicable 
+environment 
+2nd  Industrial areas, areas with an extra transformer to public  typical environment for our 
+environment  network  products 
+category   
+C1  Use in the first environment and PDS with voltage rated  Not applicable 
+<1000V 
+C2  Use in the initial environment and PDS with voltage rated  Not applicable 
+<1000V 
+C3 Use in the second environment and PDS with voltage rated  LV inverter 
+<1000V 
+C4 Use in the second environment and PDS with rated voltage  MV inverter 
+>1000V und I>=400A 
+ 
+  
+©
+6-5
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 52 =====
+Your Design PracticeInputs
+6.3.4Tests required by standard IEC 61800-3 
+ 
+The use of tests to assess the immunity depends on the respective device, construction etc. 
+ 
+EMC Test overview for a  P ower D rive S ystem.  Figure 29  shows the different possibilities of emissions and 
+disturbances which have to be measured. 
+Figure 29  EMC overview at an inverter  
+RF disturbance has to be tested (to protect others) in a shielded room. This is usually not possible with our 
+huge products. Even when we should get a shielded cabin, the high power ac lines are the problem. 
+Alternatively the standard allows using interesting frequencies such as with a mobile phone which radiates 
+close to the DUT. 
+The proof of the required values can be done in part by calculation, simulation or testing, this must be 
+indicated in the test report.  
+Useful are simulations and calculations only at line connected low frequency items as:  
+Frequency change 
+Asymmetry 
+Commutation burglaries 
+NF harmonic 
+ 
+ 
+©
+6-6
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 53 =====
+Your Design PracticeInputs
+The other tests may be done by testing. Overview about the emc tests at a PDS which are usually done by 
+testing. 
+ 
+ 
+Port / cabinet RF Radiation RF-imunityImunity ESD imunity 
+Main voltage Input conducted  line  Surge and   
+emission  conducted  Burst 
+Auxiliary voltage Input conducted  line  Surge and   
+emission  conducted  Burst
+Power interface conducted  line  Surge and   
+emission conducted Burst
+Signal interface conducted  line  Surge and   
+emission  conducted  Burst
+Interface to otherconducted  line  Surge and   
+emission  conducted  Burst
+PDS cabinet Field emission RF-Field  contact/air 
+control unit(s)  Field emissionRF-Field   contact/air 
+other parts of PDS 
+Table 3  EMC tests overview  
+Table 3 shows an overview about the emc tests which are mandatory by the standard IEC 61800-3.  
+©
+6-7
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 54 =====
+Your Design PracticeInputs
+6.4EMC Immunity 
+In the following we have a detailed overview about the limits of the standard. At several tables we have a 
+difference between MV and LV drives. In the following chapter 6.3.x the manufacturer may verify immunity 
+by calculation, simulation, or test. Usually these tests in this chapter were made by simulation or calculation. 
+ 
+6.4.1Harmonics and Commutation Notches/Voltage Distortion at Low Voltage PDSs 
+6.4.1.1Harmonics General (LV) 
+Table 4  IEC 61800-3 Point 5.2.2.1 for PDS to 1000V  
+  Second Environment   Performance 
+Phenomenon   Reference   Level   (acceptance) criterion  
+Harmonics -THDIEC 61000-2-4 12% A 
+Class 3 
+ 
+6.4.1.2Harmonics with ordinal numbers (LV) 
+Table 5  IEC 61800-3 Point 5.2.2.1 for PDS to 1000V  
+  Second environment Performance 
+Phenomenon   Reference Level   (acceptance) criterion  
+Harmonic order 
+2 IEC61000-4-13  5% A 
+3 9%  class 3 
+4 2%   
+5 12% 
+Even orders   1,5% 
+6=<h=<50 
+7 10% 
+9 4% 
+11 7% 
+137% 
+153% 
+17 6% 
+196% 
+212% 
+23 6% 
+256% 
+272% 
+29 5% 
+313% 
+332% 
+353% 
+373% 
+39 2% 
+ 
+©
+6-8
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 55 =====
+Your Design PracticeInputs
+6.4.1.3Commutation (LV) 
+Table 6  IEC 61800-3 Point 5.2.2.1for PDS to 1000V  
+Phenomenon   Reference Level   Performance 
+(acceptance) 
+criterion 
+Commutation notches IEC 60146-1-1  Depth = 40%  A 
+Class B  Total area = 250 in % 
+degrees 
+ 
+ 
+ 
+6.4.2Harmonics and commutation notches on power supply terminals (PDS of rated voltage above 
+1000V) 
+6.4.2.1Main Power Port (MV) 
+Table 7  IEC 61800-3 Point 5.2.2.2.1 for PDS above 1000V  
+Phenomenon Reference Level Performance 
+(acceptance) 
+criterion 
+Harmonics (THD and  IEC61000-2-4 Value of the compatibility level A 
+individual harmonic orders)  Class 3 
+Harmonics  IEC61000-2-4 1,5times the value of the  A 
+short term (<15s)  Class 2  permanent compatibility levels 
+Commutation notches IEC 60146-1-1  Depth=40%U (class B)  A 
+Area  =125 in % degrees (class 
+C) 
+Class C of IEC 60146-1-1 is appropriate for the primary side of the transformer 
+ 
+ 
+ 
+6.4.2.2Auxiliary power port (MV) 
+ 
+The auxiliary power ports of PDSs shall sustain the immunity levels for the second environment given in 
+tables 3, 4 and 5 while meeting the performance criteria in those tables. It shall be verified that these levels 
+will not cause the ratings for the input circuits (filters etc.) to be exceeded. Analysis of communication 
+notches shall be in the time domain. 
+ 
+a
+lwm
+a
+a
+©
+6-9
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 56 =====
+Your Design PracticeInputs
+ 
+6.4.3Voltage deviations, voltage dips and short interruptions 
+Table 8  IEC 61800-3 Point 5.2.3.1 Low-voltage deviations PDS (LV)  
+At power supply terminals  
+Phenomenon Reference Level Performance 
+(acceptance) 
+criterion 
+Voltage deviations (>60s) IEC 61000-2-2  +/-10% A 
+Class 2 
+Voltage dips   IEC 61000-4- 11  Volts  Cycles  C  
+(<=16A) Class 3 remaining
+or     
+IEC 61000-4-34  0%  1 
+(>16A) Class 3 40%  10/12 
+70%  25/30 
+80%  250/300 
+Short interruptions IEC 61000-4-11  Volts  Cycles  C  
+(<=16A ) Class 3  remaining   
+e d
+or     
+IEC 61000-4-34  0%  250/300 
+(>16A) Class 3    
+Opening of fuses is allowed for line-commutated converters operating in inverting mode.
+Power ports with current rating >=75 A, the method of the voltage drop test according to 7.5 of IEC 
+61400-21:2008 may be used 
+f
+ IEC 61000-4-11 applies to equipment rated less than or equal to 16 A and IEC 61000-4-34 to 
+equipment rated above 16A 
+ 
+Where it is possible and not dangerous, the behavior of the PDS during short interruptions may be verified by 
+switching off and on the mains supply during the standard operating conditions of the PDS. 
+d
+  
+f
+d
+e 
+f
+©
+6-10
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 57 =====
+Your Design PracticeInputs
+Table 9  IEC 61800-3 Point 5.2.3.2.1 PDS of rated voltage above 1000V (MV)  
+Main power port  
+Phenomenon   Reference Level   Performance 
+(acceptance) 
+criterion 
+Voltage deviations exceeding 1  IEC 61000-2-4  +/-10% A  
+min  Class 3 
+Voltage deviations not  IEC 61000-2-4  +10%/-15% A  
+exceeding 1 min  Class 3 
+Voltage dips IEC 61000-4-34  Volts  Cycles  C  
+(>16A)  remaining   
+*a
+Class 3  0%  1 
+  40%  10/12 
+70%  25/30 
+80% 250/300  *a
+Short interruptionsIEC 61000-4- 34  Volts  Cycles  C  
+(>16A)  remaining   
+Class 3      *b *d
+(see IEC61000-2-8)  0%  250/300 
+ 
+*   „Voltage deviation“ is a supply voltage variation from the nominal supply voltage. Testing of voltage deviations for three 
+phase PDSs requires increasing or reducing the voltage of all three phases simultaneously.  When considering deviations, any 
+voltage steps shall not exceed +/-12% of nominal voltage and the time between steps shall not be less than 2 s. When the 
+*d
+voltage is below nominal, the maximum output power ratings – speed and/or torque – may be reduced, because they are 
+Table 10  IEC 61800-3 Point 5.2.3.2.2 PDS of rated voltage above 1000V (MV)  
+voltage dependent. 
+*  Typical depths and durations of voltage dips are given in IEC 61000-2-8. 
+Auxiliary power port 
+*  Opening of fuses is allowed for line-commutated converters operating in inverting mode.
+Phenomenon   Reference Level   Performance 
+(acceptance) 
+criterion
+Voltage deviations exceeding 1  IEC 61000-2-4  +/-10% A 
+min  Class 3 
+Voltage deviations not  IEC 61000-2-4  +10%/-15% A 
+exceeding 1 min  Class 3 
+Voltage dips IEC 61000-4-11   Volts  Cycles  C 
+Class 3  remaining   
+a
+or  0%  1 
+IEC 61000-4-34  40%  10/12 
+Class 3  70%  25/30 
+80%  250/300 
+Short interruptionsIEC 61000-4-11   Volts  Cycles  C
+Class 3 or  remaining   
+IEC 61000-4-34     
+b
+Class 3  0%  250/300 
+d
+©
+6-11
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 58 =====
+Your Design PracticeInputs
+6.4.4Voltage unbalance and frequency variations 
+Table 11  IEC 61800-3 Point 5.2.4.1 2.5.4 Voltage unbalance-PDS (LV)  
+Phenomenon   Reference Level   Performance 
+(acceptance) 
+criterion 
+Voltage unbalance IEC 61000-2-4  3% negative sequence  A 
+Class 3  component 
+Frequency variations IEC 61000-2-4 +/-2%  A 
++/-4% where the supply 
+is separated from public 
+supply network  
+Frequency rate of change  +/-1%/s  A 
++/-2% where the supply 
+is separated from public 
+supply network 
+Table 12  IEC 61800-3 Point 5.2.4.2 Voltage unbalance, PDS of rated voltage above  1000V (MV)  
+Main power port  
+Phenomenon ReferenceLevel Performance 
+(acceptance) 
+criterion 
+Voltage unbalance IEC 61000-2-4  3% negative sequence  A 
+Class 2  component 
+Frequency variations IEC 61000-2-4 +/-2%  A 
++/-4% where the supply  A 
+is separated from public 
+supply network 
+Frequency rate of change  +/-1%/s  A 
++/-2% where the supply  A 
+is separated from public 
+supply network 
+Table 13  IEC 61800-3 Point 5.2.4.2.2 Voltage unbalance, PDS of rated voltage above  1000V (MV)  
+Auxiliary power port  
+Phenomenon ReferenceLevel Performance 
+(acceptance) 
+criterion 
+Voltage unbalance IEC 61000-2-4  3% negative sequence  A 
+Class 3  component 
+Frequency variations IEC 61000-2-4 +/-2%  A 
++/-4% where the supply  A 
+is separated from public 
+supply network.  
+  
+©
+6-12
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 59 =====
+Your Design PracticeInputs
+6.5EMC Immunity against RADIO FREQUENCY 
+In chapter 6.5x all tests have to be done by testing. 
+Table 14  IEC 61800-3 Point 5.3.3 Immunity against RF in the second environment  
+Port Phenomenon Basic standard  Level   Performance 
+for test method (acceptance) 
+criterion 
+Enclosure port   ESD   IEC 61000 - 4 - 2 4kV CD or 8kV AD if CD  B
+impossible 
+Radio-frequency  IEC 61000-4-3  80-1 000 MHz  A 
+electromagnetic field,  (see also 5.3.4)  10 V/m 
+amplitude modulated    80 % AM (1 kHz) 
+1,4 - 2,0 GHz   A
+3 V/m 
+80 % AM (1 kHz) 
+2,0 - 2,7 GHz   A
+1 V/m 
+80 % AM (1 kHz) 
+Power ports    Fast transient burst   IEC 61000 - 4 - 4 2 kV/5 kHz  B
+(except auxiliary DC 
+power ports   Surge  IEC 61000 - 4 - 5 1kV c   B
+below 60 V)   1,2/50    2kV   
+Conducted radio - IEC 61000 - 4 - 6 0,15 MHz bis 80 MHz   A
+frequency common  (see also 5.3.4)  10 V 
+mode  80 % AM (1 kHz) 
+Power interfaces Fast transient-burst    IEC 61000-4-4 2kV/5 kHz  B 
+Capacitive clamp 
+Signal interfaces Fast transient-burst    IEC 61000-4-4 1kV/5 kHz  B 
+Capacitive clamp 
+Conducted radio- IEC 61000-4-6  0,15 MHz bis 80 MHz  A 
+frequency common  (see also 5.3.4)  10 V 
+mode  80 % AM (1 kHz) 
+a
+Ports for process  Fast transient - burst     IEC 61000 - 4 - 4 2kV/5 kHz   B  
+measurement control  Capacitive clamp 
+lines  Surge    IEC 61000 - 4 - 5 1kV    B
+Auxiliary DC power  b
+Conducted radio - IEC 61000 - 4 - 6 0,15 MHz bis 80 MHz   A
+ports below 60 V  frequency common  (see also 5.3.4)  10 V 
+d
+mode  80 % AM (1 kHz) 
+e
+e
+CD = contact discharge AD = air discharge AM = amplitude modulation 
+a   Power ports with current rating <100 A: direct coupling using the coupling and decoupling network. Power parts with current 
+rating >=100 A: direct coupling or capacitive clamp without decoupling network. If the capacitive clamp is used, the test level 
+e
+shall be 4 kV/5 kHz. 
+b  Applicable only to power ports with current consumption <63 A during light load test conditions as specified in 5.1.3. The rated 
+impulse voltage of the basic insulation shall not be exceeded (see IEC 60664-1). 
+c  Coupling line-to-line. 
+d  Coupling line-to-earth. 
+©
+e  Applicable only to ports or interfaces with cables whose total length according to the manufacturer´s functional specification 
+e
+may exceed 3 m. 
+f  Applicable only to ports with cables whose total length according to the manufacturer´s functional specification may exceed 
+e
+30 m. In the case of a shielded cable, a direct coupling to the shield is applied. This immunity requirement does not apply to 
+6-13
+2014 GENERAL  fieldbus or other signal interfaces where the use of surge protection devices is not practical for technical reasons. The test is not 
+ELECTRIC COMPANY required where normal functionin g cannot be achieved because of the impact of the coupling/decoupling network on the 
+f 
+d,f
+equipment under test (EUT).
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+e
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 60 =====
+Your Design PracticeInputs
+ 
+Figure 23 shows the Bursts which coupled into the tested line by a standard capacitive coupling device. 
+ 
+ 
+Figure 30  Burst Pulses  
+Figure 24 shows the relative voltage in respect to the maximum voltage which is coupled direct into the 
+tested line. 
+ 
+Figure 31  Surge Pulse  
+©
+6-14
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 61 =====
+Your Design PracticeInputs
+6.5.1Exceptions: 
+ 
+All connections exceeding 1000V rated voltage need not be checked. 
+ 
+If the PDS has following Properties:  
+ 
+rated voltage< 500 V 
+rated current < 200 A 
+total weight <250 kg and 
+dimensions height, width, and depth < 1,9m 
+ 
+The tests according to IEC 61000-4-3 and 4-6 has to be performed. Otherwise the manufacturer can choose 
+whether the above tests are performed on the complete PDS or just on sensitive sub-assemblies. 
+In the case where the above tests have been performed only on sub-assemblies, IEC 61800-3 recommends 
+that the final assembly of the PDS should be tested against two-way radios with general industrial use. If this 
+“walkie-talkie test” is performed; radio handset, cordless phones and cell phones must be used. The distance 
+radio - PDS must be 0.5-1 m. At least 3 transfers should be carried during an antenna position: vertical, 
+horizontal, in a plane parallel to the surface of the PDS and perpendicular to the PDS. This measurement 
+must be repeated on at least 5 different positions of the PDS on all vertical openings (such as louvers) and on 
+the surface of the motor if it contains sensors. 
+ 
+ 
+Footnote:
+ 
+This clause of the standard is controversial. The original text of this clause was one of the reasons that the Association of Competent Bodies asked the 
+European Commission to withdraw the first edition of the standard from the Official Journal. Therefore the use of the “walkie talkie test” is now a 
+“should”, not a “shall” and the details of the test have been demoted to an informative annex. 
+ 
+The main reasons that the test houses and consultants object to the test are: 
+- It is unrepeatable 
+- Many walkie talkies and cell phones now use the incoming signal strength from the other device or base station to work out how much power to 
+transmit. This is a battery saving feature, but it adds to the unrepeatability of this test. 
+- The susceptibility phenomenon is frequency-selective and the frequency used by the end user may be illegal in the country of the BDM/CDM 
+manufacturer. 
+©
+6-15
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 62 =====
+Your Design PracticeInputs
+6.6Emission 
+ 
+Like stated above at the immunity at the EMC emission we look only into the categories of C3 and C4 (second 
+environment; non-public network, industrial environment). The DUT must be operated so that the largest 
+noise emission is produced (not always under the full load, but there should be the realistic operating 
+conditions). 
+Table 15  Summary of emission requirements  
+Category Low frequency  Disturbance voltage  Radiated emissions 
+(power port)  (power port)  (enclosure port and others) 
+C3 Requirements:  Product assessment: Product assessment: 
+     
+IEC 61800-3 Point 6.2.2  IEC 61800-3 Point 6.4.2.1   IEC 61800-3 Point 6.4.2.3 
+Commutation  Warning in the instruction for  Fieldbus control 
+  use   
+IEC 61800-3 Point 6.2.3.4    IEC 61800-3 Point 6.4.2.4 Emission 
+Harmonics  IEC 61800-3 Point 6.4.2.2   limit values 
+  Limits for the disturbance   
+IEC 61800-3 Point 6.2.4  voltage  Warning in the instruction for use 
+Voltage variations 
+ 
+IEC 61800-3 Point 6.2.5 
+Harmonics 
+C4 Engineering practice  Engineering practice either  Engineering practice either 
+requirements  IEC 61800-3 Point 6.4.2.1  IEC 61800-3 Point 6.4.2.1 
+  Warning in the instruction for  Warning in the instruction for use  
+IEC 61800-3 Point 6.2.2  use   and 
+Commutation  and  IEC 61800-3 Point 6.4.2.3  
+  IEC 61800-3 Point 6.4.2.2   Limits30-1000MHz  
+IEC 61800-3 Point 6.2.3.4  Limits for the disturbance   
+Harmonics  voltage  or 
+     
+IEC 61800-3 Point 6.2.4  or  IEC 61800-3 Point 6.5.1  
+Voltage variations    EMC plan 
+  IEC 61800-3 Point 6.5.1   and 
+IEC 61800-3 Point 6.2.5  EMC plan  IEC 61800-3 Point 6.5.2  
+Harmonics  and  Limits 0,15-1000MHz 
+IEC 61800-3 Point 6.5.2  
+Limits for the disturbance 
+voltage 
+The manufacturer may verify immunity by calculation, simulation, or test. Here usually we test these 
+requirements. 
+ 
+The measurement shall be made in the operating mode producing the largest emission. The worst case, in a 
+steady state is represented by the overload conditions <5% in 24 h or <1% 7d. 
+  
+©
+6-16
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 63 =====
+Your Design PracticeInputs
+6.6.1Commutation notches 
+Commutation occurs only at the grid connected inverters. This can be measured by an oscilloscope (see also 
+IEC 60146-1-1 2.5.4.1 at the power supply terminals. 
+ 
+6.6.2Harmonics 
+If the converter is not operated on the public supply network then you should make a reasonable 
+approximation taking into account the overall system. (U <1000V) 
+ 
+For voltages above 1000V may be tested according to IEC 61000-3-6. These rules apply but for the entire 
+system, not for each inverter. The following table is an efficient and simplified approximation. 
+ 
+Table 16  Harmonics  
+R  Single distortion ratio IDR TDR
+h<11 11  17  23  35  
+<20 4% 2% 1,5% 0,6% 0,3%5% 
+20 <507% 3,5% 2,5% 1%0,5%8% 
+50 <100 10% 4,5% 4% 1,5% 0,7% 12% 
+100 12% 5,5% 5% 2% 1% 15% 
+R <1000 
+1000  15% 7% 6% 2,5% 1,4%20% 
+Numbered harmonics are limited to 25% of the odd harmonics. 
+For systems with a pulse number (q) greater than 6, the values for each harmonic can be increased by 
+a factor of root (q / 6). This corresponds to a 12-pulse system root 2. The THD remains unchanged. 
+ 
+si
+ 
+ 
+6.6.2.1Voltage fluctuation 
+ 
+si
+For small grid current <16A per phase we can apply the standard IEC 61000-3, for currents 16A> I <75A we 
+can apply the standard IEC 61000-3-11. These limits are valid for connections to the public supply network.  si
+For currents > 75A there is no standard, the plant operators (customers) use the agreed values. 
+ 
+ 
+si
+6.6.2.2Harmonics point 6.2.5 
+si
+ 
+The switching frequency of converters is often in the audible range. There is a need to reduce the risk of 
+crosstalk by setting up instructions for the customer to know that power supply interface cable is routed 
+away from signal cables.  
+©
+6-17
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 64 =====
+Your Design PracticeInputs
+6.6.3Emissions of the mains terminals category 1 and 2 
+ 
+ 
+Table 17  Limits for mains terminal disturbance voltage from 150 kHz to 30 MHz  
+Limits for mains terminal disturbance voltage in the frequency band 150 kHz to 30 MHz
+IEC 61800-3 6.4.1.1 Table 14  
+Frequency  Category C1   Category C2  
+band  Quasy peak  Average  Quasy peak  Average 
+MHz  dB(µV)  dB(µV)  dB(µV)  dB(µV) 
+0,15<=f<0,50 66  56 79 66 
+Decreases with log  Decreases with log 
+of frequency down  of frequency down 
+to 56  to 46 
+0,5<=f<5,056467360
+5,0<f<30,0 60 5073 60 
+ 
+The inverters are typically not used in the categories C1 and C2, but the above limits must be adhered for 
+upgrades in case of EMC problems with other equipment. 
+Where a PDS does not comply with the limits of category C1, following warning shall be included in the 
+instruction for use. 
+Warning! 
+In a domestic environment this product may cause radio interference in which case supplementary 
+mitigation measures may be required. 
+ 
+6.6.4Field-based emission housing category 1 and 2 
+Table 18  Limits for electromagnetic radiation disturbance from 30MHz to 1000MHz  
+Limits for electromagnetic radiation disturbanc e in the frequency band 30MHz to 1000MHz  
+IEC 61800-3 6.4.1.3 
+Frequency  Category C1Category C2 
+band MHz  Component of the electric field intensity  Component of the electric field intensity 
+Quasi peak limits  Quasi peak limits 
+dB(µV/m)  dB(µV/m) 
+30<=f<230 30 40 
+230<f<1000 37 47 
+Note: Measuring distance 10m 
+If the measured distance must be reduced to 3m 10dB should be deducted from the result. However, it 
+must then be considered as near-field. 
+If a PDS does not comply with the limit values of category C1 or C2 in the conducted noise emission of the 
+power supply line or in the field bound radiation, following warning shall be included in the instruction for 
+use. 
+This type of PDS is not for a use in low-voltage public power supplies residential network. 
+It can be expected radio interference if used in such a network. 
+  
+©
+6-18
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 65 =====
+Your Design PracticeInputs
+6.6.5Emission of power supply interface Category 1 and 2 
+ 
+Table 19  Emission of power supply interface Category 1 and 2  
+Frequency band  Measurement at rated output current
+MHz  Quasi peak   Average 
+dB(µV)  dB(µV) 
+0,15<= f <0,5 80 70 
+0,5<= f <30 74 64 
+ 
+The measurement should be performed only on cables which are longer than 2m using measuring method 
+according to CISPR 14. 
+Alternatively, a cable connection simulation over the grid is possible. (Refer to IEC61800-3 Points 6.4.1.4 c). 
+6.7Radiated interference OF CATEGORY C3 
+If a PDS does not meet the limits of category C1 and C2, a warning shall be included in the instructions for 
+use mentioned in the chapter 2.7.3. 
+The manufacturer shall provide a guide for installation and use, included recommended mitigation devices. 
+ 
+6.7.1Power port disturbance voltage 
+ 
+Table 20  Power port disturbance voltage  
+Limits for mains terminal disturbance voltage in the frequency band 150 kHz to 30 MHz 
+PDS in the second environment category C3 and for the auxiliary supply of the PDS category C4. 
+Size of PDS Frequency band  Quasi peak  Average 
+MHz  dB(µV)  dB(µV) 
+I <= 100A 0,15<= f <0,5  100  90 
+0,5<= f <5  86  76 
+5<= f <30  90  80 
+Decreases with log  Decreases with log 
+frequency down to 70  frequency down to 60 
+I > 100A 0,15<= f <0,5  130  120 
+0,5<= f <5  125  115 
+5<= f <30  115  105 
+These limits do not apply to power ports operating above 1000 V 
+ 
+ 
+ 
+If a process measurement is intended to existing terminals used for field buses, the field bus terminals to 
+telecommunications facilities should comply under CISPR22 Class B.  
+©
+6-19
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 66 =====
+Your Design PracticeInputs
+6.7.2Radiation – Enclosure point in category C3 
+Table 21  Radiation – Enclosure point in category C3  
+Frequency band  Quasi-peak limits 
+MHz  dB(µV/m) 
+30<= f <230 50 
+230<= f <1000 60 
+Note: Measuring distance 10m
+CISPR / B, there are changes planned. 
+It should be measured according proEMC over 1GHz - depending 
+on clock speed. 
+ 
+6.7.3Power interface 
+For a PDS to be operated on the second environment, the instructions for installation and use shall contain 
+all the necessary information on the installation of the power interface as required in IEC61800-3 chapter 
+4.3. 
+ 
+  
+6.8PDS OF Category C4 
+ 
+General conditions:  Due to technical reasons, there are some applications where it is not possible for the 
+PDS to comply with the limits given in tables in chapters 2.8.1 and 2.8.2. These applications are for large 
+ratings or to meet specific technical requirements: 
+Voltage above 1000V 
+Current above 400A 
+Networks isolated from earth, or connected to earth through a high impedance  
+Where required dynamic performances will be limited as a result of filtering. 
+ 
+In these applications of category C4 equipment, the user and the manufacturer shall agree on an EMC plan 
+to meet the EMC requirements of the intended application. 
+The high or medium voltage devices of category 1 could be disturbed in a facility and following guidelines 
+should be applied. The measurement should take place on the final location of the PDS. 
+ 
+Table 22  Limits for propagated disturbance voltage ("outside" in the first environment)  
+Frequency band  Quasi-peak  Average 
+MHz  dB(µV)  dB(µV) 
+0,15<= f <0,5 66  56 
+Decreases with log. of  Decreases with log. of 
+frequency down to  frequency down to 
+56  46 
+0,5<= f < 5,0 56 46 
+5,0<= f <30,0 60 50 
+ 
+  
+©
+6-20
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 67 =====
+Your Design PracticeInputs
+Table 23  Limits for propagated disturbance voltage ("outside" in the second environment)  
+Frequency band Quasi - peak   Average  
+MHz  dB(µV)  dB(µV) 
+0,15<= f <0,5 79 66 
+0,5<= f < 5,0 73 60 
+5,0<= f <30,0 73 60 
+ 
+If the ambient noise (without operation of the PDS which is the supposed emitter) exceeds the limits, the 
+supposed emitting PDS is only considered to fail if a characteristic set if emitted frequencies can be 
+recognised and exceeds the measured ambient noise. 
+  
+©
+6-21
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 68 =====
+Your Design PracticeInputs
+6.8.1Inference due to radiation in category C4 
+In case of interference, the radiation shall be measured at a distance of 10 m from the boundary of the installation, if 
+interference occurs outside in the first environment or at a distance of 30 m from the boundary of the installation, if 
+interference occurs outside in the second environment. The measured field strength shall comply with the following 
+table. 
+Table 24  Limits for propagated electromagnetic disturbance above 30 MHz  
+Frequency band Electric field strength 
+MHz component
+Quasipeak
+dB(µV/m)
+30<= f <23030
+230<= f <100037
+If the ambient noise (without operation of the PDS which is the supposed emitter) exceeds the limits, the 
+supposed emitting PDS is only considered to fail if a characteristic set of emitted frequencies can be 
+recognized and exceeds the measured ambient noise. 
+ 
+ 
+6.8.1.1Radiation between 0,150 MHz and 30 MHz 
+ 
+In case of interference, the radiation shall be measured at a distance of 10 m from the boundary of the 
+installation, if interference occurs in the first environment or at a distance of 30 m from the boundary of the 
+installation, if interference occurs in the second environment. 
+ 
+A loop antenna according to CISPR 16-1 shall be used. 
+ 
+Table 25  Radiation between 0,150 MHz and 30 MHz  
+Frequency band Magnetic field strength component 
+MHz  expressed in electric field units 
+Quasipeak 
+ dB(µV/m) 
+0,15<= f < 0,4975 
+0,49<= f <3,95 65 
+3,95<= f <20 50 
+20<= f <30 40 
+ 
+©
+6-22
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 69 =====
+Your Design PracticeInputs
+7.EMC TEST FOR PRINTED CIRCUIT BOARDS 
+The individual printed circuit boards developed in-house (boards, assemblies or components) are subjected 
+to the EMC tests according to the basic standards 61000-x-x. The following table can be used as a checklist 
+for the tests to be completed. (See also guideline type testing printed circuit boards). The purchased parts 
+must have a CE or FCC marking or/and the corresponding test protocols of the EMC testing done by the 
+supplier. For Converters is mandatory to test the complete system under IEC 61800-5. It is not clearly 
+specified if sub parts have to be tested and when under which standard. Common use here in Germany is 
+that we test sub parts like PCBs under the IEC 61000-x-x with following yellow marked limits. 
+Every test has to be proofed if there is a real background in the future application. For example the ESD test 
+must be performed not if the PCB should mount in a box were nobody can touch when the converter is in 
+operation.  
+Table 26  EMC TEST FOR PRINTED CIRCUIT BOARDS  
+Immunity   Standard   
+ESD  
+Test level at discharge 
+    In contact      with air 
+Test level 3 is the typical case of 50% relative humidity 
+1      2KV            2KV  IEC 61000-4-2 
+and a man with synthetic clothes on. 
+2      4KV            4KV 
+3      6KV            8KV 
+4      8KV           15KV 
+80-1000 MHz RF fields 
+The test level is determined by the expected fields in the 
+Test level 
+final environment. 
+1=1V/m 
+IEC 61000-4-3  Typical industrial environment in category C3 
+2=2V/m 
+If mobile phone is closer than 0.2 m then 
+3=10V/m 
+approaching to category C4 
+4=30V/m 
+Fast transient / burst  
+Test level          (KV) 
+    Power supply 
+                 signals  Test level3 is for the industrial environment, 
+IEC 61000-4-4 
+1     0,5             0,25       level 4 is required for power plants. 
+2      1              0,5 
+3      2               1 
+4      4               2 
+impulse voltages 
+Test level  differential/common 
+mode 
+              In KV  Test level 3 is applied for parallel cables,  level 4 with 
+IEC 61000-4-5 
+1             0,5  parallel power and signal cables 
+2             1,0 
+3             2,0 
+4             4,0 
+©
+7-23
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 70 =====
+Your Design PracticeInputs
+Coupling of  RF on lines 150KHz -
+80MHz  RF measurement channels available with the switching 
+Test level  network according to standard. 
+IEC 61000-4-6 
+       U  dB(µV)   U (V) E.M.F. 
+(IEC 60533) 
+1         120           1  Test level 3 should be used for an industrial environment. 
+2         130           3 
+3         140          10 
+magnetic fieldsw. line frequency
+0 0 (80MHz is requested by IEC 60533 and on ships) 
+Test level 
+    Duration(ms)  Pulse in A/m 
+1       1              - 
+2       3              - 
+IEC 61000-4-8  Test level 5 is for an industrial area, 
+3       10             - 
+measured practical values are 
+4       30          300 
+5       100         1000 
+depending on the location level 4 
+(e.g. leakage currents in 
+can be enough. 
+transformers)   
+ 
+Pulse magnetic   
+ 
+Test level   in A/m   
+Test level 5 is practical for lightning 
+1            -  External or on the 
+strikes in the vicinity of the ground 
+2            -  spot measuring 
+bar, practical values  measured in 
+3          100  IEC 61000-4-9  with external 
+buildings are usually much lower, 
+4          300  support, for 
+thus, also depending on the location 
+5         1000  acquisition-house 
+level 4 could be sufficient 
+(Lightning and switching  measurements is 
+ 
+operations in power plants)  considered 
+ 
+Damped oscillating magnetic field  
+Test level 5 is for an industrial area 
+Test level    A/m (peak) 
+near isolators and switches, 
+1             - 
+depending on the location level 4 
+2             - 
+can also be sufficient  
+3            10  IEC 61000-4-10 
+4            30 
+5           100 
+(Switching operations in power 
+plants) 
+Conducted disturbances 0 - 150KHz  
+Test level        in KV 
+            Asym.   Sym. 
+Depending on the application, level 3 or 4 can be applied 
+1          0,5       0,25  IEC 61000-4-12 
+to our drive: Industrial plant with large inductive loads. 
+2           1        0,5 
+3           2        1 
+4           4        2 
+If necessary, additional test with a  Based on 
+Optional only for PCBs in large magnetic fields. 
+large magnetic field strength  IEC 61000-4-8  
+Limits:
+Radiation from the housing IEC 61000-6-4  30-230MHz 40dB(µV/m) Quasi peak in 10m 
+  230-1000MHz 47dB(µV/m) Quasi peak in 10m 
+For cable lengths of less than 3m Immunity can be dispensed.  Limits:
+Emission  from the power 
+  IEC 61000-6-4  0,15-0,5MHz 79dB(µV) Quasi peak 
+connection cable 
+0,3 - 30MHz  73dB(µV) Quasi peak 
+©
+7-24
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 71 =====
+Your Design PracticeInputs
+A higher test level should be considered when the effects of a failure are considerable. (see also safety-
+related functions) 
+ 
+For all the above tests, a level of sharpness is provided for difficult environments X and any special 
+arrangements with the customer. Other standards such as Lloyds Register (ship approvals) have other limits. 
+Generally for the test levels: 
+1.environment with little interference, radio / TV stations is > 1km 
+2.medium-impact environment, mobile phones available but not in the vicinity of equipment, e.g. 
+commercial area 
+3.environment with a heavy load , portable radios / cell phones with 2W and more in the vicinity of 
+equipment , ISM and radio / TV stations are nearby ; typical industrial environment 
+4.Portable radios / cell phones may be operated up to less than 1 m from device. 
+ 
+Overview of available mobile networks  
+Table 27  Overview of available mobile networks  
+Mobile/Portable Systems 
+GSM DCS1800 DECT CT-2 PDC PHS NADC IMT- IMT-
+2000  2000 
+TDD  FDD 
+Frequency range  890 - 915   1710 - 1784   1880 - 864 - 868   940 - 1895 - 864 - 1900 - 1920 -
+/ MHz  1960  956  1918  868  1920  1980 
+and 
+1429-
+1453 
+Base stations  
+Frequency range  935-960 1805-1880 1880- 864-868 810- 1895- 870- 1900- 2110-
+/ MHz  1960  826  1918  890  1920  2170 
+und 
+1477-
+  1501 
+Examples of test levels, isolation distances and assessment criteria according to IEC 61000-4-3       
+Spreading worldwide worldwide Europa Europa Japan Japan USA Europa Europa 
+Table 28  cell phone field strength  
+Test level   Supporting  Maximum  Safety distance for Evaluation criteria for the 
+field  effective value  performance 
+strength  of the field  2W GSM   8W GSM   1/4W  Example1   Example 2
+V/m  strength  m  m  DECT 
+V/m  m 
+1 1 1,8 5,5 11 1,9 - - 
+2   3   5,4   1,8   3,7   0,6 a   -
+ 
+3   10   18   0,6   1,1   ca. 0,2   b   a  
+4   30   54   ca. 0,2 0,4   ca. 0,1   -   b  
+Example 1: Devices in which the consequences of a mistake are not heavy. 
+Example 2: Devices in which the consequences of failure are severe.
+©
+7-25
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 72 =====
+Your Design PracticeInputs
+7.1EMC TEST TO DRIVE IN ACTION FOR WIND GENERATORS 
+Inverter can be used both as a generator and a motor. For wind turbines, there are no special EMC 
+directives; there is in IEC 61400-24 mentioned only on lightning protection. Thus, the IEC 61800-3 product 
+standard for inverters is valid until the inverter is sold for wind turbines. 
+The latest standards should be checked regularly if a new standard regarding EMC for converters for 
+Wind Generators was published. 
+7.2EMC TEST FOR SOLAR INVERTERS 
+To be defined later as the standard for this is not ready yet. But it should be checked regularly for new 
+standards. Limits and test methods for conducted emissions from the DC port of solar photovoltaic 
+inverters are planned to appear in mid-2015 as edition 6.0 of CISPR 1 (EN 55011). 
+7.3Special features for safety-related functions 
+The standards DIN EN 61508 and DIN EN 62061 define an increased immunity of electronic equipment to 
+perform the safety-related functions. However, in the standards DIN EN 61800-5-2 and EN ISO 13849-1 
+these elevated values are not required. When is absolutely necessary, the product is certified and used 
+according to DIN EN 61508 or to DIN EN 62061. The standards currently do not define the test levels for 
+increased noise immunity. The IFA (Institute for Occupational Safety of the German statutory accident 
+insurance) has now published test levels for power drive systems with integrated safety functions. 
+Security features (e.g. locking to prevent unintentional restarting of etc.) should be integrated into the 
+power drive systems, then contain the security related tasks and engage the standards requirements for 
+functional safety of electronic systems. 
+The test conditions do place any requirements on product availability, and according to DIN EN 61800-5-
+2 and EN 61326-3-1 the criterion FS (fail safe) is used. The safety function must be preserved while the 
+disturbance or a defined condition is met or achieved. The destruction of certain components (such as 
+resistors and transistors, no processors and FPGA), whose failure behavior is sufficiently known, is 
+approved if a safe condition is met. During the testing, destruction is determined analytically and cannot 
+be guaranteed that this will always lead to a safe state; this can be proven with a triple test with the 
+highest level of interference whenever the safe condition has been complied with. The normal function of 
+the DUT is not scored. 
+These values are to be understood here as a transitional arrangement until the standards change the 
+criteria or confirm. 
+ 
+©
+7-26
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 73 =====
+Your Design PracticeInputs
+Table 29   Immunity RF interference in the second environment for PDS Safety Related  
+Port Phenomenon  Basic Standard  Level 61800-3 level for increased  Crite Rem
+/ Test methods  immunity (IFA)  rion  ark 
+Housing   Electrostatic  IEC 61000-4-2  4kV CD or 8kV AD if  6KV CD or 15KV AD if  FS  
+discharge    CD is impossible /B  CD is impossible 
+Radio - frequency  IEC 61000 - 4 - 3 80 - 1 000 MHz 80MHz to 1000MHz  FS
+electromagnetic  (see also 5.3.4)  10 V/m  20V/m  Tabl
+field, amplitude    80 % AM (1 kHz) /A  e 31  
+modulated  
+1,4 - 2,0 GHz 1,4 - 2,0 GHz   FS  
+3 V/m  10 V/m 
+80 % AM (1 kHz)/A   
+2,0-2,7 GHz  2,0-2,7 GHz  FS  
+1 V/m  3 V/m 
+80 % AM (1 kHz) /A  80 % AM (1 kHz) 
+Power ports   Fast transient -   IEC 61000 - 4 - 4   2 kV/5 kHz  4KV/5KHz    FS  
+burst   
+(except  Surge    IEC 61000 - 4 - 5   1kV  2KV  4KV FS  
+auxiliary DC      2kV 
+power ports to  1KV 4KV  
+60V)   Conducted radio- IEC 61000-4-6  0,15 MHz to 80 MHz  0,15 MHz to 80 MHz  FS Tabl
+frequency  (see also 5.3.4)  10 V ,   20 V,   e 31 
+common mode    80 % AM (1 kHz)  80 % AM (1 kHz) 
+Power  Fast transient -   IEC 61000 - 4 - 4   2kV/5 kHz 4KV / 5KHz    FS  
+interfaces   burst   Capacitive clamp 
+Signal  Fast transient -   IEC 61000 - 4 - 4   1kV/5 kHz 2KV/5KHz    FS  
+interfaces  burst   Capacitive clamp  a a
+ 
+Surge   IEC 61000 - 4 - 5   -- 0,5KV  FS  
+Conducted radio - IEC 61000 - 4 - 6   0,15 MHz  to 80 MHz   0,15 MHz to 80 MHz FS  
+frequency  (see also 5.3.4)  10 V  20 V,   Tabl
+b c  c d i
+ /   
+common mode    80 % AM (1 kHz)  80 % AM (1 kHz)  e 31 
+d
+or 
+Ports for  Fast transient -   IEC 61000 - 4 - 4   2kV/5 kHz 4KV/5KHz    FS  
+c k d i
+ / 
+process  burst   Capacitive clamp 
+measurement  Surge  IEC 61000 - 4 - 5   1kV    2KV    FS  
+control lines     
+  Conducted radio - IEC 61000 - 4 - 6   0,15 MHz to 80 MHz   0,15 MHz to 80 MHz FS   Tabl
+Auxiliary DC  frequency  (see also 5.3.4)  10 V  e 20 V,   e 31 
+power ports  common mode    80 % AM (1 kHz)   80 % AM (1 kHz) 
+h
+below 60 V 
+e
+h
+e
+d f i
+e
+CD = contact discharge  AD = air discharge  AM = amplitude modulation 
+© a   Power ports with current rating <   100 A: direct coupling using the coupling and decoupling network. Powerports with current rating  >   100 A: direct 
+h
+coupling or capacitive clamp without decoupling network. If the capacitive clamp is used, the test level shall be 4 kV/2,5 kHz. 
+b  Applicable only to power ports with current consumption < 63 A during light load test conditions as specified in5.1.3. The rated impulse voltage of  e
+the basic insulation shall not be exceeded (see IEC 60664-1).  
+f d,f dfi
+c  Coupling line-to-line. 
+7-27
+2014 GENERAL 
+d  Coupling line-to-earth. 
+ELECTRIC COMPANY
+e  Applicable only to ports with cables whose total length according to the manufacturer's functional specification may exceed 30 m. In the case of a 
+ 
+shielded cable, a direct coupling to the shield is applied. This immunity requirement does not apply to fieldbus or other signal interfaces where the 
+use of surge protection devices is not practical for technical reasons. The test is not required where normal functioning cannot be achieved because  GE Proprietary Information  – Class II  (Internal)
+of the impact of the coupling/decoupling network on the equipment under test (EUT).   Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE. e
+g For SIL 3, the total number of discharges must be tripled at the highest noise levels. These additional discharges should be carried out on other 
+than the previous test point. 
+h  For SIL 3, the duration of the test is to quintuple.  Uncontrolled when printed or transmitted electronically 
+i  For SIL 3, the duration of the test is to triple. 
+k  The number of pulses is to triple. CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 74 =====
+Your Design PracticeInputs
+SIL = Safety Integrity Level  see more
+ 
+Specific frequencies for testing radiofrequency electromagnetic fields 
+At these frequencies, the test must be performed with increased noise levels. At other frequencies, the 
+interference level must not be increased. 
+Table 30  Specific frequencies for testing radiofrequency  
+Central frequency in M Hz   Frequency range   Application  
+84,000   83,996 - 84,004   ISM only UK
+  137 - 174   Mobile and SRD  
+168,000 167,992-168,008 ISM only UK 
+ 390-430 TETRA 
+ 430-470 Amateur 
+433,920   433,050 - 434,790   ISM only Region 1  
+896,000   886,000 - 906,000   ISM only UK
+897,500   880 - 915   GSM  
+915,000 902-928 ISM only Region 2 
+ 925-960 GSM 
+1745,750   1710 - 1785   GSM  
+  1805 - 1880   GSM  
+  1900 - 20125 UMTS
+ 2110-2200 UMTS 
+2450 2400-2500 ISM 
+Specific frequencies for testing cable-guided radiofrequency common mode noise   2500 - 2690   UMTS
+At these frequencies, the test must be performed with increased noise levels. At other frequencies, the 
+interference level must not be increased. 
+Table 31  Specific frequencies for testing cable-guided radiofrequency common mode noise  
+Central frequency in MHz   Frequency range   Application  
+3,390   3,370 - 3,410 ISM only Netherlands  
+6,780   6,765 - 6,795 ISM  
+13,560   13,553 - 13,567   ISM  
+27,120 26,957-27,283 ISM/CB/SRD 
+40680   40,660 - 40,700   ISM/SRD  
+©
+7-28
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 75 =====
+Your Design PracticeInputs
+7.4Specific features at power plants 
+The IEC 61000-4-1 represents the deviations from the normal tests in Table 1. 
+Table 32  Specific features at power plants 
+Basic standard   Description   Industrial area   Specifically (for 
+example power plant) 
+IEC 61000 - 4 - 9 pulse type magnetic  Not generally  Generally applicable, 
+field  applicable, only in  except in special 
+special cases  cases 
+IEC 61000-4-10  Damped oscillatory  Not generally  Generally applicable, 
+magnetic field  applicable, only in  except in special 
+special cases  cases 
+IEC 61000 - 4 - 16 Conducted  Can be used Not generally 
+disturbances in the  applicable, only in 
+frequency range  special cases 
+from 0 to 150 KHz
+IEC 61000 - 4 - 17 AC components of  Can be used Not generally 
+the voltage  on DC  applicable, only in 
+power inputs  special cases 
+IEC 61000 - 4 - 18 Damped oscillatory  Can be used Generally applicable, 
+ 
+waves  except in special 
+ 
+cases 
+©
+7-29
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 76 =====
+Your Design PracticeInputs
+7.5Automation 
+If the EMC test for Programmable Logic Controllers should be considered and carried out in accordance with 
+IEC 61132-2 for possible future developments in automation technology. 
+So far we use the IEC 61000-x-x standard for testing EMC.  
+ 
+8.ESD Guidelines, Design Rules: 
+ 
+1.Don’t place sensitive parts of the circuit like ADCs and DACs close to edges of the board. 
+2.ICs having electrical connections to wires in the near of the front edge or to electrical connectors, e.g. 
+USB-ports, keyboard connectors and so on, must be saved by special components. There are several 
+special condensers, transient voltage suppressors (TVRs) and others to save certain in/outputs. 
+3.Connect the housing of the boards with earth potential. 
+4.Connect the board ground with earth. 
+5.The ground plane of the boards should be reach nearer to the PCB edges than all other planes and 
+wires. 
+6.The connection of the ground plane to earth must be made directly at the front edge of the boards 
+as near as possible to the points where ESD may occur, i.e. where an electrical contact is probably. 
+This would have the advantage that ESD pulses don’t flow across the PCB. 
+7.Wherever possible: PCBs should be designed so or placed in the switchboard so that an electrical 
+contact to components or wires of the board is not possible. 
+8.Especially at the choosing of ICs attention should be paid to the ESD protection feature of it. Choose 
+ever the ICs with the highest ESD protection level if technical possible. 
+9.Connect switching or measuring sockets and LEDs at the front with series resistors near by the front. 
+10.Use LEDs with fiber optics to the front if optical signalizing of states visible at the front is necessary, 
+i.e. avoid the using of front LEDs. 
+11.Don’t use plastic protective foils for components and parts if ever possible. Please consider if these 
+foils are removed, high field strengths and/or strong charges will occur. If protective foils are 
+unconditionally necessary please use ESD compliant foils. 
+ 
+ 
+©
+8-30
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 77 =====
+Your Design PracticeChecklists
+9.Practical Experience 
+ 
+9.1Emissions in practice 
+Conducted Emissions as well as radiated Emissions from a complete drive was never a big problem in Berlin. 
+In long practical experience the radiation of the control PCBs and as well of the complete drive was always 
+below the limits. Figure 25 shows a typical noise emission chart of a converter measured on the main power 
+line. There is a sufficient distance to the limits, the environment class was C3. The dotted line - - - line is the 
+limit for quasi peak, the other for averaged values. The curve was measured with a peak detector and we see 
+a distance of >20dB from the measured values to the limits. 
+ 
+Figure 32  Noise emission of a LV8000 converter 0,15MHz – 30MHz on main power lines  
+By comparison, the following traces show the emissions from a completely unfiltered converter with a diode 
+front end and a completely unfiltered drive with an active front end. Both are rated at 690 V, approximately 1 
+MW: 
+ 
+ 
+©
+9-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 78 =====
+Your Design PracticeChecklists
+ 
+Diode Front End Active Front End 
+In the above traces, the dark blue line represents the emissions measured with the Peak detector and the 
+green line represents the emissions measured with the Average detector. These traces show that an 
+unfiltered converter is very noisy. In cases where there is a need to comply with a strict limit, the 
+recommendations in this Design Practice must be implemented rigorously. 
+ 
+Figure 33  radiated noise from a control Rack  
+In Figure 26 we see the radiated emissions from a control rack. Also here we have about 10-20dB margin 
+between the red dotted limit line and the measured values. All cabinets are closed as well as the automation 
+racks. This keeps emissions low. These experiences we made at the most EMC tests in the past. This will not 
+©
+9-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 79 =====
+Your Design PracticeChecklists
+give a free ticket that in the future all products have to succeed the same manner, but shows that the main 
+problems are not here. 
+9.2Immunity in practice 
+As earlier stated the only problems on emissions we have are inside the cabinets and they are also immunity 
+problem as our own emissions disturb our own electronics. 
+We have in the high power area impulses with been distributed: 
+Through lines  
+Via direct radiation 
+This can be also a combination of both, as the lines act as an antenna as well. That will bring us to the point 
+what to do to prevent.  
+ 
+ 
+ 
+9.2.1Example problem 1 
+At a converter we had some problems with the communication between the amplifier board, which is placed 
+in the hot part of the converter and the control board what is in the cold area behind a metal wall. The issue 
+was that the connection of both boards was made with unshielded ribbon cable. After several unsuccessful 
+tries to find a better solution the cable was fixed to the huge earth bar which connects all parts of the 
+cabinet. 
+What did happen? 
+The disturbance from the hot part of the converter coupled into the unshielded cable. The cable itself is has a 
+high impedance and is in favor to be an antenna. Via this cable the disturbance traveled to both connected 
+boards. Both boards were not encapsulated. So this is under the view of EMC prevention a bad situation. 
+Luckily it was enough to place the ribbon cable on the earth bar to lower the Impedance to ground. This 
+caused the cable to a bad antenna and the area between the cable and ground was eliminated which made 
+the active region of this loop antenna nearly to zero. 
+The problem was solved by an easy solution. 
+9.2.2Example problem 2 
+At another converter we had another problem. During the in house tests the control software showed always 
+problems with overvoltage and overcurrent and switched off by emergency. The control electronic was 
+placed in an extra shielded case so emissions could not get in. This case could be opened by hinges. So the 
+electronic was protected. The malfunctions were only detected when the DC-link voltage was above a 
+special value. It could not be detected if the voltage did make a rise as the software would tell or if the 
+sensors or the electronic showed a wrong value due to the possible EMC. 
+©
+9-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 80 =====
+Your Design PracticeChecklists
+Here we have the bad situation that without a very big effort the problem could not investigated. All scopes 
+would be interfered itself and due to security reasons measuring on the running converter were difficult. All 
+EMC problems would be caused by violating the rules in the above chapters. So we had a closer look to the 
+case were the electronic was encapsulated.  
+ 
+Figure 34 PIBe electronic in shielded case  
+In Figure 34 we see the cabinet which is inside a shielded case. This case is mounted with brackets to the 
+cabinet. The cable went through the wall of the shielded case and the shield was grounded somewhere in 
+the middle of the case. Then the shield ended and the inner conductors were formed as a loop around the 
+PIBe to be connected to the terminals after a nearly 360 degree turn around the PIBe. The brackets were 
+simple standard mounting brackets. 
+Three things could investigate very easy: 
+The brackets with hinges are good connected to ground but only for DC. A short earthing cable was 
+used to make the contact between cabinet and case. Under EMC view we have here inductivity. As in 
+the scope earlier told, X . With an estimated inductivity of about 20nH and spikes with 100MHz 
+we fast get 12 Ohms of X  
+The shield was contacted to ground in the middle of the case. So the shield did radiate all emissions 
+which were conducted from the outer world into the cabinet from the feed through of the case to the 
+point of grounding. If there are frequencies included which gave with the length from feed through 
+ 
+The inner conductors formed as a loop (-antenna) and did receive all these emissions what the 
+antenna above radiated. This is a perfect coupling from the outside disturbance into the sensitive 
+sensor lines. 
+Following correctives were made: 
+We added four 10cm wide copper foils to increase grounding 
+The shield of the signal cable was grounded direct at the feed through point at the case. 
+©
+L
+L. 
+9-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 81 =====
+Your Design PracticeChecklists
+The shield was grounded at a second point direct at the terminal of the PIBe and there the shield ended. So 
+the inner conductors have only a short unshielded way to the connection pins. 
+After this action the converter did not show any problems and could be delivered. 
+9.2.3Example problem 3 
+On a wind converter were malfunctions detected which caused the switch off of the converter. These 
+problems occurred only on site at the customer and were very sporadic. The error messages were showing 
+problems with the Ethernet connection. As a first emergency task on all Ethernet cables were placed snap 
+ferrites. This did help to cure the symptoms but did not eliminate the cause. 
+The control section of the cabinet was placed at the head side of the cabinet. Direct the next module of the 
+cabinet was the terminal section for the customer to connect the lines from site. Inside the control section is 
+placed the fuse for the DC-Link voltage and the voltage measurement for the DC-Link voltage. We can see in 
+the Figure 35 that the unshielded DC-Link voltage cables are for a long time in parallel with unshielded 
+sensor and power supply cables. Two good antennas are in parallel means we have an excellent coupling 
+between both cables.  
+ 
+Figure 35  control section with DC-Link coupling  
+ 
+©
+9-5
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 82 =====
+Your Design PracticeChecklists
+ 
+Figure 36  control section with ribbon cable  
+In Figure 36 we see a lot of unshielded ribbon cables and Ethernet cables which are very close to the DC-Link 
+voltage line which is in the background and connected to the voltage converter board. Here we have again 
+good coupling between the different signal types. 
+Following correctives were made: 
+Ferrites placed on the Ethernet cables 
+Power supply lines were changed to twisted pair 
+One of the Ethernet cables was earthed on a wall which had no RF-connection to the wall were the 
+PC was mounted from where the cable came from. We did omit this earthing point and instead the 
+Ethernet cable was shorted from 1m (with loop) to 20cm. 
+The DC-Link voltage cable was banned behind the wall with only short jumpers to the PCBs 
+The mounting wall for the Ethernet I/O (which caused problems) was RF-earthed with wide copper 
+foil the cabinet. 
+Separate lying of the different cables, sensor / Ethernet and DC-Link. 
+Direct earthing of the shield of the Ethernet I/O sensor cable with a clamp on the wall. 
+As well there were only problems fixed which descript in the earlier chapters. 
+  
+©
+9-6
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 83 =====
+Your Design PracticeChecklists
+9.2.4Example from a Medium-Voltage Gate-Drive-Unit 
+signal on another layer routed across the slot
+PCB
+analog section
+comparator
+slot in the ground plane layer
+FPGA
+digital section
+ 
+Figure 37  slotted PCB  
+In Figure 37 we have a multilayer PCB were the ground plane is slotted to separate digital ground from 
+analog ground. This was initially made to keep digital noise away from the analog part. One of the signals 
+from comparator to the FPGA was routed across this ground slot. 
+Here we face more problems: 
+The current has to flow a different way back as forward 
+The signal trace has a gap with no ground plane, means high and discontinued impedance, = good 
+antenna 
+Due to the slot we have a good dipole antenna and a current concentration at the small connection 
+of the two different ground areas. 
+At normal operation no problem was occurred, but at the EMC tests with Bursts on the peripheral cables the 
+input of the FPGA “saw” very often a high signal were a low was set from the comparator. After several 
+testing with ferrites and capacitors on the line only a Re-design of the board could solve this problem. In the 
+Re-design the ground layer was not slotted and the signal was not disturbed anymore and the tears coupling 
+from digital ground to analog ground could not observe. 
+ 
+ 
+ 
+ 
+©
+9-7
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 84 =====
+Your Design PracticeChecklists
+9.2.5Processor board with 486 
+In earlier years it was sufficient that the auto-router did the job of connecting. With higher clock rate of the 
+processors this was not valid any more. So we have an example from the 90ties, but the basics are still the 
+same. 
+A new prototype design with a 486-133MHz was inspected. The board would not start. The clock rate for the 
+external data and address Bus was 33MHz. The impedance of the traces, the layer stack was not checked 
+and the auto router did the rest. After checking all other possible errors the signal integrity was observed. It 
+looked not very well, a lot of under and overshoots were visible. 
+ 
+Figure 38  example of over- and undershoots 
+The signals looked much worse as the example in Figure 38 show. The address and data traces were not 
+terminated and were mostly routed to more than one endpoint. At Figure 38 we see excellent the reflections 
+from the endpoints and from the VIAs. With a pull up resistor on every address and data trace the processor 
+started to do something. The over and undershoots were reduced from 2.5V to “only” to 1.5V.  
+A Re-design was made were all address and data signal got a 27 Ohms serial resistors and a termination of 
+1K Ohm on both sides. Also the impedance of the tracks was matched to about 75 Ohm. 
+©
+9-8
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 85 =====
+Your Design PracticeChecklists
+ 
+Figure 39  less over and undershoots  
+In Figure 39 we see an example of the result of the above changes what did work then for 15+ years with 
+minimal problems. 
+©
+9-9
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 86 =====
+Your Design PracticeChecklists
+10.EMC Design Practice Checklist for new designs 
+For projects with customer as well for new in house designs some issues have to be clarified: 
+Is there a master EMC plan with the customer? 
+If the converter is only a subpart of a bigger system, a general EMC plan has to be agreed between GE 
+and the customer. This plan has to fix EMC levels at all interfaces as minimum. Because of the size of our 
+converters not all measurements can be done in accordance with the standards. These points have to 
+be clarified and fixed in the plan. 
+What type (or conformance) tests have to be made? 
+FCC and UL have other limits as CE in Europe. 
+For power plants we have extended regulations as in our IEC 61800-3. 
+Is it wise to test subassemblies to search for problems, before all is assembled? 
+Can we use existing designs 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+©
+10-10
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 87 =====
+Your Design PracticeChecklists
+10.1PCB ToDo List 
+Ground and VCC layer must be not interrupted, no slots allowed 
+All fast ICs must have one or more blocking capacitors 
+This capacitor must be connected to the IC as well to ground & VCC with very short tracks. 
+Remember every mm track has about 1nH inductance! 
+Capacitors have self-resonance frequencies. Use different values as blocking capacitors to spread the 
+low impedance area over a wider frequency spectrum, i.e. 1nF || 10nF || 100nF. 
+All high speed signals should be matched to avoid reflections and emissions 
+Daisy chain tracks have to be observed and used only with series resistors and star grid 
+Critical tracks or signals should terminated at the end, or on both ends 
+VIAs of critical signals should be used only in regard to the same reference plane. 
+Don´t create loops with the return current, loops are antennas! 
+All input and output filters have to be placed as close to the regarding connector as possible 
+All connectors should be at the border of the PCB 
+Place all ICs with high current consumption as close to the regarding power connector as possible, 
+that avoids high currents across the whole PCB 
+Use simulations for parts of the circuit, at switching power regulators it’s mandatory to optimize layout 
+and used parts. 
+Keep an eye on inductances which were nearly everywhere: 
+ VIAs, Tracks, Legs of all ICs, capacitors and others! 
+ 
+  
+©
+10-11
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 88 =====
+Your Design PracticeChecklists
+10.2Cabinet ToDo List 
+Use an EMC zone concept which divides the cabinet in separated classes 
+use another cabinet for electronic controls as for the high voltage IGBTS 
+ 
+Use shielded cabinets with good RF contact between all walls and doors 
+All mounting plates have to be conductive 
+Avoid noise at the place where it appears, i.e. snubber at Relais 
+ 
+Most problems occur due to bad cable lying: 
+Separate power cables from sensitive signal cables 
+If not possible use two separate shielded cable trays 
+If you have crossings between power and sensor signal lines use 90° 
+Place all cables as short as possible to walls 
+Floating lines are good antennas, transmitting and receiving noise 
+No Fear grinding, keep all cables as short as possible 
+Use twisted pair cables with shielding 
+ 
+ 
+ 
+©
+10-12
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 89 =====
+Your Design PracticeExperience
+11.Experiences and Lessons Learned 
+Even when all is well designed, some problems can occur on site at normal operation or in the lab during the 
+type test or production. The worst case is as we all know the sporadic fault on site far away from the own 
+lab. Here we must have a plan to find the problem. 
+First to do is to locate the reason for problems. If software is not the reason (where you never be sure) 
+and hardware problem is also not the case. THEN and only then we have to look for EMC reasons. 
+The biggest problem is to find where exact the EMC problem occur. If so half of the solution is ready.  
+Therefore we need many facts and all documents of the converter. 
+What tells the logbook? 
+Can we see which signal is affected? 
+Is there a time correlation to a power switch or IGBT?  
+Is the signal really the reason or only a subsequent fault? 
+If the problem is not seen in own lab, what is different at customer site? 
+ 
+THIS questions have to be cleared to find the really reason for the problems. If NOT all actions which 
+were made tried fixing  something , but maybe not the problem we have. This needs the cooperation 
+of all involved departments, Engineering, Development and Software. Often we try to fix the problem 
+by changing many things the same time, mainly while the customer makes pressure. If this will solve 
+the problem, this will never make clear what the problem was. It is mandatory to recheck the 
+changings at a converter in the own lab to find out which correction solved the problems at 
+customer site. That’s the only way to learn from these problems, but due to the daily work, limited 
+time and sometimes no access to a converter this often will forget. 
+©
+11-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 90 =====
+Your Design PracticeReferences
+12.References 
+12.1Further applicable documents: 
+12.1.1Basic EMC Standards 
+IEC   description   date of issue
+   
+Electromagnetic compatibility (EMC) -Part 2
+   
+IEC 61000-2-2 Environment; Compatibility levels for low- frequency conducted  2002-03
+ 
+disturbances and signaling in public low- voltage power supply 
+  Environment – Compatibility levels in industrial plants for low- 2002-06
+systems
+frequency conducted disturbances 
+IEC 61000-2-4
+  Environment; Voltage dips and short interruptions on public  2002-11
+electric power supply systems with statistical measurement 
+IEC 61000-2-8
+results 
+   
+  Limits –Limits for harmonic  current emissions (equipment input  2005-11
+Electromagnetic compatibility (EMC) - Part 3
+current   
+IEC 61000-3-2   Limits – Assessment of emission limits for the connection of  2008-02 
+unbalanced installations to MV, HV and EHV power systems 
+   
+IEC 61000-3-12
+  Testing and measurement techniques –Electrostatic discharge  2008-12 
+immunity test  Electromagnetic compatibility (EMC) -Part 4
+  Testing and measurement techniques – Radiated, radio- 2006-02
+IEC 61000-4-2
+frequency, electromagnetic field immunity test
+  Testing and measurement techniques -  Electrical fast  2012-04 
+IEC 61000-4-3
+transient/burst immunity test 
+  Testing and measurement techniques – Surge immunity test 2005-11
+IEC 61000-4-4
+  Testing and measurement techniques – Immunity to conducted  2008-10 
+disturbances, induced by radio-frequency fields
+IEC 61000-4-5  
+Testing and measurement techniques -  Power frequency  2009-09
+magnetic field immunity test 
+IEC 61000-4-6
+  testing and measurement techniques; section 9: pulse  1993-06
+magnetic field immunity test; basic EMC publication 
+IEC 61000-4-8
+  testing and measurement techniques; section 10: damped  1993-06
+oscillatory magnetic field immunity test; basic EMC publication 
+IEC 61000-4-9
+  Testing and measurement techniques -  Voltage dips, short  2004-03
+interruptions and voltage variations immunity tests 
+IEC 61000-4-10   Testing and measurement techniques –Ring wave immunity  2006-09 
+test 
+IEC 61000-4-11   Testing and measurement techniques –  Harmonics and  2009-07
+interharmonics including mains signaling at a.c. power port, low 
+frequency immunity tests
+IEC 61000-4-12
+IEC 61000-4-13
+©
+12-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 91 =====
+Your Design PracticeReferences
+  Testing and measurement techniques –  Voltage dips, short  2005-10 
+IEC 61000-4-34
+interruptions and voltage variations immunity tests for 
+equipment with input current more than 16 A per phase 
+  Electromagnetic compatibility (EMC) – Part 6 
+  Generic standards –  Emission standard for industrial  2006-07
+IEC 61000-6-4
+environments 
+ 
+12.1.2Product and other standards 
+IEC   description   date of issue
+Semiconductor converters – General requirements and line  2009-06
+commutated converters –Part 1-1: 
+60146-1-1
+Specification of basic requirements 
+  Insulation coordination for equipment within low-voltage  2007-04 
+systems – Part 1:  
+60664-1
+Principles, requirements and tests 
+  Adjustable speed electrical power drive systems – Part 3:   2012-09
+EMC requirements and specific test methods 
+61800-3
+ 
+12.1.3Examples of Statutory regulations: 
+ 
+ 
+EMC law (2004/108/EG) (Europe) 
+FCC in USA 
+VCCI in Japan 
+CCC in China 
+ 
+  
+©
+12-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 92 =====
+Your Design PracticeReferences
+12.1.4In house Design practices and other EMC related documents 
+ 
+Signal Electronics Engineering page is a good address for many 
+different links and issues. 
+On  http://supportcentral.ge.com/@board design  you find  a great 
+source of ore knowledge. Under EMC are many pages with interesting 
+information. As well as other design practices. 
+ctldp209[1].pdf   EMC Grounding Practices  
+accdp005[1].pdf  EMC Compliance  
+ 
+©
+12-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 93 =====
+Your Design PracticeContributors
+13.Contributors 
+ 
+Contributor   Organization Contribution  
+Bernd Wilde GE PC Berlin  
+Ralf Schammer   GE PC Berlin   ESD  
+Gerard Conway   GE PC  
+Sven Rolle   GE PC Berlin  
+   
+ 
+ 
+©
+13-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 94 =====
+Your Design PracticeRevisions
+14.Revision History 
+ 
+14.1Revision History for Template and Content Guide 
+Author / Owner /  Sections Changed  
+Revision Date  Trigger 
+Leader 
+0   10/ 14 / 201 4 Bernd Wilde                        
+Description: As Found Content Guide and Template  
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+1                            
+Description:  
+ 
+2                  
+Description:  
+ 
+3                            
+Description:  
+4                            
+Description:  
+5                            
+Description:  
+6                            
+Description:  
+ 
+ 
+14.2Previous Version History 
+The previous version should be loaded in DRB together with the documents used to create that version, e.g. 
+input files of example analysis etc. The link to the article to be inserted under this section
+©
+14-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 95 =====
+Your Design PracticeRecommendations
+15.Recommendations 
+It should be added a list of occurred EMC problems in the past at our products with the solutions. 
+ 
+ 
+©
+15-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 96 =====
+Your Design PracticeRecommendations
+16.Appendices 
+16.1Short overview possibilities EMC Tests at GE Berlin  
+(Standing 06. december 2013) 
+Immunity   Tests StandardEquipment in Berlin
+ESD IEC 61000-4-2  ESD Pistol 
+RF fields 80-1000MHz IEC 61000-4-3  No
+fast transient / Bursts IEC 61000-4-4  Burst Generator and coupling unit 
+Surge IEC 61000-4-5  Surge Generator and several coupling units 
+conducted disturbances by RF 
+IEC 61000-4-6  RF-Generator with coupling unit 
+fields 150KHz-80MHz
+power frequency magnetic field IEC 61000-4-8 A coil is under construction 
+pulse magnetic field IEC 61000-4-9  No
+damped oscillatory magnetic 
+IEC 61000-4-10  No 
+field 
+voltage dips, short interruptions  IEC 61000-4-11 Switches, oscilloscope, coupling devices, 
+and voltage variations  IEC 61000-4-34  simulation 
+ring wave 0-150KHz IEC 61000-4-12  No 
+RF-emission IEC 61000-6-4  No
+   shielded EMC cabin, about 3m in square 
+ 
+16.2Short overview possibilities EMC Tests at GE Kidsgrove 
+Date 17 June 2014 
+Immunity  Tests StandardEquipment in Kidsgrove 
+ESD IEC 61000-4-2  MiniZap ESD Pistol 
+Test generator etc and shielded room lined with 
+RF fields 80-2700 MHz IEC 61000-4-3 
+absorber. Test volume 1.5 m wide, 1.8 m high 
+Burst Generator, 1-phase and 3- phase 
+Fast transient / Bursts IEC 61000-4-4 
+coupling/decoupling unit, capacitive clamp 
+Surge IEC 61000-4-5  Surge Generator and several coupling units 
+conducted disturbances by RF  RF-Generator, 1-phase and 3- phase CDNs, EM 
+IEC 61000-4-6 
+fields 150KHz-80MHz clamp
+A coil used to  exist; another could be built if 
+power frequency magnetic field IEC 61000-4-8 
+required 
+pulse magnetic field IEC 61000-4-9  No
+damped oscillatory magnetic 
+IEC 61000-4-10  No 
+field 
+voltage dips, short interruptions  IEC 61000-4-11
+No (not fully investigated very old test equipment) 
+and voltage variations IEC 61000-4-34
+Damped oscillatory wave IEC 61000-4-12 1 MHz only; 1-phase coupling network 
+No formal  test site. Rohde & Schwarz receivers 9 
+RF-emission IEC 61000-6-4  kHz-30 MHz, 20 MHz- 1 GHz, antennas, CISPR 
+voltage probe up to 690 V. 
+Shielded room lined with absorbers,  internal space  
+  
+approx. 3.95 m x 2.6 m x 1.9 m high 
+©
+16-1
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 97 =====
+Your Design PracticeRecommendations
+ 
+16.3GE-Power Conversion EMC engineers 
+Massy Herve Cara 
+Rugby Philip Thomas 
+Bernd Wilde 
+Sven Rolle 
+Berlin  Siegfried Nowak 
+Kidsgrove Gerard Conway 
+  
+  
+©
+16-2
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 98 =====
+Your Design PracticeRecommendations
+ 
+Nomenclature / Keywords 
+Parameter or  Parag Unit of 
+Description 
+Keyword  raph  Measure 
+Capacitive    occurs when a varying electrical field exists between two adjacent 
+2.4 
+coupling   conductors, inducing a change in voltage across the gap.
+  occurs when the coupling path between the source and the receptor 
+Conductive 
+2.3  is formed by direct contact with a conducting body, for example a 
+coupling  
+transmission line, wire, cable, PCB trace or metal enclosure.
+  is an electrical disturbance typically a ssociated with switching 
+EFT (Electrical  transients resulting from the interruption of Inductive loads (ex. 
+6.5 
+Fast Transient)   motors) and Relay contact bounce. These transients are 
+characterized by a group of closely spaced and fast rising pulses.
+  is a form of energy exhibiting wave-like behavior as it travels through 
+EM 
+space. EM has both electric and magnetic field components, which 
+(Electromagnetic  2.7 
+oscillate in phase perpendicular to each other and perpendicular to 
+Radiation)  
+the direction of energy propagation.
+  is the ability of electrical / electronic equipment (including 
+components, systems and installations) to operate within prescribed 
+EMC 
+limits in the presence of naturally occurring and manmade 
+(Electromagnetic  1.2 
+electromagnetic interference (EMI) otherwiseknown as Susceptibility 
+Compatibility)  
+or Immunity, as well as limiting the electromagnetic Interference it 
+generates external to itself, otherwise known as Emissions
+EMI    the generation of an electromagnetic disturbance that disrupts or 
+(Electromagnetic  6.6  degrades the performance of electrical / electronic equipment 
+Interference)   (including components and systems) 
+  is the sudden and momentary transfer of electric charge between two 
+ESD (Electrostatic  objects at different electrical potentials. These objects may have 
+5 
+Discharge)   come into direct contact or have been in close proximity to each 
+other.
+  occurs when a varying magnetic field exists between two parallel 
+Inductive coupling   2.5  conductors, inducing a change in voltage along the receiving 
+conductor.  
+  is the process of varying one or more properties of a high-frequency 
+periodic waveform, called the Carrier signal, with respect to a 
+Modulation  6.5 
+modulating signal (which typically contains information to be 
+transmitted).
+  are the magnetic fields generated by the currents flowing in AC Line 
+Power frequency 
+16.3  Power conductors and neighboring devices such as transformers and 
+magnetic fields  
+motors.  
+  occurs when the source and victim are separated by a large distance 
+and act as radio antennas. The source emits / radiates an 
+Radiative coupling   2.6 
+electromagnetic wave which propagates across the open space in 
+between and is picked up / received by the victim.  
+Short Interruption   is another phenomena typically associated with switchgear 
+6.4.3  operations where all phases of the AC line supply voltage are 
+interrupted and restored after a brief interval  
+©
+16-3
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014
+===== PAGE 99 =====
+Your Design PracticeRecommendations
+Parameter or  Parag Unit of 
+Description 
+Keyword  raph  Measure 
+Surge   is an electrical transient phenomena typically associated with a direct 
+6.5  or an indirect lightning strike that induces a high voltage / current 
+spike onto AC Power, Signal and Control Lines.
+Voltage dip   is a phenomena typically associated with switch gear operations 
+6.4.3  where a momentary reduction in AC line voltage occurs, but is
+quickly restored  
+(Description taken from   
+ACCDP005 Revision 2)
+©
+16-4
+2014 GENERAL 
+ELECTRIC COMPANY
+GE Proprietary Information  – Class II  (Internal)
+Company Proprietary: This document contains GE proprietary information and may not be 
+used or disclosed to others, except with the written permission of GE.
+Uncontrolled when printed or transmitted electronically 
+CTLDP 047 Revision 00_          17-Dec.-2014

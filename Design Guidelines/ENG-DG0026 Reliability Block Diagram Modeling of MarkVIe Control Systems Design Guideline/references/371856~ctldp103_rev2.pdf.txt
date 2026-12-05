@@ -1,0 +1,1959 @@
+
+===== PAGE 1 =====
+ 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+CTLDP 103 
+Reliability Block Diagram Modeling of Mark VIe Control 
+Systems 
+ 
+ 
+ 
+g 
+===== PAGE 2 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+ii 
+CTLDP 103           Revision 2          20 May 2013 
+Attributes 
+DP TITLE: RELIABILITY BLOCK DIAGRAM MODELING OF MARKVIE CONTROL 
+SYSTEMS 
+DP NUMBER: CTLDP 103 
+ORIGINAL ISSUED DATE: 12/13/2007 
+LATEST REVISION 05/20/2013                     Revision 2 
+HIERARCHY LEVEL: 2 – System/Sub-System DP 
+TECHNOLOGY ROADMAP: Reliability/Safety 
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT 
+A) ATTRIBUTES II N B) TABLE OF CONTENTS II N 
+C) LIST OF FIGURES, TABLES II N 1.0 DP SCOPE II N 
+2.0 DESIGN CONCEPT II N 3.0 REQUIREMENTS II N 
+4.0 INPUTS II N 5.0 PROCEDURES II N 
+6.0 OUTPUTS II N 7.0 VERIFY, VALIDATE, ASSESS RISK II N 
+8.0 CHECKLISTS II N 9.0 EXPERIENCE, LESSONS LEARNED II N 
+10.0 REFERENCES II N 11.0 CONTRIBUTORS II N 
+12.0 REVISION HISTORY II N 13.0 RECOMMENDATIONS II N 
+14.0 APPENDICES II N    
+ 
+Compliance to EEDI-220 Required 
+DP Leadership Team: 
+APPROVING CE: Fred Boettner 05/20/2013 
+APPROVING FM:  Shantanu Choudhary 05/20/2013 
+ORGANIZATIONAL GM:  Robert Garry  
+DP AUTHOR:  Sreenivasa Kothamasu  
+DP COORDINATOR:  Matthew Mosley 05/20/2013 
+DP TEAM MEMBERS: Sreenivasa Kothamasu                        
+Andrew McArthur  
+ 
+RELATED DESIGN PRACTICES:    
+ 
+===== PAGE 3 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Attributes 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iii 
+CTLDP 103           Revision 2          20 May 2013 
+DP Applicability (Owning Organization  = X, Potential User = U) 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X 
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY U CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES U ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING U 
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING  OIL & GAS STEAM TURBINE  
+JENBACHER  OIL & GAS CONMEC  OIL & GAS RC COMPRESSORS  
+OIL & GAS CC COMPRESSORS  OIL & GAS PII  OIL & GAS -GAS TURBINE  
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE  PPSD (PPE) U 
+RELIABILITY / SAFETY U PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  REPAIR TECHNOLOGY  
+SOLAR  WIND TURBINE CCOE U WIND SYSTEMS  
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS  OTHER  
+HYDRO BOP AND SYSTEMS U HYDRO TURBINE COE    
+ 
+ 
+ 
+Tollgate Association 
+ 
+ 
+PRE TG 3 TG 3 TG 4 TG 5 TG 6 POST TG 6 OTHER 
+ X X X X  X 
+CORRESPONDING 
+FORMAL REVIEW  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+DESIGN 
+VALIDATION 
+REVIEW 
+PRODUCT 
+INTRODUCTION AND 
+COMMERCIALIZATION 
+REVIEWS 
+REQUISITION OR 
+SERVICES 
+===== PAGE 4 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iv 
+CTLDP 103           Revision 2          20 May 2013 
+Table of Contents 
+Attributes ii 
+1. DP Scope 1-1 
+1.1 What this DP Covers 1-1 
+1.2 Background of DP 1-1 
+1.3 Guidance for Use of this DP 1-1 
+2. Design Concept 2-1 
+2.1 Reason for DP Existence 2-1 
+2.2 Philosophy of DP to Meet Function 2-1 
+2.3 General Function of Application 2-1 
+2.4 Process Map 2-2 
+3. Design Requirements and Criteria 3-1 
+3.1 Reliability Model Goals 3-1 
+3.2 Conducting a reliability study 3-2 
+4. Design Input 4-1 
+4.1 Electronic Hardware Lists 4-1 
+4.2 Bellcore Failure Rate Model 4-1 
+4.2.1 Bellcore reliability tool 4-1 
+4.2.2 Critical components 4-2 
+4.2.3 Boards with redundant and common circuits 4-3 
+4.2.4 Effect of Temperature on the model 4-3 
+4.2.5 Outsourced Hardware 4-3 
+4.3 Application Information 4-3 
+4.3.1 Critical Signal Lists 4-3 
+4.3.2 Application Code Redundancy 4-4 
+5. Design and Optimization Procedures 5-1 
+5.1 Create a System Model 5-1 
+5.1.1 Obtaining BlockSim® and Mark VIe templates 5-1 
+5.1.2 Model building in BlockSim® 5-1 
+5.1.3 Establish Model Resources 5-1 
+5.1.4 Confirm Block Properties 5-3 
+5.1.5 Grouping the Blocks 5-10 
+5.1.6 TMR Terminal Board Reliability Models 5-10 
+5.1.7 Organizing the Model using Sub-Diagrams 5-11 
+5.1.8 Including Redundancy from the Application Code 5-12 
+5.1.9 Importance of Critical Signal List 5-14 
+===== PAGE 5 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+v 
+CTLDP 103           Revision 2          20 May 2013 
+5.2 Model Simulation, Interpretation, and Optimization 5-14 
+5.2.1 Reliability Simulation Background 5-14 
+5.2.2 Suggested Simulation Settings 5-14 
+5.2.3 Running a Simulation 5-16 
+5.2.4 Validate the entered data 5-17 
+5.2.5 Viewing the Results 5-20 
+5.2.6 Understanding Failure Causes 5-21 
+5.2.7 Validating the Results 5-23 
+5.2.8 Modifying the System to Improve the Results 5-24 
+6. Design Output 6-1 
+6.1 System Configuration Input 6-1 
+6.2 BlockSim® Output 6-1 
+6.3 Documentation of Assumptions and Outcome 6-1 
+7. Design Verification, Validation and Risk Assessment 7-1 
+7.1 Design Verification Process 7-1 
+7.2 Reliability Model Validation 7-1 
+7.3 Risks 7-1 
+8. Design Practice Checklist 8-1 
+9. Experiences and Lessons Learned 9-1 
+10. References 10-1 
+11. Contributors 11-1 
+12. Revision History 12-1 
+13. Recommendations 13-1 
+14. Appendices 14-1 
+14.1 Definitions 14-1 
+14.2 Reliability Block Diagram basics 14-3 
+ 
+===== PAGE 6 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vi 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+List of Figures 
+Figure 2-1 Workflow process for system reliability analysis 2-2 
+Figure 5-1 Inspection Maintain Policy 5-1 
+Figure 5-2 Inspection Policy 5-2 
+Figure 5-3 Crew Policy 5-3 
+Figure 5-4 BlockSim® block properties and parameters for general tab 5-4 
+Figure 5-5 BlockSim® block properties and Reliability tab 5-5 
+Figure 5-6 Selecting Mean Time in Exponential Distribution 5-5 
+Figure 5-7 Block Corrective Maintenance 5-7 
+Figure 5-8 Inspection Maintenance 5-9 
+Figure 5-9 T-type terminal board reliability model 5-10 
+Figure 5-10 Sample of Sub-diagrams used in the model 5-11 
+Figure 5-11 Example application level redundancy in GT controls 5-12 
+Figure 5-12 Example application level redundancy including field devices in GT controls 5-13 
+Figure 5-13 Example application level redundancy including field devices in ST controls 5-13 
+Figure 5-14 Example application level redundancy in plant controls (without field 
+sensors) 5-13 
+Figure 5-15 BlockSim® Maintenance and availability simulation settings 5-15 
+Figure 5-16 Simulation Status Display 5-16 
+Figure 5-17 Item Properties table 5-17 
+Figure 5-18 Block Summary 5-18 
+Figure 5-19 FIT value data entry validation 5-19 
+Figure 5-20 Repair time data entry validation 5-19 
+Figure 5-21 Simulation Results Explorer 5-21 
+Figure 5-22 Example RS DECI plot 5-22 
+Figure 5-23 Example RS DECI Tableau Plot 5-23 
+Figure 9-1 Start, End, Dummy block properties 9-1 
+Figure 9-2 Node properties 9-2 
+Figure 14-1 RBD for series system 14-3 
+Figure 14-2 RBD for parallel system 14-4 
+ 
+ 
+List of Tables 
+Table 5-1 Sorted Summary Data 5-24 
+Table 8-1 Design Practice Checklist 8-1 
+===== PAGE 7 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Contents 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+vii 
+CTLDP 103           Revision 2          20 May 2013 
+Table 11-1 Contributors for revision 1 11-1 
+Table 12-1 Revision History for Design Practice 12-1 
+Table 14-1 Definitions 14-1 
+ 
+ 
+===== PAGE 8 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-1 
+CTLDP 103           Revision 2          20 May 2013 
+1. DP Scope 
+1.1 What this DP Covers 
+This DP defines a consistent approach to using the reliability assessment tool BlockSim®  to perform 
+reliability calculations for a Mark* VIe control system. BlockSim®  is a corporate licensed PC-based tool 
+from ReliaSoft that is used within GE Energy to model redundant control systems. BlockSim®  provides 
+many ways to model a redundant system and associated repair policies. This DP defines specific 
+settings and practices to use within BlockSim®  to create consistent reliability models.. It defines how 
+hardware with known or predicted reliability may be assembled into a system model and evaluated for 
+redundancy, mission reliability, and repair policies. It is presently limited to considerations of control 
+hardware and only includes software when there is an impact on redundancy. Software is not assigned 
+any failure rate in current reliability models.  
+The approach of using the reliability assessment tool BlockSim®  to perform reliability calculations for a 
+Mark* VIe control system described in this DP can be applied to Mark Ve, Mark V, control systems with 
+appropriate considerations. It can also be applied to Mark VIe with field bus with appropriate 
+considerations and data.  
+1.2 Background of DP 
+The Mark VIe control system supports multiple levels of redundancy within a single control system. 
+Controllers may handle simplex, dual, and triple redundant inputs and outputs within a single control. 
+This flexibility allows adjustment of redundancy for a group of signals to meet required mission reliability 
+while minimizing control hardware costs. Evaluation of control redundancy using reliability models is a 
+means to calculate mission reliability but differences in hardw are repair practices can make the model 
+difficult to manage.  
+The design of the Mark VIe control makes it possible to replace some hardware while in operation.  
+Repair time may be as short as four hours but customer practices may make the time longer for s ome 
+items, for example, an I/O pack or redundant power supply. Other hardware, such as a T-type terminal 
+board, is not repairable without shutting down the controlled process but may continue to operate after 
+a partial failure due to internal redundancy. R epair or replacement of partially failed hardware takes 
+place during a scheduled process outage. Other portions of the control hardware may lack redundancy 
+and be critical to the process, causing a system outage upon failure. A consistent approach to model ing 
+these repair types allows creation of reliability models in support of control redundancy evaluation.  
+BlockSim® is a tremendously capable simulation package full of features that are not required to create 
+an adequate model of a Mark VIe system. Starting a model with a clear set of guidelines for program 
+settings has the potential to save a substantial amount of time.  
+ 
+1.3 Guidance for Use of this DP 
+EEDI-180, Design for Reliability Instructions, specifies the conditions that mandate the use of a system 
+reliability model. This DP shall be followed when creating a Mark VIe control system reliability model 
+using BlockSim®  . Creating and using reliability models with the features presented in this DP results 
+in consistent models across GE Energy businesses. Consistent models help in reliability discussions 
+and reviews across business boundaries. While written specifically for Mark VIe models, the practices 
+and methods described within this DP may be useful when creating models of other control hardware. 
+Use of this DP is appropriate in any stage of an NPI or requisition when reliability modeling of a Mark 
+===== PAGE 9 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Scope 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-2 
+CTLDP 103           Revision 2          20 May 2013 
+VIe control system is needed. EEDI-120 specifies the technical review process. A system reliability 
+model may be needed during any phase of design, but is particularly appropriate for a concept design 
+review in support of Tollgate 3 for reliability benchmarking  and for preliminary design review in support 
+of Tollgate 4 for system relaibility estimation. 
+===== PAGE 10 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Concept 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-1 
+CTLDP 103           Revision 2          20 May 2013 
+2. Design Concept 
+2.1 Reason for DP Existence  
+-Mark VIe control provides a wide choice of hardware redundancy along with different repair policies for 
+different portions of the hardware. BlockSim® is very flexible and configurable when creating system 
+reliability models. The combination of these two flexible systems  yields a wide variety of reliability 
+models, making it difficult to provide consistent discussion and review. This DP, by defining the 
+relationship between Mark VIe hardware features and BlockSim® settings, brings consistency to system 
+reliability models.  
+2.2 Philosophy of DP to Meet Function 
+This DP defines consistent BlockSim® settings used when creating Mark VIe system reliability models. It 
+describes consistent simulation settings to use when evaluating reliability. It then provides some 
+examples of how to use the model to determine what hardware to modify in order to change system 
+reliability.  
+2.3 General Function of Application 
+Reliability models are required in order to predict long-term behavior of a control system. Frequently 
+within GE Energy there is a specification for control system Mean Time Between Forced Outage or 
+system availability. A reliability model may be used to assess a system to see if it meets the 
+specifications.  
+BlockSim® is a tool that is used to quantify the probability that a Mark VIe control system will continue to 
+perform its intended function without failure for a specified period under stated conditions. BlockSim® 
+has the capability to accurately model the reliability and repairability of a redundant Mark VIe control 
+system. This DP describes how to configure BlockSim® to perform reliability calculations on a Mark VIe 
+control.  
+ 
+ 
+===== PAGE 11 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Concept 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-2 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+ 
+2.4 Process Map 
+Figure 2-1 Workflow process for system reliability analysis 
+ 
+ 
+Tabulate the hardware used in a Mark Vie control and 
+perform / obtain hardware reliability calculations ( Bellcore) 
+Identify critical signal paths in the control
+Identify application code that changes signal redundancy
+Create a Blocksim model of the control system
+Define system assumptions-MTTR on line, inspection 
+interval, system temperature
+Validate the entered data in each block
+Simulate the system reliability and access the results
+Does system meet 
+required reliability
+Create final report and 
+archive Blocksim model
+Modify redundancy to improve 
+reliability or reduce hardware cost
+Yes
+No
+ 
+ 
+===== PAGE 12 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-1 
+CTLDP 103           Revision 2          20 May 2013 
+3. Design Requirements and Criteria 
+3.1 Reliability Model Goals 
+The goal of producing a system reliability model is to predict the component and mission failures 
+expected once a system becomes operational for a customer. The first step in creating a reliability  model 
+is determining the output desired from the model. The most frequent questions and their implications for 
+the model are as follows:  
+• What is the mission reliability of the system, stated as Mean Time Between Forced Outages 
+(MTBFO) or Mean Time To First Failure (MTTFF)?  
+This is the common discussion; can a control operate 120,000 hours without causing a system 
+shutdown? To answer this question it is very important that the model only include the critical 
+signal paths and takes into account any redundancy in application firmware. Triple Modular 
+Redundant (TMR) terminal boards and power distribution must be modeled with common and 
+TMR board portions separated into appropriate blocks. Downing Event Criticality Index (DECI) 
+plots (described later) must be examined to determine if there is a false cause of excessive 
+mission failures.  
+• What is the system availability?  
+This question expands on MTBFO as it includes the impact of repair time when a failure occurs. 
+Availability is always good when using the Mark  VIe design goal of 4 hours mean time to repair 
+(MTTR), but falls off if customer input indicates repair time will be longer due to their actions or 
+policies. In addition to MTBFO concerns, set the repair time to values realistic for the system 
+being studied.  
+• What is the impact on MTBFO if the customer delays an on-line repair action for a period longer 
+than 4 hours?  
+For example, the question came up with distributed junction boxes on skids for heavy -duty gas 
+turbines. What happens if we do not do repairs while there is inclement weather and we wait for a 
+clear day? A reliability model repair time sensitivity study showed reduction in MTBFO as a 
+function of on-line repair time.  
+The easiest way to vary repair delay time is to take two steps: 1) Establish as a project resource a 
+repair crew policy that features an appropriate logistic delay [see Figure 5-3]. 2) In each block 
+defined as 4Hr MTTR, include the repair crew policy under corrective maintenance [see section 
+5.1.4.3]. Changing the logistic delay during repetitive reliability simulations allows observation of 
+delay impact on MTBFO.  
+• What is the impact on system reliability if the ambient temperature is elevated?  
+The question came up to determine if remote junction boxes require active cooling to ensure 
+adequate product life. The most accurate response to this question is to re-calculate the Bellcore 
+spreadsheet [section 4.2.4] for all affected hardware in the system. This is a very labor -intensive 
+solution. An alternate fast-answer solution with reasonable accuracy is to: 1) Determine system 
+MTBFO with traditional 35°C ambient temperature. 2) Select a single representative terminal 
+board and single representative IO pack from the system. 3) Add FITs of the pack and terminal 
+board. 4) Re-calculate Bellcore for the representative boards at the temperature(s) of interest. 4) 
+Add FITs at the new temperature for the pack and the terminal board. Calculate the c hange in 
+FITs. 4) Re-scale the MTBFO answer using the scale factors found with the representative board.  
+• How often will the control system require a maintenance activity?  
+Answering this question requires that the model include all of the hardware in the system, both 
+critical and non-critical. Maintenance action does not depend on criticality, it happens when 
+something breaks. This is the one question best answered using a “bucket of parts” approach to 
+the model: Dump all of the hardware into a model without worrying about redundancy, critical 
+signals, or application code. Run the model to determine the frequency of repair events.  
+===== PAGE 13 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Requirements 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-2 
+CTLDP 103           Revision 2          20 May 2013 
+• How does the answer change if you use field data instead of Bellcore calculations?  
+The labor-intensive answer requires obtaini ng field failure data for each type of hardware in the 
+system, creating blocks for each type, and building a system model. It is also possible to adjust 
+Bellcore by a correction factor based on fielded equipment reliability data. The fast-answer 
+approach uses a Bellcore model and uses the Field/Bellcore multipliers [section 5.1.4.2] to adjust 
+model results.  
+As can be seen from the questions, different information may be required to populate the model correctly 
+to answer the question of interest.  
+3.2 Conducting a reliability study 
+A proper reliability study of a Mark VIe control requires a team effort. A hardware designer is required to 
+tabulate the control equipment expected as part of a system. An application engineer is required to 
+identify critical signals in the control and redundancy impact of application code. An engineer skilled in 
+the use of BlockSim® is required to work through the mechanics of the reliability model and generate 
+results. Finally, an engineer with a system -level understanding of the application is very valuable to 
+assess the results of the reliability study.  
+Experience shows that often the only staffing of a reliability study is to provide someone to operate 
+BlockSim®. This ALWAYS results in answers with low  quality and the answers are typically so 
+conservative as to be useless. For example, a recent study of a heavy -duty gas turbine control yielded a 
+first pass “bucket of parts model” MTBFO result of 23,000 hours. Putting all of the hardware into a model 
+and running results obtained this low result. After engagement of application engineering and validation 
+of the model the result approached 400,000 hours MTBFO!  
+A full MTBFO study of a large control system may require a full man-month of effort to complete. 
+Individual reliability simulation runs on a complete model may take a full day or more to compute. Using a 
+computer dedicated to simulation runs is often helpful.  
+ 
+===== PAGE 14 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Input 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-1 
+CTLDP 103           Revision 2          20 May 2013 
+4. Design Input 
+4.1 Electronic Hardware Lists 
+Identification of the electronic hardware represented by a system reliability model may come from a 
+ToolboxST configuration file, a bill of material, standard panel design, or control proposal. It is important 
+to identify and account for all I/O packs, terminal boards, Ethernet switches, power supplies and power 
+distribution boards in the model. The source of the electronic hardware list shall become part of the 
+system reliability model record.  
+4.2 Bellcore Failure Rate Model 
+System reliability analysis begins with identification of the expected failure rates or mean times to 
+failure for the electronic hardware components used in a system. The original standard for electronic 
+hardware failure rate modeling was MIL-HDBK -217. AT&T Bell Labs modified the calculations in MIL-
+HDBK-217 to better represent their fielded telecommunications equipment experience. The resulting 
+Bellcore failure rate model is now more properly called the Telcordia SR332 model, but the term 
+Bellcore is still in common use.  
+In the context of Mark VIe hardware, the term Bellcore refers to an Microsoft Excel -based tool (see 
+4.2.1) used to calculate circuit board  failure rate and mean time to failure  as part of the design 
+process. This tool connects to a Control COE component database (Platinum) and fetches model 
+parameters like base failure r ates, quality factors,  and the component specifications like voltage 
+ratings, power ratings, and so on, for each component on the circuit board. The design engineer enters 
+applied stress values and temperatures for each component and the tool calculates failure rate in FITs 
+and mean time to failure in hours for the circuit board. 
+It is convenient to combine failure rates of circuit boards that are always used together in an I/O pack 
+assembly.  Add the failure rates of the circuit boards to obtain the failure rate of the I/O pack.While 
+performing a Bellcore calculation is part of the PWA design process, it is important to understand some 
+aspects of this task as they relate to system reliability models. Correct Bellcore models are an essential 
+part of a proper system reliability model and shall be obtained from the output of the PWA design 
+process whenever possible.  
+ 
+4.2.1 Bellcore reliability tool 
+“Bellcore reliability tool” is an Microsoft excel based tool used to calculate circuit board failure rate and 
+mean time to failure/ Mean time between failure. This tool automates the process of determining the 
+failures in time ( FITs) for a PWA. There are two parts to the scorecard: Bellcore Analysis and Salem 
+Derating Analysis. The Bellcore Analysis is used to determine the MTTF/ MTBF and the FITs, The 
+Salem Derating analysis is used to ensure that there are no parts being stressed above the proper 
+level. 
+There is a button provided in the tool to select the bill of material. Once selected, the tool connects to 
+Platinum database and fetches all the required data like base failure rate, quality factor and the list of 
+different stresses associated with each component.  
+Once the Bill of material is successfully imported along with all the required data, the following steps 
+need to be followed. 
+ 
+===== PAGE 15 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Input 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-2 
+CTLDP 103           Revision 2          20 May 2013 
+• Indicate the ambient temperature in degrees Celsius in the first worksheet “ Instructions”. 
+• Pick an environmental description. In general, for Mark VIe boards, “Ground fixed and 
+controlled” is the suitable selection. 
+• Select  Bellcore Analysis worksheet.   
+• The first item here is the number of connector pins used. The tool assigns the FIT numbers to 
+the particular connector based on the number of pins. This data needs to be entered only for 
+connectors. The no-connect or NC pins in the connector need not be considered. For example if 
+a five-pin connector is used in the design and one of the pins is not connected or not used, then 
+the number of pins entered in the tool against this connector shall be “4”. For all other parts the 
+default value of “1” shall be used. 
+• Fill the “Mission Criticality” column. Refer 4.2.2.  
+• Enter the Device temperature as per the design calculations. If there is no specific need, 35
+0C is 
+the ambient temperature used for calculations. 
+• Enter the appropriate group designator.(See section 4.2.3) 
+• Enter the components stresses as per the actual calculations or simulations. 
+• After the “Bellcore Analysis” page is completely filled in, then click on the “Calculate MTBF” 
+button.The result is  posted on the Summary tab.  
+In this tool, all components are considersd in series in terms of  reliability and their FITs are added to 
+obtain the total FITs of the board. 
+The tool can be obtained from,  
+ \\Varoafc01psge\Electronics\Bellcore Reliability Scorecard\bellcore.xls. 
+4.2.2 Critical components 
+When completing the Bellcore analysis of a PWA, it is necessary to identify components as critical or 
+non-critical. Non-critical components are those whose failure will not result in a signal path failure. An 
+example would be a visual indicator. The Bellcore tool provides  a way to exclude non-critical 
+components from the model. When creating system -level reliability models, it is appropriate to include 
+failure rates of only the critical components. 
+In Bellcore tool’s mission criticality column, enter “1”, if the component is critical for circuit operation, 
+otherwise enter “0”.  During MTBF calculation, blank cells are assumed to be mission critical. The 
+figures between 0-1 are also accepted by the tool and based on the criticality, the value can be 
+selected and entered. For example – If there are multiple decoupling capacitors in particular section or 
+multiple bulk capacitors in same setion, opening of one cap may not impact the functioning of circuit but 
+shorting of one capacitor can. In this case, the the criticality can be 0.5. If the judgement can not be 
+made, in that case it is recomended to use “1” or “0” based on criticality. 
+ 
+ 
+===== PAGE 16 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Input 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-3 
+CTLDP 103           Revision 2          20 May 2013 
+4.2.3 Boards with redundant and common circuits 
+If a circuit board has redundant and common signal path circuits, the Bellcore model must identify the 
+components in these circuits and group them accordingly so separate failure rates can be calculated for 
+each group.  For example, a TMR Mar k VIe terminal board has some components that are common to 
+all signal paths, and some that are specific to redundant R, S, and T paths. The Bellcore tool provides a 
+way to group these components separately and calculate failure rates for each group. Enter  the 
+appropriate name of the group (“common” or “R/S/T”) in  the “Group Designator” column in the 
+“Bellcore analysis” worksheet of the tool.  
+ 
+4.2.4 Effect of Temperature on the model 
+Component failure rates are a strong function of temperature and electrical stress. The circuit board 
+designer documents component temperature stress in the Bellcore tool. Ambient temperature is an 
+input to the tool and is assigned a default value of 35°C. This indicates that the average expected 
+ambient temperature inside the control cabinet or junction box over the life of the product is 35°C. If it is 
+known that the control hardware will be exposed to average temperatures above this value then the 
+Bellcore tool may be re -run with a higher temperature. The resulting failure rate or  mean time to fail 
+values may then be used in the system reliability model.  
+Example – If all components are considered critical, a simplex contact input terminal board at 35 0C 
+shows 756 years of MTBF, after applying the correction factor. Same board at 50 0C, shows 541 years 
+MTBF and at 200C, the MTBF for the board is 1031 years. 
+ 
+4.2.5 Outsourced Hardware 
+Outside suppliers provide portions of the Mark VIe control, notably Ethernet switches and power 
+supplies. The Control COE has obtained reliability calculations  for these components to be used when 
+creating system reliability models.  
+4.3 Application Information 
+Performing a reliability calculation on a collection of hardware without knowledge of how the hardware 
+is used will always result in a grossly conservative estimate of system reliability. Two pieces of 
+information for the system are required in order to create a valid reliability model.  
+4.3.1 Critical Signal Lists 
+Mark VIe controls often provide a large amount of inputs that are dedicated to monitoring conditions i n 
+a system that do not determine shut-down conditions for the system. At times, such signals may 
+constitute one half of all signals in a system. Often such inputs generate an alarm condition to alert 
+system operators to a condition that may require attenti on, but the process operation remains 
+unaffected. When creating a system reliability model it is important to identify these signal paths, as 
+they do not contribute to system failure if there is a failure in the signal path. Including non-critical signal 
+path hardware in a reliability model will result in MTBFO calculations that are significantly lower than 
+will be realized by the application.  
+Frequent contributors to this category are input signal paths that are not used at all in the system, either 
+to provide spares or because an excess of signals are provided by the hardware.  
+===== PAGE 17 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Input 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-4 
+CTLDP 103           Revision 2          20 May 2013 
+4.3.2 Application Code Redundancy 
+The application code running in a Mark VIe controller may have a substantial impact on the hardware 
+redundancy of signal paths. Take an example where three separate identical input devices are wired to 
+three separate simplex terminal board –  I/O pack assemblies and connected to R, S, and T networks. 
+Without application knowledge, a model of this hardware would show each signal path as a separate 
+simplex input capable of causing a system failure if they fail. In fact, application code votes the three 
+signals and two out of three (2oo3) working signals allow the system to continue operation.  A correct 
+reliability model would show the hardware as three paths  leading to a 2oo3 block and have on-line 
+repair set for the packs and the terminal boards. The incorrect simplex model will have terrible reliability 
+results while the corrected model will show nearly no contribution to system failures from this hardware.  
+ 
+===== PAGE 18 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-1 
+CTLDP 103           Revision 2          20 May 2013 
+5. Design and Optimization Procedures 
+5.1 Create a System Model 
+5.1.1 Obtaining BlockSim® and Mark VIe templates 
+BlockSim®  from ReliaSoft is a product that is corporate- licensed for use by all GE employees. GE 
+employees may obtain the software and documentation by visiting this link:  
+ 
+http://supportcentral.ge.com/products/sup_products.asp?prod_id=70197 
+The Control COE maintains a set of BlockSim®  templates that contain the hardw are available for Mark 
+VIe controls. Before beginning a system reliability study, please obtain the latest templates by 
+contacting the Control COE. The templates reflect the material contained in the following sections on 
+reliability block settings. In many cases, it is not necessary to modify the block settings provided in the 
+templates.  
+5.1.2 Model building in BlockSim®  
+The BlockSim®  Standard System Reliability Reference by www.ReliaSoft.com
+ documents the basic 
+methods used to create a reliability model with BlockSim® . These basics are not included in this DP, 
+as the information would be redundant to the well-written ReliaSoft documents.  
+5.1.3 Establish Model Resources 
+Correct modeling of Mark VIe repair practices depends  heavily on establishing resources in a reliability 
+model. A resource makes it possible to define a set of behavior for many blocks in a single location 
+making sensitivity studies much easier. Add a resource to a model by right-clicking on the Resources 
+folder in the BlockSim® application and selecting the resource type.  
+A Corrective Maintenance Policy shall be created, named Inspection Maintain, and set to 
+maintenance Upon Inspection (see Figure 5-1). Use this policy for hardware that cannot be repaired 
+while the system continues to operate. 
+Figure 5-1 Inspection Maintain Policy 
+ 
+===== PAGE 19 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 103           Revision 2          20 May 2013 
+An Inspection Policy shall be created with policy identifier Inspection Interval. This resource is used to 
+model hardware that requires the system to shut down in order to make repairs. Use this policy in 
+conjunction with the Inspection Maintain Policy. A prime example is a T-type terminal board. It is 
+possible to have a partial failure of the board that affects only R, S, or T signals and permits continued 
+system operation. Any application of a Mark VIe control has scheduled outages when maintenance 
+activities take place. Most typical is a spring and fall outage to coincide with minimum utility grid 
+demand. The inspection policy window provides a place to define the time interval between these 
+maintenance events. The settings shown in Figure 5-2 indicate that system inspection takes place at 
+the preferred maintenance interval of once a year (8760 hours) or when the system shuts down for 
+other reasons.   
+Figure 5-2 Inspection Policy 
+ 
+Another Corrective Maintenance Policy named 4 Hr MTTR  indicates maintenance upon failure. This 
+policy indicates that maintenance begins as soon as a failure occurs. Use this policy for hardware that 
+can be repaired while the system continues to operate. 
+A Crew Policy is helpful if delayed repair is of interest in the reliability model. The Mark VIe is designed 
+with the assumption that repair will take place wi thin four hours of a failure. The reality is that end users 
+must schedule maintenance activities with corresponding delays in completing maintenance. 
+BlockSim® provides a mechanism to simulate maintenance crew delay time. Create a crew policy. 
+Identify it as Crew Delay. Select the Add Logistic Delay check box. Define the delay expected before 
+maintenance starts. The following example illustrates a fixed one- day delay before maintenance 
+occurs.  
+===== PAGE 20 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-3 Crew Policy 
+ 
+ 
+ 
+5.1.4 Confirm Block Properties 
+Each block in a model contains reliability and maintenance settings organized under four tabs. 
+ReliaSoft documentation clearly describes the tabs and their data. Control COE templates provide pre-
+set blocks containing the correct settings for Mark VIe hardware. The following steps may be followed 
+should new blocks be needed or modifications required.   
+ 
+===== PAGE 21 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 103           Revision 2          20 May 2013 
+5.1.4.1 General Tab 
+The general tab should contain a clear name for the block (see Figure 5-4). For basic models, it is not 
+necessary to modify other fields in the general tab.  
+Figure 5-4 BlockSim® block properties and parameters for general tab 
+ 
+ 
+ 
+5.1.4.2 Reliability Tab  
+Each block shall have correct failure and repair data entered into the configuration fields. Under 
+Reliability Tab > Failure Distribution, select the Block can Fail check box if it is a physical component, 
+and it can fail as time passes by. Generally, use the Exponential distribution for electronic components 
+and the Wei bull distribution for Mechanical components for Exponential distribution, enter the failure 
+rate (Lambda), or mean time to failure, from the Bellcore model. 
+ 
+ 
+===== PAGE 22 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-5 BlockSim® block properties and Reliability tab 
+ 
+Note: To change the default Exponential parameter from Lambda (failure rate) to MTTF (mean time to 
+fail), select File > User_Setup and  check Use Mean Time for the Exponential distribution as shown 
+in Figure 5-5. 
+Figure 5-6 Selecting Mean Time in Exponential Distribution 
+ 
+ 
+ 
+===== PAGE 23 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-6 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+Under the “calculations” tab the “Displayed math Precision” sets the number of digits post the decimal 
+point in the availability figure after simulation. 
+It is possible to adjust Bellcore FIT rates based on field experience. The Control COE has determined 
+Bellcore FIT multipliers for different hardware types within the Mark VIe. It is important to consistently 
+apply multipliers to all blocks in a model to avoid deceptive model  results. The difficulty of consistently 
+applying multipliers makes it preferable that a model use straight Bellcore calculations. During final 
+report-out on the model it is possible to apply generalized adjustments to give a better estimate of 
+expected field reliability.   
+If it is desirable to adjust a reliability model to reflect fielded Mark VIe experience, use the following 
+values to multiply Bellcore FIT values:  
+I/O packs,  0.21 
+TB-Cards  0.32 
+Controller  0.28 
+Power Supply  0.27 
+ 
+I/O pack consists of the common processor board (BPPB for example) and specific application board. 
+(For example BPTC board in PTCC pack). Add the FIT values of both boards and then apply “I/O pack” 
+correction factor. Some I/O packs consist of additional “K” board. For example PTUR pack consists of 
+BPPB, BTUR and KTUR baords. In such cases add FIT values of all three boards and apply “I/O pack” 
+correction factor. 
+ 
+For all T, S and W terminal boards, apply “TB -cards” corrrection factor. For example TBAI, TDBS, 
+STAI, WROB 
+ 
+For all power supplies as well as power distribution baords, apply “ Power supply” correction factor.  
+Example of power distribution board:JPDM 
+===== PAGE 24 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-7 
+CTLDP 103           Revision 2          20 May 2013 
+5.1.4.3 Maintenance Tab  
+The maintenance tab allows definition of behavior upon failure (Corrective), as a preventive action 
+(Preventive), and upon inspection (Inspection). See Figure 5-6. 
+In the Corrective portion of block definition, the “Can Maintain Correctively” box is selected. The 
+repair distribution is Exponential, Mean Time is “4” hours, and Gamma is “0”.  
+These settings correspond with the published capability to repair a Mark VIe with four hour mean time 
+to repair. The setting for Corrective Maintenance Crews is set to (Default) unless a crew delay is 
+desired. If needed, the Crew Delay  property is selected using the As sign button. Corrective 
+Maintenance Policy is the field where differences in hardware repair are captured for the Mark VIe. 
+Items in the control that may be repaired while system operation continues use the pre-defined 4 Hr 
+MTTR policy. Included are I/O packs, Ethernet switches, and power supplies.  Items that may not be 
+replaced in a running system are set to Inspection Maintain. Included are T-type terminal boards and 
+power distribution components. Restoration Factor is Type II with numeric value of 1. 
+Figure 5-7 Block Corrective Maintenance 
+ 
+ 
+Field experience indicates that the repair distribution can be selected as Exponential, but in particular 
+case if repair duration is fixed, then the “Fixed duration “ box can be checked and duration can be 
+entered as 4.  
+ 
+===== PAGE 25 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-8 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+ 
+The Mark VIe is designed without preventive maintenance requirements. The Can Maintain 
+Preventively box should remain unchecked.  
+When Inspection Policy for a block is defined as 4 Hr MTTR, the Inspection portion of Maintenance 
+does not really have an impact on the the system model. If the block fails, it gets replaced. If Inspection 
+Policy is defined to be Inspection Maintain, the Inspection portion of Maintenance is required to be set 
+correctly as follows:  
+ Set the “Can Perform Inspection” check box. 
+ Select Fixed Duration with a value of 1 hour. 
+ If used, select the correct Inspection Crews value. 
+ Select Inspection Interval as the Inspection Policy value. 
+ Set Restoration Factor to type II with numeric value of 1. 
+ Leave the default selections of Failure Detect Threshold with numeric value 0. 
+===== PAGE 26 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-9 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-8 Inspection Maintenance 
+ 
+ 
+ 
+5.1.4.4 Other Tab 
+The Other tab of BlockSim® contains features not needed in normal Mark VIe control simulations and 
+may be left at the default values.  
+===== PAGE 27 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-10 
+CTLDP 103           Revision 2          20 May 2013 
+5.1.5 Grouping the Blocks 
+It is easier for someone reviewing the reliability model if the organization of the blocks parallels the 
+physical panel contents. Creating a separate reliability diagram for each cabinet in a system is an easy 
+way to obtain this organization. It then becomes convenient to confirm that a diagram contains all of the 
+hardware in an associated cabinet. A system -level diagram may then combine the panel diagrams by 
+including them in sub-diagrams. Additionally, comments blocks can be added in the model. These 
+comments will not affect the results. 
+CAUTION: Comments become system blocks if saved in XML format and you cannot run the 
+simulations with the floating (unconnected) system blocks. If you need to save as XML, in such case, 
+remove the comment blocks manually before saving. The Graphical representation of the system will 
+be altered to be in one line. Also note that in BlockSim®  7, you may not represent more than 120 
+Blocks in a single row. Adding more than 120 Blocks creates overlaps of the blocks.  
+It is advised to avoid the option Block represents multiple identical blocks under the General tab, if 
+your system has redundancies. This option may be used if you have simple ser ial systems. But this 
+may cause confusion to the reviewer. 
+5.1.6 TMR Terminal Board Reliability Models 
+Mark VIe systems often use the TMR -capable terminal boards. It is important to model these boards 
+correctly in the system reliability block diagram. The physic al designs of the boards contain some 
+components common to all three redundant R, S, and T signal paths, with the remaining components 
+split into separate R, S, and T signal paths. It is necessary to create reliability models that represent the 
+common and redundant circuit groups on the board for accurate results.  
+Creating a system model for a TMR board starts with the Bellcore model calculations for the board 
+(Section 4.2.3). For a TMR board it is necessary to group the components into Common, R, S, and T  
+circuits. In almost all cases, the failure rates for the R, S, and T circuit groups will have the same 
+numeric value.  The following diagram shows the correct system model for the TBAI TMR terminal 
+board created from this information. 
+Figure 5-9 T-type terminal board reliability model 
+ 
+The reliability block diagram correctly shows the common (COMM) and redundant (R/S/T) portions of 
+the terminal board as separate blocks Input signals pass through the block representing the common 
+circuits. Signals then split through three identical blocks representing the R, S, and T paths, then three 
+redundant I/O pack blocks, and then re-combine in a 2-out -of-3 (2oo3) node. The TBAI COMM block 
+will cause a system failure when it fails. A single TBAI R/S/T block failure will not cause a system 
+===== PAGE 28 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-11 
+CTLDP 103           Revision 2          20 May 2013 
+failure. They have their repair policy set to “inspection maintain” to correctly model the need to shut 
+down the system to perform a repair. The PAIC blocks will not cause a system failure and they may be 
+maintained on a 4 Hr MTTR policy. This TMR terminal board model yields MTBFO results that are 
+substantially higher than a model where all of the failure rate is contained a single series block. It also 
+allows simulating the effect of leaving a partially failed terminal board in place until a system outage is 
+scheduled.  
+This same kind of circuit redundancy is present in many of the Mark VIe power distribution boards. You 
+must use care when building a reliability block diagram with power distribution components to ensure 
+common and redundant failure modes are accurately and fairly represented.  
+5.1.7 Organizing the Model using Sub-Diagrams 
+Sub-diagram is a handy way to organize the model into logical / physical groups. For example, if you 
+have 3 panels, namely processor panel, IO Panel 1, IO Panel 2, then you can have the sub-diagrams 
+named accordingly and they can be called in the main diagram multiple times, if needed. This saves a 
+lot of time in building the model. There can be sub-diagrams inside a sub-diagram, as shown below. 
+Figure 5-10 Sample of Sub-diagrams used in the model 
+ 
+ 
+ 
+===== PAGE 29 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-12 
+CTLDP 103           Revision 2          20 May 2013 
+5.1.8 Including Redundancy from the Application Code  
+In Mark VIe systems, it is not uncommon to have features in application code that alter the redundancy 
+of a control system. It is necessary to include these features in reliability models, if MTBFO results are 
+to be trusted. In most cases, the application code feature of interest will be voting of m ultiple simplex 
+inputs at the application code layer. This should be represented in the model as simplex signal paths 
+feeding into a 1oo2 or 2oo3 node. In some applications, redundant output paths are used for failure 
+tolerance. These may be modeled as simplex output paths feeding a 1oo2 or 2oo3  node.  
+For example –  
+In Gas turbine simplex application, there are three pressure transmitters in the same line to measure 
+compressor discharge pressure feeding three different STAI boards and PAIC packs. The pres sure 
+transmitter outputs 4-20mA based on the pressure input. In application code , the median select block 
+is used and so this system shall be represented in parallel in reliability block diagram.( refer section 
+14.2)  
+If the reliability of control system ( without field sensors) is the point of interest then the RBD is as 
+follows. 
+Figure 5-11 Example application level redundancy in GT controls 
+ 
+PA IC -S
+PA IC -TSTA I-T
+STA I-S
+STA I-R
+  
+If the relaibility along with field sensors and transmitters i s required, then the transmitters also form the 
+part of RBD as follows. The transmitter reliability data needs to reffered from the manufacturer’s 
+literature.  
+===== PAGE 30 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-13 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-12 Example application level redundancy including field devices in GT controls 
+PA IC -S
+PA IC -TSTA I-T
+STA I-S
+STA I-R
+Pressure
+Transmitter
+T
+Pressure
+Transmitter
+S
+Pressure
+Transmitter
+R
+ 
+ 
+In steam turbine application, there are three temperature sensors to measure inlet steam temperature 
+and if the system is simplex, , they feed three different STTC boards and PTCC packs. This system 
+shall be represented in parallel in reliability block diagram. 
+Figure 5-13 Example application level redundancy including field devices in ST controls 
+PTCC- S
+PTCC- TThermocouple
+T
+STTC-T
+STTC-R
+STTC-SThermocouple
+S
+Thermocouple
+R
+ 
+In plant controls HRSG application, for drum level control, three lev el transmitters are deployed and if 
+the system is simplex, they are connected to three STAI terminal boards and PAIC packs. The 
+application code sees them as redundent inputs. This system shall be represented in parallel in 
+reliability block diagram. 
+ 
+Figure 5-14 Example application level redundancy in plant controls (without field sensors)  
+ 
+===== PAGE 31 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-14 
+CTLDP 103           Revision 2          20 May 2013 
+PA IC -S
+PA IC -TSTA I-T
+STA I-S
+STA I-R
+ 
+  
+5.1.9 Importance of Critical Signal List 
+A Critical Signal List plays a vital role in improving MTBFO simulations. In any  system, there are very 
+few critical signals –  those signals that can cause a  Trip action of the system if they fail. Identifying 
+these critical signals and where they are connected to a Mark VIe control allows exclusion of all but the 
+critical paths in reliability calculations.   
+Since a Mark VI e control system may contain a mix of critical and non-critical signals on the terminal 
+boards, some simple approximations can  improve the system reliability block diagram model. A simpler 
+alternative to analyzing each terminal board and its circuits for criticality is to use a percentage of 
+terminal board failure rates in the model. For example, if a contact input terminal board accepts 24 
+inputs and six of them are critical, it is reasonable to use only 6/24 of the terminal board FITs in the 
+reliability model. When considering an I/O pack the same approximation does not apply. There are a 
+many circuits inside of a pack that are common to all signal paths and it would be too optimistic to scale 
+the FITs down as a percentage of signals used. Instead, the standard approach should be to continue 
+to use all of the FITs for an I/O pack, even if only a portion of the signals are critical. 
+5.2 Model Simulation, Interpretation, and Optimization 
+5.2.1 Reliability Simulation Background 
+Directly calculating reliability of systems as complex as a Mark VIe control is nearly impossible. 
+BlockSim® handles this challenge by looping through multiple simulations of elapsed time. BlockSim® 
+uses a random number generator to create failures based on the reliability distribution defined for each 
+block. Repair modeling uses the block definitions of repair behavior. The results of many simulation 
+runs combine into a statistical view of the reliability of the system. There are settings that influence the 
+speed and quality of the simulation calculations. BlockSim® documentation contains a great deal of 
+information on the simulation process. Experience with Mark VIe models has lead to the following 
+suggestions.  
+5.2.2 Suggested Simulation Settings 
+BlockSim®  s imulation settings are made through three tabs in the Maintainability / Availability 
+Simulation box. General settings that yield consistent results are as follows:  
+===== PAGE 32 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-15 
+CTLDP 103           Revision 2          20 May 2013 
+• Simulation End Time - System reliability simulations will only provide accurate results if the 
+system fails during the simulation time.  Start with Simulation End Time of 10 * Mission Time, 
+and verify at least three system failures occurred during the simulation.  Increase the Simulation 
+End Time as needed. The example below shows 200,000 hours as the End Time setting.  
+• Compute Point Availability  - Set to 10 as a default; refer to BlockSim® documentation for 
+further instructions.  
+• Random Number Generator  - Select the “Use a Seed” box and set the seed value to "1". 
+Making this selection ensures that repeated simulation runs will generate the same sequence of 
+random numbers, making results consistent. Without this selection, the random number 
+generator may create somewhat different results for repeated simulations. Such differences 
+may mask small changes expected as part of model optimization.  
+• Fixed number of Simulations - Experience has shown that 1000 simulations will yield 
+consistent results that match well with other analysis techniques.  
+Figure 5-15 BlockSim® Maintenance and availability simulation settings 
+ 
+ 
+Settings in the Throughput Settings tab have no impact for typical Mark VIe reliability studies. Do not 
+select the Run Throughput Simulation check box. Refer to BlockSim® documentation for further 
+information on throughput studies.  
+Options in the Display/Other Settings tab deal with display of simulation progress and saving of log 
+files. These options do not affect the numeric results. Consult BlockSim® documentation for help in 
+selecting settings based on personal preference.  
+===== PAGE 33 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-16 
+CTLDP 103           Revision 2          20 May 2013 
+5.2.3 Running a Simulation 
+When beginning a simulation, a display similar to the following figure will appear. It provides a real -time 
+display of the current simulation number and an Estimated Time of Completion (ETC). You m ay stop a 
+simulation before the total number of simulations completes if you need a quick check of results. The 
+full set of simulations must be allowed to complete for any comparisons between runs to be valid.   
+Figure 5-16 Simulation Status Display 
+ 
+ 
+ 
+===== PAGE 34 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-17 
+CTLDP 103           Revision 2          20 May 2013 
+5.2.4 Validate the entered data 
+Before going to final results, it is important to make sure that the data regarding the MTBF/ FITs is as 
+per the bellcore results with correction factor applied.  
+Select projects > Item Propereties table > 
+Select the diagram name. 
+Figure 5-17 Item Properties table 
+ 
+Compare block failure distribution against each block with the intended data for that block. If correction 
+factor was applied while entering the data, consider it while cross checking with the bellcore tool output. 
+ 
+ 
+ 
+ 
+===== PAGE 35 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-18 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+There is one more method with which the entered data can be validated. 
+After completing the simulation, go to Simulation Results Explorer. Click the “Block” and then “ Block 
+Summary”.  
+Figure 5-18 Block Summary 
+ 
+  
+Export the simulation summary to Microsoft excel. Add two columns: FITs and Repair time.  Use the 
+columns to calculate FITs and Rapair time. 
+FIT (= Expected NOF / Block Uptime * 1e9) 
+ 
+===== PAGE 36 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-19 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-19 FIT value data entry validation 
+ 
+ 
+Repair time (= block downtime / Expected NOF)   
+Figure 5-20 Repair time data entry validation 
+ 
+===== PAGE 37 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-20 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+ 
+Compare FITs with the Bellcore outputs. If both of them are in close proximity, then the data entered 
+can be considered as correct. If correction factor was applied while entering the data, consider it while 
+cross checking with the bellcore tool output. 
+Similary compare the calculated repair time with the repair time intended, 
+ 
+5.2.5 Viewing the Results 
+Results are available after completing the simulation runs in the Simulation Results Explorer . The 
+following figure shows the simulation results for a simple system consisting of simplex and TMR I/O 
+plus TMR controllers.  
+===== PAGE 38 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-21 
+CTLDP 103           Revision 2          20 May 2013 
+Figure 5-21 Simulation Results Explorer 
+ 
+Common reliability metrics are available directly from the results. Using the definition of MTBFO the 
+result is calculated as 999,945.6 hours uptime / 9.52 failures = 105,036.3 hours.  
+5.2.6 Understanding Failure Causes 
+It is rare for a first-pass reliability model to deliver results that meet reliability goals for a system. In 
+almost every case, the calculated reliability is less than the target reliability. The greatest value in 
+conducting reliability analysis is understanding which device failures are contributing most to system 
+failures. BlockSim®  offers several ways to view simulation results to determine the blocks with the 
+greatest impact on system failures.  
+===== PAGE 39 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-22 
+CTLDP 103           Revision 2          20 May 2013 
+Selecting Simulation Plot within a reliability diagram allows the selection of RS DECI as the plot type. 
+This ReliaSoft Downing Event Criticality Index plots the leading causes of downin g events or mission 
+failures. Adjust the number of items plotted for best presentation of the information.  
+Figure 5-22 Example RS DECI plot 
+ReliaSoft BlockSim  7 - ww w.ReliaSoft.com
+RS DECI
+ 
+ 
+NTRON 508TX STTC PRTD PRTD STTC0.000
+9.282
+1.856
+3.713
+5.569
+7.425
+Availability
+5 It em(s)
+100%
+50%
+0%
+Fred Boettner
+GE Energy
+12/4/2007
+8:15:27 PM
+ 
+ 
+===== PAGE 40 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-23 
+CTLDP 103           Revision 2          20 May 2013 
+Selecting RS DECI Tableau as the plot type shows the contributi on of each system element to downing 
+events as area in the plot. The larger the area associated with a block, the greater the contribution to 
+causing downing events. This plot is particularly useful in identifying a particular type of block that is 
+having a repetitive impact on the downing events.  
+Figure 5-23 Example RS DECI Tableau Plot 
+ReliaSoft BlockSim  7 - ww w.ReliaSoft.com
+RS DECI
+ 
+ 
+SRTD
+PRTD
+STTC
+PTTC
+NTRON 508TX
+PTTC
+STTC PRTD
+SRTD
+PTTC
+STTC
+PRTD
+SRTD
+PTTC
+STTC
+PRTD
+SRTD
+TBAI COMM
+TBAI COMM
+TBAI COMM
+T...
+Availability
+65 I t em(s)
+100%
+50%
+0%
+Fred Boettner
+GE Energy
+12/4/2007
+8:15:50 PM
+ 
+ 
+It is also possible to transfer the simulation results into an Microsoft Excel spreadsheet for further data 
+reduction. 
+5.2.7 Validating the Results 
+The two RS DECI plots are the best means to validate a reliability model. The blocks that will contribute 
+most to system failures are those known to be simplex, and those that have the highest failure rate. If 
+the DECI results do not show these as the largest contributors, then work must be done on the model 
+to determine why some other block is causing failures, and correct the model or block. As a point of 
+reference, a typical simplex Mark VIe system will generate MTBFO results that are in the range of 
+20,000 to 50,000 hours. A full TMR Mark VIe will generate MTBFO results that are typically between 
+120,000 and 600,000 hours. Review any results that fall outside of these ranges to determine if they 
+make sense to someone familiar with the system and its expected reliability.  
+===== PAGE 41 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Design 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-24 
+CTLDP 103           Revision 2          20 May 2013 
+5.2.8 Modifying the System to Improve the Results 
+Improving results starts with identification of the blocks having the largest contribution to system 
+downing events. This is done with the DECI plots or sorting the summar y data to show the blocks with 
+the largest number of system downing events. The following table shows the results of a simple system 
+where it is clear that the NTRON 508TX switch used in a simplex system has generated the largest 
+number of downing events. It is followed by all of the simplex hardware in the system, then by the 
+beginning of the TMR hardware. Note that the TMR hardware that is contributing the most is the 
+common portion of a terminal board that does not feature any redundancy.  
+Block Name (Diagram) RS DECI SD Events 
+NTRON 508TX {Simplex IO} 9.28% 1.37 
+STTC {Simplex IO} 6.91% 1.02 
+PRTD {Simplex IO} 6.50% 0.96 
+PRTD {Simplex IO} 6.44% 0.95 
+STTC {Simplex IO} 6.23% 0.92 
+STTC {Simplex IO} 6.10% 0.9 
+PRTD {Simplex IO} 5.89% 0.87 
+PTTC {Simplex IO} 5.28% 0.78 
+PRTD {Simplex IO} 5.01% 0.74 
+STTC {Simplex IO} 5.01% 0.74 
+PTTC {Simplex IO} 4.95% 0.73 
+PTTC {Simplex IO} 4.81% 0.71 
+PTTC {Simplex IO} 3.93% 0.58 
+TBAI COMM {TMR IO} 3.73% 0.55 
+TBAI COMM {TMR IO} 3.52% 0.52 
+Table 5-1 Sorted Summary Data  
+Once the major contributors to downing events are identified, it is time to challenge assumptions made 
+during model creation. Most assumptions and simplifications made when creating a reliability model 
+reduce the calculated system reliability.  
+• Have non-critical signals been included, rather than dealing with the added complexity of 
+modeling partial terminal board FITs?  
+• Have application features aiding redundancy been omitted?  
+• Have simple models been used for power distribution, instead of correct models including board 
+redundancy?  
+The second step is to determine the causes of reduced reliability and determine if any remediation is 
+possible. The DECI plots are a fast visual means of observing the primary c ontributors to system 
+failures. If it is apparent that the model is correct, it is time to discuss the results with the system 
+architects responsible for hardware redundancy. It is outside the present scope of this design practice 
+to cover all of the possible ways that a system may be altered to change the reliability.  
+ 
+ 
+===== PAGE 42 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Output 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+6-1 
+CTLDP 103           Revision 2          20 May 2013 
+6. Design Output 
+Design output should be stored in an Engineering Results Database entry (eRDB), Document Archive 
+& Retrieval Tool entry (DART), or other business specific document archiving method as part of the 
+reliability model deliverable.  
+6.1 System Configuration Input 
+The input to the reliability model must be documented. This may be a reference to an original material 
+list or other input to the reliability model.  
+6.2 BlockSim® Output 
+BlockSim® is largely self-documenting. A saved reliability project documents all of the hardware 
+included in the model. For each block in the system, the settings for reliability and repairability are part 
+of the project record. It is necessary to save a project after a final simulation run is complete in order to 
+preserve the numeric output of the simulation.  
+6.3 Documentation of Assumptions and Outcome 
+A large part of creating a successful reliability study is documenting assumptions that have gone into 
+the study. A raw hardware list for a Mark VIe control says little about the mission reliability. The 
+reliability model reflects understanding of application code impact, critical signal list, and repair policies. 
+It is essential that the design output clearly documents any changes recommended for the system to 
+achieve the target reliability.   
+ 
+ 
+===== PAGE 43 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-1 
+CTLDP 103           Revision 2          20 May 2013 
+7. Design Verification, Validation and Risk Assessment 
+7.1 Design Verification Process 
+Because of the complexity of the simulation model, it is critical to carefully verify accurate configuration. 
+ Verify the list of system hardware is accurate and complete 
+ Verify the failure rate, or mean time to failure, for each block matches the current Bellcore model 
+for that component 
+ Verify the maintenance parameters are set properly for each block 
+ Verify all TMR-type terminal boards are represented by a common block and 3 redundant R/S/T 
+blocks followed by a 2-out-of-3 (2oo3) node  
+ Verify the power distribution model includes all appropriate redundancy 
+ Verify all redundant signal paths defined by the application layer software are correctly 
+represented by appropriate voting nodes.  
+ Verify the list of critical signals on the terminal boards, and proportionally scale the terminal 
+board failure rates 
+ Verify that each non-redundant block actually represents a single-point failure mode 
+ Verify the MTBF/ FITs data entered for each block. 
+ Verify that each system simulation includes at least 3 system failures 
+7.2 Reliability Model Validation 
+System reliability models are often analyzed before the physical creation of the system. Beyond the 
+validation discussed in section 5.2.7, about all that can be done to validate reliability model is peer 
+review and comparison with prior work of similar content 
+7.3 Risks 
+A system reliability model, as described in this design practice, only accounts for hardware failures that 
+are predictable, based on the prior industry experience encompassed by the Bellcore standard. It does 
+not include the effects of circuit design errors, vendor component problems , manufacturing defects, 
+incorrect application, software bugs, unexpected environmental stresses, deferred maintenance, or 
+other special causes. Special causes can dominate the observed reliability of fielded systems.  
+The reliability model does not include failure models for the embedded firmware and application code of 
+the Mark VIe system. At times, the application code has failure modes that dominate the system 
+reliability.  
+The primary risk with a Mark VIe control system reliability model is that the us er can become convinced 
+that the entire system will be reliable when only a portion of the system is included in the model. It is 
+essential to remember that a system reliability model is just one tool that is part of the comprehensive 
+EEDI-180 Design for Reliability Process.  
+===== PAGE 44 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Validation 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-2 
+CTLDP 103           Revision 2          20 May 2013 
+An additional risk is that almost all assumptions used when creating a Mark VIe reliability model lead to 
+a lower estimation of reliability than is justified by fielded system experience. This may lead to decisions 
+to ship more hardwar e redundancy than is necessary to meet market expectations. Excessive 
+hardware costs can reduce the competitive position of the GE business taking the product to market. 
+The best defense against this is a properly staffed, executed, and reviewed reliability study whose 
+results are compared to market needs. 
+ 
+===== PAGE 45 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Checklist 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8-1 
+CTLDP 103           Revision 2          20 May 2013 
+8. Design Practice Checklist 
+The section numbers in the checklist provide a cross -reference to the applicable section in this design 
+practice.  
+Table 8-1 Design Practice Checklist 
+ 
+No. 
+Question                                                                   
+All questions must be written so that the correct 
+answer is Yes. 
+DP 
+Paragraph 
+Reference 
+Applicable 
+Reviews          
+C = CDR               
+P = PDR              
+D = DDR                 
+V = DVR         If 
+other, list 
+review type 
+Comply?   
+Put an X in the 
+appropriate box 
+Explain (if no or NA) Yes No NA 
+3.1 Have you determined questions to be 
+answered by model? 3.1 C,P     
+3.2 
+Have you ensured that the people 
+necessary to identify hardware, critical 
+signals, and application code redundancy 
+impact will support the reliability study? 
+3.2 C,P     
+4.1 Have you identified hardware in system? 4.1 C,P     
+5.1.1 Have you obtained reliability block 
+templates from Controls COE? 5.1.1 C,P     
+4.3.1 Have you obtained critical signal list from 
+application engineering? 4.3.1 C,P     
+4.3.2 Have you obtained redundancy features of 
+application code? 4.3.2 C,P     
+5.1.3 Have you created project resources to 
+model repair behavior? 5.1.3 C,P     
+5.1.4 Have you confirmed block properties? 5.1.4 C,P     
+5.2 Have you generated model, simulated, and 
+checked results? 5.2 C,P     
+7.1 Have you conducted a quality review of the 
+results? 7.1 C,P     
+6 Have you finalized output of reliability 
+study? 6 C,P     
+ 
+ 
+ 
+DP Number: 
+Design Review Title: 
+Design Review Number: 
+Completed by: 
+Date: 
+===== PAGE 46 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Experience 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-1 
+CTLDP 103           Revision 2          20 May 2013 
+9. Experiences and Lessons Learned 
+System reliability models for a Mark VIe control are not a valid indication of MTBFO without proper 
+inclusion of a critical signal list and redundancy features in application firmware. A “bucket of parts” 
+reliability model is only able to predict the frequency of repair for a system   MTBFO can be 10:1 less 
+than a properly configured model.  
+BlockSim® includes features that allow reasonable modeling of common r epair practices used with 
+Mark VIe control equipment. Consistent use of resources to set up repairability practices improves the 
+ability to use and review a model.  
+To achieve accurate MTBFO, minimum three failures need to be observed during simulation. In  
+redundant systems, sometimes very less failures (Less than 1 or close to 0) are observed in simulation 
+and in that case, the number of simulations can be increased to observe failures. The last option is to 
+increase the “simulation end time”. 
+For the star t block, dummy block and end block in the reliability tab, uncheck the “Block can fail” box. 
+Otherwise, the MTBFO is severely impacted on the lower side. 
+ 
+Figure 9-1 Start, End, Dummy block properties 
+ 
+ 
+===== PAGE 47 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Experience 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+9-2 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+ 
+In Node properties, under general tab, specify the correct number of paths so the model can clearly 
+interpret the redundant paths. 
+Figure 9-2 Node properties 
+ 
+ 
+When analysis like “ failure to trip” is done, use FMEDA (Failure Mode Effect Diagnostic Analysis) data 
+to make the model more realistic.  
+Generating an accurate system reliability model may require a man-month of input to complete.  
+ 
+ 
+===== PAGE 48 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems References 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+10-1 
+CTLDP 103           Revision 2          20 May 2013 
+10. References 
+The procedure outlined in this DP is intended to support the Design For Reliability process as described 
+in EEDI-180 and supported by the Systems Reliability Engineering Community.  
+The need for a system reliability model may  be apparent at any point in a development project to 
+support the requirements of EEDI-120, the Technical Review Instructions.  
+Reliasoft publishes four documents that are of particular value when conducting a system reliability 
+study.  
+• BlockSim® Version 7 User’s Guide 
+• BlockSim® 7 System Analysis Reference 
+• BlockSim® 7 Software Training Guide 
+• BlockSim® Standard System Reliability Reference 
+All of these are available to GE employees through the GE Global Research SixSigma Cafe’ 
+ 
+ 
+===== PAGE 49 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Contributors 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+11-1 
+CTLDP 103           Revision 2          20 May 2013 
+11. Contributors 
+Contributor Organization Contribution 
+Fred Boettner GE Energy Approver 
+Parag Acharya GE Energy  Author 
+Sreenivasa 
+Kothamasu 
+GE Energy  Co-Author 
+Andrew McArthur GE Energy Reviewer 
+   
+Table 11-1 Contributors for revision 1 
+ 
+ 
+ 
+ 
+ 
+===== PAGE 50 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Revisions 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12-1 
+CTLDP 103           Revision 2          20 May 2013 
+12. Revision History 
+Table 12-1 Revision History for Design Practice 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed 
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 
+0 12/13/2007 Fred Boettner Need identified X X X X X X X X X X X X X X 
+Description: First issue.  Based on template revision 6 and EEDI-180 
+1 05/20/2010 Parag Acharya ISO Update X X X X X  X  X  X X X X 
+Description:  New material and lessons learned. 
+2 05/20/2013 Sreenivasa Kothamasu ISO Update        X       
+Description: Changed checklist format. No other changes. 
+                  
+ 
+                  
+ 
+                  
+ 
+                  
+ 
+ 
+===== PAGE 51 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Recommendations 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13-1 
+CTLDP 103           Revision 2          20 May 2013 
+13. Recommendations 
+Present reliability models consider only the hardware failures in a control. As business expertise 
+develops in predicting software / firmware failure rates the reliability models should include software / 
+firmware failure rates in system models.  
+An on-going task at the  Controls COE is to track fielded reliablity of control equipment to determine 
+multipliers between Bellcore calculations and fielded data.  
+ 
+===== PAGE 52 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-1 
+CTLDP 103           Revision 2          20 May 2013 
+14. Appendices 
+14.1 Definitions 
+Table 14-1 Definitions 
+Title Description 
+1oo2, 2oo3 A common way to represent system redundancy where one-out-of-two or two-out-of-
+three items must be working for the system to remain operational. 
+Availability The probability that the system will perform its intended function at any specific point in 
+time, when used under stated operating conditions. 
+RBD Reliability Block Diagram (RBD) is the graphical representation of reliability model. It 
+defines the system, which contains all the subsystems and components that can result in 
+a system failure. 
+Blocks Blocks in BlockSim® are a representation of reliability information at some level in a 
+system. At the lowest system level in a Mark VIe model a block represents the reliability 
+and repair policy for a single portion of control hardware. It is possible to combine blocks 
+in a system to create higher level blocks if that aids the organization of the model.  
+CM Corrective maintenance policies –  Conditions to determine when to perform corrective 
+maintenance on an item. 
+Crew Crew policies –  Conditions to determine when crew will be available to perform specific 
+actions & specifies logistic time & costs associated when engaging crew. 
+Diagrams BlockSim® Diagram Sheets provide the canvas on which you will create your reliability 
+block diagrams (RBDs). You can also add annotations to Diagram Sheets. 
+Failure 
+Rate (λ): 
+Failures per unit time –  the Bellcore model assumes a constant failure rate for electronic 
+assemblies.  Constant failure rates for electronic components are commonly given in 
+FITs (Failures In Time), with units of failures per 1e9 hours.  Constant failure rate is 
+called Lambda in BlockSim® , and is the reciprocal of mean time to fail (MTTF).  Lamda 
+or mean time to fail are parameters of the exponential failure time distribution. 
+I Inspection policies – Conditions to determine when to perform inspection on an item. 
+===== PAGE 53 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-2 
+CTLDP 103           Revision 2          20 May 2013 
+Title Description 
+Mean 
+Availability 
+The average proportion of time within a specified period under specified conditions that a 
+system is operational.  Calculate Mean Availability as the ratio of Uptime to the Total 
+Time of the specified period. 
+Mission 
+Failure 
+A system failure that occurs within the specified operating period required (mission time), 
+typically 20 years or 175,000 hours. ReliaSoft also refers to these as Downing Events in 
+their documentation.  
+MTBF  Mean Time Between Failures – the average time between failures for a repairable item 
+during a specific period of time under specific conditions, or the ratio of the cumulative 
+operating time to the number of failures of that item.  Calculate MTBF as the ratio of 
+Uptime to the Number of Failures of a repairable item. 
+MTBFO Mean Time Between Forced Outages - the average time between forced outages due to 
+failure of a repairable system during a specific period of time under specific conditions, or 
+the ratio of the cumulative operating time to the number of failures for that item.  
+Calculate MTBFO as the ratio of Uptime to the Number of System Failures during a 
+specified period. 
+MTTF Mean Time To Failure – the average time to failure for a non-re pairable item during a 
+specific period of time under specific conditions, or the ratio of cumulative operating time 
+to the number of failures of that item.  Calculate MTTF as the ratio of Total Unit Operating 
+Time to the Number of Failed Units during a specified period.  MTTF is the reciprocal of 
+constant failure rate. 
+MTTR Mean Time To Repair –  the average time needed to restore a system to its normal 
+operating condition after the failure of a specified component.  Calculate MTTR as the 
+ratio of Total Cum ulative Repair Time to Total Number of Failures of the specified 
+component.  The Mark VIe supports a four-hour MTTR for most components. 
+PM Preventive maintenance policies –  Conditions to determine when to perform preventive 
+maintenance on an item. 
+Ps 
+Probability of Success 
+ 
+Discrete trials: Ps=(#Successes)/(Total Trials)  
+Exponential Distribution: Ps= R (t) = e-λt 
+PWA Printed Wiring Assembly –  The term used to refer to a completed circuit board including 
+the board and the components applied to the board.  
+===== PAGE 54 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-3 
+CTLDP 103           Revision 2          20 May 2013 
+Title Description 
+Spare Spare part Pools – Conditions to determine when spare parts will be available when 
+needed. Included are logistic time & costs associated with obtaining the spare part. 
+Template Templates in BlockSim® are a collection of blocks, often with a dire ct relationship 
+between blocks and a piece of hardware in a system. 
+TMR Triple Modular Redundancy – The term in common use to describe a system that 
+features three redundant signal paths and the means to vote two out of three. Controllers 
+and signal paths within such a Mark VIe system designated as R, S, and T.   
+ 
+ 
+14.2 Reliability Block Diagram basics 
+ 
+Reliability Block Diagram (RBD) is the graphical representation of reliability model. It defines the 
+system, which contains all the subsystems and components that can result in a system failure. 
+It is the graphical representation of the system, which shows how the survival of a system depends on 
+its components. RBDs can represent series systems, parallel systems and mixed systems. 
+Series system example – 
+The survival of a fan depends on, 
+Blades AND motor AND regulator AND on-off switch.  
+The RBD for this system is, 
+ 
+Figure 14-1 RBD for series system 
+ 
+ 
+This is a series system. System survival depends on the survival of all components. 
+===== PAGE 55 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-4 
+CTLDP 103           Revision 2          20 May 2013 
+ 
+Multiply the reliabilities of individual block to calculate System reliability. 
+If the reliability figures of subsystem are, 
+Blades – Rb –0.8 
+Motor – Rm –0.85 
+Regulator – Rr--0.9 
+ON-OFF Switch –Rs –0.95 
+Reliability of Fan Rf = Rb X Rm X Rr X Rs 
+Reliability of Fan Rf = 0.8 X 0.85 X 0.9 X 0.95 = 0.5814 or 58.14% 
+System reliability is lesser than the least reliable component in the series system.  
+ 
+Parallel system Example  – 
+To measure temperature of a surface, thermocouple and RTDs are us ed at a time then they form a 
+parallel redundant system. 
+Figure 14-2 RBD for parallel system 
+ 
+ 
+This is a parallel redundant system. Proper functioning depends on survival of any one component. 
+System failure depends on the failure of all components. Therefore, system unreliability is equal to the 
+multiplication of individual block unreliability figures. Unreliability is the probability that a product cannot 
+perform its intended function without failure for a specific period of time under specific conditions.  
+Reliability = (1-Unreliability) 
+ 
+ 
+===== PAGE 56 =====
+Reliability Block Diagram Modeling of Mark VIe Control Systems Appendices 
+ 
+©  2013 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE pr oprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-5 
+CTLDP 103           Revision 2          20 May 2013 
+If reliability figures of the blocks are, 
+Thermocouple scheme –Rt –0.8 
+RTD scheme –Rr –0.9 
+Then,  
+Unreliability of the system = (1-Rt) X (1-Rr) = (1-0.8) X (1-0.9) = 0.2 X 0.1 = 0.02 
+Reliability of the system = (1-0.02) = 0.98 or 98% 
+In parallel redundant system, the reliability of the system is higher than the least reliable 
+component. The control systems generally have combination of series and parallel blocks in 
+their RBD. 
+This is how the reliability block diagram helps in calculating the reliability of the system from 
+the reliability of the individual system components. 
+ 
+ 
+ 

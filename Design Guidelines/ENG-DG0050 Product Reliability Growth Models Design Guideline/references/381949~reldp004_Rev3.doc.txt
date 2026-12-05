@@ -1,0 +1,1061 @@
+
+
+GE Power & Water DESIGN PRACTICE
+
+
+
+
+
+
+
+                                  RELDP004
+
+                      Product Reliability Growth Models
+
+                                 Attributes
+
+|DP Title:                          |Product Reliability Growth Models and          |
+|                                   |Corrective Actions Effectiveness               |
+|DP Number:                         |RELDP004                                       |
+|Original Issued Date:              |12/18/2006                                     |
+|Latest Revision                    |11/29/2013                    Revision 3       |
+|Hierarchy Level:                   |Level 2 - System/Sub-system DP                 |
+|Technology Category:               |Reliability                                    |
+|                                                                                   |
+|Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N): |
+|Chapter Title           |STL   |Export |Chapter Title                |STL   |Export |
+|A) Attributes           |II    |N      |B) Table of Contents         |II    |N      |
+|C) List of Figures,     |II    |N      |1.0 Scope                    |II    |N      |
+|Tables                  |      |       |                             |      |       |
+|2.0 Concept             |II    |N      |3.0 Requirements             |II    |N      |
+|4.0 Inputs              |II    |N      |5.0 Procedures               |II    |N      |
+|6.0 Outputs             |II    |N      |7.0 Verify, Validate, Assess |II    |N      |
+|                        |      |       |Risk                         |      |       |
+|8.0 Checklists          |II    |N      |9.0 Experience, Lessons      |II    |N      |
+|                        |      |       |Learned                      |      |       |
+|10.0 References         |II    |N      |11.0 Contributors            |II    |N      |
+|12.0 Revision History   |II    |N      |13.0 Recommendations         |II    |N      |
+|14.0 Appendices         |II    |N      |                             |      |       |
+|Compliance to EEDI-220 Required                                                    |
+|Approvals                                                                          |
+|Approving CE:                         |Meng-Ling Hsiao 11/613/2013                 |
+|Approving FM:                         |Ben Lagrange 11/613/2013                    |
+|Organizational GM:                    |Steven Hartman                              |
+|Approving DP Author:                  |Bradford Foulkes 11/613/2013                |
+|Approving DP coordinator:             |Bradford Foulkes 11/613/2013                |
+|DP Team Members:                      |John Korsedal                               |
+|                                                                                   |
+|Related Design Practices:             |RELDP010                                    |
+
+|DP Applicability (Owning Organization  = X, Potential User = U)                    |
+|GE Business            |X    |GE BUSINESS          |X   |GE BUSINESS         |X    |
+|                       |OR   |                     |OR  |                    |OR   |
+|                       |U    |                     |U   |                    |U    |
+|AERO ENERGY PACKAGING  |U    |AERODYNAMICS         |U   |COMPONENT &         |U    |
+|                       |     |ENGINEERING          |    |DEVELOPMENT TESTING |     |
+|                       |     |                     |    |OPERATIONS          |     |
+|CONTROLS COE           |U    |EPE ENGINEERING      |U   |GAS TURBINE         |U    |
+|                       |     |                     |    |TECHNOLOGY          |     |
+|GASIFICATION & IGCC    |U    |JENBACHER            |U   |MATERIALS           |U    |
+|TECHNOLOGY             |     |                     |    |ENGINEERING         |     |
+|PLANT AND ACCESSORIES  |U    |PPSD (PPE)POWER      |U   |LIFE CYCLE          |X    |
+|SYSTEM DESIGN          |     |GENERATION SERVICE   |    |RELIABILITY         |     |
+|                       |     |ENGINEERING          |    |                    |     |
+|STEAM TURBINE &        |U    |RENEWABLES           |U   |THERMAL SYSTEMS     |U    |
+|GENERATOR ENGINEERING  |     |ENGINEERING          |    |                    |     |
+|REPAIR TECHNOLOGY      |U    |POWER ISLAND         |U   |                    |     |
+|                       |     |ENGINEERING          |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+|                       |     |                     |    |                    |     |
+
+|Tollgate Association                                                              |
+|           |Pre TG 3  |TG 3    |TG 4    |TG 5   |TG 6     |Post TG 6   |Other     |
+|           |X         |X       |X       |X      |X        |X           |X         |
+|Correspondi|Product|Conceptual Design Review                                   |
+|ng Formal  |Risk   |                                                           |
+|Review     |and    |                                                           |
+|           |Require|                                                           |
+|           |ments  |                                                           |
+|           |Reviews|                                                           |
+|Forced     |ED     |Data Extractor Tool:                                       |
+|Outages    |       |\\scgvla08psge\Reliability2\Peoples_Folder\Ackerknecht\Prog|
+|           |       |rams\Data Extractor 13                                     |
+|           |       |RAM Report Tool:                                           |
+|           |       |http://libraries.ge.com/foldersIndex.do?entity_id=828293110|
+|           |       |1&sid=101&sf=1                                             |
+|Operational|PLP &  |\\scgvla08psge\Reliability2\FleetReliability\Trip_Reduction|
+|Hours/Start|TRDB   |\Tools\Databases                                           |
+|s          |       |\\scgvla08psge\Reliability2\FleetReliability\DatabaesExtrac|
+|           |       |ts\Monthly Ops                                             |
+|Validated  |  PLP  |\\scgvla08psge\Reliability2\FleetReliability\Trip_Reduction|
+|Units      |&TRDB  |\Tools\Databases                                           |
+|           |       |\\scgvla08psge\Reliability2\FleetReliability\DatabaesExtrac|
+|           |       |ts\Monthly Ops                                             |
+
+
+                      Table 4-1 - Input Data Locations
+
+
+1 Identify Inputs
+
+Unit operation data can be used in determining the  root  cause  of  failure
+events.  For the gas turbine, that  includes  Turbine  Serial  Number,  Trip
+Number, Date of Event, Time of Event, Turbine Frame, Turbine  Series,  Plant
+Configuration,   Manufacturer   Location,   Commercial   Operational   Date,
+Technical  Adviser,  Combustion  Type,  Controller  Type,  Controller   Trip
+Category, Gas Hours,  Liquid  Hours,  Total  Hours,  Fired  Starts,  Turbine
+Speed, Load, Fuel Mode, CSA CPM/Type, PPE  Scope,  Alarm  Drop  Name,  Alarm
+Drop Number, Site Trip Description, Site Root  Cause,  and  Site  Corrective
+Action.
+
+
+2 Data Requirements
+
+Quality fleet data is mandatory for generating  accurate  fleet  reliability
+growth models.  To ensure data  integrity,  rules  have  been  developed  to
+filter out extraneous information.  There are several  best  practices  that
+have been generated from the use of growth models in the past:
+
+   1) Ensuring the total number of service hours does not exceed the  period
+      hours  eliminates  data  entry   errors   that   could   impact   MTBF
+      calculations.
+
+
+   2) Screening for non-monotonically increasing trip counts identifies time
+      periods where forced outages may not have been captured.
+
+   3) Trips, hours, and starts are compared against two  different  sources,
+      and only that data that  matches  is  considered  "validated"  and  is
+      flagged in the database.  Data not matching is  discarded.   Validated
+      data is typically only used for fleet metrics at the system level.
+
+
+   4) In the Thermal organization, the upper level  can  be  the  flange-to-
+      flange  Gas  Turbine,  a  power  block  (i.e.,  the  Gas  Turbine  and
+      Generator),  the  entire  power  plant,  or  other  similar   systems.
+      Reliability  growth  models  include  all  forced  outages  to   avoid
+      elimination of failure modes due to data set size.  Limiting  data  to
+      validated information may skew the results of a  small  subpopulation.
+      Therefore, inhibiting the use of  filtered  data  for  component  MTBF
+      calculations  is  most  directly  applicable  to  low   failure   rate
+      components where a single event can have a large impact on  calculated
+      failure rates. Data sets that are too small result in  extremely  wide
+      confidence bounds about the  projected  MTBF.   There  are  no  strict
+      guidelines defining adequate data set  size  due  to  the  uncertainty
+      being shown as part of the results of the analysis.
+
+Other products need similar rules based upon their specific data issues.
+Design and Optimization Procedures
+
+
+1 Basic Analysis Guidelines
+
+Failure rates are calculated assuming  industry  standard  installation  and
+maintenance practices.  Components not installed or  maintained  per  normal
+industrial guidelines may experience a much higher failure rate.
+
+For  Gas  Turbines,  Mean  Time  Between  is  typically  based   upon   unit
+operational time (Fired Hours/Service Hours) rather  than  elapsed  calendar
+time (Period Hours).  For example, if a unit only operates for 10  hours  in
+6  months,  only  those  10  hours  are  important  when  calculating  MTBF.
+However, some hardware is more appropriately defined by Period Hours  rather
+than Service Hours.  For  example,  parts  within  the  liquid  fuel  system
+experience starting trips more frequently than runtime  trips  because  this
+system is more likely to degrade while not in  use  than  during  operation.
+In the liquid fuel system,  varnishing  can  build  up  when  residual  fuel
+remains stagnant in the unused hardware.  Therefore, this  system's  failure
+mode should be modeled based on Period Hours or factored  hours  instead  of
+Service Hours. When operational time is based on factored hours or  factored
+starts, consult GER-3620 on the proper way to calculate these values.
+
+In addition, data collected  on  starts,  fired  hours,  and  forced  outage
+events must be from the same time periods when generating MTBF.
+
+
+2 RGA Procedure
+
+
+1 Analytical Methods
+
+MTBF is defined as the total sum of service hours divided by the  number  of
+failures,  presuming  an  exponential   failure   distribution.    A   clear
+definition of  failure  needs  to  be  understood  prior  to  utilizing  the
+terminology MTBF.
+
+A device that fails within a system  may  cause  a  forced  outage  for  the
+system, but with redundancy, the overall power plant may  not  experience  a
+forced outage.  Therefore, having a very low MTBF for a system with  a  very
+high MTBF for  the  power  plant  is  possible.  An  example  is  useful  in
+illustrating this concept.
+
+The compressor discharge pressure transducers are three  sensors  monitoring
+the discharge pressure of the compressor.  If one sensor fails, the  control
+system will take a maximum select of the other two sensors and  continue  to
+operate.  For example, if a gas turbine running for 1000 hours has a  single
+compressor discharge pressure transducer fail at 100 hours, the  plant  will
+keep operating.   However,  if  a  second  sensor  fails  at  500  hours  of
+operation, prior to the first sensor being repaired, the  gas  turbine  will
+be shut down.   Both  sensors  are  then  repaired/replaced,  and  the  unit
+continues operating until 1000 hours of operation are  achieved.   The  MTBF
+for the gas turbine (not the individual sensors) would  be  1000/1  or  1000
+hours between failures.  The MTBF for the  Compressor  Discharge  Transducer
+would be equal to  1000/2  or  500  hours  between  failures.    Note  these
+numbers were chosen for illustrative purposes. Actual component MTBFs  would
+be much different.
+
+One type of MTBF is Mean Time  Between  Forced  Outages  (MTBFO).   The  key
+distinction  is  that  MTBF  includes  component  and  possibly  sub  system
+failures that do not cause the overall system to be forced out  of  service.
+ The MTBFO metric is extremely important, as it  impacts  the  intervals  at
+which the most expensive parts within the gas turbine  must  be  maintained.
+Each time the unit has an automated emergency forced  outage  (TRIP  event),
+the HGP and Combustion parts lives are debited factored starts.  Based  upon
+the load at the time of TRIP an additional maintenance factor is applied  to
+the parts.  This  maintenance  factor  was  generated  to  account  for  the
+thermal cycle the parts go through  during  the  transient  shutdown  event.
+Trips from full load can result in part  life  reductions  when  considering
+factored-fired starts.
+
+Cumulative Mean Time Between Failures (MTBFC) is defined when  the  time-to-
+failure is not known.  The MTBFC varies based upon the operational hours  of
+the equipment evaluated.  For example, a MTBFC can be  calculated  when  the
+data shows N number of trips occurred in the  last  month.   This  does  not
+indicate a trend.  To determine the trend of  the  data,  the  Instantaneous
+MTBF (MTBFI) is calculated.  Instantaneous MTBFI is the rate  of  change  of
+MTBFC, or the change in MTBF with respect to time.
+
+The cumulative and instantaneous  MTBF  representative  of  the  reliability
+growth of a product is readily calculated  using  ReliaSoft  RGATM.   System
+operational time (usually hours) for  a  Product  along  with  failures  are
+entered and the software generates  Reliability  Growth  plots  as  well  as
+cumulative and instantaneous MTBF derivations.
+
+J.T. Duane was  an  Aerospace  Electronics  Engineer  for  General  Electric
+Company.  In 1962 Duane  observed  that  plotting  MTBF  versus  Time  would
+result in a straight line when using Log -  Log  paper.   He  published  his
+results in a paper in 1964, demonstrating that learning from failures  would
+result in a reliability growth of the product over time.  The  Duane  method
+is governed by the following equations (5-1 - 5-4):
+
+                                    [pic]
+
+
+       where N(T) is the number of failures by the cumulative time, T.
+
+
+                  Equation 5-1 - Cumulative MTBF at Time T
+
+
+                                    [pic]
+
+
+            where ( is the improvement rate of the failure rate.
+
+
+                 Equation 5-2 - Instantaneous MTBF at Time T
+
+
+                                    [pic]
+
+
+              Equation 5-3 - Cumulative Failure Rate at Time T
+
+
+                                    [pic]
+
+
+             Equation 5-4 - Instantaneous Failure Rate at Time T
+
+In a reliability growth  model,  two  parallel  lines  are  generated:   The
+instantaneous MTBFI line and the Cumulative MTBFC line, which is shifted  by
+a factor of 1/(1-().
+
+In 1974, Dr.  Larry  H.  Crow  issued   "Reliability  Analysis  for  Complex
+Repairable Systems".  This methodology allowed statistical  analysis  to  be
+applied to the reliability growth concepts  introduced  by  Duane.   The  US
+Army  Material  Systems  Analysis   Activities   (AMSAA)   was   the   first
+organization to employ this  methodology.   This  process  is  now  commonly
+referred to as the Crow AMSAA (NHPP) methodology.
+
+The Crow AMSAA methodology builds upon  the  Duane  model  by  assuming  the
+failures  can  assume  a  Poisson  distribution,  and  is  governed  by  the
+following 4 equations (5-5 - 5-8), where the parameters of the model ((  and
+() are calculated using maximum likelihood estimation (MLE) methods:
+
+                                    [pic]
+
+
+                  Equation 5-5 - Cumulative MTBF at Time T
+
+
+                                    [pic]
+
+
+                 Equation 5-6 - Instantaneous MTBF at Time T
+
+
+                                    [pic]
+
+
+              Equation 5-7 - Cumulative Failure Rate at Time T
+
+
+                                    [pic]
+
+
+                Equation 5-8 -  Instantaneous MTBF at Time T
+
+The reliability of a system can  be  estimated  at  a  point  in  time,  and
+statistical confidence can be  determined  for  the  projection  using  this
+method.  Therefore, the  Crow  AMSAA  technique  is  the  most  widely  used
+application of Reliability Growth Models.
+
+Dr. Crow further  expanded  upon  his  work  with  the  introduction  of  an
+analysis technique to address corrective actions taken while developing  new
+products.  The new approach would allow product reliability  growth  testing
+to occur while  addressing  test-find-test  as  well  as  test-fix-find-test
+scenarios.  This process is referred to as a  Crow  Extended  Growth  model.
+Details  of  this  analysis  technique  will  be  deferred   until   further
+enhancements of this DP are incorporated.
+
+A write-up on the different analytical approaches are available in DRB:
+
+    . REL-671.A Reference - Introduction  to  Reliability  Growth,  A  Fleet
+      Reliability/Fleet Life Optimization
+
+An additional reference on  the  confidence  interval  of  the  solution  is
+RELDP011  Sampling  Errors  and  Confidence  Intervals  for  Empirical  Data
+Analysis.
+
+
+2 Statistical Tolerancing Guidelines
+
+When executing the RGA tool, the projected  MTBF  is  provided  with  a  50%
+confidence.  To understand the uncertainty of  the  data,  a  two-sided  90%
+confidence bound is recommended.  When providing the MTBF of a system  in  a
+product guarantee, the lower limit of the 90%  confidence  bound  should  be
+reported, as shown in Figures 14-7 and 14-9.
+When the time of event is known  with  certainty,  the  Type  of  Confidence
+Bound selected should be a Function (Type II) confidence  bound.   When  the
+time is uncertain  as  to  when  the  failure  occurred,  such  as  at  part
+replacement intervals, one should use Time (Type I) confidence bounds.
+
+
+3 Specific Design and Evaluation Process
+
+The following process description assumes use of the ReliaSoft tool RGA  for
+analysis of the reliability growth of the product.
+
+There are two critical factors that enter into the MTBF  calculation,  these
+being Time and Failures.   Time  is  the  duration  that  the  equipment  is
+exposed to life degrading exposure.  Typically this is the  time  for  which
+the  system/component  is  being  operated.   While  it  is   possible   for
+components to be subjected to life degrading exposure under  non-operational
+conditions, this is not typical.  Failures are defined as the  inability  of
+a system or component to perform a desired function.
+
+It is extremely important to be consistent in the definition of  operational
+time.  Examples of where this definition may come  into  question  would  be
+for liquid fuel system components or MK VI  hardware.   In  these  instances
+the liquid fuel system may be non-operational but still  subjected  to  heat
+exposure on the components, or as in the case of the MK VI the hardware  may
+be operational both while the gas turbine is operational and  when  the  gas
+turbine is shut down.  Usually components have  a  common  operational  time
+based upon a customer CTQ such as Unit Operational Hours.  It is  imperative
+that elapsed calendar time and unit operational hours  are  not  intermixed,
+when calculating MTBF for a given system from several subsystems.
+
+Failures must also be an agreed-upon CTQ as measured by the customer.   When
+a customer is looking for the MTBF for a thermocouple, for example they  are
+expecting the time between  expected  failures  for  a  given  thermocouple.
+This procedure is different from measuring the MTBF for all of  the  exhaust
+thermocouples on a gas turbine.  Here the redundancy of the components  will
+allow several device failures prior to the gas turbine  having  to  issue  a
+shutdown command.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+               Figure 5-1 Reliability Analysis Selection Guide
+
+Growth models are best generated when time and failure  modes  are  captured
+for each event for each unit under evaluation.  However, data can  still  be
+evaluated at a fleet level (multiple units) or when there is uncertainty  of
+timing of an event (failures since last inspection).   Figure  5-1  provides
+guidance on different analytical techniques to handle unique data types.
+
+See Section 14.2 for a step-by-step example of a  Duane  analysis  performed
+for a Compressor Bleed Valve issue.  In the example,  time  was  defined  as
+fleet operational time, and failures were defined where the gas turbine  was
+tripped upon failure of the compressor bleed  valve  to  open  as  requested
+during shutdown or the valve opened while the unit was operating.  Data  was
+reported on a monthly basis in this analysis.   The Number of Events is  the
+total number of failures for the one-month period  only,  while  operational
+hours are cumulative operating hours over all time for the  fleet.   Results
+of the example show the  calculated  MTBFC  and  MTBFI  plotted  with  their
+corresponding Confidence Bounds.
+
+Section 14.3 shows an example developed utilizing the reliability growth  of
+the Fuel Gas Delivery system.  This is a critical  system  for  gas  turbine
+operation, and the growth model is used to demonstrate MTBF growth  for  the
+overall system over time, in contrast with the  previous  example  where  an
+individual component was evaluated.
+
+
+4 Transfer Function Development Process
+
+Reliability Growth Models convert time based failure data into  a  graphical
+format that provides a mathematical  representation  of  reliability  growth
+over time.   Duane discovered that cumulative failures plotted on a  log-log
+scale versus operational time  will  plot  linearly.   From  this  graphical
+technique one can infer when future failures may occur.
+
+The Crow AMSAA model builds upon this  mathematical  technique  utilizing  a
+Non-Homogeneous Poisson Distribution to model  the  data,  thereby  allowing
+statistical basis of confidence in the estimates of the values, as  well  as
+allowing goodness of fit modeling techniques.
+
+When a growth model is plotted in terms of MTBF, a  positive  slope  denotes
+reliability growth, and a negative slope indicates  degradation  in  product
+performance.    The  steepness  of  the  slope   indicates   the   rate   of
+improvement/degradation.   Figure  14-3  shows  an  example  of  reliability
+growth.  Some growth plots exhibit more than a single  slope.   Figure  14-5
+is an example of where one could easily fit two distinct lines  through  the
+data.  The data trends down, but approximately halfway through the plot,  it
+begins trending upward.  This behavior is typical of a growth model where  a
+process  change  has  taken  place  during  the  investigated  time  region,
+resulting in an increased MTBF.
+
+Thus in effect the Reliability Growth Model becomes  the  Transfer  Function
+between random failure events and the reliability  growth/degradation  of  a
+product.
+
+
+3 Interface Requirements with other Components
+
+It is the responsibility of the Design Engineer to  convey  to  all  systems
+that interface with his system any design changes that may result in a  life
+debit to the associated systems.  It is not acceptable to improve  the  MTBF
+of one system while debiting that  of  another  unless  the  overall  system
+reliability is improved.
+
+Design Output
+
+
+1 Outputs
+
+Reliability Growth models are used  to  measure  fleet  mean  times  between
+failures of systems, subsystems, and components over time.  The MTBF  values
+obtained from the analysis are  provided  to  the  design  or  manufacturing
+organization, upon request, for demonstration of reliability growth  trends.
+  The outputs of RGA models are parameters  to  define  the  cumulative  and
+instantaneous MTBF values. These parameters, along  with  supporting  charts
+from RGA, can be used to estimate  the  number  of  failures  over  a  given
+period. Growth models can help to evaluate performance trends of the  system
+being modeled, and aid in project  planning  by  determining  the  need  for
+corrective actions and measuring their effectiveness.
+
+
+
+2 Design Review Expectations/Requirements
+
+Generated models will include plotting the two-sided 90% Confidence  bounds,
+which exhibits the uncertainty of the calculation.
+
+Every RGA should contain the following:
+    . Clear documentation of the  timespan  and  design  constraints  (i.e.,
+      configuration filters, event filters, etc.) of included data
+    . RGA plot  showing  the  trend  of  the  data  and  the  two-sided  90%
+      confidence interval boundaries.
+    . Assessment of event applicability to RGA.  For example, RGA plots  can
+      contain trip counts for specific EBS codes.   Because  the  EBS  codes
+      represent a general categorization of issues, they may  not  represent
+      the issue or CA being analyzed and should therefore be reviewed  prior
+      to inclusion.
+    . Equipment owner approval of final results
+
+
+
+
+
+
+
+
+Design Verification, Validation and Risk Assessment
+
+Reliasoft's RGA software has gone  through  extensive  internal  validation.
+To   see   their   full   validation   disclosure,   visit   the    website:
+http://www.reliasoft.com/support/rsvalidation.htm
+
+
+
+
+
+
+
+
+Design Practice Checklist
+
+
+
+
+|No. |Question                      |DP       |Applicab|Comply?       |Explain (if no or  |
+|    |All questions must be written |Paragraph|le      |Put an X in   |NA)                |
+|    |so that the correct answer is |Reference|Reviews |the           |                   |
+|    |Yes.                          |         |C = CDR |appropriate   |                   |
+|    |                              |         |P = PDR |box           |                   |
+|    |                              |         |D = DDR |              |                   |
+|    |                              |         |V = DVR |              |                   |
+|    |                              |         |If      |              |                   |
+|    |                              |         |other,  |              |                   |
+|    |                              |         |list    |              |                   |
+|    |                              |         |review  |              |                   |
+|    |                              |         |type    |              |                   |
+|    |                              |         |        |Yes |No  |NA  |                   |
+|1   |Has the system/subsystem level|2.1      |All     |    |    |    |                   |
+|    |been defined for the RGA?  For|         |        |    |    |    |                   |
+|    |example, will the RGA reflect |         |        |    |    |    |                   |
+|    |a component or a subsystem?   |         |        |    |    |    |                   |
+|2   |Has a MTBF Lower and/or Upper |3.1      |All     |    |    |    |                   |
+|    |Specification Limit been      |         |        |    |    |    |                   |
+|    |generated for your            |         |        |    |    |    |                   |
+|    |system/subsystem/component?   |         |        |    |    |    |                   |
+|3   |Has the definition of a       |3.4      |All     |    |    |    |                   |
+|    |failure been established that |         |        |    |    |    |                   |
+|    |will be utilized in your      |         |        |    |    |    |                   |
+|    |system and component MTBF     |         |        |    |    |    |                   |
+|    |calculations?                 |         |        |    |    |    |                   |
+|4   |Have all forced outages been  |3.5      |All     |    |    |    |                   |
+|    |reviewed for possible         |         |        |    |    |    |                   |
+|    |inclusion to the RGA?         |         |        |    |    |    |                   |
+|5   |Have all required operational |4.1      |All     |    |    |    |                   |
+|    |inputs been captured,         |         |        |    |    |    |                   |
+|    |including Service Hours,      |         |        |    |    |    |                   |
+|    |Period Hours, Trips, and      |         |        |    |    |    |                   |
+|    |Starts?                       |         |        |    |    |    |                   |
+|6   |Have the Service Hours been   |4.3      |All     |    |    |    |                   |
+|    |checked to ensure they have   |         |        |    |    |    |                   |
+|    |not exceeded the Period Hours?|         |        |    |    |    |                   |
+|7   |Have trip counts been reviewed|4.3      |All     |    |    |    |                   |
+|    |to ensure the value never     |         |        |    |    |    |                   |
+|    |decreases?                    |         |        |    |    |    |                   |
+|8   |Has all data been included    |4.3      |All     |    |    |    |                   |
+|    |(not just "validated" data)?  |         |        |    |    |    |                   |
+|9   |Does the RGA reflect only a   |5.2.3    |All     |    |    |    |                   |
+|    |single failure?               |         |        |    |    |    |                   |
+|10  |Does the RGA reflect only a   |5.2.3    |All     |    |    |    |                   |
+|    |single unit of time?  For     |         |        |    |    |    |                   |
+|    |example, are only Service     |         |        |    |    |    |                   |
+|    |Hours considered, or only     |         |        |    |    |    |                   |
+|    |Period Hours (not both)?      |         |        |    |    |    |                   |
+|11  |Have all Forced Outages been  |6.2      |All     |    |    |    |                   |
+|    |reviewed for applicability?   |         |        |    |    |    |                   |
+|12  |Have two-sided confidence     |6.2      |All     |    |    |    |                   |
+|    |bounds been included in the   |         |        |    |    |    |                   |
+|    |RGA?                          |         |        |    |    |    |                   |
+|13  |Have all assumptions and data |6.2      |All     |    |    |    |                   |
+|    |filters been documented?      |         |        |    |    |    |                   |
+
+
+Field Experiences and Lessons Learned
+
+
+1 Field Experience
+
+When capturing field data, it is helpful to separate the failure root  cause
+into "equipment," "installation,"  "maintenance,"  and  "operations-induced"
+failures.   This  categorization  allows  separate  growth  models   to   be
+generated for the equipment based upon the failure mechanism.  This  process
+also enables Paretos of top equipment failures for each of  the  categories.
+Identifying failures by equipment supplier  (GE/non-GE)  is  also  sometimes
+helpful when trying to introduce corrective actions into the fleet.
+
+
+2 Lessons Learned
+
+Reliability  Growth  Models  should  be  limited  to  a  particular   design
+configuration.  Mixing of configurations confounds  the  results  such  that
+proper corrective actions may not be readily identified,  and  effectiveness
+values can be skewed.  An  example  having  this  issue  occurred  with  the
+Reliability Growth Models developed for Combustion where 7FA  and  9FA  data
+was combined in the data  source  file.   This  procedure  resulted  in  one
+knowing how the overall growth of the two products was  proceeding,  but  it
+did not differentiate between the growths  of  either  system.   Independent
+data sets allow increased understanding of the issues at hand.
+
+Confidence Bounds should be utilized with Reliability Growth Models.   While
+growth models can be generated with limited data sets, the confidence  bound
+allows the Design Engineer to understand the uncertainty in the  reliability
+calculation.
+
+MTBF calculations shall be  based  upon  operational  hours  versus  elapsed
+calendar time.  Most systems are not exposed  to  failure-initiating  events
+when the gas turbine is not being operated.  Thus, the MTBF  calculation  is
+most applicable when using operational  hours  of  the  system.   Exceptions
+exist to this rule; systems  subjected  to  heat  or  vibration  damage  are
+examples  of  how  this  rule  may  not  apply.   Consult  with  Reliability
+Engineering when questions arise about defining  the  appropriate  variables
+for growth models.
+
+
+
+
+
+
+
+
+
+
+
+
+
+References
+
+
+External Documentation
+
+    . IEEE 762 IEEE Standard  Definitions  for  Use  in  Reporting  Electric
+      Generating Unit Reliability, Availability, and Productivity
+
+    . ANSI/IEC/ASQ D61164-1997 Reliability growth  -  statistical  test  and
+      estimation methods
+
+    . MIL - HDBK -189 Military Handbook Reliability Growth Management
+
+    .  MIL-STD-781D  Reliability   Design   Qualification   and   Production
+      Acceptance Tests: Exponential/ Distribution
+
+    . Reliability Toolkit: Commercial Practices Edition  A  Practical  Guide
+      for Commercial Products and Military Systems Under Acquisition  Reform
+       by Reliability Analysis Center (RAC)
+
+    . Statistical Methods for  the  Reliability  of  Repairable  Systems  by
+      Steven E. Rigdon/Asit P. Basu
+
+
+
+
+GE Power & Water Documentation
+
+
+    . QWI-141 Reliability, Availability & Maintainability (RAM) Requirements
+      Allocations for Design for Reliability (DFR)
+
+
+    . RELDP-010 Empirical Lifing Methods for Turbomachinery
+
+
+    . RELDP-011 Sampling Errors and Confidence Intervals for Empirical  Data
+      Analysis
+
+
+    . REL-671.A Reference - Introduction  to  Reliability  Growth,  A  Fleet
+      Reliability/Fleet Life Optimization
+
+
+    . QWI-115 Corrective Action RAM Analysis
+
+
+
+
+
+Tools
+
+
+    . The ReliaSoft RGA software analysis package and associated manuals are
+      available        for        GE        P&W         employees         at
+      http://supportcentral.ge.com/products/sup_products.asp?prod_id=70197.
+
+
+    . The Trip Reduction Database (TRDB) is maintained on a  common  server:
+      \\scgvla08psge\Reliability2\FleetReliability\Trip_Reduction\Tools\Datab
+      ases
+
+
+    . The Events Database (ED) can be downloaded from  the  Support  Central
+      Community:
+      http://supportcentral.ge.com/products/sup_products.asp?prod_id=90625
+
+
+    .  The   RAM   tool   can   be   used   to   extract   data   from   ED:
+      http://libraries.ge.com/foldersIndex.do?entity_id=8282931101&sid=101&sf
+      =1
+
+
+
+
+
+
+
+
+Contributors
+
+|Contributor |Organization |Contribution                                       |
+|Tim Collins |Fleet        |Initiating Author                                  |
+|            |Reliability  |                                                   |
+|            |Engineering  |                                                   |
+|Tim Yang    |Fleet        |Review / Managerial Approval                       |
+|            |Reliability  |                                                   |
+|            |Engineering  |                                                   |
+|James       |Fleet        |Technical Write-ups on use of RGA.  Papers on Duane|
+|Sherbahn    |Reliability  |and Crowe modeling techniques.                     |
+|            |Engineering  |                                                   |
+|Sameer      |EED Services |Documentation review, Reference Material,          |
+|Vittal      |Engineering  |Application of Cramer Von Mises testing            |
+|Hemalakshmi |BEC Fleet    |Rev 1 Team:  Technical write-up on CA Effectiveness|
+|K           |Reliability  |methodology                                        |
+|            |Engineering  |                                                   |
+|Arif Adhoni |BEC Fleet    |Rev 1 Team:  Technical write-up on CA Effectiveness|
+|            |Reliability  |methodology                                        |
+|            |Engineering  |                                                   |
+|Ben Lagrange|TL Fleet     |Rev 1 Team:  Documentation review/editing          |
+|            |Reliability  |                                                   |
+|Kim         |Fleet        |Rev 1 Team:  Author                                |
+|Pemberton   |Reliability  |                                                   |
+|            |Engineering  |                                                   |
+|Lance Curtis|Fleet        |Rev 1 Team:  Documentation review/editing          |
+|            |Reliability  |                                                   |
+|            |Engineering  |                                                   |
+|Allen Clark |Fleet        |Provided definition for FOA, FOI, FS, and NC in    |
+|            |Reliability  |section 3-4.                                       |
+|            |Engineering  |                                                   |
+|Kim         |Fleet        |Rev 2 Team:  Author                                |
+|Pemberton   |Reliability  |                                                   |
+|            |Engineering  |Rev 2 Team:  DP Coordinator                        |
+|Lance Curtis|Fleet        |                                                   |
+|            |Reliability  |Rev 2 Team:  Technical Leader                      |
+|            |Engineering  |                                                   |
+|Ben Lagrange|Fleet        |                                                   |
+|            |Reliability  |                                                   |
+|            |Engineering  |                                                   |
+|Brad Foulkes|Thermal Life |Rev 3 Team:  Author &  DP Coordinator              |
+|            |Cycle        |                                                   |
+|            |Reliability  |Rev 3 Team:  Principle Engineer                    |
+|John        |Thermal Life |                                                   |
+|Korsedal    |Cycle        |Rev 3 Team:  Technical Leader                      |
+|            |Reliability  |                                                   |
+|Preston Kemp|Thermal Life |                                                   |
+|            |Cycle        |                                                   |
+|            |Reliability  |                                                   |
+Revision History
+
+
+1 Revision History for Template and Content Guide
+
+|Revisio|Date    |Author/Owner/Leader|Trigger      |Sections Changed          |
+|n      |        |                   |             |                          |
+|                                                                             |
+|1                                                                            |
+|2                                                                            |
+|3                                                                            |
+|4                                                                            |
+Recommendations
+
+
+1 Describe recommendations for future study or work.
+
+The methodology and an example  of  using  a  Crow  Extended  model  may  be
+incorporated.
+
+Supplement the design checklist of section 8.
+
+Guidelines for  data  size  requirements  should  be  further  developed  to
+minimize confidence bounds.
+
+Revise section  5.1  to  consider  the  various  RGA  methods  available  in
+Reliasoft.
+
+        1. Differentiate "Development" vs. "Fielded Repairable" when using
+           Crow-AMSAA analysis under RGA tool.
+
+
+
+2 Identify Improvement Strategy
+
+The Crow Extended methodology is capable of  generating  Reliability  Growth
+Projections  using  test-find-test  and  test-find-fix-test  growth  models.
+Typically, GE does not have data from the fleet to necessitate  the  use  of
+these models.  Should reliability testing  be  implemented  in  the  future,
+this methodology should be employed.
+
+
+   Appendices
+
+
+1 DP Deviation History
+
+|Parameter |Paragraph |Description                                     |
+|or Keyword|          |                                                |
+|          |          |                                                |
+|          |          |                                                |
+|          |          |                                                |
+|          |          |                                                |
+
+
+
+
+2 Example from Section 5:  Duane Analysis
+
+This is an example where a Duane analysis  is  performed  for  a  Compressor
+Bleed Valve  issue.   Time  was  defined  as  fleet  operational  time,  and
+failures were defined where the gas turbine was tripped upon failure of  the
+compressor bleed valve to open as requested during  shutdown  or  the  valve
+opened while the unit was operating.  Data was reported on a  monthly  basis
+in this analysis.   The Number of Events is the  total  number  of  failures
+for the one month  period  only,  while  operational  hours  are  cumulative
+operating hours over all time for the fleet.
+
+Step 1.  Enter the data into RGA as a Developmental Testing  data  set  with
+Grouped Failure Times and Select the Duane Analysis technique.
+
+[pic]
+
+
+                                 [pic][pic]
+
+
+          Figure 14- 1-RGA Fielded Systems Data Analysis Selection
+
+
+
+
+
+Step 2.  Analyze the data set.  Note the time entered in  this  exercise  is
+the cumulative operational hours of the equipment for all time  at  the  end
+of the given time interval, not the  cumulative  time  for  the  given  time
+interval only.
+                                 [pic][pic]
+
+                    Figure 14-2 Format of RGA Data Entry
+
+
+
+
+
+
+
+
+
+
+
+
+Step 3.  Plot the data.
+Log(Cumulative Number of Failures) versus Log (Time)
+
+                                 [pic][pic]
+
+            Figure 14-3 Cumulative Number of Failure Plot Example
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Step 4.  Plot MTBF versus time.
+
+
+                                 [pic][pic]
+
+             Figure 14-4 Cumulative and Instantaneous MTBF Plot
+
+
+
+Note the MTBFc is the green line shown above,  labeled  as  "CMTBF"  in  the
+graph.  The Instantaneous MTBF is the derivative of MTBFc, and is  the  blue
+line above, labeled as "IMTBF."
+Confidence interval can also be added about the Duane plot using  the  Least
+Squares methodology.
+
+Step 5.  Display Confidence Bounds with a right click.
+
+[pic][pic]
+
+            Figure 14-5 MTBF Plot selection of Confidence Bounds
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+A Two Sided Confidence Interval with 90% Confidence Level  is  utilized  for
+Reliability Assessments.  Which means there is a  90%  confidence  that  the
+true MTBF is within the bounds displayed.
+
+                                 [pic][pic]
+
+
+                 Figure 14-6 Definition of Confidence Bounds
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Plot data showing confidence Interval.
+
+                                 [pic][pic]
+
+
+                     Figure 14-7 RGA Growth Plot Example
+
+
+Based upon the RGA output the MTBF trend  is  downward  over  time.   Recent
+indications are that the MTBF of the valve is  improving;  however,  as  the
+RGA is based upon cumulative data it will take some  additional  operational
+hours to justify a higher MTBF of the system.
+
+3 Example from Section 5:  Crow AMSAA (NHPP) Process
+
+The following example was developed utilizing the reliability growth of  the
+Fuel Gas Delivery system.   This  is  a  critical  system  for  gas  turbine
+operation, and the growth model is used to demonstrate MTBF growth  for  the
+overall system over time, in contrast with the  previous  example  where  an
+individual component was evaluated.
+
+Number  at  Event  data  is  the  total  trips  accumulated  for  each  data
+collection interval (each month in this example).  Time  to  Event  data  is
+the  cumulative  operational  hours  from  the  beginning  of   the   growth
+evaluation.  The data collection period has hours from the beginning of  the
+growth evaluation, not just the interval fleet operational hours.
+
+Step 1 - Select the Crow AMSAA (NHPP)  process  and  press  the  "Calculate"
+button.
+
+[pic]
+
+
+                 Figure 14-8 Selection of Crow AMSAA (NHPP)
+
+
+
+
+Step 2 Create the plot and ensure the correct Confidence  Bounds  have  been
+selected.
+
+When the time of event is known  with  certainty,  the  Type  of  Confidence
+Bound selected should be a Function (Type II) confidence  bound.   When  the
+time is uncertain  as  to  when  the  failure  occurred,  such  as  at  part
+replacement intervals, one should use Time (Type I) confidence bounds.
+
+[pic]
+
+
+
+        Figure 14-9 Selection of Confidence Bounds on Crow AMSAA plot
+
+
+
+
+
+
+
+
+
+
+Utilizing the Quick Calculation Pad (QCP) within RGA it is now  possible  to
+determine a projected MTBF of a product with a given confidence interval  at
+a projected point  of  time.   Select  the  QCP  icon  and  then  enter  the
+confidence bound criteria.
+
+[pic]
+
+
+      Figure 14-10 Use of QCP to calculate MTBF with Confidence Limits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Next select the point in time for the evaluation of the products MTBF  under
+the Basic Calculations Tab.
+
+
+[pic]
+
+                  Figure 14-11 MTBF Projection Calculation
+
+
+
+For this example, the MTBF of the system would be 26892 hours.   This  value
+would be utilized in Reliability models of the system.  However, to  provide
+the  MTBF  of  the  system  in  a  product  guarantee,  it  would  be   more
+conservative  and  appropriate  to  state  the  MTBF  =  25915  with  a  90%
+confidence.
+
+-----------------------
+DP Number:  RELDP004
+Design Review Title:  (NA)
+Design Review Number: (NA)
+Completed by:  (NA)
+Date:  1 December 2010
+
+                         GE Proprietary Information
+
+

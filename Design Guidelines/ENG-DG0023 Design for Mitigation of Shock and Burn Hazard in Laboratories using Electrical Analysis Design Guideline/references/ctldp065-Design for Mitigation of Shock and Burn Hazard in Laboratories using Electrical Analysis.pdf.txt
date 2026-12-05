@@ -1,0 +1,1889 @@
+
+===== PAGE 1 =====
+ 
+ 
+g 
+GE ENERGY DESIGN PRACTICE 
+ 
+ 
+ 
+ 
+ 
+CTLDP 065 
+Design for Mitigation of Shock and Burn Hazard in 
+Laboratories using Electrical Analysis 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* Trademark of General Electric Company 
+   EasyPower is a trademark of ESA
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+i 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 2 =====
+CTLDP065  Attributes 
+Attributes 
+DP TITLE: Design for Mitigation of Shock and Burn Hazard in Laboratories 
+using Electrical Analysis 
+DP NUMBER: CTLDP 065
+ORIGINAL ISSUED DATE: 08/03/2010
+LATEST REVISION  08/03/2010                    Revision 0
+HIERARCHY LEVEL: 
+TECHNOLOGY ROADMAP: Power Electronics
+ 
+Strategic Technology Level (STL-I, II, III, IV) / Export Control Sections (Y / N):  
+CHAPTER TITLE STL EXPORT CHAPTER TITLE STL EXPORT
+A) ATTRIBUTES II NB ) T ABLE OF CONTENTS II N
+C) L IST OF FIGURES, TABLES II N1 . 0 D P  SCOPE II N
+2.0 D ESIGN CONCEPT II N3 . 0 R EQUIREMENTS II N
+4.0 I NPUTS II N5 . 0 P ROCEDURES II N
+6.0 O UTPUTS II N7 . 0 V ERIFY, VALIDATE, ASSESS RISK II N
+8.0 C HECKLISTS II N9 . 0 E XPERIENCE, LESSONS LEARNED II N
+10.0 R EFERENCES II N 11.0 C ONTRIBUTORS II N
+12.0 R EVISION HISTORY II N 13.0 R ECOMMENDATIONS II N
+14.0 APPENDICES II N
+Compliance to EEDI-220 Required
+DP Leadership Team: 
+APPROVING CE:  A.M. Ritter 08/03/2010
+APPROVING FM:  M. Sigurdson 08/03/2010
+ORGANIZATIONAL GM:  Rob Garry  
+DP AUTHOR: Rick Gintz  08/03/2010
+DP COORDINATOR:   A.M. Ritter  08/03/2010
+DP TEAM MEMBERS: Rick Gintz
+ 
+RELATED DESIGN PRACTICES:   
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+ii 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 3 =====
+CTLDP065  Attributes 
+DP Applicability (Owning Organization  = X, Potential User = U)
+GE BUSINESS  
+X 
+OR 
+U 
+GE BUSINESS  
+X
+OR 
+U 
+GE BUSINESS  
+X
+OR 
+U 
+ADVANCED TECHNOLOGY 
+OPERATIONS  AERO ENERGY  CONTROLS COE X 
+COMPONENT & DEVELOPMENT 
+TESTING OPERATIONS  ENERGY SERVICES - 
+ENVIRONMENTAL SERVICES  ENERGY SERVICES - 
+HARDWARE  
+ENERGY SERVICES - OPTIMIZATION 
+SERVICES  ENERGY SERVICES - SOFTWARE 
+SOLUTIONS GROUP  EPE ENGINEERING  
+GAS TURBINE TECHNOLOGY  GASIFICATION & IGCC 
+TECHNOLOGY  GENERATOR AND ELECTRICAL 
+COE  
+HYBRID POWER GEN. SYSTEMS  MATERIALS ENGINEERING OIL & GAS STEAM TURBINE
+JENBACHER  OIL & GAS CONMEC OIL & GAS RC COMPRESSORS
+OIL & GAS CC COMPRESSORS  OIL & GAS PII OIL & GAS GAS TURBINE
+OIL & GAS INDUSTRIAL PLANT  OIL & GAS CASE PPSD (PPE) 
+RELIABILITY / SAFETY  PLANT AND ACCESSORIES 
+SYSTEM ENGINEERING  R EPAIR TECHNOLOGY  
+SOLAR U W IND TURBINE CCOE U WIND SYSTEMS U
+STEAM TURBINE TECHNOLOGY  THERMAL SYSTEMS OTHER 
+HYDRO BOP AND SYSTEMS  HYDRO TURBINE COE
+ 
+ 
+Tollgate Association 
+ 
+ 
+TG0 TG  1 TG  2T G  3 
+X X X X
+CORRESPONDING 
+FORMAL REVIEW 
+FOLLOWING 
+CDTDP200  
+PRODUCT RISK 
+AND 
+REQUIREMENTS 
+REVIEWS 
+CONCEPTUAL 
+DESIGN 
+REVIEW 
+PRELIMINARY 
+DESIGN 
+REVIEW 
+DETAILED 
+DESIGN 
+REVIEW 
+   
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ iii 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 4 =====
+CTLDP065  Contents 
+Table of Contents 
+Design for Mitigation of Shock and Burn Hazard in Laboratories using Electrical 
+Analysis i 
+Attributes ii 
+List of Figures v 
+1.  DP Scope 1-1 
+1.1  Design Practice History 1-1 
+2.  Design Concept 2-1  
+Table 1 Voltage and Short Circuit Range 2-1 
+2.1  Arc Flash Exception 2-2 
+3.  Design Requirements and Criteria 3-1  
+4.  Design Input 4-1  
+5.  Design and Optimization Procedures 5-1  
+5.1  Arc Flash Analysis Process Steps 5-1  
+5.1.1  Step 1 Data Collection and Modeling 5-1 
+5.1.2  Step 2 Determine the Modes of Operation 5-6 
+5.1.3  Step 3 Working Distance and Boundary Boundaries 5-6 
+5.1.4  Step 4 Protective Device Coordination Study 5-8 
+6.  Design Output 6-1  
+7.  Design Verification, Validation and Risk Assessment 7-1  
+7.1  Risk Assessment and Training 7-1 
+8.  Design Practice Checklist 8-1  
+8.1  Tollgate 0 8-1 
+8.2  Tollgate 1 8-1 
+8.3  Tollgate 2 8-1 
+8.4  Tollgate 3 8-1 
+9.  Experiences and Lessons Learned 9-2  
+9.1  Experience 9-2 
+9.2  Lessons Learned 9-2  
+10.  References 10-1 
+11.  Contributors 11-1  
+12.  Revision History 12-1  
+12.1  Revision History for Template and Content Guide 12-1  
+13.  Recommendations 13-1  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+iv 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 5 =====
+CTLDP065  Contents 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ v 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+14.  Appendices 14-1  
+14.1  Addendix A, Required Electrical Equipment and Cable Information 14-1  
+14.2  Addendix B, Electrical Hazard Description 14-5  
+14.2.1  Electrical Hazards 14-5  
+14.2.2  Electrical Shock 14-5  
+14.2.3  Electrical Burns 14-5  
+14.2.4  Arc Flash Burns 14-5  
+14.2.5  Thermal Contact Burns 14-5  
+14.2.6  Arc Blast Hazard 14-5  
+14.3  Addendix C, Definition of Terms and Acronyms 14-6  
+14.4  Addendix D, Additional Calculations 14-7  
+14.4.1  Define Incident Energy 14-7  
+14.4.2  Three- phase Diode Rectified Dc Link Capacitor Bank 14-7  
+14.4.3  Batteries 14-9 
+14.5  Appendix E, Lab Safety and Test Plan Workflow 14-10  
+ 
+List of Figures 
+Figure 1 GE Salem C&PE CoE Power Lab Electrical Analysis Process 4-2  
+Figure 2 Sample Page of System Elementary 5-3 
+Figure 3 Sample Page from System Elementary Showing Relay Settings 5-4 
+Figure 4 Sample EasyPower One-line 5-5  
+Figure 5 Short Circuit Options 5-8 
+Figure 6 EasyPower Plot Analysis 5-10 
+Figure 7  Hazard Analysis CSV File 5-11 
+Figure 8 Completed Hazard Analysis Spreadsheet 5-12 
+Figure 9 Electrical Hazard Equipment Warning Label 5-13 
+ 
+===== PAGE 6 =====
+CTLDP065  Scope 
+1. DP Scope 
+This design practice presents the methodology and guidelines used in the design of electrical branch 
+circuit protection, protective boundaries, and personal protective equipment used in the Salem Controls 
+and Power Electronics (C&PE) CoE power test labs. The design and analysis of Technology Validation 
+and Test Laboratories is a complex process that requires multiple disciplines. All modified or new 
+installations must comply with applicable codes, standards, and the site procedures EHS-13B, as 
+stated by CDTDP200. As part of a comprehensive elec trical safety program, analysis of the power 
+system, distribution, and equipment is vital in ident ifying electrical hazards. The General Electric Arc 
+Flash council has chosen a commercial software program, EasyPower ™, to aid in Electrical Hazard 
+analysis and protective device coordination. As of the date of this document, Rev. 8.02 has been 
+approved for use. 
+ 
+Related Design Practices: 
+ 
+• CDTDP200 Validation Laboratory Facility Design 
+• WTDP105 Pitch Control System Electrical Design 
+• WTDP102 Frequency Converter For Wind 
+• CTLDP212 Thyristor-Based Power Converter Design 
+• CTLDP204 Power Electronics Grounding Practices 
+ 
+1.1 Design Practice History 
+This DP is based heavily on the experiences from C&PE CoE engineers who have designed and 
+analyzed electrical test environments, aided by the us e of the EasyPower tool. This tool has been used 
+to identify misapplication of downstream equipment, upstream protection errors, and to identify labeling 
+and protection barrier needs. The following are additional power testing considerations: 
+ 
+• This practice has been applied to voltages up to 34.5 kV at 525 MV A short circuit 
+ 
+• 2009 NFPA addition of Article 350 requirements for laboratory environments 
+ 
+• Increased reliance on NFPA70E and IEEE 1584 for relevant hazard analysis 
+ 
+• Increased renewable business reliance on large power conversion equipment 
+ 
+• Test to failure mindset of Equipment Under Test 
+ 
+• Unanticipated program setbacks and cost ove rruns resulting from protection-monitoring gaps 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+1-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 7 =====
+CTLDP065 Concepts 
+2. Design Concept 
+The power equipment used in product validation and testing is diverse. It can range from low capacity 
+low voltage equipment to high voltage high capacity equipment. All energy sources that can present a 
+hazard should be understood and analyzed. National Electric Code 2008 - 110.16 states the 
+requirements for when electrical hazard warning labels must be used. NFPA 70E™- 2009 edition 
+defines how an arc flash analysis should be performed.  
+ 
+One of the methods listed in NFPA 70E™-2009 edition is the use of IEEE 1584™- 2002, which uses 
+empirically derived equations for determining t he arc flash boundaries and incident energy based on 
+normalized test data. IEEE 1584™- 2002 is the preferred method for arc flash analysis when the 
+voltages and short circuit currents are within the range shown in Table 1. A nine-step process is used to 
+assess the electrical hazard for the development of a mitigation plan. Training, engineering and 
+administrative controls, procedures, and proper PPE selection are used to mitigate electrical hazards. 
+A hazard analysis is done when there are changes to existing systems and for new installations, except 
+when the not required by the work flow process. The information provided by equipment warning labels 
+is used by unqualified and qualified workers to establish boundaries. Workers that are qualified and 
+authorized to work on equipment have been trained. Used in conjunction with their training, warning 
+labels provide these workers with the information required to select shock and arc flash PPE and to 
+establish boundaries and work distances. 
+Additional calculations may be required for equipment not covered by NFPA-70E™-2009 edition and 
+IEEE 1584™- 2002. DC systems fall into this category. Appendix D: Additional Calculations is provided 
+for those calculations that have been encountered thus far .The information gathered during the arc-
+flash analysis is also used in the comparison of fa cility capacity versus operational requirements, limits 
+and protection. Program setbacks can be avoided by completing this analysis and compliance checks 
+during the design phase of the project.  
+ 
+Table 1 Voltage and Short Circuit Range  
+ 
+Section           Source          Limitation/Parameters  
+D.1 NFPA 70E    Defines the Limitations of Calculation Methods 
+D.2 D.3 D.4     Ralph Lee Paper  Calculates arc flash protection boundary for arc in open air; conservative 
+over 600 V and becomes more conservative as voltage Increases                    
+D.5 Doughty/Neal Paper 
+   
+   
+Calculates incident energy for 3-phase arc on systems 600 V and below; 
+applies to short circuit currents between 16 kA and 50 kA  
+D.6 Ralph Lee Paper  
+   
+ 
+Calculates the incident energy for 3-phase arc in open-air systems rated 
+above 600 V becomes more conservative as voltage Increases 
+D.7  IEEE Std 1584   208 V to 15 kV; 3-phase: 50 Hz to 60 Hz 700 A to 106,000 A short circuit 
+current and 13 mm to 152 mm conductor gap 
+D.8 ANSI/IEEE C2 NESC - section 
+410 tables 410-1 and 410-2  
+Calculates incident energy for open-air phase to ground arcs 1kV to 500kV 
+for open line work 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+2-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 8 =====
+CTLDP065 Concepts 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 2-2 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+2.1 Arc Flash Exception 
+NFPA 70E-2009 Article 130.3 states arc flash hazard analysis is not required when all of the  
+following conditions exist: 
+• The circuit is rated for 240 volts or less 
+• The circuit is supplied by one transformer 
+• The transformer supplying the circuit is rated less than 125 kVA 
+ 
+When this exception applies, the coordination and branch circuit protection of the circuit should still be 
+done to in accordance with NEC. The General Electric Arc Flash council has chosen a commercial 
+software program, EasyPower, to aid in electrical hazard analysis. This program has the ability to use 
+multiple analysis methods to determine hazard boundaries and energy.  
+ 
+ 
+===== PAGE 9 =====
+CTLDP065 Requirements 
+3. Design Requirements and Criteria 
+Successful hazard mitigation can only be established when appropriate requirements have been 
+identified as part of a comprehensive electrical safety program. The impact to workers and to the facility 
+is evaluated, and a mitigation plan is established. The following requirements are used when 
+developing the hazard mitigation plan: 
+ 
+• FOI-OPS2 C&PE CoE Lab Safety &Test Plan Wo rkflow instruction found at this link 
+http://libraries.ge.com/download?fileid=86424374101&entity_id=10129389101&sid=101
+ 
+establishes the process and approval requirements used for modified and new lab installations. 
+Refer to Appendix E for the process flowchart. 
+• The electrical hazard mitigation design is initia ted by the lab manager’s approval to work on the 
+project. The proposal stage requirements dictate w hether pre-build analysis is required prior to 
+granting approval. 
+• Management of Change (MOC) process begins with a signed approval to proceed 
+• Electrical Hazard Analysis Requirements: 
+o Controlled facility drawing (facility capacity) 
+o Design requirements and limits of the new or modified test facility  
+o Codes, standards, and procedures:   
+9 NFPA 70E™-2009 edition – Electrical Safety in the Workplace 
+9 NEC –National Electric Code -2008 Edition 
+9 EHS13B/1.0 – January 6, 2007 (GE Salem site procedures) 
+9 ANSI C84.1 "Electric Power Systems and Equipment Voltage Ratings [60Hz]" 
+9 IEEE 1584™- 2002 – IEEE Guide for performing Arc-Flash Hazard Calculations   
+9 OSHA  Requirements for PPE-29CFR1910 Subpart I 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+3-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 10 =====
+CTLDP065   Design and Optimization                  
+4. Design Input 
+• Approvals 
+• Controlled facility drawing (facility capability and short circuit) 
+• Controlled system one-line diagram of effected area 
+• Analyst project lead walkthrough of effected area 
+• Protective device identification - proposed size and settings 
+o Fuses 
+o Fused Contactors 
+o Circuit Breakers 
+o Protective Relaying 
+o Surge-Lightning Protection 
+• Electrical Utilization Equipment-Raceway-Cable-Grounding  
+o Identification and documentation 
+o All electrical utilization equipment 
+o Motors 
+o Power generating equipment 
+o Power conversion equipment 
+o Reactors 
+o Transformers 
+o Power capacitors and resistors 
+o Power distribution – feeders and branch circuits 
+o Conductor sizing, insulation, and grouping 
+o Grounding of equipment and safety grounds 
+• Operational Requirements and Limits of electrical utilization equipment 
+o Voltage    
+o Current    
+o Frequency    
+o P o w e r      
+o P o w e r  f a c t o r      
+o Electrical clearances 
+o Duty cycle 
+o Temperature 
+o Weight – structural 
+• Codes-Standards-Procedures 
+NFPA 70E™-2009 edition – Electrical Safety in the Workplace 
+NEC –National Electric Code -2008 Edition 
+EHS13B/1.0 – January 6, 2007 (GE Salem site procedures) 
+ANSI C84.1 "Electric Power Systems and Equipment Voltage Ratings [60Hz]" 
+IEEE 1584™- 2002 – IEEE Guide for performing Arc-Flash Hazard Calculations  
+OSHA Requirements for PPE-29CFR1910 Subpart I
+ 
+  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+4-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 11 =====
+CTLDP065   Design and Optimization                  
+ 
+                    Figure 1, GE Salem C&PE CoE Power Lab Electrical Analysis Process
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 4-2 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 12 =====
+CTLDP065   Design and Optimization                  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-1 
+CTLDP 065          Revision 0          03 August 2010 
+ 
+5. Design and Optimization Procedures 
+5.1 Arc Flash Analysis Process Steps 
+Section 4 of IEEE 1584 Guide for Arc Flash Calculations  states that the results of an arc flash analysis 
+are used to “identify the flash-protection boundary and the incident energy at assigned working 
+distances throughout any position or level in the overall electrical system.” The following 9-step process 
+is presented by IEEE-1584: 
+ 
+1 Collect System and installation data   
+2 Determine the modes of operation 
+3 Determine the bolted fault currents 
+4 Determine the arc fault currents 
+5 Find protective device characteristics and duration of arcs 
+6 Document system voltages and classes of equipment 
+7 Select working distances 
+8 Determine incident energy for all equipment 
+9 Determine flash protection boundary for all equipment 
+ 
+The EasyPower tool consolidates these steps into the following four steps: 
+ 
+1 Data Collection and Modeling 
+2 System Operating Modes 
+3 Working Distance and Threshold Boundaries 
+4 Protective Device Coordination Study 
+ 
+The analysis provides the same required information shown in the nine-step process. 
+The following link is a source of information provided by EasyPower for performing arc flash hazard 
+assessments. 
+ 
+http://www.easypower.com/arc_flash/docs/Performing_Arc_Flash_Hazard_Assessment.pdf
+ 
+ 
+5.1.1 Step 1 Data Collection and Modeling 
+The greatest single effort in performing and arc flash study is in data collection. A detailed system 
+model is created from the data collection effort. The designated project lead and analyst will discuss 
+and have a walk thru of the affected area. Areas of concern will be noted. During the design phase, 
+analysis may be required for portions of the system so that the design can be completed. In addition to 
+the one-line diagram, the facility drawing for the affected area will be kept current, and it will include the 
+protective relay settings. Additional data may be required for devices and will be in a spreadsheet 
+format. The required information is outlined in Appendix A. 
+ 
+===== PAGE 13 =====
+CTLDP065   Design and Optimization                  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-2 
+CTLDP 065          Revision 0          03 August 2010 
+5.1.1.1 Data Collection 
+A controlled drawing is created in the form of a one-line diagram of the system or subsystem to be 
+analyzed. The following information is required: 
+ 
+• Each piece of equipment that requires a warning label must be identified, a device ID name 
+must be assigned to that equipment, and it must be included in a system one-line diagram.  
+ 
+• All conductors, cables, and raceways, including size and length must be shown. Equipment 
+grounding conductor (EGC) and protective earth (PE) ground conductors must be shown 
+with size, type, and length.  
+ 
+• Protective devices must be shown including the ratings and ID name of the device. This 
+includes fuses, circuit breakers, relays and fused contactors, and so forth. Protective relays 
+must show the phase, ground, or zero sequence current transformer (CT) inputs and CT 
+ratios. Proposed protective setting and sizing must be specified. 
+ 
+• Utility feeder short circuit MVA and X/R should be shown when applicable. 
+ 
+•  All loads such as reactors and motors must be shown with ID names. 
+ 
+•  Transformers must be shown with ID names (Primary and Secondary). 
+ 
+Transformer primary and secondary voltage, KVA, percent impedance, and primary and 
+secondary connection type is needed. For grounded systems, the ground connection type 
+(grounding resistor with ohm value, solid ground, and so forth) is needed.  
+ 
+• Required circuit utilization currents must be shown on the one-line diagram. This is used to 
+determine the minimum conductor size and device coordination. 
+ 
+• Where facility drawings specify a bus name, the one-line drawing will also show that bus 
+name in order to keep a consistent naming convention.  
+ 
+• Power conversion equipment shown on the one-line diagram must include the ID name, 
+protective devices (where applicable), and any energy storage devices such as capacitors 
+and inductors in the device unit of measurement. Where this is not practical due to 
+complexity, an electrical elementary drawing of the equipment must be provided. 
+ 
+5.1.1.2 Modeling of the system 
+All data from the system one-line diagrams and data collection effort is then entered into the 
+EasyPower analysis tool in the form of a one-line diagram. For details of how to build a one-line 
+diagram, refer to the EasyPower user’s manual. Refer to the following figures 2, 3, and 4. 
+ 
+Note:  It is important to model equipment and cable impedances properly. Intentionally reducing the 
+impedances to insure maximum short circuits is not  recommended as this could actually reduce worker 
+safety. Lower fault currents often persist longer than high currents, which can lead to higher incident 
+energy. 
+===== PAGE 14 =====
+CTLDP065   Design and Optimization                  
+  
+Figure 2, Sample Page of Eplan™ System Elementary 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-3 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 15 =====
+CTLDP065   Design and Optimization                  
+ 
+Figure 3, Sample Page of Eplan™ System Elementary Showing Relay Settings 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-4 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 16 =====
+CTLDP065   Design and Optimization                  
+ 
+Figure 4 Sample EasyPower One-line 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-5 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 17 =====
+CTLDP065   Design and Optimization                  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-6 
+CTLDP 065          Revision 0          03 August 2010 
+5.1.2 Step 2 Determine the Modes of Operation 
+For sites with a simple radial distribution system, there is only one mode of operation, normal. 
+However, a more complex system can have many modes. Some examples include: 
+ 
+• One or more utility feeder 
+• Utility interface substation secondary bus tie breaker open or closed 
+• Unit substation with one or two primary feeders 
+• Unit substation with two transformers with the secondary tie open or closed 
+• Equipment with one or two feeders, one or both energized. 
+• Generators running parallel with the utility or in standby 
+• Large energy storage devices such a capacitors and inductors used in filters and power-
+converters 
+ 
+It is important to determine the available short circuit current for modes of operation that provide the 
+maximum and minimum short circuit currents. Often the minimum short circuit current can yield a high 
+arc flash boundary due to the longer clearing time. The impedances within the system are determined 
+and the short circuit current is calculated for each bus and all modes of operation. The bolted fault 
+currents are determined in the next step by using the EasyPower short circuit analysis. 
+ 
+5.1.3 Step 3 Working Distance and Boundary Boundaries 
+The EasyPower tool is used to perform the short circuit analysis. This section provides a brief 
+description of the IEEE 1584 steps for establishing boundaries. Working distance and incident energy is 
+included, followed by specifics of required entries for running the EasyPower analysis.  
+  
+5.1.3.1 Determine the bolted fault currents 
+Once the system one-line has been created, RMS bolted fault current is determined for all busses. The 
+bolted fault current is based on the system impedanc es and energy sources. The bolted fault current is 
+required to determine the arc flash current. 
+ 
+5.1.3.2 Determine Arc Flash Currents 
+The arc fault current at the point of concern and the portion of that current passing through the first 
+upstream protective device must be found. The arc fault current depends primarily on the bolted fault 
+current. The bolted fault current is found by running the analysis program, and it will include the fault 
+contributions from other sources. The arc fault current will be lower than the bolted fault current due to 
+arc impedance, especially for applications lower that 1000 V ac. For medium voltage applications, the 
+arc current is still a bit lower that the bolted fault current and it needs to be calculated. For high voltage 
+systems above 15 kV, the arc fault current and bolted fault current will be analyzed as the same value. 
+NFPA70E calculations are used instead of IEEE 1584. 
+ 
+===== PAGE 18 =====
+CTLDP065   Design and Optimization                  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-7 
+CTLDP 065          Revision 0          03 August 2010 
+5.1.3.3  Find the protective Device Characteristics and the Duration of the Arc 
+Time current curves for the protective device must be known in all but a few limited cases. The 
+EasyPower analysis tool contains a library of devi ce time current curves. EasyPower provides time 
+current curves for devices that are not in the library upon request. For fuses, the manufacturer’s time-
+current curves may include both the melting and clearing time. If so use the clearing time.  
+ 
+For circuit breakers with integral trip units, the manufacturer’s time-current curves show both tripping 
+time and clearing time. For relay-operated circuit breakers, the relay curves show only the relay 
+operating time in the time-delay region. For relays operating in their instantaneous region, allow 
+0.016 seconds on 60 Hz systems for operation. The circuit breaker opening time is added. 
+ 
+5.1.3.4 Document the System Voltages and Classes of Equipment 
+Each bus in the analysis must have the correct system voltage. The classes of equipment shown in 
+Table 2 of IEEE 1584 specify the Arc gap (mm) based on the kV and type of equipment. The arc gap is 
+selected for the user unless they choose to select a different arc gap.  
+ 
+5.1.3.5 Select the working distances 
+Arc flash protection is always based on the incident energy level on the person’s face and body, at the 
+working distance, not the incident energy on the hands or arms. The degree of injury in a burn depends 
+on the percentage of skin that is burned. The head and body are a large percentage of total skin 
+surface area and injury to these areas is much more life threatening than burns on the extremities. 
+Typical working distances are shown in Table 3 of IEEE 1584 –2002. These values will be used in the 
+analysis unless otherwise selected. This is the case  for 5 kV class equipment used in the power labs, 
+610mm (18 inches) is chosen for working distance.  
+ 
+5.1.3.6 Determine the incident energy for all equipment 
+Incident energy is defined as the amount of energy impressed on a surface, a specific distance away 
+from the source during an electrical event. Easy Power provides a threshold energy level when a 
+particular device is above a threshold; the device will be highlighted on the one-line as an immediate 
+danger. Detailed user reports are also provided. 
+ 
+5.1.3.7 Determine the flash protection boundary for all equipment 
+To find the flash protection boundary, the equations fo r finding incident energy can be solved for the 
+distance from the arc source at which the onset of a second-degree burn could occur. The incident 
+energy must be set at the minimum energy beyond which a second-degree burn could occur. This is 
+set at 1.2 cal/cm
+2. Factors such as enclosures versus open air are used because there is a 
+concentration and focusing of the arc. These factors directly affect the arc flash boundary. 
+ 
+===== PAGE 19 =====
+CTLDP065   Design and Optimization                  
+5.1.4 Step 4 Protective Device Coordination Study 
+5.1.4.1 Application Configuration 
+Before the actual analysis is run, the user should determine the parameters on which study will use. 
+These include, working distance, units of measure, threshold boundaries, and the calculation standard 
+or the equations for the analysis. Enter the short circuit analysis focus of the EasyPower Tool; select 
+Tools and Short Circuit Options. This allows the user to configure how the analysis will be run based 
+on the system configuration. Figure 5 shows the setup normally used for 208 V to 15 KV systems as 
+listed in Table 1. Integrated calculation is used, as it is representative of real world conditions, taking 
+into account up-steam clearing devices and times. Refer to the EasyPower User Manual for additional 
+information. 
+ 
+ 
+Figure 5 Short Circuit Options
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-8 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 20 =====
+CTLDP065   Design and Optimization                  
+5.1.4.2   Performing the Hazard Analysis 
+Complete the following steps to perform the hazard analysis. Refer to EasyPower Users Manual for 
+additional information. 
+ 
+1 Enter the Arc Flash Focus. 
+ 
+2 Verify that the application configuration has been completed. 
+ 
+3 Determine the busses that are to be analyzed. Use the cursor to highlight the busses.  
+ 
+4 Determine the modes of analysis including whether bus ties or portions of the circuit will be 
+opened for the base analysis. 
+ 
+5 Run base case arc flash calculations. Each bus that has been highlighted is displayed with the 
+Arc Flash Boundary, Incident Energy at the working distance, and arc flash PPE at the working 
+distance. 
+ 
+6 From the main toolbar, select Window, Arc Flash Hazard Report File . A spreadsheet of the 
+calculation results is displayed.  
+ 
+7 From the main toolbar, select File, Export to CSV, and select desktop to save the Arc Flash 
+Hazard report. 
+ 
+8 Review the Arc Flash Hazard report looking for high incident energy levels above 2*. The Salem 
+Labs use the same PPE for Level 3 and 4. Where possible through coordination and protective 
+settings, reductions in incident energy and PPE leve ls may be possible. Review the base case 
+data with the project engineer.  
+ 
+9 Where multiple modes of operation exist, run alternative cases to find the worse case hazards. 
+Use the Scenario Manager in EasyPower to switch to different operating modes. 
+ 
+10 Improvements are made to hazard levels by adjusting protective settings when possible, and 
+then run alternate cases. This is one of the most important engineering controls.   
+ 
+11. From the main toolbar, select Analysis, Protective Device coordination  to view time current  
+curves for each individual or multiple devices in the system. Use the cursor to highlight the devices in 
+the system for grouping. Then, select TCC and Plot Selected. Complete this step as an important 
+review of the protective settings and capability of devices within the system. Breaker clearing times are 
+added to the relay Time Current Curves to provide total interrupt time where applicable. When 
+evaluating electrical hazards, adjustments may be made to settings such as Instantaneous, 
+Instantaneous Delay, Tap amps, Time Dial Setting, and Curve Type for protective relays. Similar 
+adjustments can be made for breakers.  Adjustment to fuse sizing and type is another method used to 
+reduce hazard levels. Refer to Figure 6 EasyPower Time Current Curve Plot-GE T60 Multifunction 
+Relay. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-9 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 21 =====
+CTLDP065   Design and Optimization                  
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-10 
+CTLDP 065          Revision 0          03 August 2010 
+.01
+.01
+.02
+.02
+.03
+.03
+.04
+.04
+.05
+.05
+.07
+.07
+.1
+.1
+.2
+.2
+.3
+.3
+.4
+.4
+.5
+.5
+.7
+.7
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+7
+7
+10
+10
+2
+2
+3
+3
+4
+4
+5
+5
+7
+7
+100
+100
+2
+2
+3
+3
+4
+4
+5
+5
+7
+7
+1000
+1000
+3
+3
+4
+4
+5
+5
+7
+7
+.003 .003
+.005 .005
+.007 .007
+.01 .01
+.02 .02
+.03 .03
+.05 .05
+.07 .07
+.1 .1
+.2 .2
+.3 .3
+.5 .5
+.7 .7
+1 1
+2 2
+3 3
+5 5
+7 7
+10 10
+20 20
+30 30
+50 50
+70 70
+100 100
+200 200
+300 300
+500 500
+700 700
+1000 1000
+2000 2000
+3000 3000
+5000 5000
+7000 7000
+0000 10000
+20000 20000
+CURRENT IN AMPERES X 100 AT 34500 VOLTS
+CURRENT IN AMPERES X 100 AT 34500 VOLTS
+TIME IN SECONDS
+TIME IN SECONDS
+EasyPower ®
+TIME-CURRENT CURVES
+General Electric
+Company TCC-3
+FAULT:
+DATE: Jul 14, 2010
+BY:
+REVISION: 1
+HIGH YARD INFRAR3
+C-17
+2 - 350 kcmil 
+CU
+T5 T60 - 1
+GE T60
+51/50 IEEE
+Extremely Inverse
+CT Ratio = 300/5
+Tap = 0.5 (150A)
+Time Multiplier = 0.5
+Inst. Pickup = 8 (2400A)
+Inst. Delay = 0.05
+T5 T60 - 1
+T5 T60 
+- 1
+6089A
+T5 T60 - 2
+GE T60
+51G/50G IEEE
+Extremely Inverse
+CT Ratio = 100/5
+Tap = 0.4 (40A)
+Time Multiplier = 1
+Inst. Pickup = 3 (300A)
+Inst. Delay = 0.01
+T5 T60 - 2
+SWGR2
+HYT5 B LN
+HYT5 B LD
+T5 PRIM
+1200A
+Powell 38AT40
+300/5
+100/5
+R
+T5 T60
+ 
+Figure 6, EasyPower Time Current Curve Plot - GE T60 Multi-function Relay 
+ 
+ 
+Tap Amps
+Phase
+GE–T60 Phase 
+Time-current  
+Trip Curve 
+GE-T60 Zero seq. 
+Time-Current 
+Trip Curve 
+ 
+Available 
+Fault current 
+3ǿ Sym. Amps 
+GE-T60 
+Phase 
+Inst. Tri
+p  
+GE-T60 
+Zero Sequence 
+Inst. Tri
+p 
+T60 Phase Inst. Delay T60 Zero Seq. Inst Delay 
+Tap Amps 
+Zero Seq. 
+One-line of equipment 
+being plotted. 
+===== PAGE 22 =====
+CTLDP065   Design and Optimization                  
+11 Save a final CSV file from the tasks that have been completed. This should be the worst-case 
+arc flash hazard using the final protective setting. Sections 5.1.3 and 5.1.4.1 provide explanation 
+of the major fields shown in figure 7. 
+ 
+ 
+Figure 7, Hazard Analysis CSV File 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-11 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 23 =====
+CTLDP065   Design and Optimization                  
+12 Insert the CSV file into Salem Labs Excel Spreadsheet Template. The C&PE CoE labs use the 
+output of the EasyPower analysis tool to populate an Excel spreadsheet used to print the 
+electrical hazard labels.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 8, Completed Hazard Analysis Spreadsheet 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+5-12 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 24 =====
+CTLDP065   Design and Optimization                  
+ 
+ 
+Figure 9, Electrical Hazard Equipment Warning Label 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 5-13 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+===== PAGE 25 =====
+CTLDP065  Output 
+6. Design Output 
+• Arc Flash Protection Boundaries  
+• Shock Boundaries  
+• Available RMS Fault Current (used to size safety grounds) 
+• Arc Flash PPE Level 
+• Protective Device Sizing and Settings 
+• Coordination of protective devices 
+• Facility Electrical Protection 
+• NEC Compliance Checks including equipment grounding and conductor sizing 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+6-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 26 =====
+CTLDP065  Validation 
+7. Design Verification, Validation and Risk Assessment 
+A process in and of itself does not guar antee quality. Proper attention to deta ils through each step of the design, 
+use of approved and proven analysis t ools, coupled with inspections, testing and reviews promote quality. The 
+following Facility Operating Instructions  are used as verification and validati on tools, which are part of the MOC 
+process: 
+ 
+• FOI-001 LOTO Ground Cable Usage 
+• FOI-002 Hypotronics Series 100 Hipot test equipment. 
+• FOI-003 Enclosure Inspections 
+• FOI-005 Electrical PPE Selection Guide 
+• FOI-007 Lab 321 Electrical Barrier and Sign Usage 
+• FOI-008 EHS Audit Checklist 
+• FOI-009 Management of Change Checklist 
+• FOI-010 MIF Relay Settings 
+• FOI-OPS1 C&PE Lab Safety Usage Procedure 
+• FOI-OPS2 C&PE Lab Safety and Test Plan Workflow Instructions 
+ 
+7.1 Risk Assessment and Training 
+• Industry Standards and Guidance from NFPA or IEEE do not support dc systems. The 
+equations used support realistic fault currents from the ac line and rectification. For large 
+banks of dc capacitors, there is a potential of arc blast or equipment rupture from sudden 
+discharge that should be investigated. 
+ 
+• Training requirements for those conducting Hazard Analysis should be established. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+7-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 27 =====
+CTLDP065  Experience 
+8. Design Practice Checklist 
+8.1  Tollgate 0 
+• Lab manager approval and scheduling 
+• CTQ’s and test process received 
+• Meet with requestor, apply design phase analysis where applicable 
+ 
+8.2 Tollgate 1 
+• Conceptual Proposal phase reviewed and approved 
+9 Proposed Design and design reviews complete 
+9 Drawings complete 
+9 Equipment identified 
+9 Risk assessment complete 
+9 Proposal action item completed 
+ 
+8.3 Tollgate 2 
+• Management of Change Process Initiated 
+• FOI-OPS2 C&PE CoE Lab Safety &Test Plan Workflow instruction 
+9 Approval to proceed   
+9 Schedule updated 
+9 Preliminary design documentation and reviews complete 
+9 Installation - modification begins 
+ 
+8.4 Tollgate 3 
+• Electrical Hazard Analysis – Using EasyPower Tool  
+9 Identify equipment included in analysis 
+9 Data collection 
+9 Model of system  
+9 Determine modes of operation 
+9 Determine application configuration 
+9 Working distance 
+9 Units of measure 
+9 Threshold boundaries 
+9 Calculation standards 
+9 Additional calculation identification 
+9 Run base case analysis 
+9 Review results and identify areas of risk 
+9 Run alternated case analysis where multiple modes exist only 
+9 Identify the worse case hazards 
+9 Review protective device coordination 
+9 Perform additional calculations as required. 
+9 Review results with project engineer – Mitigation Planning 
+9 Determine if changes are required to protective devices 
+9 Review compliance questions with project engineer if applicable 
+9 Run modified case and review where applicable 
+9 Create Salem CoE  labs arc flash Excel spreadsheet  
+9 Detailed Design Review of protective settings, drawings, and hazard analysis 
+9 Complete TG-3 review action items 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+8-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 28 =====
+CTLDP065  Experience 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 9-2 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
+9 Document control, update, storage, and distribution 
+9 Arc flash spreadsheet sent to technician for label printing and laminating 
+9 Arc Flash spreadsheet sent to project engineer – final protection setting applied to 
+equipment      
+9 Equipment hazard warning label applied once equipment inspection is complete 
+9 Dc systems, apply additional warning label 
+9 Attend final work permit walkthrough as required (Pre-Power) 
+9 Validation of installation and protective devices 
+ 
+9. Experiences and Lessons Learned 
+9.1 Experience 
+Arc Flash event and resultant fire, at unattended Power Lab 750 Salem Va. 
+February 16, 2009 11:30 PM. 
+RCA ID: WND-20090226-18468    Title: 1.5 ESS DTA Plasma Event 
+ 
+Root Cause Conclusion: 
+1. PDC has high level of complexity compared to a service entrance – Possible initiators all grouped 
+together, Fuses, 690V input bus, CTs, Surge Suppressors and lexan barriers all in one location 
+2. Low Current Fault not cleared by LA101 fuses or contacts – follow on to Item 5 
+3. Unattended Operation – Contributor to severity by an operator not being able to terminate fault 
+quickly 
+4. Hot spot may exist in DTA that causes smoldering – Possible Initiator 
+5. No ground fault protection active on 690V source – Root cause of event
+ 
+ 
+Root Cause Comments: 
+1. Testing of prototypes will experience software and hardware faults that can be high energy.    Power 
+lab design must limit the energy delivered to the fault. 
+2. Protection algorithms in prototypes cannot be depended on to terminate all faults  
+3. Test facility ground fault protection was not present for the 2/16 event 
+4. Arc flash analysis is being done for test setups at the COE to establish safe approach distances 
+5. Multi function relays are being ordered for limitamps used in power converter testing that are planned 
+to be sensitive to a 5 A ground fault. 
+6. If this protection had been in place on 2/16, no lab fire or case rupture would have occurred.  Since it 
+was not there, the initiator was obscured beyond certainty. 
+ 
+9.2 Lessons Learned 
+• Arc Flash and Overcurrent Protection analysis is  vital in determining worker and facility safety. 
+• High Power Test facilty minimum requirements,  such as ground fault detection must be 
+provided. 
+• Administrative Controls for unattended testing is needed. 
+ 
+ 
+===== PAGE 29 =====
+CTLDP065  References 
+10. References 
+• CDTDP200 Validation Laboratory Facility Design 
+ 
+• WTDP 105 Pitch Control System Electrical Design 
+ 
+• NFPA 70E Electrical Safety In the Workplace 2009 Edition 
+ 
+• National Electrical Code 2008 Edition 
+ 
+• Easy Power User Manual Version 8.02.300 
+ 
+• IEEE 1584 Guide for Performing Arc-Flash Calculations 2002 Edition 
+ 
+• GET 3550F Short Circuit Current Calculations 
+ 
+• DOE-HDBK-1092-2009 DOE Handbook Electrical Safety 
+ 
+• Short – Circuit –Calculations From MSHA’s Approval and Certification Center, Author Wayne L. 
+Carey, January 4, 2006 
+ 
+• EHS 13B Electrical Safety/1.0 –January 6, 2007 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+10-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 30 =====
+CTLDP065  Contributors 
+11. Contributors 
+ 
+Contributor Organization Contribution
+  
+  
+  
+  
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+11-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 31 =====
+CTLDP065  Revisions 
+12. Revision History 
+12.1 Revision History for Template and Content Guide 
+Revision Date Author / Owner / 
+Leader Trigger Sections Changed
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+0 08/03/2010 Rick Gintz Initial Issue      
+Description: Initial issue of new DP 
+        1        
+ 
+2        
+ 
+3        
+ 
+4        
+ 
+5        
+ 
+6        
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+12-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 32 =====
+CTLDP065  Recommendations 
+13. Recommendations 
+• Arc Flash treatment should be expanded incrementally as validation methods evolve. 
+• The isolation from burn affected by enclosures is an area that has not been treated thus far. 
+• Those working and designing lab facilities should be mindful of the following four criteria: 
+o Training 
+o Documentation of power flow 
+o Grounding/Bonding 
+o Burns resulting from Electrical Hazards 
+• The use of this procedure has been successful in the evaluation of grounding/bonding and 
+burns resulting from electrical hazards. 
+• A facility coordination study of the protective device coordination and effects locally and system 
+wide should be considered.  
+  
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+13-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 33 =====
+CTLDP065  Appendices 
+14. Appendices 
+14.1 Addendix A, Required Electrical Equipment and Cable Information 
+In addition to the online, more specific data is required for many of the devices and cables used in the 
+analysis of arc flash hazards. This data can be in the form a manufacturer data sheet or in a 
+spreadsheet format.  
+ 
+Cable/Conductors 
+ID Name: Where cables do not have an ID name to- from will be used
+Voltage Rating: 
+Operating Voltage: 
+Cable Type: (armored, etc)  
+No. of conductors per phase:  
+No. of conductors per cable (Multi-conductor cables)
+Conductor material: (Copper – Alum) 
+Conductor Size: 
+Circuit Length: 
+Conductor Insulation Material: (such as THHN – EPR etc.)
+Shielded or non-shielded cable:  
+Raceway Type: Cable Tray Steel -Cable Tray Alum - Conduit - Flexible Conduit –Seal 
+                          Tight Conduit etc. 
+Function: Phase Conductor – Neutral – EGC - PE
+Cable geometry: Triplex – Quadruplex - etc.
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-1 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 34 =====
+CTLDP065  Appendices 
+ 
+Power Transformers – use transformer nameplate or test data
+ID Name 
+KVA Rating 
+Primary Voltage 
+Secondary Voltage 
+% impedance 
+Type (Oil, gas, dry) 
+Class (Type of cooling) 
+Force cooled rating (where applicable) 
+Primary Winding Connection 
+Secondary Winding Connection 
+Tap setting if other than nominal 
+Special features (Autotransformer, Dual Secondary etc. supply drawing)
+R1 (Positive sequence resistance) if available (required for dual secondary)
+X1 (Postive sequence reactance) if available (required for dual secondary)
+R0,X0 (zero sequence impedance) if available (required for dual secondary)
+Ac Generators 
+ID Name: 
+Rated KV 
+Service Factor 
+Nominal MVA or kVA 
+Type of prime mover 
+Power Factor 
+Efficiency 
+RPM 
+X/R 
+MW output 
+MVAR (min max) 
+X”dv                               Sub-Transient Reactance
+X’dv                               Transient Reactance
+Xov 
+Lock Rotor Impedance when available 
+Capability curve when available 
+Excitation Type 
+Ground Resistance: (where applicable) 
+Applied % of Rating 
+Dc Generators 
+ID Name: 
+Rated Armature Voltage 
+Service Factor 
+Prime Mover Type 
+Nominal KW 
+Rated Amps 
+RPM  
+IR total drop at rated current 
+Excitation Type 
+Field Voltage 
+Type: (Shunt -Compound- Series) 
+Cooling: TENV etc. 
+Applied % of Rating 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-2 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 35 =====
+CTLDP065  Appendices 
+Low Voltage Circuit Breakers 
+ID Name 
+Class:  LVPCB - Low Voltage Power Circuit Breaker
+ ICCB – Insulated Case Circuit Breaker
+ MCCB- Molded Case Circuit Breaker
+Breaker Manufacturer: 
+Breaker Type:  Model  
+Breaker Style:  Frame Size 
+Interrupting kA: AIC rating of breaker 
+Trip: For LVPCB class, select“Solid State Trip” or “Non-Solid State Trip”.
+For ICCB and MCCB classes, select “Solid State Trip” or “Thermal Magnetic”. 
+When Trip is Solid State: 
+Sensor: Sensor rating of the trip unit for the style chosen. The sensor feeds 
+ the trip unit with a current proportional to the current in circuit. 
+Plug / Tap: The plug or tap values available for the sensor selected. 
+Selected plug or tap value may be used to determine trip pickup. 
+Trip Setting 
+High and Medium Voltage Breakers 
+ID Name: 
+Manufacturer 
+Type: 
+Style: 
+Continuous Current 
+Max kV: Maximum voltage for which the breaker is designed and the upper
+limit for operation. 
+Rated kA @ Max kV: Rated interrupting kA of the breaker at the breaker’s
+maximum voltage. 
+Interrupting (kA): Interrupting rating of the breaker.
+Close & Latch (kA): Close & latch rating of the breaker.
+K-factor: Ratio of rated maximum voltage to the lower limit of the range of
+operating voltage in which the required symmetrical and asymmetrical 
+interrupting capabilities vary in inverse proportion to the operating voltage 
+Cycles: Interrupting time of the breaker in cycles.
+Fuses 
+ID Name: 
+Manufacturer 
+Manufacturer Fuse Number 
+Size (amps) 
+Rated Voltage 
+Operating Voltage 
+Fused Switches 
+ID Name 
+Manufacturer 
+Model Number 
+Continuous Current Rating: Amps 
+Interrupt Rating kA 
+Voltage Rating 
+Operating Voltage 
+Fuse Manufacturer 
+Fuse Cat. Number 
+ 
+ 
+ 
+ 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-3 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 36 =====
+CTLDP065  Appendices 
+Unfused Switches 
+ID Name 
+Manufacturer 
+Model Number 
+Continuous Current Rating: Amps 
+Interrupt Rating kA 
+Voltage Rating 
+Operating Voltage 
+Fused Contactors 
+ID NAME 
+Manufacturer 
+Model Number 
+Fuse Manufacturer  
+Fuse Cat. Number 
+Continuous Current Rating 
+Interrupt Rating kA 
+Voltage Rating  
+Operating Voltage 
+Type: Air –Vacuum 
+Control Voltage Source Information:  When from a PT -Voltage and KVA
+Switch Gear 
+ID Name 
+Manufacturer 
+Main Bus Material: Copper or Alum 
+Main Bus short circuit withstand rating: kA 
+Main Bus continuous current rating: amps 
+Vertical Bus Material: Copper or Alum 
+Vertical Bus short-circuit withstand rating: kA
+Vertical Bus continuous current rating: amps
+Voltage Rating 
+Operating voltage 
+Input configuration: 3 phase 3 wire or 3 phase 4 wire
+Close and Trip Control Voltage 
+Control Voltage Source: If from a PT, KVA and voltage data
+Note Enter sectional equipment data per type: Fu sed Contactor, Circuit Breaker etc. with 
+individual ID Name and data fields 
+Current Limiting Reactors 
+ID Name 
+Manufacturer 
+Amperage 
+Voltage 
+X1 
+X0 
+X/R 
+Impedance kVA 
+Impedance kVA = 3( IL) 2 (Xohm)/1000 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-4 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 37 =====
+CTLDP065  Appendices 
+14.2 Addendix B, Electrical Hazard Description 
+14.2.1 Electrical Hazards  
+There are numerous injury mechanisms from exposure of a worker from electrical energy. The intent of 
+this document is to identify and analyze electrical haz ard. Electrical safety training is beyond the scope 
+of this document. High Voltage Electrical training should be completed before the applying the analysis 
+steps, so that there is a working knowledge and appreciation of how the results will be applied. Limit 
+worker exposure to energize electrical equipment, when ever possible.  
+ 
+14.2.2 Electrical Shock 
+Shock is the flow of electrical current through any portion of a workers body from and external source. 
+Shock can cause serious injury or death. In the Salem Power Labs, ac and dc voltages can reach 
+levels of over 7000 V. Sub Station voltages can reach 35 kV. Selection of the proper PPE for the 
+voltage level and observing the approach distances for shock are effective ways to mitigate this hazard. 
+ 
+14.2.3 Electrical Burns  
+Burns suffered in electrical accidents are of three basic types: electrical burn, arc burns, and thermal 
+contact burns. The cause of each type of burn is different, and requires different controls. In electrical 
+burns tissue damage (whether skin level or internal) occurs because the body is unable to dissipate the 
+heat from the current flow. Selection of the proper PPE for the voltage level and observing the 
+approach distances for shock are effective ways to mitigate this hazard. 
+ 
+14.2.4 Arc Flash Burns 
+Arc flash burns are caused by electric arcs and ar e similar to heat burns from high temperature 
+sources. Temperatures generated by electric arcs c an melt nearby material, vaporize metal in close 
+vicinity, and ignite clothing at distances of several meters depending on the energy deposited into the 
+arc. Selection of the proper PPE for the level of cal/mm
+2 exposure, and observing ARC Flash approach 
+distances are effective ways to mitigate this hazard. 
+ 
+14.2.5 Thermal Contact Burns 
+Thermal contact burns are those that occur when the skin meets the hot surfaces of overheated 
+conductive tools and jewelry. This injury requires close proximity to a high current source with a 
+conductive object. The controls to prevent injury from shock and arc flash will also protect against 
+thermal contact burn. 
+ 
+14.2.6 Arc Blast Hazard 
+A rapid delivery of electrical energy into an arc can cause additional hazards not covered by arc flash 
+hazards. The acoustical shock wave and or arc blast wave can burst eardrums at lower levels and can 
+cause cardiac arrest at high enough levels. In addition, at high currents levels (>100KA) can cause 
+strong magnetic forces on conductors, which can lead to equipment destruction, or whipping of 
+conductors. De-energizing of equipment, discharge of stored energy, administrative and engineering 
+controls should be used before working on this type of equipment. 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-5 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 38 =====
+CTLDP065  Appendices 
+14.3 Addendix C, Definition of Terms and Acronyms 
+Arc fault current: A fault current flowing through an electrical arc plasma, also called arc current. 
+ 
+Arc Flash Protection boundary: An approach limit at a distance from live parts uninsulated 
+or exposed within which a person could receive a second degree burn if an arc flash were to occur. All 
+body parts closer than the arc flash protection boundary must be protected from the potential thermal 
+effects of the hazard. 
+ 
+Available fault current: The electrical current that can be provided by the serving utility and facility 
+owned electrical generating devices as large electric motors, considering the amount 
+of impedance in the current path. 
+ 
+Bolted fault current: A short circuit or electrical contact between two conductors at different 
+potentials in which the impedance or resistance is essentially zero. 
+ 
+Circuit: A conductor a system of conductors through which electrical current is intended to flow. 
+ 
+Electrical utilization equipment: Equipment that utilizes electric energy. 
+ 
+Energized: Electrically connect to or having a source of voltage. 
+ 
+Exposed (live parts): Capable of being inadvertently touched or approached nearer than a safe 
+distance by a person. It is applied to parts that are not suitably guarded, isolated, or insulated. 
+ 
+Fault current : A current that flows from one conductor to ground or another conductor due to an 
+abnormal connection (including an arc) between the two. 
+ 
+Incident Energy: The amount of energy impressed on a surface, a certain distance from the source, 
+generated during an electrical arc event. Incident energy is measured in joules per 
+centimeter squared. 
+ 
+PPE: Personal Protective Equipment: The final barrier that has a chance of preventing an injury from an 
+electrical hazard is PPE. If an employee is or coul d be exposed to an electrical hazard, PPE must be 
+used. 
+ 
+Shock Approach Boundary : There are three boundaries associated with a shock hazard, Limited 
+approach, Restricted approach and Prohibited approach.  
+ 
+ 
+Refer to Article 100 NFPA 70E or safety training material for more information. 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-6 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 39 =====
+CTLDP065  Appendices 
+14.4 Addendix D, Additional Calculations  
+Refer to the following link for ac short circuit calculations. 
+ 
+http://www.geindustrial.com/publibrary/pubLibResult.jsp?type=pub&search=get*3550*&src=leftnav 
+ 
+14.4.1 Define Incident Energy 
+The heat (energy) projected onto an object from an arcing source can be represented as the surface 
+area of a sphere. The surface area of a sphere is 4 πR
+2. If the energy is known, it can be divided by the 
+surface area the sphere. This method is used to determine the approach distance where energy 
+storage devices such as capacitors and inductors are used.  
+ 
+14.4.2 Three- phase Diode Rectified Dc Link Capacitor Bank 
+The total energy of the capacitor bank is added to the incident energy from the AC line, 
+to find a new arc flash boundary.  
+ 
+1850 V ac 3Ø 
+Positive to Negative voltage is 2500 V dc 
+Total Capacitance is 30,400 uf 
+Work distance: 18 inches 
+Incident Energy Units: Cal/cm 
+2   from Easy Power Analysis - 2.9 cal/cm2 
+Bolted Fault kA:  from Easy Power Analysis – 7.8 kA symmetrical 
+Arc Fault kA: from Easy Power Analysis – 7.66 kA symmetrical 
+RAF: Rectification Adjustment Factor = 1.22 
+Arc Time = .135 seconds (from Easy Power analysis) 
+ 
+Energy in capacitors is ½ CV
+2 = .5 x .0304f x 25002 = 95,000 Joules 
+Energy in capacitors: 95000 Joules/4.184 = 22705 Calories 
+Radius Inches: 18”  
+Radius Centimeters: 18” x 2.54 = 45.72 cm 
+Surface area = 4π x 45.72cm
+2 = 26367cm2 
+Calories/Cm2 @ 18 inches = 22705/26367 = .8611  
+ 
+This value is added to the incident energy found by EasyPower ac analysis after multiplication by the 
+rectification adjustment factor. 
+ 
+A new arc flash boundary will be found, for this case the incident energy is 
+2.9 X 1.22 (RAF) plus the .8611 = 4.4 cal/cm
+2 
+ 
+Use the empirically derived model to find the arc flash protection boundary. 
+ 
+DB = 
+[ ]x
+B
+x
+N f
+E
+tE C
+1610
+2 . 0 ⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛⎟
+⎠
+⎞⎜
+⎝
+⎛  
+ 
+DB is the distance boundary from arcing point (mm)  
+C
+f   is calculation factor 
+      1.0 for voltages above 1 KV 
+      1.5 for voltages at or below 1 KV 
+EN   is incident energy normalized (This is the new value that has been calculated) 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-7 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 40 =====
+CTLDP065  Appendices 
+EB   is incident energy in cal/cm2 at the boundary distance (use 1.20) 
+t   is arc time (seconds)  
+x is the distance exponent from the following table. 
+ 
+Table 4 Arc Flash Distance X Factor 
+System Voltage (KV) Equipment Type Typical gap between 
+conductors (mm) 
+Distance x factor
+0.208 - 1 
+ 
+ 
+Open Air     10-40       2.0 
+Switchgear     32       1.473 
+MCC and Panels     25       1.641 
+Cable     13       2.0 
+>1-5 
+ 
+ 
+Open Air     102       2.0 
+Switchgear     13-102       .973 
+Cable     13       2.0 
+>5-15 Open Air     13-153       2.0 
+Switchgear     153       .973 
+Cable     13       2.0 
+ 
+DB= [ ]973 .
+1973 .
+2 . 1
+610
+2 . 0
+135 .4 . 4 0 . 1 ⎟⎟
+⎠
+⎞
+⎜⎜
+⎝
+⎛⎟
+⎠
+⎞⎜
+⎝
+⎛∗  
+DB = 1538 mm 
+ 
+DB = 1538/25.4 = 60.55 inches 
+ 
+Note E
+B = 1.2 cal/cm2. This is the incident energy that will cause a just curable burn or a  
+                 second degree burn. 
+  
+A new Bolted Fault kA is found: 7.8 * 1.22 (RAF) = 9.516 kA 
+ 
+A new Arc Fault kA is found:  7.66 * 1.22 (RAF) = 9.34 kA 
+ 
+The new arc flash boundary is 60.55 inches. 
+ 
+The new incident energy is 4.4 cal/cm
+2 
+ 
+These new values will be used to modify the arc flash spreadsheet used to create the electrical hazard 
+warning labels. 
+ 
+Note: 
+The worker should not approach energized capacitors of this size. De-energize and discharge before 
+working on the circuit. Arc Blast is presently beyond the scope of this DP. 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-8 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 41 =====
+CTLDP065  Appendices 
+14.4.3 Batteries 
+Imax-DC =   
+min _ _ 2
+_ _ _
+Z
+VoltageNegativeto Positive
+∗
+ 
+ 
+The worse case arc energy is produced when the arc impedance equals the battery impedance. 
+This equates to ½ voltage of the battery x Imax  = KW 
+Energy is measured in joules = Watt seconds 
+Joules = KW x Arcing Time Seconds 
+ 
+ 
+To Convert Capacitor Rated in Kvar to C (farads) 
+ 
+C = 1000 * Kvar 
+       
+______________ 
+        2πF(V2) 
+ 
+V =  AC operating voltage RMS. 
+ 
+ 
+Guidance for Single Phase Systems 
+Click on inserted file. 
+Knowledgebase -- 
+1ph Systems in EasyP 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 
+Uncontrolled when printed or transmitted electronically. 
+14-9 
+CTLDP 065          Revision 0          03 August 2010 
+===== PAGE 42 =====
+CTLDP065  Appendices 
+14.5 Appendix E, Lab Safety and Test Plan Workflow 
+ 
+ 
+©  2010 GENERAL 
+ELECTRIC COMPANY 
+Company Proprietary: This document contains GE proprietary information and 
+may not be used or disclosed to others, except with the written permission of GE. 
+ 14-10 
+CTLDP 065          Revision 0          03 August 2010 
+Uncontrolled when printed or transmitted electronically. 
