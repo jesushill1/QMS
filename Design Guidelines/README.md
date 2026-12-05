@@ -6,7 +6,7 @@
 
 ## 使用说明
 
-1. 编写或修订规范前，先阅读 ENG-DG0001；General Design Practice 使用其专用模板。
+1. 编写或修订规范前，先阅读 ENG-DG0001；所有新建设计规范必须使用其 `skills/SKILL.md`。ENG-DG0001 本身就是唯一编写依据和统一结构，不使用其他设计规范编写模板。
 2. 按项目对象选择领域规范，确认版本、适用平台、输入、交付物和检查要求。
 3. ENG-DG0007～ENG-DG0049 来自 CTLDP，ENG-DG0050～ENG-DG0055 来自 RELDP，ENG-DG0056～ENG-DG0058 来自 SYSDP；均为中文整合导读和采用框架，不是原文逐条全译本。具体数值、公式、评分尺度和强制条款须查阅随附原文并完成适用性评审。
 4. 原始正文位于各规范目录的 `references/`，原有表格、示例和检查表位于 `attachments/`；本地采用检查位于 `checklists/`。
@@ -28,7 +28,7 @@
 
 | 编号 | 规范 | 主要用途 |
 | --- | --- | --- |
-| ENG-DG0001 | [Guideline for Design Guideline](<ENG-DG0001 Guideline for Design Guideline/ENG-DG0001 Guideline for Design Guideline.md>) | 规范结构、General Design Practice 格式、附件、检查及 AI 辅助管理 |
+| ENG-DG0001 | [Guideline for Design Guideline](<ENG-DG0001 Guideline for Design Guideline/ENG-DG0001 Guideline for Design Guideline.md>) | 统一规范结构、附件、检查及 AI 辅助管理 |
 | ENG-DG0002 | [C# Design Guideline](<ENG-DG0002 C%23 Design Guideline/ENG-DG0002 C%23 Design Guideline.md>) | C#/.NET 软件的实现、风格、评审和测试约束 |
 | ENG-DG0003 | [C and C++ Design Guideline](<ENG-DG0003 C and C++ Design Guideline/ENG-DG0003 C and C++ Design Guideline.md>) | C/C++ 代码设计、实现、格式化和评审 |
 | ENG-DG0005 | [Build Script Design Guideline](<ENG-DG0005 Build Script Design Guideline/ENG-DG0005 Build Script Design Guideline.md>) | 构建入口、预处理、编译、日志、发布包和脚本验证 |
