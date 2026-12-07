@@ -1,8 +1,8 @@
 # Design Guidelines 索引
 
-本目录汇总 58 份设计规范，按主要应用领域分为 7 类。跨领域规范仅列入一个主要类别，实际适用范围以各规范主文件为准。
+本目录汇总 59 份设计规范，按主要应用领域分为 7 类。跨领域规范仅列入一个主要类别，实际适用范围以各规范主文件为准。
 
-更新日期：2026-11-29
+更新日期：2026-12-06
 
 ## 使用说明
 
@@ -16,7 +16,7 @@
 
 | 领域 | 数量 | 主要覆盖内容 |
 | --- | ---: | --- |
-| 总则、软件与工程工具 | 12 | 规范编写、C/C++/C#、FPGA、构建、控制软件、HMI、嵌入式软件、SFC、工程工具应用质量 |
+| 总则、软件与工程工具 | 13 | 规范编写、C/C++/C#、FPGA、构建、控制软件、HMI、嵌入式软件、SFC、工程工具应用质量、Web 应用 |
 | 控制、传感、网络与电网 | 10 | 传感器诊断、EGD、孤岛与电网规范、通风、冗余 I/O、转矩控制、报警 |
 | 电气安全、EMC 与电力电子 | 9 | 短路、电弧、EMC、接地、门极变压器、晶闸管、熔断器、电感 |
 | 硬件、PCBA 与机械 | 6 | PCBA/PWA、机械、元器件降额、PWB、连接器、DCS 硬件 |
@@ -40,6 +40,7 @@
 | ENG-DG0028 | [Real Time Embedded Software Development for Control Systems Design Guideline](<ENG-DG0028 Real Time Embedded Software Development for Control Systems Design Guideline/ENG-DG0028 Real Time Embedded Software Development for Control Systems Design Guideline.md>) | 实时嵌入式软件工具、操作系统、故障管理和实时验证 |
 | ENG-DG0049 | [Usage of Sequential Function Charts Design Guideline](<ENG-DG0049 Usage of Sequential Function Charts Design Guideline/ENG-DG0049 Usage of Sequential Function Charts Design Guideline.md>) | SFC 分解、步与转换、异常保护、HMI 和测试 |
 | ENG-DG0056 | [Engineering Tool Applications Quality Assessment Design Guideline](<ENG-DG0056 Engineering Tool Applications Quality Assessment Design Guideline/ENG-DG0056 Engineering Tool Applications Quality Assessment Design Guideline.md>) | 工程工具具体应用评分、Class 1/2/3、使用指南和试验前预测 |
+| ENG-DG0059 | [Web Application Design Guideline](<ENG-DG0059 Web Application Design Guideline/ENG-DG0059 Web Application Design Guideline.md>) | Web 需求输入、Vue/TypeScript、Tailwind 明暗主题、Node.js 后台、验证和发布 |
 
 ## 2. 控制、传感、网络与电网
 
