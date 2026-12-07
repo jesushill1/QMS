@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960" role="img" aria-labelledby="title desc">
+  <title id="title">故障树示例：桥臂故障</title>
+  <desc id="desc">根据 8D 报告模板 demo 重绘。顶事件为桥臂故障，按硬件触发和软件触发展开，再按电控本体、电控周边和软件功能块分解，每个末端原因标注当前排查状态。</desc>
+  <defs>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #172033; }
+      .subtitle { font: 400 17px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #64748b; }
+      .top { fill: #4c83df; stroke: #3167bd; stroke-width: 1.5; }
+      .branch { fill: #e8f0fb; stroke: #7a9bca; stroke-width: 1.5; }
+      .leaf { fill: #ffffff; stroke: #9aacc2; stroke-width: 1.5; }
+      .toptext { font: 600 24px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #ffffff; text-anchor: middle; }
+      .branchtext { font: 500 20px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #23344d; text-anchor: middle; }
+      .leaftext { font: 400 19px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #23344d; text-anchor: middle; }
+      .status { font: 600 18px 'Microsoft YaHei', 'SimSun', sans-serif; text-anchor: middle; }
+      .line { fill: none; stroke: #7a8baa; stroke-width: 2.2; }
+    </style>
+  </defs>
+  <rect width="1400" height="960" fill="#ffffff"/>
+  <text x="45" y="50" class="title">故障树示例（根据 8D 报告模板 demo 重绘）</text>
+  <text x="45" y="80" class="subtitle">按系统功能块找到关联单元，逐层分解到可验证原因；每个末端原因后标注当前状态。</text>
+
+  <path d="M200 465 H225 V280 H250 M200 465 H225 V730 H250" class="line"/>
+  <rect x="40" y="430" width="160" height="70" rx="8" class="top"/>
+  <text x="120" y="474" class="toptext">桥臂故障</text>
+
+  <rect x="250" y="250" width="150" height="60" rx="7" class="branch"/>
+  <text x="325" y="288" class="branchtext">硬件触发</text>
+  <rect x="250" y="700" width="150" height="60" rx="7" class="branch"/>
+  <text x="325" y="738" class="branchtext">软件触发</text>
+
+  <path d="M400 280 H440 V180 H480 M400 280 H440 V480 H480" class="line"/>
+  <rect x="480" y="150" width="180" height="60" rx="7" class="branch"/>
+  <text x="570" y="188" class="branchtext">电控本体问题</text>
+  <rect x="480" y="450" width="180" height="60" rx="7" class="branch"/>
+  <text x="570" y="488" class="branchtext">电控周边问题</text>
+
+  <path d="M660 180 H680 V90 H700 M660 180 H680 V180 H700 M660 180 H680 V270 H700" class="line"/>
+  <rect x="700" y="60" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="98" class="leaftext">IGBT 故障</text>
+  <rect x="1100" y="69" width="140" height="42" rx="6" fill="#dff3e5"/>
+  <text x="1170" y="97" class="status" fill="#267143">已排除</text>
+
+  <rect x="700" y="150" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="188" class="leaftext">IGBT 与驱动板的连接问题</text>
+  <rect x="1100" y="159" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="187" class="status" fill="#806000">待排查</text>
+
+  <rect x="700" y="240" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="278" class="leaftext">驱动板相关元件故障</text>
+  <rect x="1100" y="249" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="277" class="status" fill="#806000">待排查</text>
+
+  <path d="M660 480 H680 V390 H700 M660 480 H680 V480 H700 M660 480 H680 V570 H700 M660 480 H680 V660 H700" class="line"/>
+  <rect x="700" y="360" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="398" class="leaftext">电控接地</text>
+  <rect x="1100" y="369" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="397" class="status" fill="#806000">待排查</text>
+
+  <rect x="700" y="450" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="488" class="leaftext">电机接地</text>
+  <rect x="1100" y="459" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="487" class="status" fill="#806000">待排查</text>
+
+  <rect x="700" y="540" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="578" class="leaftext">电机与线束屏蔽层的连接</text>
+  <rect x="1100" y="549" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="577" class="status" fill="#806000">待排查</text>
+
+  <rect x="700" y="630" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="668" class="leaftext">电控与线束屏蔽层的连接</text>
+  <rect x="1100" y="639" width="140" height="42" rx="6" fill="#fde3df"/>
+  <text x="1170" y="667" class="status" fill="#9a4036">待确认</text>
+
+  <path d="M400 730 H680 V750 H700 M400 730 H680 V840 H700" class="line"/>
+  <rect x="700" y="720" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="758" class="leaftext">直通故障滤波时间不够</text>
+  <rect x="1100" y="729" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="757" class="status" fill="#806000">待排查</text>
+
+  <rect x="700" y="810" width="330" height="60" rx="6" class="leaf"/>
+  <text x="865" y="848" class="leaftext">未插入足够死区</text>
+  <rect x="1100" y="819" width="140" height="42" rx="6" fill="#fff2bf"/>
+  <text x="1170" y="847" class="status" fill="#806000">待排查</text>
+
+  <line x1="45" y1="895" x2="1355" y2="895" stroke="#dbe2ea"/>
+  <text x="45" y="925" class="subtitle">状态：待排查／排查中／已确认／已排除／待确认。已排除须有证据，待确认须给出下一步；示例状态不构成实际项目结论。</text>
+</svg>

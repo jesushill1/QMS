@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc">
+  <title id="title">机理分析示例：采样零偏导致起步抖动</title>
+  <desc id="desc">根据 8D 报告模板 demo 重绘的机理链，从电路固有属性、温漂和采样零偏，到转矩波动、整车共振和起步抖动。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #172033; }
+      .box { fill: #46586c; stroke: #334155; stroke-width: 1.5; rx: 8; }
+      .boxtext { font: 500 21px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #ffffff; text-anchor: middle; }
+      .note { font: 400 19px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #27364a; }
+      .small { font: 400 16px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #64748b; }
+      .action { font: 500 18px 'Microsoft YaHei', 'SimSun', sans-serif; fill: #17633b; }
+      .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="860" fill="#ffffff"/>
+  <text x="60" y="55" class="title">机理分析示例（根据 8D 报告模板 demo 重绘）</text>
+  <text x="60" y="86" class="small">从初始条件到问题现象逐层解释；示例参数和结论须由实际项目证据确认。</text>
+
+  <rect x="70" y="120" width="350" height="70" class="box"/>
+  <text x="245" y="163" class="boxtext">电路和电子元件固有属性</text>
+  <line x1="245" y1="190" x2="245" y2="230" class="arrow"/>
+
+  <rect x="70" y="240" width="350" height="70" class="box"/>
+  <text x="245" y="283" class="boxtext">采样电路有温漂</text>
+  <line x1="245" y1="310" x2="245" y2="350" class="arrow"/>
+
+  <rect x="70" y="360" width="350" height="70" class="box"/>
+  <text x="245" y="403" class="boxtext">采样电流有零偏</text>
+  <line x1="245" y1="430" x2="245" y2="470" class="arrow"/>
+
+  <rect x="70" y="480" width="350" height="70" class="box"/>
+  <text x="245" y="523" class="boxtext">转矩有基波波动</text>
+  <line x1="245" y1="550" x2="245" y2="590" class="arrow"/>
+
+  <rect x="70" y="600" width="350" height="70" class="box"/>
+  <text x="245" y="635" class="boxtext">与整车约 10 Hz 固有频率</text>
+  <text x="245" y="660" class="boxtext">发生振荡</text>
+  <line x1="245" y1="670" x2="245" y2="710" class="arrow"/>
+
+  <rect x="70" y="720" width="350" height="70" class="box"/>
+  <text x="245" y="763" class="boxtext">起步抖动</text>
+
+  <text x="510" y="145" class="note">两相采样且温漂方向相同时，</text>
+  <text x="510" y="173" class="note">第三相零偏可能进一步增大。</text>
+  <rect x="500" y="192" width="610" height="42" rx="6" fill="#e7f6ec"/>
+  <text x="518" y="220" class="action">措施方向示例：软件补偿在起步和驻车时均执行</text>
+
+  <text x="510" y="265" class="note">约 40% 来自调理电路，约 40% 来自 ADC 本身；</text>
+  <text x="510" y="293" class="note">贡献比例需结合理论计算和实测确认。</text>
+
+  <text x="510" y="403" class="note">在采样波形中确认零偏。</text>
+
+  <text x="510" y="505" class="note">起步低速区，转速波动频率变化与基波一致；</text>
+  <text x="510" y="533" class="note">需核对转矩、转速和采样数据的时间对应关系。</text>
+
+  <text x="510" y="625" class="note">转矩波动频率接近整车固有频率时，</text>
+  <text x="510" y="653" class="note">振幅可能增大。</text>
+
+  <text x="510" y="755" class="note">最终现象应与 D2 的客观问题描述一致。</text>
+  <line x1="60" y1="820" x2="1140" y2="820" stroke="#dbe2ea"/>
+  <text x="60" y="847" class="small">图注要求：标明关键条件、作用过程和异常位置；尚未证实的环节应在正文中说明。</text>
+</svg>

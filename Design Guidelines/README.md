@@ -1,8 +1,8 @@
 # Design Guidelines 索引
 
-本目录汇总 59 份设计规范，按主要应用领域分为 7 类。跨领域规范仅列入一个主要类别，实际适用范围以各规范主文件为准。
+本目录汇总 60 份设计规范，按主要应用领域分为 7 类。跨领域规范仅列入一个主要类别，实际适用范围以各规范主文件为准。
 
-更新日期：2026-12-06
+更新日期：2026-12-07
 
 ## 使用说明
 
@@ -21,7 +21,7 @@
 | 电气安全、EMC 与电力电子 | 9 | 短路、电弧、EMC、接地、门极变压器、晶闸管、熔断器、电感 |
 | 硬件、PCBA 与机械 | 6 | PCBA/PWA、机械、元器件降额、PWB、连接器、DCS 硬件 |
 | 热设计与冷却 | 4 | 风冷、IGBT 热设计、液冷、机柜热设计 |
-| 仿真、可靠性、功能安全与 FMEA | 13 | 暂态模型、可靠性增长/建模/试验、SIL、部件寿命、FMEA |
+| 仿真、可靠性、功能安全与问题分析 | 14 | 暂态模型、可靠性增长/建模/试验、SIL、部件寿命、FMEA、问题分析报告 |
 | 实验室、测试与生产 | 4 | NPI 测试、失效试验实验室、实验室安全、验证设施 |
 
 ## 1. 总则、软件与工程工具
@@ -91,7 +91,7 @@
 | ENG-DG0043 | [Liquid Cooling Equipment for Electronic Power Converters Design Guideline](<ENG-DG0043 Liquid Cooling Equipment for Electronic Power Converters Design Guideline/ENG-DG0043 Liquid Cooling Equipment for Electronic Power Converters Design Guideline.md>) | 液冷设备水力、热、材料、泄漏监测和试验 |
 | ENG-DG0046 | [Thermal Design for Cabinets and Enclosures Design Guideline](<ENG-DG0046 Thermal Design for Cabinets and Enclosures Design Guideline/ENG-DG0046 Thermal Design for Cabinets and Enclosures Design Guideline.md>) | 机柜与外壳散热方案、气流、温升、布局和热验证 |
 
-## 6. 仿真、可靠性、功能安全与 FMEA
+## 6. 仿真、可靠性、功能安全与问题分析
 
 | 编号 | 规范 | 主要用途 |
 | --- | --- | --- |
@@ -108,6 +108,7 @@
 | ENG-DG0055 | [Reliability Testing Design Guideline](<ENG-DG0055 Reliability Testing Design Guideline/ENG-DG0055 Reliability Testing Design Guideline.md>) | 环境应力、HALT、失效根因、纠正措施和 ALT 边界 |
 | ENG-DG0057 | [Methods for the Use of Reliability Data to Estimate and Manage Component Lives Design Guideline](<ENG-DG0057 Methods for the Use of Reliability Data to Estimate and Manage Component Lives Design Guideline/ENG-DG0057 Methods for the Use of Reliability Data to Estimate and Manage Component Lives Design Guideline.md>) | 部件寿命、经验/物理模型、WeiBayes、RAM 和维修成本 |
 | ENG-DG0058 | [Failure Modes and Effects Analysis Design Guideline](<ENG-DG0058 Failure Modes and Effects Analysis Design Guideline/ENG-DG0058 Failure Modes and Effects Analysis Design Guideline.md>) | FMEA 团队、功能与失效链、S/O/D、RPN 和措施闭环 |
+| ENG-DG0060 | [Problem Analysis Report Design Guideline](<ENG-DG0060 Problem Analysis Report Design Guideline/ENG-DG0060 Problem Analysis Report Design Guideline.md>) | 项目问题文件夹、8D 问题描述、围堵、根因、长期措施、横向展开、证据目录和技术关闭 |
 
 ## 7. 实验室、测试与生产
 
